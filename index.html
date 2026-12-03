@@ -73,7 +73,6 @@ button,input,select,textarea { font:inherit; border:0; outline:none; color:inher
 .badge.pending { background:rgba(255,183,0,.15); color:#ffb000; } .badge.accepted { background:rgba(16,185,129,.15); color:#34d399; }
 .badge.in_progress { background:rgba(139,92,246,.15); color:#a78bfa; } .badge.done { background:rgba(59,130,246,.15); color:#93c5fd; }
 @keyframes pulse { 0%{opacity:1} 50%{opacity:.5} 100%{opacity:1} }
-@keyframes spin { from{transform:rotate(0)} to{transform:rotate(360deg)} }
 .admin-tabs { display:flex; gap:8px; overflow-x:auto; margin-bottom:20px; padding-bottom:5px; }
 .admin-tab { background:var(--card); border:1px solid var(--line); padding:10px 16px; border-radius:12px; color:var(--muted); font-size:13px; font-weight:700; white-space:nowrap; }
 .admin-tab.active { background:var(--orange); color:#fff; border-color:var(--orange); }
@@ -113,53 +112,26 @@ button,input,select,textarea { font:inherit; border:0; outline:none; color:inher
 </head>
 <body data-theme="dark">
 
-<!-- ===== SPLASH ANIMÉ ===== -->
 <div id="splashScreen" class="splash-anim">
     <svg viewBox="0 0 200 200" width="180" height="180">
         <defs>
-            <linearGradient id="gr" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#ff7b00"/>
-                <stop offset="100%" stop-color="#ffb700"/>
-            </linearGradient>
+            <linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff7b00"/><stop offset="100%" stop-color="#ffb700"/></linearGradient>
             <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
         </defs>
-        <circle cx="100" cy="100" r="78" fill="url(#gr)" opacity="0.08" filter="url(#glow)">
-            <animate attributeName="opacity" values="0.05;0.25;0.05" dur="2s" repeatCount="indefinite"/>
-        </circle>
-        <circle cx="100" cy="100" r="68" fill="none" stroke="url(#gr)" stroke-width="2.5" stroke-dasharray="5 5" opacity="0.6">
-            <animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="12s" repeatCount="indefinite"/>
-        </circle>
+        <circle cx="100" cy="100" r="78" fill="url(#gr)" opacity="0.08" filter="url(#glow)"><animate attributeName="opacity" values="0.05;0.25;0.05" dur="2s" repeatCount="indefinite"/></circle>
+        <circle cx="100" cy="100" r="68" fill="none" stroke="url(#gr)" stroke-width="2.5" stroke-dasharray="5 5" opacity="0.6"><animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="12s" repeatCount="indefinite"/></circle>
         <circle cx="100" cy="100" r="62" fill="none" stroke="url(#gr)" stroke-width="1" opacity="0.4"/>
         <g opacity="0.85">
-            <line x1="18" y1="82" x2="38" y2="82" stroke="url(#gr)" stroke-width="2.5" stroke-linecap="round">
-                <animate attributeName="x1" values="18;24;18" dur="0.9s" repeatCount="indefinite"/>
-            </line>
-            <line x1="14" y1="100" x2="36" y2="100" stroke="url(#gr)" stroke-width="2.5" stroke-linecap="round">
-                <animate attributeName="x1" values="14;22;14" dur="1.1s" repeatCount="indefinite"/>
-            </line>
-            <line x1="18" y1="118" x2="38" y2="118" stroke="url(#gr)" stroke-width="2.5" stroke-linecap="round">
-                <animate attributeName="x1" values="18;24;18" dur="0.85s" repeatCount="indefinite"/>
-            </line>
+            <line x1="18" y1="82" x2="38" y2="82" stroke="url(#gr)" stroke-width="2.5" stroke-linecap="round"><animate attributeName="x1" values="18;24;18" dur="0.9s" repeatCount="indefinite"/></line>
+            <line x1="14" y1="100" x2="36" y2="100" stroke="url(#gr)" stroke-width="2.5" stroke-linecap="round"><animate attributeName="x1" values="14;22;14" dur="1.1s" repeatCount="indefinite"/></line>
+            <line x1="18" y1="118" x2="38" y2="118" stroke="url(#gr)" stroke-width="2.5" stroke-linecap="round"><animate attributeName="x1" values="18;24;18" dur="0.85s" repeatCount="indefinite"/></line>
         </g>
-        <line x1="82" y1="70" x2="82" y2="130" stroke="white" stroke-width="8" stroke-linecap="round">
-            <animate attributeName="opacity" values="0;1" dur="0.4s" fill="freeze"/>
-        </line>
-        <path d="M 82 70 L 106 70 Q 126 70 126 88 Q 126 106 106 106 L 87 106" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="100" stroke-dashoffset="100">
-            <animate attributeName="stroke-dashoffset" from="100" to="0" dur="0.7s" begin="0.3s" fill="freeze"/>
-        </path>
-        <line x1="106" y1="106" x2="126" y2="130" stroke="white" stroke-width="8" stroke-linecap="round">
-            <animate attributeName="opacity" values="0;1" dur="0.3s" begin="0.9s" fill="freeze"/>
-        </line>
-        <line x1="107" y1="107" x2="125" y2="128" stroke="url(#gr)" stroke-width="2" stroke-dasharray="3 3" opacity="0.9">
-            <animate attributeName="opacity" values="0;1" dur="0.3s" begin="1.1s" fill="freeze"/>
-        </line>
-        <circle cx="126" cy="130" r="5" fill="url(#gr)" filter="url(#glow)">
-            <animate attributeName="r" values="4;6;4" dur="1.4s" begin="1.2s" repeatCount="indefinite"/>
-        </circle>
-        <circle cx="126" cy="130" r="10" fill="url(#gr)" opacity="0.4">
-            <animate attributeName="r" values="8;16;8" dur="1.4s" begin="1.2s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values="0.4;0;0.4" dur="1.4s" begin="1.2s" repeatCount="indefinite"/>
-        </circle>
+        <line x1="82" y1="70" x2="82" y2="130" stroke="white" stroke-width="8" stroke-linecap="round"><animate attributeName="opacity" values="0;1" dur="0.4s" fill="freeze"/></line>
+        <path d="M 82 70 L 106 70 Q 126 70 126 88 Q 126 106 106 106 L 87 106" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="100" stroke-dashoffset="100"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="0.7s" begin="0.3s" fill="freeze"/></path>
+        <line x1="106" y1="106" x2="126" y2="130" stroke="white" stroke-width="8" stroke-linecap="round"><animate attributeName="opacity" values="0;1" dur="0.3s" begin="0.9s" fill="freeze"/></line>
+        <line x1="107" y1="107" x2="125" y2="128" stroke="url(#gr)" stroke-width="2" stroke-dasharray="3 3" opacity="0.9"><animate attributeName="opacity" values="0;1" dur="0.3s" begin="1.1s" fill="freeze"/></line>
+        <circle cx="126" cy="130" r="5" fill="url(#gr)" filter="url(#glow)"><animate attributeName="r" values="4;6;4" dur="1.4s" begin="1.2s" repeatCount="indefinite"/></circle>
+        <circle cx="126" cy="130" r="10" fill="url(#gr)" opacity="0.4"><animate attributeName="r" values="8;16;8" dur="1.4s" begin="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.4;0;0.4" dur="1.4s" begin="1.2s" repeatCount="indefinite"/></circle>
     </svg>
     <h1 style="color:#fff; font-size:48px; letter-spacing:12px; margin:18px 0 4px; font-weight:800; text-shadow:0 0 20px rgba(255,123,0,.5);">RIVO</h1>
     <p style="color:#ff7b00; font-size:11px; letter-spacing:8px; font-weight:600; margin:0;">TAXI & CARGO</p>
@@ -168,19 +140,19 @@ button,input,select,textarea { font:inherit; border:0; outline:none; color:inher
 
 <div class="top-controls">
   <button onclick="setLang('fr')" class="active" id="btn-fr">FR</button>
+  <button onclick="setLang('en')" id="btn-en">EN</button>
+  <button onclick="setLang('it')" id="btn-it">IT</button>
   <button onclick="setLang('ar')" id="btn-ar">ع</button>
   <button onclick="toggleTheme()" id="themeBtn" style="font-size:16px;">🌙</button>
 </div>
 
-<!-- Onboarding -->
 <div class="screen" id="onboardingScreen" style="z-index:9999;">
-    <div class="onboarding-slide"><i class="fa-solid fa-motorcycle"></i><h2>Bienvenue sur RIVO</h2><p>Commandez une moto, une voiture ou un fourgon en quelques secondes.</p></div>
-    <div class="onboarding-slide" style="display:none;"><i class="fa-solid fa-bolt"></i><h2>Rapide & Fiable</h2><p>Chauffeurs vérifiés, suivi en temps réel, paiement sécurisé.</p></div>
-    <div class="onboarding-slide" style="display:none;"><i class="fa-solid fa-gift"></i><h2>Gagnez des Points</h2><p>Chaque course = 10 points. 100 points = course gratuite !</p><button class="btn" onclick="finishOnboarding()">Commencer 🚀</button></div>
+    <div class="onboarding-slide" data-i18n="ob1_title"><i class="fa-solid fa-motorcycle"></i><h2 data-i18n="ob1_h">Bienvenue sur RIVO</h2><p data-i18n="ob1_p">Commandez une moto, une voiture ou un fourgon en quelques secondes.</p></div>
+    <div class="onboarding-slide" style="display:none;"><i class="fa-solid fa-bolt"></i><h2 data-i18n="ob2_h">Rapide & Fiable</h2><p data-i18n="ob2_p">Chauffeurs vérifiés, suivi en temps réel, paiement sécurisé.</p></div>
+    <div class="onboarding-slide" style="display:none;"><i class="fa-solid fa-gift"></i><h2 data-i18n="ob3_h">Gagnez des Points</h2><p data-i18n="ob3_p">Chaque course = 10 points. 100 points = course gratuite !</p><button class="btn" onclick="finishOnboarding()" data-i18n="start_btn">Commencer 🚀</button></div>
     <div style="position:absolute; bottom:40px; left:0; right:0; text-align:center;"><span id="obDots">● ○ ○</span></div>
 </div>
 
-<!-- Role Selector -->
 <div id="roleSelector">
   <div style="width:140px; height:140px;">
     <svg viewBox="0 0 200 200">
@@ -200,61 +172,62 @@ button,input,select,textarea { font:inherit; border:0; outline:none; color:inher
   <h1 class="role-title">RIVO</h1>
   <p class="role-sub">Taxi & Cargo Tunisia</p>
   <div class="role-choices">
-    <button class="role-btn" onclick="showScreen('screen-login-passager')"><div class="ico"><i class="fa-solid fa-user"></i></div><div class="info"><b>Je suis client</b><small>Commander en secondes</small></div></button>
-    <button class="role-btn" onclick="showScreen('screen-login-conducteur')"><div class="ico"><i class="fa-solid fa-motorcycle"></i></div><div class="info"><b>Je suis chauffeur</b><small>Moto, Voiture, Iveco/Partner</small></div></button>
-    <button class="role-btn" onclick="showScreen('screen-login-admin')"><div class="ico"><i class="fa-solid fa-crown"></i></div><div class="info"><b>Équipe RIVO</b><small>Espace responsable</small></div></button>
+    <button class="role-btn" onclick="showScreen('screen-login-passager')"><div class="ico"><i class="fa-solid fa-user"></i></div><div class="info"><b data-i18n="role_client">Je suis client</b><small data-i18n="role_client_sub">Commander en secondes</small></div></button>
+    <button class="role-btn" onclick="showScreen('screen-login-conducteur')"><div class="ico"><i class="fa-solid fa-motorcycle"></i></div><div class="info"><b data-i18n="role_driver">Je suis chauffeur</b><small data-i18n="role_driver_sub">Moto, Voiture, Iveco/Partner</small></div></button>
+    <button class="role-btn" onclick="showScreen('screen-login-admin')"><div class="ico"><i class="fa-solid fa-crown"></i></div><div class="info"><b data-i18n="role_admin">Équipe RIVO</b><small data-i18n="role_admin_sub">Espace responsable</small></div></button>
   </div>
 </div>
 
-<!-- Login Passager -->
 <div class="screen" id="screen-login-passager">
   <button class="back-btn" onclick="goHome()"><i class="fa-solid fa-arrow-left"></i></button>
   <div class="login-card">
-    <h1 style="margin-top:0;font-size:24px;">Bienvenue</h1>
-    <div class="field"><label>Numéro</label><div class="phone-entry"><span>+216</span><input id="passagerPhone" maxlength="8" inputmode="numeric" placeholder="55 123 456"></div></div>
-    <div class="field"><label>Nom</label><input id="passagerName" placeholder="Ahmed"></div>
-    <button class="btn" onclick="loginPassager()">Continuer <i class="fa-solid fa-arrow-right"></i></button>
+    <h1 style="margin-top:0;font-size:24px;" data-i18n="login_welcome">Bienvenue</h1>
+    <div class="field"><label data-i18n="phone_label">Numéro</label><div class="phone-entry"><span>+216</span><input id="passagerPhone" maxlength="8" inputmode="numeric" placeholder="55 123 456"></div></div>
+    <div class="field"><label data-i18n="name_label">Nom</label><input id="passagerName" placeholder="Ahmed"></div>
+    <button class="btn" onclick="loginPassager()" data-i18n="continue_btn">Continuer</button>
   </div>
 </div>
 
-<!-- Login Conducteur -->
 <div class="screen" id="screen-login-conducteur">
   <button class="back-btn" onclick="goHome()"><i class="fa-solid fa-arrow-left"></i></button>
   <div class="login-card">
-    <h1 style="margin-top:0;font-size:24px;">Devenir chauffeur</h1>
-    <div class="field"><label>Numéro</label><div class="phone-entry"><span>+216</span><input id="conducteurPhone" maxlength="8" inputmode="numeric" placeholder="55 123 456"></div></div>
+    <h1 style="margin-top:0;font-size:24px;" data-i18n="login_driver">Devenir chauffeur</h1>
+    <div class="field"><label data-i18n="phone_label">Numéro</label><div class="phone-entry"><span>+216</span><input id="conducteurPhone" maxlength="8" inputmode="numeric" placeholder="55 123 456"></div></div>
     <div id="condRegisterFields" style="display:none">
-      <div class="field"><label>Nom Complet</label><input id="condName" placeholder="Karim Ben Ali"></div>
-      <div class="field"><label>Immatriculation</label><input id="condPlate" placeholder="210 Tun 1234"></div>
-      <div class="field"><label>Type de véhicule</label><select id="condVehicleType"><option value="moto">🏍️ Moto</option><option value="car">🚗 Voiture</option><option value="commercial">🚚 Commercial</option></select></div>
+      <div class="field"><label data-i18n="name_label">Nom Complet</label><input id="condName" placeholder="Karim Ben Ali"></div>
+      <div class="field"><label data-i18n="plate_label">Immatriculation</label><input id="condPlate" placeholder="210 Tun 1234"></div>
+      <div class="field"><label data-i18n="vehicle_label">Type de véhicule</label>
+        <select id="condVehicleType">
+          <option value="moto" data-i18n="v_moto">🏍️ Moto</option>
+          <option value="car" data-i18n="v_car">🚗 Voiture</option>
+          <option value="commercial" data-i18n="v_commercial">🚚 Commercial</option>
+        </select>
+      </div>
     </div>
     <div style="display:flex;gap:10px;margin-top:20px">
-      <button class="btn green" style="flex:1" onclick="loginConducteur(false)">Connexion</button>
-      <button class="btn blue" style="flex:1" id="condRegisterBtn" onclick="loginConducteur(true)">S'inscrire</button>
+      <button class="btn green" style="flex:1" onclick="loginConducteur(false)" data-i18n="login_btn">Connexion</button>
+      <button class="btn blue" style="flex:1" id="condRegisterBtn" onclick="loginConducteur(true)" data-i18n="register_btn">S'inscrire</button>
     </div>
   </div>
 </div>
 
-<!-- Login Admin -->
 <div class="screen" id="screen-login-admin">
   <button class="back-btn" onclick="goHome()"><i class="fa-solid fa-arrow-left"></i></button>
   <div class="login-card">
-    <h1 style="margin-top:0;font-size:24px;">Espace Équipe</h1>
-    <div class="field"><label>Email</label><input id="adminEmail" placeholder="admin@rivo.tn"></div>
-    <div class="field"><label>Mot de passe</label><input id="adminPass" type="password" placeholder="••••••••"></div>
-    <button class="btn purple" onclick="loginAdmin()">Connexion <i class="fa-solid fa-arrow-right"></i></button>
-    <p style="color:var(--muted);font-size:11px;text-align:center;margin-top:10px;">Démo : admin@rivo.tn / admin123</p>
+    <h1 style="margin-top:0;font-size:24px;" data-i18n="login_admin">Espace Équipe</h1>
+    <div class="field"><label data-i18n="email_label">Email</label><input id="adminEmail" placeholder="admin@rivo.tn"></div>
+    <div class="field"><label data-i18n="pass_label">Mot de passe</label><input id="adminPass" type="password" placeholder="••••••••"></div>
+    <button class="btn purple" onclick="loginAdmin()" data-i18n="login_btn">Connexion</button>
   </div>
 </div>
 
-<!-- Dash Passager -->
 <div class="dash" id="dash-passager">
   <div class="dash-header">
     <h1 style="color:#fff; text-shadow:0 2px 10px #000;"><i class="fa-solid fa-motorcycle" style="color:var(--orange)"></i> RIVO</h1>
     <div style="display:flex; gap:8px;">
         <button class="logout-btn" style="background:rgba(255,215,0,.2); color:#ffd700;" onclick="showPassagerProfile()"><i class="fa-solid fa-user-circle"></i></button>
         <button class="logout-btn" style="background:rgba(59,130,246,.2); color:#93c5fd;" onclick="showRideHistory()"><i class="fa-solid fa-clock-rotate-left"></i></button>
-        <button class="logout-btn" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Quitter</button>
+        <button class="logout-btn" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> <span data-i18n="quit">Quitter</span></button>
     </div>
   </div>
   <div id="passagerMap"></div>
@@ -263,18 +236,18 @@ button,input,select,textarea { font:inherit; border:0; outline:none; color:inher
     <div class="points-display">
         <div style="display:flex; align-items:center; gap:10px;">
             <i class="fa-solid fa-coins" style="font-size:24px; color:var(--gold);"></i>
-            <div><b style="font-size:16px; display:block;" id="passagerPointsLabel">0 points</b><small style="color:var(--muted);font-size:11px;">Fidélité RIVO</small></div>
+            <div><b style="font-size:16px; display:block;" id="passagerPointsLabel">0 points</b><small style="color:var(--muted);font-size:11px;" data-i18n="loyalty">Fidélité RIVO</small></div>
         </div>
         <i class="fa-solid fa-chevron-right" style="color:var(--muted);"></i>
     </div>
-    <h3 style="margin:0 0 10px; font-size:16px;">Où allez-vous ?</h3>
+    <h3 style="margin:0 0 10px; font-size:16px;" data-i18n="where_going">Où allez-vous ?</h3>
     <div class="vehicle-selector" id="vehicleSelector">
-        <button class="vehicle-btn active" data-vehicle="moto" onclick="selectVehicle('moto')"><i class="fa-solid fa-motorcycle"></i>Moto<span class="vprice">5 DT</span></button>
-        <button class="vehicle-btn" data-vehicle="car" onclick="selectVehicle('car')"><i class="fa-solid fa-car"></i>Voiture<span class="vprice">9 DT</span></button>
-        <button class="vehicle-btn" data-vehicle="commercial" onclick="selectVehicle('commercial')"><i class="fa-solid fa-truck"></i>Iveco<span class="vprice">15 DT</span></button>
+        <button class="vehicle-btn active" data-vehicle="moto" onclick="selectVehicle('moto')"><i class="fa-solid fa-motorcycle"></i><span data-i18n="v_moto">Moto</span><span class="vprice">5 DT</span></button>
+        <button class="vehicle-btn" data-vehicle="car" onclick="selectVehicle('car')"><i class="fa-solid fa-car"></i><span data-i18n="v_car">Voiture</span><span class="vprice">9 DT</span></button>
+        <button class="vehicle-btn" data-vehicle="commercial" onclick="selectVehicle('commercial')"><i class="fa-solid fa-truck"></i><span data-i18n="v_commercial">Iveco</span><span class="vprice">15 DT</span></button>
     </div>
     <div class="field">
-        <label><i class="fa-solid fa-location-dot" style="color:var(--green)"></i> Point de départ</label>
+        <label><i class="fa-solid fa-location-dot" style="color:var(--green)"></i> <span data-i18n="pickup_label">Point de départ</span></label>
         <div class="gps-row">
             <input id="passagerPickup" placeholder="Adresse ou GPS">
             <button class="gps-btn" onclick="getGPSLocation('passagerPickup', 'passagerMap')" title="GPS"><i class="fa-solid fa-crosshairs"></i></button>
@@ -282,7 +255,7 @@ button,input,select,textarea { font:inherit; border:0; outline:none; color:inher
         <div class="chip-row" id="pickupChips"></div>
     </div>
     <div class="field">
-        <label><i class="fa-solid fa-flag-checkered" style="color:var(--orange)"></i> Destination</label>
+        <label><i class="fa-solid fa-flag-checkered" style="color:var(--orange)"></i> <span data-i18n="dest_label">Destination</span></label>
         <div class="gps-row">
             <input id="passagerDestination" placeholder="Où allez-vous ?" oninput="updatePriceEstimate()">
             <button class="gps-btn" style="background:var(--purple);" onclick="voiceInput('passagerDestination')" title="Vocal"><i class="fa-solid fa-microphone"></i></button>
@@ -290,80 +263,78 @@ button,input,select,textarea { font:inherit; border:0; outline:none; color:inher
         <div class="chip-row" id="destChips"></div>
     </div>
     <div class="field">
-        <label><i class="fa-solid fa-percent"></i> Code promo (optionnel)</label>
+        <label><i class="fa-solid fa-percent"></i> <span data-i18n="promo_label">Code promo</span> (optionnel)</label>
         <input id="promoCode" placeholder="Ex: RIVO10" oninput="checkPromo()">
         <small id="promoStatus" style="color:var(--muted);font-size:11px;"></small>
     </div>
     <div class="field">
-        <label><i class="fa-solid fa-credit-card"></i> Paiement</label>
+        <label><i class="fa-solid fa-credit-card"></i> <span data-i18n="payment_label">Paiement</span></label>
         <div class="payment-options">
-            <button class="payment-btn active" data-pay="cash" onclick="selectPayment('cash')"><i class="fa-solid fa-money-bill"></i>Espèces</button>
-            <button class="payment-btn" data-pay="card" onclick="selectPayment('card')"><i class="fa-solid fa-credit-card"></i>Carte</button>
-            <button class="payment-btn" data-pay="wallet" onclick="selectPayment('wallet')"><i class="fa-solid fa-wallet"></i>Wallet</button>
+            <button class="payment-btn active" data-pay="cash" onclick="selectPayment('cash')"><i class="fa-solid fa-money-bill"></i><span data-i18n="pay_cash">Espèces</span></button>
+            <button class="payment-btn" data-pay="card" onclick="selectPayment('card')"><i class="fa-solid fa-credit-card"></i><span data-i18n="pay_card">Carte</span></button>
+            <button class="payment-btn" data-pay="wallet" onclick="selectPayment('wallet')"><i class="fa-solid fa-wallet"></i><span data-i18n="pay_wallet">Wallet</span></button>
         </div>
     </div>
-    <button class="btn" onclick="commanderCourse()">Commander RIVO <i class="fa-solid fa-paper-plane"></i></button>
+    <button class="btn" onclick="commanderCourse()"><span data-i18n="order_btn">Commander RIVO</span> <i class="fa-solid fa-paper-plane"></i></button>
     <div id="rideStatusCard" style="display:none; margin-top:15px;" class="card"></div>
   </div>
   <button class="sos-btn" onclick="triggerSOS()"><i class="fa-solid fa-triangle-exclamation"></i></button>
 </div>
 
-<!-- Dash Conducteur -->
 <div class="dash" id="dash-conducteur">
   <div class="dash-header">
-    <h1><i class="fa-solid fa-motorcycle" style="color:var(--orange)"></i> Chauffeur</h1>
+    <h1><i class="fa-solid fa-motorcycle" style="color:var(--orange)"></i> <span data-i18n="driver_title">Chauffeur</span></h1>
     <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="logout-btn" style="background:rgba(16,185,129,.2); color:#34d399;" onclick="toggleDriverOnline()" id="driverOnlineBtn"><i class="fa-solid fa-toggle-off"></i> Hors-ligne</button>
-        <button class="logout-btn" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Quitter</button>
+        <button class="logout-btn" style="background:rgba(16,185,129,.2); color:#34d399;" onclick="toggleDriverOnline()" id="driverOnlineBtn"><i class="fa-solid fa-toggle-off"></i> <span data-i18n="offline">Hors-ligne</span></button>
+        <button class="logout-btn" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> <span data-i18n="quit">Quitter</span></button>
     </div>
   </div>
   <div class="dash-content">
     <div class="stats">
-        <div class="stat"><b id="driverRidesCount">0</b><small>Courses</small></div>
-        <div class="stat"><b id="driverEarnings">0 DT</b><small>Gains</small></div>
-        <div class="stat"><b id="driverRating">5.0</b><small>Note</small></div>
-        <div class="stat"><b>100%</b><small>Acceptation</small></div>
+        <div class="stat"><b id="driverRidesCount">0</b><small data-i18n="rides">Courses</small></div>
+        <div class="stat"><b id="driverEarnings">0 DT</b><small data-i18n="earnings">Gains</small></div>
+        <div class="stat"><b id="driverRating">5.0</b><small data-i18n="rating">Note</small></div>
+        <div class="stat"><b>100%</b><small data-i18n="acceptance">Acceptation</small></div>
     </div>
     <div class="card">
-        <label style="display:block;font-weight:700;margin-bottom:8px;font-size:14px;"><i class="fa-solid fa-location-crosshairs" style="color:var(--blue)"></i> Ma position actuelle</label>
+        <label style="display:block;font-weight:700;margin-bottom:8px;font-size:14px;"><i class="fa-solid fa-location-crosshairs" style="color:var(--blue)"></i> <span data-i18n="my_position">Ma position actuelle</span></label>
         <div class="gps-row">
             <input id="driverLocation" placeholder="Adresse ou GPS">
             <button class="gps-btn" onclick="getGPSLocation('driverLocation', 'driverMap')" title="GPS"><i class="fa-solid fa-crosshairs"></i></button>
         </div>
     </div>
     <div id="driverMap" style="height:300px; border-radius:16px; margin-bottom:16px;"></div>
-    <h3>Courses disponibles</h3>
-    <div id="driverRidesList"><p style="color:var(--muted);font-size:13px;">Aucune course pour le moment.</p></div>
+    <h3 data-i18n="available_rides">Courses disponibles</h3>
+    <div id="driverRidesList"><p style="color:var(--muted);font-size:13px;" data-i18n="no_ride">Aucune course pour le moment.</p></div>
   </div>
   <button class="sos-btn" onclick="triggerSOS()"><i class="fa-solid fa-triangle-exclamation"></i></button>
 </div>
 
-<!-- Dash Admin -->
 <div class="dash" id="dash-admin">
   <div class="dash-header">
     <h1><i class="fa-solid fa-crown" style="color:var(--gold)"></i> Admin RIVO</h1>
-    <button class="logout-btn" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Quitter</button>
+    <button class="logout-btn" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> <span data-i18n="quit">Quitter</span></button>
   </div>
   <div class="dash-content">
     <div class="admin-tabs">
-        <button class="admin-tab active" data-tab="live" onclick="adminTab('live')">Courses</button>
-        <button class="admin-tab" data-tab="assistants" onclick="adminTab('assistants')">Assistants</button>
-        <button class="admin-tab" data-tab="broadcast" onclick="adminTab('broadcast')">Diffusion</button>
+        <button class="admin-tab active" data-tab="live" onclick="adminTab('live')" data-i18n="tab_rides">Courses</button>
+        <button class="admin-tab" data-tab="assistants" onclick="adminTab('assistants')" data-i18n="tab_assistants">Assistants</button>
+        <button class="admin-tab" data-tab="broadcast" onclick="adminTab('broadcast')" data-i18n="tab_broadcast">Diffusion</button>
     </div>
     <div id="adminLive">
         <div class="stats" style="grid-template-columns:repeat(3,1fr);">
-            <div class="stat"><b id="adminTotalRides">0</b><small>Courses</small></div>
-            <div class="stat"><b id="adminOnlineDrivers">0</b><small>En ligne</small></div>
-            <div class="stat"><b id="adminRevenue">0 DT</b><small>Revenu</small></div>
+            <div class="stat"><b id="adminTotalRides">0</b><small data-i18n="rides">Courses</small></div>
+            <div class="stat"><b id="adminOnlineDrivers">0</b><small data-i18n="online">En ligne</small></div>
+            <div class="stat"><b id="adminRevenue">0 DT</b><small data-i18n="revenue">Revenu</small></div>
         </div>
         <div id="adminRidesList"></div>
     </div>
     <div id="adminAssistants" style="display:none;">
-        <h3 style="margin-top:0;"><i class="fa-solid fa-user-tie" style="color:var(--purple)"></i> Ajouter un assistant</h3>
+        <h3 style="margin-top:0;"><i class="fa-solid fa-user-tie" style="color:var(--purple)"></i> <span data-i18n="add_assistant">Ajouter un assistant</span></h3>
         <div class="card">
-            <div class="field"><label>Nom complet</label><input id="asstName" placeholder="Sami Trabelsi"></div>
-            <div class="field"><label>Téléphone</label><input id="asstPhone" placeholder="55 123 456"></div>
-            <div class="field"><label>Spécialité</label>
+            <div class="field"><label data-i18n="name_label">Nom complet</label><input id="asstName" placeholder="Sami Trabelsi"></div>
+            <div class="field"><label data-i18n="phone_label">Téléphone</label><input id="asstPhone" placeholder="55 123 456"></div>
+            <div class="field"><label data-i18n="specialty">Spécialité</label>
                 <select id="asstSpecialty">
                     <option value="drivers">🚗 Gestion chauffeurs</option>
                     <option value="clients">👥 Support client</option>
@@ -374,78 +345,62 @@ button,input,select,textarea { font:inherit; border:0; outline:none; color:inher
                     <option value="tech">💻 Technique</option>
                 </select>
             </div>
-            <div class="field"><label>% Commission sur la part RIVO</label><input id="asstCommission" type="number" min="0" max="50" step="0.5" placeholder="Ex: 10"></div>
-            <button class="btn purple" onclick="addAssistant()"><i class="fa-solid fa-plus"></i> Ajouter</button>
+            <div class="field"><label data-i18n="commission">% Commission sur la part RIVO</label><input id="asstCommission" type="number" min="0" max="50" step="0.5" placeholder="Ex: 10"></div>
+            <button class="btn purple" onclick="addAssistant()"><i class="fa-solid fa-plus"></i> <span data-i18n="add_btn">Ajouter</span></button>
         </div>
-        <h3 style="margin-top:24px;"><i class="fa-solid fa-users-gear"></i> Assistants actuels</h3>
+        <h3 style="margin-top:24px;"><i class="fa-solid fa-users-gear"></i> <span data-i18n="current_assistants">Assistants actuels</span></h3>
         <div id="assistantsList"></div>
     </div>
     <div id="adminBroadcast" style="display:none;">
-        <div class="field"><label>Message</label><textarea id="broadcastMsg" rows="3" placeholder="Promo ce soir !"></textarea></div>
-        <button class="btn purple" onclick="sendBroadcast()"><i class="fa-solid fa-bullhorn"></i> Envoyer à tous</button>
+        <div class="field"><label data-i18n="message">Message</label><textarea id="broadcastMsg" rows="3" placeholder="Promo ce soir !"></textarea></div>
+        <button class="btn purple" onclick="sendBroadcast()"><i class="fa-solid fa-bullhorn"></i> <span data-i18n="send_all">Envoyer à tous</span></button>
         <div id="broadcastHistory" style="margin-top:20px;"></div>
     </div>
   </div>
 </div>
 
-<!-- Modals -->
-<div class="modal" id="chatModal">
-  <div class="modal-content">
-    <div class="chat-header"><h3 style="margin:0;">💬 Chat</h3><button class="close-chat-btn" onclick="closeChat()"><i class="fa-solid fa-xmark"></i></button></div>
-    <div id="chatMessages" style="height:250px;overflow-y:auto;margin-bottom:10px;"></div>
-    <div style="display:flex;gap:8px;">
-        <input id="chatInput" placeholder="Message..." style="flex:1;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;">
-        <button class="btn-sm btn" style="margin:0;padding:12px 16px;" onclick="sendChatMessage()"><i class="fa-solid fa-paper-plane"></i></button>
-    </div>
-  </div>
-</div>
+<div class="modal" id="chatModal"><div class="modal-content"><div class="chat-header"><h3 style="margin:0;">💬 <span data-i18n="chat">Chat</span></h3><button class="close-chat-btn" onclick="closeChat()"><i class="fa-solid fa-xmark"></i></button></div><div id="chatMessages" style="height:250px;overflow-y:auto;margin-bottom:10px;"></div><div style="display:flex;gap:8px;"><input id="chatInput" placeholder="Message..." style="flex:1;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;"><button class="btn-sm btn" style="margin:0;padding:12px 16px;" onclick="sendChatMessage()"><i class="fa-solid fa-paper-plane"></i></button></div></div></div>
 
-<div class="modal" id="ratingModal">
-  <div class="modal-content" style="text-align:center;">
-    <h3>Notez votre course</h3>
-    <div class="rating-stars" id="ratingStars">
-        <i class="fa-solid fa-star" data-val="1"></i><i class="fa-solid fa-star" data-val="2"></i><i class="fa-solid fa-star" data-val="3"></i><i class="fa-solid fa-star" data-val="4"></i><i class="fa-solid fa-star" data-val="5"></i>
-    </div>
-    <textarea id="ratingComment" rows="2" placeholder="Commentaire (optionnel)" style="width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--white);"></textarea>
-    <button class="btn gold" onclick="submitRating()">Envoyer</button>
-  </div>
-</div>
+<div class="modal" id="ratingModal"><div class="modal-content" style="text-align:center;"><h3 data-i18n="rate_ride">Notez votre course</h3><div class="rating-stars" id="ratingStars"><i class="fa-solid fa-star" data-val="1"></i><i class="fa-solid fa-star" data-val="2"></i><i class="fa-solid fa-star" data-val="3"></i><i class="fa-solid fa-star" data-val="4"></i><i class="fa-solid fa-star" data-val="5"></i></div><textarea id="ratingComment" rows="2" placeholder="Commentaire (optionnel)" style="width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--white);"></textarea><button class="btn gold" onclick="submitRating()" data-i18n="send">Envoyer</button></div></div>
 
-<div class="modal" id="sosModal">
-  <div class="modal-content" style="text-align:center;border-color:var(--red);">
-    <div style="font-size:60px;color:var(--red);margin-bottom:10px;"><i class="fa-solid fa-triangle-exclamation"></i></div>
-    <h3 style="color:var(--red);">Alerte SOS activée</h3>
-    <p style="color:var(--muted);font-size:14px;">Position partagée avec l'équipe RIVO.</p>
-    <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;justify-content:center;">
-        <a href="tel:197" class="btn red" style="text-decoration:none;"><i class="fa-solid fa-phone"></i> Police 197</a>
-        <a href="tel:190" class="btn red" style="text-decoration:none;"><i class="fa-solid fa-phone"></i> SAMU 190</a>
-    </div>
-    <button class="btn dark" onclick="document.getElementById('sosModal').classList.remove('show')">Fermer</button>
-  </div>
-</div>
+<div class="modal" id="sosModal"><div class="modal-content" style="text-align:center;border-color:var(--red);"><div style="font-size:60px;color:var(--red);margin-bottom:10px;"><i class="fa-solid fa-triangle-exclamation"></i></div><h3 style="color:var(--red);" data-i18n="sos_active">Alerte SOS activée</h3><p style="color:var(--muted);font-size:14px;" data-i18n="sos_desc">Position partagée avec l'équipe RIVO.</p><div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;justify-content:center;"><a href="tel:197" class="btn red" style="text-decoration:none;"><i class="fa-solid fa-phone"></i> Police 197</a><a href="tel:190" class="btn red" style="text-decoration:none;"><i class="fa-solid fa-phone"></i> SAMU 190</a></div><button class="btn dark" onclick="document.getElementById('sosModal').classList.remove('show')" data-i18n="close">Fermer</button></div></div>
 
-<div class="modal" id="profileModal">
-  <div class="modal-content">
-    <div class="chat-header"><h3 style="margin:0;">👤 Profil</h3><button class="close-chat-btn" onclick="document.getElementById('profileModal').classList.remove('show')"><i class="fa-solid fa-xmark"></i></button></div>
-    <div class="points-display">
-        <div><b id="profilePoints">0 pts</b><small style="display:block;color:var(--muted);">Points fidélité</small></div>
-        <i class="fa-solid fa-coins" style="font-size:28px;color:var(--gold);"></i>
-    </div>
-    <h4>Succès</h4>
-    <div id="achievementsList"></div>
-  </div>
-</div>
+<div class="modal" id="profileModal"><div class="modal-content"><div class="chat-header"><h3 style="margin:0;">👤 <span data-i18n="profile">Profil</span></h3><button class="close-chat-btn" onclick="document.getElementById('profileModal').classList.remove('show')"><i class="fa-solid fa-xmark"></i></button></div><div class="points-display"><div><b id="profilePoints">0 pts</b><small style="display:block;color:var(--muted);" data-i18n="loyalty_points">Points fidélité</small></div><i class="fa-solid fa-coins" style="font-size:28px;color:var(--gold);"></i></div><h4 data-i18n="achievements">Succès</h4><div id="achievementsList"></div></div></div>
 
-<div class="modal" id="historyModal">
-  <div class="modal-content">
-    <div class="chat-header"><h3 style="margin:0;">📜 Historique</h3><button class="close-chat-btn" onclick="document.getElementById('historyModal').classList.remove('show')"><i class="fa-solid fa-xmark"></i></button></div>
-    <div id="historyList"></div>
-  </div>
-</div>
+<div class="modal" id="historyModal"><div class="modal-content"><div class="chat-header"><h3 style="margin:0;">📜 <span data-i18n="history">Historique</span></h3><button class="close-chat-btn" onclick="document.getElementById('historyModal').classList.remove('show')"><i class="fa-solid fa-xmark"></i></button></div><div id="historyList"></div></div></div>
+
+<div id="recaptcha-container"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script>
-// ===== STATE =====
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+import { getAuth, RecaptchaVerifier, signInWithPhoneNumber, onAuthStateChanged, signOut, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
+import { getFirestore, collection, doc, addDoc, setDoc, getDoc, getDocs, updateDoc, deleteDoc, onSnapshot, query, where, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDktgkcprfcndIW1CFRVjhvPr5bf0AHIVM",
+  authDomain: "taxi-motor-120b3.firebaseapp.com",
+  databaseURL: "https://taxi-motor-120b3-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "taxi-motor-120b3",
+  storageBucket: "taxi-motor-120b3.firebasestorage.app",
+  messagingSenderId: "965740197595",
+  appId: "1:965740197595:web:86acdfb12f44850d1d3efe",
+  measurementId: "G-BTYHQ4CPMV"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+window.auth = auth; window.db = db;
+window.fb = { collection, doc, addDoc, setDoc, getDoc, getDocs, updateDoc, deleteDoc, onSnapshot, query, where, limit, serverTimestamp, RecaptchaVerifier, signInWithPhoneNumber, onAuthStateChanged, signOut, signInWithEmailAndPassword };
+
+const TRANSLATIONS = {
+  fr: { role_client:"Je suis client", role_client_sub:"Commander en secondes", role_driver:"Je suis chauffeur", role_driver_sub:"Moto, Voiture, Iveco/Partner", role_admin:"Équipe RIVO", role_admin_sub:"Espace responsable", login_welcome:"Bienvenue", login_driver:"Devenir chauffeur", login_admin:"Espace Équipe", phone_label:"Numéro", name_label:"Nom", plate_label:"Immatriculation", vehicle_label:"Type de véhicule", email_label:"Email", pass_label:"Mot de passe", v_moto:"🏍️ Moto", v_car:"🚗 Voiture", v_commercial:"🚚 Commercial", continue_btn:"Continuer", login_btn:"Connexion", register_btn:"S'inscrire", err_phone:"Numéro invalide", err_name:"Nom requis", err_plate:"Immatriculation requise", msg_welcome:"Bienvenue", msg_sms_code:"Code SMS reçu :", err_gps:"GPS refusé", msg_gps_ok:"Position détectée ✓", quit:"Quitter", loyalty:"Fidélité RIVO", where_going:"Où allez-vous ?", pickup_label:"Point de départ", dest_label:"Destination", promo_label:"Code promo", payment_label:"Paiement", pay_cash:"Espèces", pay_card:"Carte", pay_wallet:"Wallet", order_btn:"Commander RIVO", driver_title:"Chauffeur", offline:"Hors-ligne", online:"En ligne", rides:"Courses", earnings:"Gains", rating:"Note", acceptance:"Acceptation", my_position:"Ma position actuelle", available_rides:"Courses disponibles", no_ride:"Aucune course pour le moment.", tab_rides:"Courses", tab_assistants:"Assistants", tab_broadcast:"Diffusion", revenue:"Revenu", add_assistant:"Ajouter un assistant", specialty:"Spécialité", commission:"% Commission", add_btn:"Ajouter", current_assistants:"Assistants actuels", message:"Message", send_all:"Envoyer à tous", chat:"Chat", rate_ride:"Notez votre course", send:"Envoyer", sos_active:"Alerte SOS activée", sos_desc:"Position partagée avec l'équipe RIVO.", close:"Fermer", profile:"Profil", loyalty_points:"Points fidélité", achievements:"Succès", history:"Historique", start_btn:"Commencer 🚀", ob1_h:"Bienvenue sur RIVO", ob1_p:"Commandez une moto, une voiture ou un fourgon en quelques secondes.", ob2_h:"Rapide & Fiable", ob2_p:"Chauffeurs vérifiés, suivi en temps réel.", ob3_h:"Gagnez des Points", ob3_p:"Chaque course = 10 points. 100 points = course gratuite !" },
+  en: { role_client:"I am a client", role_client_sub:"Order in seconds", role_driver:"I am a driver", role_driver_sub:"Moto, Car, Iveco/Partner", role_admin:"RIVO Team", role_admin_sub:"Manager space", login_welcome:"Welcome", login_driver:"Become a driver", login_admin:"Team Space", phone_label:"Number", name_label:"Name", plate_label:"License Plate", vehicle_label:"Vehicle type", email_label:"Email", pass_label:"Password", v_moto:"🏍️ Moto", v_car:"🚗 Car", v_commercial:"🚚 Commercial", continue_btn:"Continue", login_btn:"Login", register_btn:"Register", err_phone:"Invalid number", err_name:"Name required", err_plate:"License plate required", msg_welcome:"Welcome", msg_sms_code:"SMS code received:", err_gps:"GPS denied", msg_gps_ok:"Position detected ✓", quit:"Quit", loyalty:"RIVO Loyalty", where_going:"Where are you going?", pickup_label:"Pickup point", dest_label:"Destination", promo_label:"Promo code", payment_label:"Payment", pay_cash:"Cash", pay_card:"Card", pay_wallet:"Wallet", order_btn:"Order RIVO", driver_title:"Driver", offline:"Offline", online:"Online", rides:"Rides", earnings:"Earnings", rating:"Rating", acceptance:"Acceptance", my_position:"My current position", available_rides:"Available rides", no_ride:"No ride available.", tab_rides:"Rides", tab_assistants:"Assistants", tab_broadcast:"Broadcast", revenue:"Revenue", add_assistant:"Add an assistant", specialty:"Specialty", commission:"% Commission", add_btn:"Add", current_assistants:"Current assistants", message:"Message", send_all:"Send to all", chat:"Chat", rate_ride:"Rate your ride", send:"Send", sos_active:"SOS Alert activated", sos_desc:"Position shared with RIVO team.", close:"Close", profile:"Profile", loyalty_points:"Loyalty points", achievements:"Achievements", history:"History", start_btn:"Start 🚀", ob1_h:"Welcome to RIVO", ob1_p:"Order a moto, a car or a van in seconds.", ob2_h:"Fast & Reliable", ob2_p:"Verified drivers, real-time tracking.", ob3_h:"Earn Points", ob3_p:"Each ride = 10 points. 100 points = free ride!" },
+  it: { role_client:"Sono un cliente", role_client_sub:"Ordina in pochi secondi", role_driver:"Sono un autista", role_driver_sub:"Moto, Auto, Iveco/Partner", role_admin:"Team RIVO", role_admin_sub:"Spazio responsabile", login_welcome:"Benvenuto", login_driver:"Diventa autista", login_admin:"Spazio Team", phone_label:"Numero", name_label:"Nome", plate_label:"Targa", vehicle_label:"Tipo di veicolo", email_label:"Email", pass_label:"Password", v_moto:"🏍️ Moto", v_car:"🚗 Auto", v_commercial:"🚚 Commerciale", continue_btn:"Continua", login_btn:"Accedi", register_btn:"Registrati", err_phone:"Numero non valido", err_name:"Nome richiesto", err_plate:"Targa richiesta", msg_welcome:"Benvenuto", msg_sms_code:"Codice SMS ricevuto:", err_gps:"GPS negato", msg_gps_ok:"Posizione rilevata ✓", quit:"Esci", loyalty:"Fedeltà RIVO", where_going:"Dove vai?", pickup_label:"Partenza", dest_label:"Destinazione", promo_label:"Codice promo", payment_label:"Pagamento", pay_cash:"Contanti", pay_card:"Carta", pay_wallet:"Wallet", order_btn:"Ordina RIVO", driver_title:"Autista", offline:"Offline", online:"Online", rides:"Corse", earnings:"Guadagni", rating:"Valutazione", acceptance:"Accettazione", my_position:"La mia posizione", available_rides:"Corse disponibili", no_ride:"Nessuna corsa disponibile.", tab_rides:"Corse", tab_assistants:"Assistenti", tab_broadcast:"Diffusione", revenue:"Ricavi", add_assistant:"Aggiungi assistente", specialty:"Specialità", commission:"% Commissione", add_btn:"Aggiungi", current_assistants:"Assistenti attuali", message:"Messaggio", send_all:"Invia a tutti", chat:"Chat", rate_ride:"Valuta la corsa", send:"Invia", sos_active:"Allarme SOS attivato", sos_desc:"Posizione condivisa con il team RIVO.", close:"Chiudi", profile:"Profilo", loyalty_points:"Punti fedeltà", achievements:"Obiettivi", history:"Cronologia", start_btn:"Inizia 🚀", ob1_h:"Benvenuto su RIVO", ob1_p:"Ordina moto, auto o furgone in pochi secondi.", ob2_h:"Veloce & Affidabile", ob2_p:"Autisti verificati, tracciamento in tempo reale.", ob3_h:"Guadagna Punti", ob3_p:"Ogni corsa = 10 punti. 100 punti = corsa gratis!" },
+  ar: { role_client:"أنا كليان", role_client_sub:"اطلب في ثوانٍ", role_driver:"أنا شوفور", role_driver_sub:"موتو، كرهبة، بريفيه", role_admin:"فريق RIVO", role_admin_sub:"فضاء المسؤول", login_welcome:"مرحبا", login_driver:"ولي شوفور", login_admin:"فضاء الفريق", phone_label:"الرقم", name_label:"الاسم", plate_label:"الترقيم", vehicle_label:"نوع النقل", email_label:"البريد الإلكتروني", pass_label:"كلمة السر", v_moto:"🏍️ موتو", v_car:"🚗 كرهبة", v_commercial:"🚚 بريفيه", continue_btn:"واصل", login_btn:"دخول", register_btn:"تسجيل", err_phone:"رقم غالط", err_name:"الاسم مطلوب", err_plate:"الترقيم مطلوب", msg_welcome:"مرحبا بيك", msg_sms_code:"كود SMS وصل:", err_gps:"GPS مرفوض", msg_gps_ok:"الموقع تحدد ✓", quit:"خروج", loyalty:"ولاء RIVO", where_going:"وين ماشي؟", pickup_label:"نقطة الانطلاق", dest_label:"الوجهة", promo_label:"كود برومو", payment_label:"الدفع", pay_cash:"كاش", pay_card:"كارط", pay_wallet:"محفظة", order_btn:"اطلب RIVO", driver_title:"شوفور", offline:"غير متصل", online:"متصل", rides:"كورسات", earnings:"مدخول", rating:"تقييم", acceptance:"قبول", my_position:"موقعي الحالي", available_rides:"كورسات متوفرة", no_ride:"ما فماش كورسات.", tab_rides:"كورسات", tab_assistants:"مساعدين", tab_broadcast:"بث", revenue:"مدخول", add_assistant:"زيد مساعد", specialty:"التخصص", commission:"% عمولة", add_btn:"زيد", current_assistants:"مساعدين حاليين", message:"رسالة", send_all:"ابعث للكل", chat:"شات", rate_ride:"قيّم الكورس", send:"ابعث", sos_active:"تنبيه SOS تفعّل", sos_desc:"الموقع تشارك مع فريق RIVO.", close:"غلق", profile:"بروفيل", loyalty_points:"نقاط الولاء", achievements:"إنجازات", history:"تاريخ", start_btn:"ابدا 🚀", ob1_h:"مرحبا بيك في RIVO", ob1_p:"اطلب موتو، كرهبة ولا بريفيه في ثوانٍ.", ob2_h:"سريع وموثوق", ob2_p:"شوفورين موثقين، تتبع مباشر.", ob3_h:"اربح نقاط", ob3_p:"كل كورس = 10 نقاط. 100 نقطة = كورس مجاني!" }
+};
+
 const state = {
   lang:'fr', theme:'dark', currentUser:null, ride:null, rides:[],
   assistants:[], broadcast:[], map:null, driverMap:null,
@@ -453,19 +408,44 @@ const state = {
   customerMarker:null, driverMarker:null,
   favorites: JSON.parse(localStorage.getItem('rivo_favorites') || '{"pickup":["Ma position"],"dest":["Avenue Habib Bourguiba","Aéroport Tunis-Carthage"]}'),
   payment:'cash', promoDiscount:0, promoCode:null,
-  etaTimer:null, driverMoveTimer:null
+  etaTimer:null, driverMoveTimer:null,
+  firebaseUser:null, rideUnsub:null, ridesUnsub:null
 };
 
 const PROMO_CODES = { RIVO10:0.10, WELCOME:0.15, CARGO50:0.50, VIP20:0.20 };
 const PRICES = { moto:5, car:9, commercial:15 };
+window.state = state;
+window.PROMO_CODES = PROMO_CODES;
+window.PRICES = PRICES;
 
-// ===== INIT =====
-document.addEventListener('DOMContentLoaded', () => {
+function t(key){ return TRANSLATIONS[state.lang][key] || TRANSLATIONS['fr'][key] || key; }
+window.t = t;
+
+function updateLanguage() {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (el.tagName === 'OPTION') el.textContent = t(key);
+    else if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.placeholder = t(key);
+    else el.textContent = t(key);
+  });
+}
+
+window.setLang = (l) => {
+  state.lang = l;
+  ['fr','en','it','ar'].forEach(code => { const btn = document.getElementById('btn-'+code); if(btn) btn.classList.toggle('active', l === code); });
+  document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+  document.documentElement.lang = l;
+  updateLanguage();
+  saveToStorage();
+};
+
+window.addEventListener('load', () => {
   setTimeout(() => { const sp=document.getElementById('splashScreen'); if(sp) sp.style.display='none'; }, 3200);
   showOnboardingIfNeeded();
   loadFromStorage();
   setTimeout(initLeaflet, 500);
   initRatingStars();
+  initAuthListener();
 });
 
 function showOnboardingIfNeeded() {
@@ -483,10 +463,9 @@ function initOnboarding() {
     if(dots) dots.textContent=Array.from({length:slides.length},(_,i)=>i===idx?'●':'○').join(' ');
   },3500);
 }
-function finishOnboarding(){ localStorage.setItem('rivo_onboarded','1'); document.getElementById('onboardingScreen').style.display='none'; toast('Bienvenue 🚀'); }
+window.finishOnboarding = () => { localStorage.setItem('rivo_onboarded','1'); document.getElementById('onboardingScreen').style.display='none'; toast(t('msg_welcome')+' 🚀'); };
 
-// ===== NAV =====
-function goHome() {
+window.goHome = () => {
   document.querySelectorAll('.screen,.dash').forEach(el=>{ el.classList.remove('active'); el.style.display='none'; });
   document.getElementById('roleSelector').style.display='flex';
   state.currentUser=null; state.ride=null;
@@ -494,37 +473,41 @@ function goHome() {
   if(state.driverMoveTimer){ clearInterval(state.driverMoveTimer); state.driverMoveTimer=null; }
   const rc=document.getElementById('rideStatusCard'); if(rc){ rc.style.display='none'; rc.innerHTML=''; }
   saveToStorage();
-}
+};
 
-function showScreen(id) {
+window.showScreen = (id) => {
   document.querySelectorAll('.screen,.dash').forEach(el=>{ el.style.display='none'; el.classList.remove('active'); });
   document.getElementById('roleSelector').style.display='none';
   const el=document.getElementById(id);
   if(!el){ toast('Écran introuvable','err'); return; }
   el.style.display='block'; el.classList.add('active');
-  if(id==='screen-login-conducteur'){ const f=document.getElementById('condRegisterFields'); if(f) f.style.display='none'; const b=document.getElementById('condRegisterBtn'); if(b) b.textContent='S\'inscrire'; }
+  if(id==='screen-login-conducteur'){ const f=document.getElementById('condRegisterFields'); if(f) f.style.display='none'; const b=document.getElementById('condRegisterBtn'); if(b) b.textContent=t('register_btn'); }
   if(id==='dash-conducteur'){ setTimeout(()=>{ if(!state.driverMap) initLeaflet(); else state.driverMap.invalidateSize(); },200); }
   if(id==='dash-passager'){ setTimeout(()=>{ if(!state.map) initLeaflet(); else state.map.invalidateSize(); renderChips(); },200); }
-}
+  if(id==='dash-admin'){ refreshAdminUI(); }
+};
 
-function toggleTheme(){ state.theme=state.theme==='dark'?'light':'dark'; document.body.dataset.theme=state.theme; document.getElementById('themeBtn').textContent=state.theme==='dark'?'🌙':'☀️'; saveToStorage(); }
-function setLang(l){ state.lang=l; document.getElementById('btn-fr').classList.toggle('active',l==='fr'); document.getElementById('btn-ar').classList.toggle('active',l==='ar'); document.documentElement.dir=l==='ar'?'rtl':'ltr'; document.documentElement.lang=l; }
-function toast(msg,type='ok'){ let t=document.querySelector('.toast'); if(!t){ t=document.createElement('div'); t.className='toast'; document.body.appendChild(t); } t.textContent=msg; t.className='toast '+type+' show'; clearTimeout(t._timeout); t._timeout=setTimeout(()=>t.classList.remove('show'),3500); }
+window.toggleTheme = () => { state.theme=state.theme==='dark'?'light':'dark'; document.body.dataset.theme=state.theme; document.getElementById('themeBtn').textContent=state.theme==='dark'?'🌙':'☀️'; saveToStorage(); };
+window.toast = (msg,type='ok') => { let t=document.querySelector('.toast'); if(!t){ t=document.createElement('div'); t.className='toast'; document.body.appendChild(t); } t.textContent=msg; t.className='toast '+type+' show'; clearTimeout(t._timeout); t._timeout=setTimeout(()=>t.classList.remove('show'),3500); };
 
-// ===== STORAGE =====
 function saveToStorage(){
-  try{ localStorage.setItem('rivo_state',JSON.stringify({currentUser:state.currentUser,points:state.points,theme:state.theme,rides:state.rides.slice(-30),assistants:state.assistants,broadcast:state.broadcast}));
-    localStorage.setItem('rivo_favorites',JSON.stringify(state.favorites));
-  }catch(e){}
+  try {
+    localStorage.setItem('rivo_theme', state.theme);
+    localStorage.setItem('rivo_lang',  state.lang);
+    localStorage.setItem('rivo_favorites', JSON.stringify(state.favorites));
+  } catch(e){}
 }
 function loadFromStorage(){
-  try{
-    const s=JSON.parse(localStorage.getItem('rivo_state'));
-    if(s){ state.points=s.points||0; state.broadcast=s.broadcast||[]; state.assistants=s.assistants||[]; state.theme=s.theme||'dark'; document.body.dataset.theme=state.theme; const tb=document.getElementById('themeBtn'); if(tb) tb.textContent=state.theme==='dark'?'🌙':'☀️'; }
-  }catch(e){}
+  try {
+    state.theme = localStorage.getItem('rivo_theme') || 'dark';
+    state.lang  = localStorage.getItem('rivo_lang')  || 'fr';
+    document.body.dataset.theme = state.theme;
+    const tb = document.getElementById('themeBtn');
+    if(tb) tb.textContent = state.theme === 'dark' ? '🌙' : '☀️';
+    setLang(state.lang);
+  } catch(e){}
 }
 
-// ===== MAPS =====
 function initLeaflet(){
   const c=[36.8065,10.1815];
   if(document.getElementById('passagerMap') && !state.map){
@@ -539,10 +522,9 @@ function initLeaflet(){
   }
 }
 
-// ===== GPS =====
-function getGPSLocation(inputId, mapId){
-  if(!navigator.geolocation){ toast('GPS non supporté','err'); return; }
-  toast('Détection en cours...');
+window.getGPSLocation = (inputId, mapId) => {
+  if(!navigator.geolocation){ toast(t('err_gps'),'err'); return; }
+  toast('...');
   navigator.geolocation.getCurrentPosition(
     pos=>{
       const lat=pos.coords.latitude, lng=pos.coords.longitude;
@@ -553,38 +535,36 @@ function getGPSLocation(inputId, mapId){
         map.setView([lat,lng],15);
         if(mapId==='passagerMap'){
           if(state.customerMarker) map.removeLayer(state.customerMarker);
-          state.customerMarker=L.marker([lat,lng]).addTo(map).bindPopup('📍 Vous').openPopup();
+          state.customerMarker=L.marker([lat,lng]).addTo(map).bindPopup('📍').openPopup();
         } else {
           if(state.driverMarker) map.removeLayer(state.driverMarker);
-          state.driverMarker=L.marker([lat,lng]).addTo(map).bindPopup('📍 Moi').openPopup();
+          state.driverMarker=L.marker([lat,lng]).addTo(map).bindPopup('📍').openPopup();
         }
       }
-      toast('Position détectée ✓');
+      toast(t('msg_gps_ok'));
     },
-    err=>{ toast('GPS refusé. Tapez votre adresse.','err'); },
+    err=>{ toast(t('err_gps'),'err'); },
     {enableHighAccuracy:true,timeout:10000,maximumAge:60000}
   );
-}
+};
 
-// ===== VOICE INPUT =====
-function voiceInput(inputId){
+window.voiceInput = (inputId) => {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if(!SR){ toast('Vocal non supporté par ce navigateur','err'); return; }
+  if(!SR){ toast('Vocal non supporté','err'); return; }
   const rec = new SR();
-  rec.lang = state.lang === 'ar' ? 'ar-TN' : 'fr-FR';
+  rec.lang = state.lang === 'ar' ? 'ar-TN' : (state.lang === 'it' ? 'it-IT' : (state.lang === 'en' ? 'en-US' : 'fr-FR'));
   rec.interimResults = false;
   rec.onresult = e => { const text = e.results[0][0].transcript; document.getElementById(inputId).value = text; updatePriceEstimate(); toast('🎤 '+text); };
   rec.onerror = () => toast('Erreur vocale','err');
   rec.start();
-  toast('🎤 Parlez maintenant...');
-}
+  toast('🎤 ...');
+};
 
-// ===== CHIPS (adresses récentes) =====
-function renderChips(){
+window.renderChips = () => {
   const pc=document.getElementById('pickupChips'), dc=document.getElementById('destChips');
   if(pc) pc.innerHTML = state.favorites.pickup.map(a=>`<button class="chip" onclick="document.getElementById('passagerPickup').value='${a.replace(/'/g,'\\\'')}'"><i class="fa-solid fa-location-dot"></i> ${a}</button>`).join('');
   if(dc) dc.innerHTML = state.favorites.dest.map(a=>`<button class="chip" onclick="document.getElementById('passagerDestination').value='${a.replace(/'/g,'\\\'')}';updatePriceEstimate()"><i class="fa-solid fa-clock-rotate-left"></i> ${a}</button>`).join('');
-}
+};
 
 function addRecentDest(dest){
   if(!dest) return;
@@ -594,56 +574,124 @@ function addRecentDest(dest){
   localStorage.setItem('rivo_favorites', JSON.stringify(state.favorites));
 }
 
-// ===== PRICE =====
-function selectVehicle(v){ state.vehicle=v; document.querySelectorAll('.vehicle-btn').forEach(b=>b.classList.remove('active')); document.querySelector('.vehicle-btn[data-vehicle="'+v+'"]')?.classList.add('active'); updatePriceEstimate(); }
-function selectPayment(p){ state.payment=p; document.querySelectorAll('.payment-btn').forEach(b=>b.classList.remove('active')); document.querySelector('.payment-btn[data-pay="'+p+'"]')?.classList.add('active'); }
-function updatePriceEstimate(){ /* Prices are already shown on buttons */ }
-function checkPromo(){
+window.selectVehicle = (v) => { state.vehicle=v; document.querySelectorAll('.vehicle-btn').forEach(b=>b.classList.remove('active')); document.querySelector('.vehicle-btn[data-vehicle="'+v+'"]')?.classList.add('active'); updatePriceEstimate(); };
+window.selectPayment = (p) => { state.payment=p; document.querySelectorAll('.payment-btn').forEach(b=>b.classList.remove('active')); document.querySelector('.payment-btn[data-pay="'+p+'"]')?.classList.add('active'); };
+window.updatePriceEstimate = () => {};
+window.checkPromo = () => {
   const code = document.getElementById('promoCode').value.trim().toUpperCase();
   const status = document.getElementById('promoStatus');
   if(!code){ state.promoDiscount=0; state.promoCode=null; status.textContent=''; status.style.color='var(--muted)'; return; }
   if(PROMO_CODES[code]){
     state.promoDiscount = PROMO_CODES[code];
     state.promoCode = code;
-    status.textContent = `✓ Code "${code}" appliqué : -${(state.promoDiscount*100).toFixed(0)}%`;
+    status.textContent = `✓ -${(state.promoDiscount*100).toFixed(0)}%`;
     status.style.color = 'var(--green)';
   } else {
     state.promoDiscount = 0; state.promoCode = null;
-    status.textContent = '✗ Code invalide';
+    status.textContent = '✗';
     status.style.color = 'var(--red)';
   }
-}
+};
 
-// ===== LOGIN =====
-function loginPassager(){
-  const phone=document.getElementById('passagerPhone').value.trim();
-  const name=document.getElementById('passagerName').value.trim()||'Client';
-  if(phone.length<8){ toast('Numéro invalide (8 chiffres)','err'); return; }
-  state.currentUser={role:'passager',name,phone,points:state.points||0};
-  showScreen('dash-passager'); refreshPassagerUI(); renderChips(); toast('Bienvenue '+name); saveToStorage();
-}
+window.loginPassager = async () => {
+  const phone = document.getElementById('passagerPhone').value.trim();
+  const name  = document.getElementById('passagerName').value.trim() || 'Client';
+  if(phone.length < 8){ toast(t('err_phone'), 'err'); return; }
+  try {
+    if(!window.recaptchaVerifier) window.recaptchaVerifier = new fb.RecaptchaVerifier(auth, 'recaptcha-container', { size:'invisible' });
+    const confirmation = await fb.signInWithPhoneNumber(auth, '+216' + phone, window.recaptchaVerifier);
+    const code = prompt(t('msg_sms_code'));
+    if(!code){ toast('Annulé', 'err'); return; }
+    const result = await confirmation.confirm(code);
+    const uid = result.user.uid;
+    const userRef = fb.doc(db, 'users', uid);
+    const snap = await fb.getDoc(userRef);
+    if(!snap.exists()) await fb.setDoc(userRef, { uid, role:'passager', name, phone, points:0, createdAt: fb.serverTimestamp() });
+    const data = (await fb.getDoc(userRef)).data();
+    state.firebaseUser = result.user;
+    state.currentUser = { uid, role:'passager', name:data.name, phone:data.phone, points:data.points||0 };
+    state.points = data.points || 0;
+    showScreen('dash-passager'); refreshPassagerUI(); renderChips();
+    toast(t('msg_welcome') + ' ' + state.currentUser.name);
+  } catch(e){ console.error(e); toast('Erreur: ' + e.message, 'err'); }
+};
 
-function loginConducteur(register){
-  const phone=document.getElementById('conducteurPhone').value.trim();
+window.loginConducteur = async (register) => {
+  const phone = document.getElementById('conducteurPhone').value.trim();
+  if(phone.length < 8){ toast(t('err_phone'), 'err'); return; }
   if(register){
-    const fields=document.getElementById('condRegisterFields');
-    const btn=document.getElementById('condRegisterBtn');
-    if(fields.style.display==='none' || !fields.style.display){ fields.style.display='block'; btn.textContent='Confirmer'; return; }
-    const name=document.getElementById('condName').value.trim();
-    const plate=document.getElementById('condPlate').value.trim();
-    const type=document.getElementById('condVehicleType').value;
-    if(phone.length<8){ toast('Numéro invalide','err'); return; }
-    if(!name){ toast('Nom requis','err'); return; }
-    if(!plate){ toast('Immatriculation requise','err'); return; }
-    state.currentUser={role:'conducteur',name,phone,plate,vehicleType:type,online:false,rides:0,earnings:0,rating:5.0};
-    toast('Inscription réussie'); completeDriverLogin();
-  } else {
-    if(phone.length<8){ toast('Numéro invalide','err'); return; }
-    state.currentUser={role:'conducteur',name:'Chauffeur '+phone,phone,plate:'210 Tun 1234',vehicleType:'moto',online:false,rides:0,earnings:0,rating:5.0};
-    toast('Connecté'); completeDriverLogin();
+    const fields = document.getElementById('condRegisterFields');
+    const btn = document.getElementById('condRegisterBtn');
+    if(fields.style.display === 'none' || !fields.style.display){
+      fields.style.display = 'block'; btn.textContent = t('register_btn'); return;
+    }
   }
-  saveToStorage();
+  try {
+    if(!window.recaptchaVerifier) window.recaptchaVerifier = new fb.RecaptchaVerifier(auth, 'recaptcha-container', { size:'invisible' });
+    const confirmation = await fb.signInWithPhoneNumber(auth, '+216' + phone, window.recaptchaVerifier);
+    const code = prompt(t('msg_sms_code'));
+    if(!code){ toast('Annulé', 'err'); return; }
+    const result = await confirmation.confirm(code);
+    const uid = result.user.uid;
+    const userRef = fb.doc(db, 'users', uid);
+    const snap = await fb.getDoc(userRef);
+    if(!snap.exists()){
+      if(!register){ toast(t('err_name'), 'err'); await fb.signOut(auth); return; }
+      const name  = document.getElementById('condName').value.trim();
+      const plate = document.getElementById('condPlate').value.trim();
+      const type  = document.getElementById('condVehicleType').value;
+      if(!name || !plate){ toast(t('err_name'), 'err'); return; }
+      await fb.setDoc(userRef, { uid, role:'conducteur', name, phone, plate, vehicleType: type, online:false, rides:0, earnings:0, rating:5.0, createdAt: fb.serverTimestamp() });
+    }
+    const data = (await fb.getDoc(userRef)).data();
+    if(data.role !== 'conducteur'){ await fb.signOut(auth); return; }
+    state.firebaseUser = result.user;
+    state.currentUser = { uid, role:'conducteur', ...data };
+    completeDriverLogin();
+  } catch(e){ console.error(e); toast('Erreur: ' + e.message, 'err'); }
+};
+
+window.loginAdmin = async () => {
+  const email = document.getElementById('adminEmail').value.trim();
+  const pass  = document.getElementById('adminPass').value.trim();
+  try {
+    const result = await fb.signInWithEmailAndPassword(auth, email, pass);
+    const uid = result.user.uid;
+    const snap = await fb.getDoc(fb.doc(db, 'users', uid));
+    if(!snap.exists() || snap.data().role !== 'admin'){ await fb.signOut(auth); return; }
+    state.firebaseUser = result.user;
+    state.currentUser = { uid, role:'admin', ...snap.data() };
+    showScreen('dash-admin'); refreshAdminUI(); renderAssistants();
+  } catch(e){ toast('Erreur: ' + e.message, 'err'); }
+};
+
+window.logout = async () => {
+  if(state.rideUnsub)  { state.rideUnsub();  state.rideUnsub=null; }
+  if(state.ridesUnsub) { state.ridesUnsub(); state.ridesUnsub=null; }
+  if(state.etaTimer)        clearInterval(state.etaTimer);
+  if(state.driverMoveTimer) clearInterval(state.driverMoveTimer);
+  try { await fb.signOut(auth); } catch(e){}
+  state.firebaseUser = null; state.currentUser = null; state.ride = null;
+  goHome();
+};
+
+function initAuthListener(){
+  fb.onAuthStateChanged(auth, async (user) => {
+    if(!user) return;
+    try {
+      const snap = await fb.getDoc(fb.doc(db, 'users', user.uid));
+      if(!snap.exists()) return;
+      const data = snap.data();
+      state.firebaseUser = user;
+      state.currentUser  = { uid:user.uid, ...data };
+      state.points = data.points || 0;
+      if(data.role === 'passager') { showScreen('dash-passager'); refreshPassagerUI(); renderChips(); }
+      else if(data.role === 'conducteur') completeDriverLogin();
+      else if(data.role === 'admin') { showScreen('dash-admin'); refreshAdminUI(); }
+    } catch(e){ console.error(e); }
+  });
 }
+
 function completeDriverLogin(){
   showScreen('dash-conducteur');
   document.getElementById('driverRidesCount').textContent=state.currentUser.rides||0;
@@ -652,263 +700,178 @@ function completeDriverLogin(){
   updateOnlineBtn(); refreshDriverRidesList();
 }
 
-function loginAdmin(){
-  const email=document.getElementById('adminEmail').value.trim();
-  const pass=document.getElementById('adminPass').value.trim();
-  if(email==='admin@rivo.tn' && pass==='admin123'){
-    state.currentUser={role:'admin',name:'Admin RIVO',email};
-    showScreen('dash-admin'); refreshAdminUI(); renderAssistants(); toast('Bienvenue Admin');
-  } else { toast('Identifiants incorrects. admin@rivo.tn / admin123','err'); }
-  saveToStorage();
+window.toggleDriverOnline = async () => {
+  if(!state.currentUser||state.currentUser.role!=='conducteur') return;
+  const online = !state.currentUser.online;
+  await fb.updateDoc(fb.doc(db, 'users', state.firebaseUser.uid), { online });
+  state.currentUser.online = online;
+  updateOnlineBtn();
+  toast(online ? t('online') : t('offline'));
+  if(online) refreshDriverRidesList();
+  else if(state.ridesUnsub){ state.ridesUnsub(); state.ridesUnsub=null; }
+};
+
+function updateOnlineBtn(){
+  const btn=document.getElementById('driverOnlineBtn'); if(!btn) return;
+  if(state.currentUser?.online){ btn.innerHTML='<i class="fa-solid fa-toggle-on"></i> '+t('online'); btn.style.background='rgba(16,185,129,.3)'; btn.style.color='#34d399'; }
+  else { btn.innerHTML='<i class="fa-solid fa-toggle-off"></i> '+t('offline'); btn.style.background='rgba(239,68,68,.2)'; btn.style.color='#fca5a5'; }
 }
 
-function logout(){
-  if(state.currentUser && state.currentUser.role==='conducteur') state.currentUser.online=false;
-  if(state.etaTimer){ clearInterval(state.etaTimer); state.etaTimer=null; }
-  if(state.driverMoveTimer){ clearInterval(state.driverMoveTimer); state.driverMoveTimer=null; }
-  state.currentUser=null; state.ride=null; goHome(); toast('Déconnecté'); saveToStorage();
+function refreshDriverRidesList(){
+  const list = document.getElementById('driverRidesList');
+  if(!list || !state.currentUser || state.currentUser.role !== 'conducteur') return;
+  if(state.ridesUnsub) state.ridesUnsub();
+  const q = fb.query(fb.collection(db, 'rides'), fb.where('status', '==', 'pending'), fb.limit(20));
+  state.ridesUnsub = fb.onSnapshot(q, snap => {
+    const avail = snap.docs.map(d => ({ id:d.id, ...d.data() }));
+    if(avail.length === 0){ list.innerHTML = '<p style="color:var(--muted);font-size:13px;">'+t('no_ride')+'</p>'; return; }
+    list.innerHTML = avail.map(r => `
+      <div class="ride-item">
+        <div class="top"><span class="badge pending">Dispo</span><span class="price">${r.price.toFixed(1)} DT</span></div>
+        <div class="route">${r.from} → ${r.to}<br><small>${r.passengerName}</small></div>
+        <button class="btn green btn-sm" style="margin-top:10px;" onclick="acceptRide('${r.id}')">Accepter</button>
+      </div>`).join('');
+  });
 }
 
-function refreshPassagerUI(){ const p=document.getElementById('passagerPointsLabel'); if(p) p.textContent=(state.points||0)+' points'; }
-function toggleSheet(){ document.getElementById('passagerSheet').classList.toggle('collapsed'); }
+window.acceptRide = async (id) => {
+  if(!state.currentUser || state.currentUser.role !== 'conducteur') return;
+  try {
+    await fb.updateDoc(fb.doc(db, 'rides', id), { status: 'accepted', driverId: state.firebaseUser.uid, driver: { name: state.currentUser.name, phone: state.currentUser.phone, plate: state.currentUser.plate, rating: state.currentUser.rating || 4.9 } });
+    toast('Acceptée !');
+  } catch(e){ toast('Erreur : ' + e.message, 'err'); }
+};
 
-// ===== COMMANDER =====
-function commanderCourse(){
-  if(!state.currentUser || state.currentUser.role!=='passager'){ toast('Connectez-vous','err'); return; }
-  const pickup=document.getElementById('passagerPickup').value.trim()||'Ma position';
-  const dest=document.getElementById('passagerDestination').value.trim();
-  if(!dest){ toast('Entrez une destination','err'); return; }
+window.commanderCourse = async () => {
+  if(!state.currentUser || state.currentUser.role !== 'passager'){ toast('Connectez-vous', 'err'); return; }
+  const pickup = document.getElementById('passagerPickup').value.trim() || 'Ma position';
+  const dest   = document.getElementById('passagerDestination').value.trim();
+  if(!dest){ toast('Entrez une destination', 'err'); return; }
   let price = PRICES[state.vehicle] || 7;
   if(state.promoDiscount > 0) price = Math.round(price * (1 - state.promoDiscount) * 10) / 10;
   addRecentDest(dest);
-  const ride={
-    id:Date.now(), passengerName:state.currentUser.name, passengerPhone:state.currentUser.phone,
-    from:pickup, to:dest, vehicle:state.vehicle, price, originalPrice: PRICES[state.vehicle],
-    promo: state.promoCode, payment: state.payment,
-    status:'pending', driver:null, createdAt:new Date().toISOString(), messages:[],
-    eta: 0, driverPos: {lat:36.80,lng:10.18}, passengerPos: {lat:36.8065,lng:10.1815}
-  };
-  state.rides.push(ride); state.ride=ride;
-  toast('Course commandée !');
-  renderRideStatus();
-  // Accepter après 4s
-  setTimeout(()=>{
-    if(ride.status!=='pending') return;
-    ride.status='accepted';
-    ride.driver={id:Date.now(),name:'Karim B.',phone:'55 123 456',plate:'210 Tun 1234',rating:4.8};
-    ride.eta = 5*60;
-    toast('Chauffeur '+ride.driver.name+' a accepté !');
+  try {
+    const rideRef = await fb.addDoc(fb.collection(db, 'rides'), {
+      passengerId: state.firebaseUser.uid, passengerName: state.currentUser.name, passengerPhone: state.currentUser.phone,
+      from: pickup, to: dest, vehicle: state.vehicle, price, originalPrice: PRICES[state.vehicle],
+      promo: state.promoCode || null, payment: state.payment, status: 'pending', driverId: null, driver: null, messages: [], createdAt: fb.serverTimestamp()
+    });
+    toast(t('msg_welcome') + ' +1');
+    listenToRide(rideRef.id);
+  } catch(e){ console.error(e); toast('Erreur : ' + e.message, 'err'); }
+};
+
+function listenToRide(rideId){
+  if(state.rideUnsub) state.rideUnsub();
+  state.rideUnsub = fb.onSnapshot(fb.doc(db, 'rides', rideId), snap => {
+    if(!snap.exists()) return;
+    state.ride = { id: snap.id, ...snap.data() };
     renderRideStatus();
-    startETACountdown(ride);
-    startDriverMove(ride);
-    // En cours après ~15s
-    setTimeout(()=>{
-      if(ride.status!=='accepted') return;
-      ride.status='in_progress';
-      if(state.driverMoveTimer){ clearInterval(state.driverMoveTimer); state.driverMoveTimer=null; }
-      renderRideStatus();
-      // Terminée après 8s
-      setTimeout(()=>{
-        if(ride.status!=='in_progress') return;
-        ride.status='done';
-        state.points += 10;
-        state.currentUser.points = state.points;
-        refreshPassagerUI();
-        if(state.etaTimer){ clearInterval(state.etaTimer); state.etaTimer=null; }
-        toast('Terminée ! +10 points');
-        renderRideStatus();
-        state.ratingRideId = ride.id;
-        document.getElementById('ratingModal').classList.add('show');
-        saveToStorage();
-      }, 8000);
-    }, 15000);
-  }, 4000);
-  refreshAdminUI(); saveToStorage();
+  });
 }
 
-function startETACountdown(ride){
-  if(state.etaTimer) clearInterval(state.etaTimer);
-  state.etaTimer = setInterval(()=>{
-    if(ride.status!=='accepted'){ clearInterval(state.etaTimer); state.etaTimer=null; return; }
-    ride.eta -= 10;
-    if(ride.eta < 0) ride.eta = 0;
-    renderRideStatus();
-  }, 1000);
-}
-
-function startDriverMove(ride){
-  if(state.driverMoveTimer) clearInterval(state.driverMoveTimer);
-  if(!state.map) return;
-  // Start driver far, move toward passenger
-  let dlng = 10.15, dlat = 36.78;
-  if(state.driverMarker) state.map.removeLayer(state.driverMarker);
-  state.driverMarker = L.marker([dlat,dlng], {icon:L.divIcon({className:'',html:'<div style="font-size:28px;">🏍️</div>',iconSize:[30,30]})}).addTo(state.map);
-  const targetLat = 36.8065, targetLng = 10.1815;
-  state.driverMoveTimer = setInterval(()=>{
-    dlat += (targetLat - dlat) * 0.15;
-    dlng += (targetLng - dlng) * 0.15;
-    state.driverMarker.setLatLng([dlat,dlng]);
-    ride.driverPos = {lat:dlat, lng:dlng};
-    if(Math.abs(dlat-targetLat)<0.001 && Math.abs(dlng-targetLng)<0.001){ clearInterval(state.driverMoveTimer); state.driverMoveTimer=null; }
-  }, 800);
-}
-
-function renderRideStatus(){
+window.renderRideStatus = () => {
   const card=document.getElementById('rideStatusCard'); if(!card) return;
   if(!state.ride){ card.style.display='none'; return; }
   const r=state.ride;
-  const labels={pending:'🔍 Recherche',accepted:'✅ En route',in_progress:'🚗 En cours',done:'🏁 Terminée'};
-  const payLabel = {cash:'💵 Espèces',card:'💳 Carte',wallet:'👛 Wallet'}[r.payment] || r.payment;
-  let etaHtml = '';
-  if(r.status==='accepted' && r.eta > 0){
-    const m = Math.floor(r.eta/60), s = r.eta % 60;
-    etaHtml = `<div class="eta-box"><b>⏱️ ${m}:${s.toString().padStart(2,'0')}</b><small style="color:var(--muted);">Arrivée du chauffeur</small></div>`;
-  }
+  const labels={pending:'Recherche...',accepted:'Acceptée',in_progress:'En cours',done:'Terminée',cancelled:'Annulée'};
   card.style.display='block';
-  card.innerHTML=
-    `<div style="display:flex;justify-content:space-between;align-items:center;"><span class="badge ${r.status}">${labels[r.status]}</span><span style="color:var(--orange);font-weight:900;font-size:18px;">${r.price.toFixed(1)} DT</span></div>`+
-    (r.promo?`<div style="font-size:11px;color:var(--green);margin-top:4px;">🎟️ Promo ${r.promo} (-${(state.promoDiscount*100).toFixed(0)}%)</div>`:'')+
-    `<div style="margin-top:10px;font-size:13px;color:var(--muted);"><div>📍 ${r.from}</div><div>🏁 ${r.to}</div><div>${payLabel}</div>`+
-    (r.driver?`<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line);">👤 ${r.driver.name} · ${r.driver.plate} · ⭐ ${r.driver.rating}</div>`:'')+`</div>`+
-    etaHtml+
-    (r.driver&&r.status!=='done'?`<div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;"><button class="btn-sm btn dark" onclick="openChat()">💬 Chat</button><button class="btn-sm btn dark" onclick="shareRide()">📤 Partager</button></div>`:'');
-}
+  card.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;"><span class="badge ${r.status}">${labels[r.status]}</span><span style="color:var(--orange);font-weight:900;font-size:18px;">${(r.price||0).toFixed(1)} DT</span></div><div style="margin-top:10px;font-size:13px;color:var(--muted);"><div>📍 ${r.from}</div><div>🏁 ${r.to}</div>`+(r.driver?`<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line);">👤 ${r.driver.name} · ${r.driver.plate}</div>`:'')+`</div>`;
+};
 
-function shareRide(){
-  if(!state.ride) return;
-  const text = `Ma course RIVO : ${state.ride.from} → ${state.ride.to} · ${state.ride.price.toFixed(1)} DT`;
-  if(navigator.share){ navigator.share({title:'RIVO', text}).catch(()=>{}); }
-  else { navigator.clipboard?.writeText(text).then(()=>toast('Copié ✓')).catch(()=>toast('Impossible','err')); }
-}
-
-function showPassagerProfile(){
-  document.getElementById('profilePoints').textContent=state.points+' pts';
-  const ach=[{name:'Première course',unlocked:state.rides.length>0,icon:'🚕'},{name:'5 courses',unlocked:state.rides.length>=5,icon:'🌟'},{name:'50 points',unlocked:state.points>=50,icon:'❤️'},{name:'100 points',unlocked:state.points>=100,icon:'💎'}];
-  document.getElementById('achievementsList').innerHTML=ach.map(a=>`<div class="achievement ${a.unlocked?'':'locked'}"><div class="achievement-icon">${a.icon}</div><div><b>${a.name}</b><br><small style="color:var(--muted);">${a.unlocked?'Débloqué':'Verrouillé'}</small></div></div>`).join('');
-  document.getElementById('profileModal').classList.add('show');
-}
-
-function showRideHistory(){
-  const list = document.getElementById('historyList');
-  const my = state.rides.filter(r=>r.passengerPhone===state.currentUser?.phone).reverse();
-  if(my.length===0){ list.innerHTML='<p style="color:var(--muted);text-align:center;padding:20px;">Aucune course encore.</p>'; }
-  else {
-    list.innerHTML = my.map(r=>`<div class="ride-item"><div class="top"><span class="badge ${r.status}">${r.status}</span><span class="price">${r.price.toFixed(1)} DT</span></div><div class="route">${r.from} → ${r.to}<br><small>${new Date(r.createdAt).toLocaleString()}</small></div></div>`).join('');
-  }
-  document.getElementById('historyModal').classList.add('show');
-}
-
-// ===== RATING =====
-function initRatingStars(){
-  document.getElementById('ratingStars')?.addEventListener('click',e=>{
-    if(e.target.tagName==='I'){
-      const val=parseInt(e.target.dataset.val); state.rating=val;
-      document.querySelectorAll('#ratingStars i').forEach(i=>i.classList.toggle('active',parseInt(i.dataset.val)<=val));
-    }
-  });
-}
-function submitRating(){
-  if(state.rating===0){ toast('Notez d\'abord','err'); return; }
-  document.getElementById('ratingModal').classList.remove('show');
-  toast('Merci ! Note: '+state.rating+'/5'); state.rating=0; state.ratingRideId=null;
-}
-
-// ===== CHAT =====
-function openChat(){ if(!state.ride||!state.ride.driver) return; document.getElementById('chatModal').classList.add('show'); renderChatMessages(); }
-function closeChat(){ document.getElementById('chatModal').classList.remove('show'); }
-function sendChatMessage(){
-  const input=document.getElementById('chatInput'); const text=input.value.trim();
-  if(!text||!state.ride) return;
-  state.ride.messages.push({from:'me',text,time:new Date().toLocaleTimeString()});
-  input.value=''; renderChatMessages();
-  setTimeout(()=>{ if(state.ride&&state.ride.driver){ state.ride.messages.push({from:'driver',text:'Bien reçu, j\'arrive.',time:new Date().toLocaleTimeString()}); renderChatMessages(); } },1500);
-}
-function renderChatMessages(){
-  const c=document.getElementById('chatMessages'); if(!c||!state.ride) return;
-  c.innerHTML=state.ride.messages.map(m=>`<div style="margin-bottom:8px;text-align:${m.from==='me'?'right':'left'};"><span style="display:inline-block;padding:8px 12px;border-radius:12px;background:${m.from==='me'?'var(--orange)':'var(--bg)'};color:${m.from==='me'?'#fff':'var(--white)'};max-width:80%;">${m.text}</span><div style="font-size:10px;color:var(--muted);margin-top:2px;">${m.time}</div></div>`).join('');
-  c.scrollTop=c.scrollHeight;
-}
-
-// ===== DRIVER =====
-function toggleDriverOnline(){
-  if(!state.currentUser||state.currentUser.role!=='conducteur') return;
-  state.currentUser.online=!state.currentUser.online;
-  updateOnlineBtn(); toast(state.currentUser.online?'En ligne':'Hors-ligne');
-  refreshDriverRidesList(); saveToStorage();
-}
-function updateOnlineBtn(){
-  const btn=document.getElementById('driverOnlineBtn'); if(!btn) return;
-  if(state.currentUser?.online){ btn.innerHTML='<i class="fa-solid fa-toggle-on"></i> En ligne'; btn.style.background='rgba(16,185,129,.3)'; btn.style.color='#34d399'; }
-  else { btn.innerHTML='<i class="fa-solid fa-toggle-off"></i> Hors-ligne'; btn.style.background='rgba(239,68,68,.2)'; btn.style.color='#fca5a5'; }
-}
-function refreshDriverRidesList(){
-  const list=document.getElementById('driverRidesList'); if(!list) return;
-  const avail=state.rides.filter(r=>r.status==='pending'&&!r.driver);
-  if(avail.length===0){ list.innerHTML='<p style="color:var(--muted);font-size:13px;">Aucune course.</p>'; return; }
-  list.innerHTML=avail.map(r=>`<div class="ride-item"><div class="top"><span class="badge pending">Dispo</span><span class="price">${r.price.toFixed(1)} DT</span></div><div class="route">${r.from} → ${r.to}<br><small>${r.passengerName}</small></div><button class="btn green btn-sm" style="margin-top:10px;" onclick="acceptRide(${r.id})">Accepter</button></div>`).join('');
-}
-function acceptRide(id){
-  const ride=state.rides.find(r=>r.id===id);
-  if(!ride||!state.currentUser||state.currentUser.role!=='conducteur') return;
-  ride.status='accepted';
-  ride.driver={name:state.currentUser.name,phone:state.currentUser.phone,plate:state.currentUser.plate,rating:4.9};
-  state.currentUser.rides=(state.currentUser.rides||0)+1;
-  state.currentUser.earnings=(state.currentUser.earnings||0)+ride.price;
-  document.getElementById('driverRidesCount').textContent=state.currentUser.rides;
-  document.getElementById('driverEarnings').textContent=state.currentUser.earnings.toFixed(1)+' DT';
-  toast('Course acceptée !'); refreshDriverRidesList(); refreshAdminUI(); saveToStorage();
-}
-
-// ===== ADMIN =====
-function refreshAdminUI(){
+window.refreshAdminUI = async () => {
   if(!document.getElementById('dash-admin')?.classList.contains('active')) return;
-  document.getElementById('adminTotalRides').textContent=state.rides.length;
-  document.getElementById('adminOnlineDrivers').textContent=1;
-  const rev=state.rides.reduce((s,r)=>s+(r.status==='done'?r.price:0),0);
-  document.getElementById('adminRevenue').textContent=rev.toFixed(1)+' DT';
-  document.getElementById('adminRidesList').innerHTML=state.rides.slice(-10).reverse().map(r=>`<div class="ride-item"><div class="top"><span class="badge ${r.status}">${r.status}</span><span class="price">${r.price.toFixed(1)} DT</span></div><div class="route">${r.passengerName} : ${r.from} → ${r.to}<br><small>${r.driver?'Chauffeur: '+r.driver.name:'Non assigné'}</small></div></div>`).join('')||'<p style="color:var(--muted);">Aucune course.</p>';
-}
-function adminTab(tab){
+  const snap = await fb.getDocs(fb.collection(db, 'rides'));
+  const rides = snap.docs.map(d=>({id:d.id, ...d.data()}));
+  document.getElementById('adminTotalRides').textContent = rides.length;
+  const rev = rides.reduce((s,r)=>s+(r.status==='done'?(r.price||0):0),0);
+  document.getElementById('adminRevenue').textContent = rev.toFixed(1)+' DT';
+  document.getElementById('adminRidesList').innerHTML = rides.slice(-10).reverse().map(r=>`<div class="ride-item"><div class="top"><span class="badge ${r.status}">${r.status}</span><span class="price">${(r.price||0).toFixed(1)} DT</span></div><div class="route">${r.passengerName||''} : ${r.from} → ${r.to}</div></div>`).join('') || '<p style="color:var(--muted);">Aucune course.</p>';
+};
+
+window.adminTab = (tab) => {
   document.querySelectorAll('.admin-tab').forEach(t=>t.classList.remove('active'));
   document.querySelector('.admin-tab[data-tab="'+tab+'"]')?.classList.add('active');
   ['live','assistants','broadcast'].forEach(t=>{ const el=document.getElementById('admin'+t.charAt(0).toUpperCase()+t.slice(1)); if(el) el.style.display=(t===tab)?'block':'none'; });
   if(tab==='assistants') renderAssistants();
   if(tab==='broadcast') renderBroadcastHistory();
-}
+};
 
-const SPECIALTIES={drivers:'🚗 Gestion chauffeurs',clients:'👥 Support client',finances:'💰 Finances',marketing:'📱 Marketing',operations:'⚙️ Opérations',sos:'🚨 Urgences SOS',tech:'💻 Technique'};
-function addAssistant(){
+const SPECIALTIES={drivers:'🚗 Chauffeurs',clients:'👥 Clients',finances:'💰 Finances',marketing:'📱 Marketing',operations:'⚙️ Opérations',sos:'🚨 SOS',tech:'💻 Tech'};
+window.addAssistant = async () => {
   const name=document.getElementById('asstName').value.trim();
   const phone=document.getElementById('asstPhone').value.trim();
   const specialty=document.getElementById('asstSpecialty').value;
   const commission=parseFloat(document.getElementById('asstCommission').value)||0;
-  if(!name){ toast('Nom requis','err'); return; }
-  if(phone.length<8){ toast('Numéro invalide','err'); return; }
-  if(commission<0||commission>50){ toast('Commission 0-50%','err'); return; }
-  state.assistants.push({id:Date.now(),name,phone,specialty,commission,addedAt:new Date().toISOString()});
-  document.getElementById('asstName').value=''; document.getElementById('asstPhone').value=''; document.getElementById('asstCommission').value='';
-  toast('Assistant '+name+' ajouté ✓'); renderAssistants(); saveToStorage();
-}
-function renderAssistants(){
+  if(!name || phone.length<8){ toast(t('err_phone'),'err'); return; }
+  try {
+    await fb.addDoc(fb.collection(db, 'assistants'), { name, phone, specialty, commission, addedAt: fb.serverTimestamp() });
+    document.getElementById('asstName').value=''; document.getElementById('asstPhone').value=''; document.getElementById('asstCommission').value='';
+    toast('Ajouté ✓'); renderAssistants();
+  } catch(e){ toast('Erreur: '+e.message,'err'); }
+};
+
+async function renderAssistants(){
   const list=document.getElementById('assistantsList'); if(!list) return;
-  if(state.assistants.length===0){ list.innerHTML='<p style="color:var(--muted);text-align:center;padding:20px;">Aucun assistant.</p>'; return; }
-  list.innerHTML=state.assistants.map(a=>`<div class="asst-item"><div style="display:flex;justify-content:space-between;align-items:start;gap:8px;"><div><b>${a.name}</b><br><small style="color:var(--muted);">📞 ${a.phone}</small></div><button class="btn-sm btn red" style="margin:0;padding:4px 10px;" onclick="removeAssistant(${a.id})">🗑</button></div><div style="margin-top:8px;font-size:13px;color:var(--muted);"><div>💼 ${SPECIALTIES[a.specialty]||a.specialty}</div><div>💰 Commission RIVO : <b style="color:var(--gold);">${a.commission}%</b></div></div></div>`).join('');
-}
-function removeAssistant(id){ if(!confirm('Supprimer ?')) return; state.assistants=state.assistants.filter(a=>a.id!==id); toast('Supprimé'); renderAssistants(); saveToStorage(); }
-function renderBroadcastHistory(){
-  const el=document.getElementById('broadcastHistory'); if(!el) return;
-  el.innerHTML=state.broadcast.map(b=>`<div class="broadcast-item">${b.text}<br><small style="color:var(--muted);">${b.time}</small></div>`).join('')||'<p style="color:var(--muted);">Aucun message.</p>';
-}
-function sendBroadcast(){
-  const msg=document.getElementById('broadcastMsg').value.trim();
-  if(!msg){ toast('Message requis','err'); return; }
-  state.broadcast.push({text:msg,time:new Date().toLocaleString()});
-  document.getElementById('broadcastMsg').value='';
-  toast('Diffusé ✓'); renderBroadcastHistory(); saveToStorage();
+  const snap = await fb.getDocs(fb.collection(db, 'assistants'));
+  const data = snap.docs.map(d=>({id:d.id, ...d.data()}));
+  if(data.length===0){ list.innerHTML='<p style="color:var(--muted);">Aucun assistant.</p>'; return; }
+  list.innerHTML=data.map(a=>`<div class="asst-item"><div><b>${a.name}</b><br><small>📞 ${a.phone}</small></div><div style="margin-top:8px;">💼 ${SPECIALTIES[a.specialty]||a.specialty} · 💰 ${a.commission}%</div><button class="btn-sm btn red" style="margin-top:8px;" onclick="removeAssistant('${a.id}')">🗑</button></div>`).join('');
 }
 
-// ===== SOS =====
-function triggerSOS(){ document.getElementById('sosModal').classList.add('show'); toast('🚨 SOS envoyé','err'); }
+window.removeAssistant = async (id) => { if(!confirm('Supprimer ?')) return; await fb.deleteDoc(fb.doc(db, 'assistants', id)); renderAssistants(); };
+
+async function renderBroadcastHistory(){
+  const el=document.getElementById('broadcastHistory'); if(!el) return;
+  const snap = await fb.getDocs(fb.collection(db, 'broadcasts'));
+  el.innerHTML = snap.docs.map(d=>{const b=d.data(); return `<div class="broadcast-item">${b.text}</div>`;}).join('') || '<p style="color:var(--muted);">Aucun message.</p>';
+}
+
+window.sendBroadcast = async () => {
+  const msg=document.getElementById('broadcastMsg').value.trim();
+  if(!msg){ toast('Message requis','err'); return; }
+  await fb.addDoc(fb.collection(db, 'broadcasts'), { text:msg, createdAt: fb.serverTimestamp() });
+  document.getElementById('broadcastMsg').value='';
+  renderBroadcastHistory();
+};
+
+window.showPassagerProfile = () => {
+  document.getElementById('profilePoints').textContent=state.points+' pts';
+  document.getElementById('achievementsList').innerHTML = `<div class="achievement"><div class="achievement-icon">🚕</div><div><b>Première course</b></div></div>`;
+  document.getElementById('profileModal').classList.add('show');
+};
+
+window.showRideHistory = async () => {
+  if(!state.firebaseUser) return;
+  const list = document.getElementById('historyList');
+  list.innerHTML = '<p style="text-align:center;">Chargement...</p>';
+  try {
+    const q = fb.query(fb.collection(db, 'rides'), fb.where('passengerId','==',state.firebaseUser.uid), fb.limit(20));
+    const snap = await fb.getDocs(q);
+    const my = snap.docs.map(d=>({id:d.id, ...d.data()}));
+    list.innerHTML = my.length===0 ? '<p>Aucune course.</p>' : my.map(r=>`<div class="ride-item"><div class="top"><span class="badge ${r.status}">${r.status}</span><span class="price">${(r.price||0).toFixed(1)} DT</span></div><div class="route">${r.from} → ${r.to}</div></div>`).join('');
+  } catch(e){ list.innerHTML = 'Erreur: '+e.message; }
+  document.getElementById('historyModal').classList.add('show');
+};
+
+function initRatingStars(){
+  document.getElementById('ratingStars')?.addEventListener('click',e=>{
+    if(e.target.tagName==='I'){ const val=parseInt(e.target.dataset.val); state.rating=val; document.querySelectorAll('#ratingStars i').forEach(i=>i.classList.toggle('active',parseInt(i.dataset.val)<=val)); }
+  });
+}
+window.submitRating = () => { if(state.rating===0){ toast('Notez d\'abord','err'); return; } document.getElementById('ratingModal').classList.remove('show'); toast('Merci!'); state.rating=0; };
+
+window.openChat = () => { if(!state.ride) return; document.getElementById('chatModal').classList.add('show'); };
+window.closeChat = () => document.getElementById('chatModal').classList.remove('show');
+window.sendChatMessage = async () => {
+  const input=document.getElementById('chatInput'); const text=input.value.trim();
+  if(!text||!state.ride) return;
+  try { await fb.addDoc(fb.collection(db, 'rides', state.ride.id, 'messages'), { senderId: state.firebaseUser.uid, text, createdAt: fb.serverTimestamp() }); input.value=''; } catch(e){ toast('Erreur: '+e.message,'err'); }
+};
+
+window.triggerSOS = () => { document.getElementById('sosModal').classList.add('show'); toast('🚨 SOS','err'); };
+window.refreshPassagerUI = () => { const p=document.getElementById('passagerPointsLabel'); if(p) p.textContent=(state.points||0)+' pts'; };
+window.toggleSheet = () => document.getElementById('passagerSheet').classList.toggle('collapsed');
 </script>
 </body>
 </html>
