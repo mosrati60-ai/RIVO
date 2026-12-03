@@ -155,14 +155,15 @@ import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, si
 
 // ⚠️ حط المفاتيح متاعك هنا
 const firebaseConfig = {
-  apiKey: "حط-هنا-apiKey",
-  authDomain: "حط-هنا-authDomain",
-  projectId: "حط-هنا-projectId",
-  storageBucket: "حط-هنا-storageBucket",
-  messagingSenderId: "حط-هنا-messagingSenderId",
-  appId: "حط-هنا-appId"
+  apiKey: "AIzaSyDKtgkcpFcnDwiWICFRVjhwPr5bF0aHlVM",
+  authDomain: "taxi-motor-120b3.firebaseapp.com",
+  databaseURL: "https://taxi-motor-120b3-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "taxi-motor-120b3",
+  storageBucket: "taxi-motor-120b3.firebasestorage.app",
+  messagingSenderId: "965740197595",
+  appId: "1:965740197595:web:a947e69f8e6e4be01d3efe",
+  measurementId: "G-MEL92X7K7X"
 };
-
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);
