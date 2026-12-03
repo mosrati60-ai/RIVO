@@ -3,1674 +3,319 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<meta name="theme-color" content="#08090b">
 <title>RIVO — Taxi Moto Tunisia</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-:root{--bg:#08090b;--panel:#111317;--line:#30343b;--muted:#a4a9b1;--orange:#ff7900;--gold:#ffb000;--white:#f7f7f7;--card:#17191d;--input:#090b0e;--green:#10b981;--purple:#8b5cf6;--red:#ef4444;--blue:#3b82f6}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden;transition:background .3s}
-body.light{--bg:#f5f5f7;--panel:#fff;--line:#d1d5db;--muted:#6b7280;--white:#1f2937;--card:#fff;--input:#f9fafb}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer;border:0}
-.btn{width:100%;padding:14px;border-radius:30px;background:linear-gradient(100deg,#ff6500,#ffb000);font-weight:900;color:#160d04;margin-top:10px;font-size:16px;transition:.2s;position:relative}
-.btn:active{transform:scale(.98)}
-.btn.dark{background:#252930;color:var(--white);border:1px solid #414751}
-.btn.green{background:linear-gradient(100deg,#10b981,#34d399);color:#fff}
-.btn.purple{background:linear-gradient(100deg,#8b5cf6,#a78bfa);color:#fff}
-.btn.red{background:#391719;color:#ff9292}
-.btn.blue{background:linear-gradient(100deg,#3b82f6,#60a5fa);color:#fff}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.btn.loading{pointer-events:none;color:transparent}
-.btn.loading::after{content:"";position:absolute;top:50%;left:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.field{margin:12px 0}
-.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
-.field input,.field textarea,.field select{width:100%;background:var(--input);border:1px solid var(--line);color:var(--white);border-radius:10px;padding:12px}
-.phone-entry{display:flex;align-items:center;gap:10px;background:var(--input);border:1px solid var(--line);border-radius:10px;padding:0 12px}
-.phone-entry span{font-weight:900;color:#ffad36;border-inline-end:1px solid var(--line);padding:12px 10px 12px 0}
-.phone-entry input{border:0!important;background:transparent!important;outline:0}
-.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#1f2937;color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;z-index:2000;opacity:0;transition:.3s;pointer-events:none;border:1px solid #374151;max-width:90vw;text-align:center}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(-10px)}
-.toast.ok{border-color:#10b981;background:#064e3b}
-.toast.err{border-color:#ef4444;background:#7f1d1d}
-.top-controls{position:fixed;top:14px;right:14px;z-index:150;display:flex;gap:6px}
-.top-controls>div{background:rgba(0,0,0,.6);padding:6px;border-radius:12px;border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(10px);display:flex;gap:4px}
-.top-controls button{background:transparent;color:#a4a9b1;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:700}
-.top-controls button.active{background:linear-gradient(100deg,#ff6500,#ffb000);color:#160d04}
+:root{--bg:#08090b;--line:#30343b;--muted:#a4a9b1;--orange:#ff7900;--white:#f7f7f7;--card:#17191d;--input:#090b0e;--green:#10b981;--purple:#8b5cf6;--red:#ef4444;--blue:#3b82f6;--gold:#ffb000;--diamond:#06b6d4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+button,input,select,textarea{font:inherit;border:0}button{cursor:pointer}
+.btn{width:100%;padding:14px;border-radius:30px;background:linear-gradient(100deg,#ff6500,#ffb000);font-weight:900;color:#160d04;margin-top:10px;font-size:16px}
+.btn.dark{background:#252930;color:var(--white);border:1px solid #414751}.btn.green{background:linear-gradient(100deg,#10b981,#34d399);color:#fff}.btn.purple{background:linear-gradient(100deg,#8b5cf6,#a78bfa);color:#fff}.btn.red{background:#391719;color:#ff9292}
+.field{margin:12px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.field input,.field select{width:100%;background:var(--input);border:1px solid var(--line);color:var(--white);border-radius:10px;padding:12px}
+.phone-entry{display:flex;align-items:center;gap:10px;background:var(--input);border:1px solid var(--line);border-radius:10px;padding:0 12px}.phone-entry span{font-weight:900;color:#ffad36;border-inline-end:1px solid var(--line);padding:12px 10px 12px 0}.phone-entry input{border:0!important;background:transparent!important;outline:0}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#1f2937;color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;z-index:2000;opacity:0;transition:.3s;pointer-events:none;border:1px solid #374151;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(-10px)}.toast.ok{border-color:#10b981;background:#064e3b}.toast.err{border-color:#ef4444;background:#7f1d1d}
+.top-controls{position:fixed;top:14px;right:14px;z-index:150;display:flex;gap:6px}.top-controls>div{background:rgba(0,0,0,.6);padding:6px;border-radius:12px;border:1px solid rgba(255,255,255,.1);display:flex;gap:4px}
+.top-controls button{background:transparent;color:#a4a9b1;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:700}.top-controls button.active{background:var(--orange);color:#160d04}
 #roleSelector{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at top,#1a0e04,#08090b 60%);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:30px;text-align:center;overflow-y:auto}
-body.light #roleSelector{background:radial-gradient(ellipse at top,#fff7ed,#f5f5f7 60%)}
-.brand-block{margin-bottom:40px;display:flex;flex-direction:column;align-items:center}
-.role-logo{width:100px;height:100px;border-radius:28px;display:grid;place-items:center;color:#08090b;font-size:58px;font-weight:1000;font-style:italic;background:linear-gradient(135deg,#ffc000,#ff6500);box-shadow:0 0 60px #ff7900aa,inset 0 2px 0 #fff8;transform:skewX(-7deg);border:2px solid #ffc05a;margin-bottom:20px;animation:logoPulse 3s ease-in-out infinite}
-@keyframes logoPulse{0%,100%{box-shadow:0 0 60px #ff7900aa,inset 0 2px 0 #fff8}50%{box-shadow:0 0 90px #ffb000cc,inset 0 2px 0 #fff8}}
+.role-logo{width:110px;height:110px;border-radius:30px;display:grid;place-items:center;background:linear-gradient(135deg,#ffc000,#ff6500);box-shadow:0 0 60px #ff7900aa;transform:skewX(-7deg);border:3px solid #ffc05a;margin-bottom:20px}
+.role-logo svg{width:70%;height:70%;transform:skewX(7deg)}
 .role-title{font-size:42px;font-weight:900;font-style:italic;letter-spacing:3px;margin:0;background:linear-gradient(100deg,#ff6500,#ffb000);-webkit-background-clip:text;color:transparent}
-.role-sub{color:#a4a9b1;font-size:11px;letter-spacing:6px;margin:8px 0 0;font-weight:600;text-transform:uppercase}
-.role-desc{color:var(--white);font-size:16px;margin:0 0 24px;font-weight:600;opacity:.9}
-.role-choices{display:flex;flex-direction:column;gap:14px;width:100%;max-width:360px}
-.role-btn{background:linear-gradient(135deg,rgba(255,255,255,.04),rgba(255,255,255,.01));border:1.5px solid rgba(255,255,255,.1);border-radius:20px;padding:18px;display:flex;align-items:center;gap:16px;color:var(--white);cursor:pointer;transition:all .3s;backdrop-filter:blur(10px);position:relative;overflow:hidden}
-body.light .role-btn{background:rgba(255,255,255,.8);border-color:#e5e7eb}
-.role-btn::before{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);transition:left .6s}
-.role-btn:hover::before{left:100%}
-.role-btn:hover{transform:translateY(-2px)}
-.role-btn.passager:hover{border-color:#ff7900;box-shadow:0 10px 40px #ff790044}
-.role-btn.conducteur:hover{border-color:#10b981;box-shadow:0 10px 40px #10b98144}
-.role-btn.admin:hover{border-color:#8b5cf6;box-shadow:0 10px 40px #8b5cf644}
-.role-btn .ico{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-size:30px;flex-shrink:0}
-.role-btn.passager .ico{background:linear-gradient(135deg,#ffc000,#ff6500)}
-.role-btn.conducteur .ico{background:linear-gradient(135deg,#10b981,#34d399)}
-.role-btn.admin .ico{background:linear-gradient(135deg,#8b5cf6,#a78bfa)}
-.role-btn .info{flex:1;text-align:start}
-.role-btn .info b{display:block;font-size:16px;margin-bottom:4px}
-.role-btn .info small{color:var(--muted);font-size:11px}
-.role-btn .arrow{font-size:22px;color:var(--muted);transition:transform .3s}
-.role-btn:hover .arrow{transform:translateX(4px);color:var(--white)}
-.footer-note{color:var(--muted);font-size:11px;margin-top:30px;opacity:.7}
-.screen{display:none;position:fixed;inset:0;z-index:90;background:radial-gradient(ellipse at top,#1a0e04,#08090b 60%);overflow-y:auto;padding:24px}
-body.light .screen{background:radial-gradient(ellipse at top,#fff7ed,#f5f5f7 60%)}
-.screen.active{display:block}
-.login-top{max-width:440px;margin:0 auto;padding-top:20px}
+.role-sub{color:#a4a9b1;font-size:11px;letter-spacing:6px;margin:8px 0 0;font-weight:600}
+.role-choices{display:flex;flex-direction:column;gap:14px;width:100%;max-width:360px;margin-top:20px}
+.role-btn{background:linear-gradient(135deg,rgba(255,255,255,.04),rgba(255,255,255,.01));border:1.5px solid rgba(255,255,255,.1);border-radius:20px;padding:18px;display:flex;align-items:center;gap:16px;color:var(--white);cursor:pointer;transition:all .3s;backdrop-filter:blur(10px)}
+.role-btn:hover{transform:translateY(-2px)}.role-btn.passager:hover{border-color:var(--orange)}.role-btn.conducteur:hover{border-color:var(--green)}.role-btn.admin:hover{border-color:var(--purple)}
+.role-btn .ico{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-size:30px}.role-btn.passager .ico{background:linear-gradient(135deg,#ffc000,#ff6500)}.role-btn.conducteur .ico{background:linear-gradient(135deg,#10b981,#34d399)}.role-btn.admin .ico{background:linear-gradient(135deg,#8b5cf6,#a78bfa)}
+.role-btn .info{flex:1;text-align:start}.role-btn .info b{display:block;font-size:16px;margin-bottom:4px}
+.screen,.dash{display:none;position:fixed;inset:0;z-index:90;background:radial-gradient(ellipse at top,#1a0e04,#08090b 60%);overflow-y:auto;padding:24px}.dash{padding-bottom:80px;background:radial-gradient(ellipse at top,#0f0c09,#08090b 50%)}
+.screen.active,.dash.active{display:block}
+.login-top{max-width:440px;margin:0 auto;padding-top:20px}.login-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px}
+.login-h1{font-size:26px;margin:0 0 8px}.login-sub{color:var(--muted);font-size:14px;margin:0 0 24px}
 .back-btn{background:rgba(255,255,255,.06);color:var(--white);font-size:20px;width:40px;height:40px;border-radius:12px;margin-bottom:20px;border:1px solid rgba(255,255,255,.1)}
-.login-h1{font-size:30px;margin:0 0 8px;font-weight:900}
-.login-sub{color:var(--muted);font-size:14px;margin:0 0 24px;line-height:1.6}
-.login-card{background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,.01));border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:26px;backdrop-filter:blur(20px)}
-body.light .login-card{background:rgba(255,255,255,.8);border-color:#e5e7eb}
-.login-role-badge{display:inline-block;padding:7px 16px;border-radius:20px;font-size:11px;font-weight:900;margin-bottom:18px}
-.login-role-badge.passager{background:rgba(255,183,0,.15);color:#ffb000;border:1px solid #ffb00066}
-.login-role-badge.conducteur{background:rgba(16,185,129,.15);color:#34d399;border:1px solid #10b98166}
-.login-role-badge.admin{background:rgba(139,92,246,.15);color:#c4b5fd;border:1px solid #8b5cf666}
-.price-info{background:linear-gradient(120deg,rgba(16,185,129,.1),rgba(52,211,153,.05));border:1px solid #10b98155;border-radius:14px;padding:12px;margin:14px 0;font-size:12px;color:#a7f3d0;text-align:center;line-height:1.7}
-.price-info b{color:#34d399}
-.dash{display:none;position:fixed;inset:0;z-index:80;background:radial-gradient(ellipse at top,#0f0c09,#08090b 50%);overflow-y:auto;padding-bottom:80px}
-body.light .dash{background:#f5f5f7}
-.dash.active{display:block}
-.dash-header{position:sticky;top:0;z-index:5;background:rgba(8,9,11,.95);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.08);padding:16px 20px;display:flex;align-items:center;justify-content:space-between}
-body.light .dash-header{background:rgba(255,255,255,.95);border-color:#e5e7eb}
-.dash-header h1{font-size:17px;margin:0;display:flex;align-items:center;gap:8px}
-.dash-header .user-info{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);flex-wrap:wrap}
-.logout-btn{background:rgba(239,68,68,.15);color:#fca5a5;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700;border:1px solid #ef444455}
-.dash-content{padding:20px;max-width:900px;margin:0 auto}
-.card{background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,.01));border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:18px;margin-bottom:14px;backdrop-filter:blur(10px)}
-body.light .card{background:#fff;border-color:#e5e7eb}
-.headline{margin:20px 0 14px}
-.headline h2{font-size:17px;margin:0;font-weight:800}
-.map{height:280px;border-radius:18px;border:1px solid rgba(255,255,255,.1);background:#192431;z-index:1;margin-bottom:12px;overflow:hidden}
-.estimates{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.estimate{text-align:center;padding:14px 6px;background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.08);border-radius:14px;cursor:pointer;transition:all .2s}
-.estimate:hover{background:rgba(255,255,255,.08)}
-.estimate.sel{background:linear-gradient(135deg,rgba(255,183,0,.15),rgba(255,101,0,.1));border-color:#ffb000;box-shadow:0 4px 20px rgba(255,183,0,.2)}
-.estimate .sym{font-size:26px;display:block;margin-bottom:4px}
-.estimate small{display:block;font-size:11px;margin:4px 0;color:var(--muted)}
-.estimate b{font-size:17px;color:var(--white);font-weight:900}
-.estimate .dist{font-size:10px;color:var(--muted);display:block;margin-top:4px}
-.estimate.sel b{color:#ffb000}
-.ride-item{background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,.01));border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:16px;margin-bottom:12px}
-body.light .ride-item{background:#fff;border-color:#e5e7eb}
-.ride-item .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.ride-item .top b{font-size:15px}
-.ride-item .top .price{color:var(--orange);font-weight:900;font-size:18px}
+.dash-header{position:sticky;top:0;z-index:5;background:rgba(8,9,11,.95);border-bottom:1px solid rgba(255,255,255,.08);padding:16px 20px;display:flex;align-items:center;justify-content:space-between}
+.dash-content{padding:20px;max-width:900px;margin:0 auto}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px}
+.map{height:280px;border-radius:18px;border:1px solid var(--line);margin-bottom:12px;overflow:hidden;z-index:1}
+.estimates{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.estimate{text-align:center;padding:14px 6px;background:rgba(255,255,255,.04);border:1.5px solid var(--line);border-radius:14px;cursor:pointer}
+.estimate.sel{border-color:#ffb000;background:rgba(255,183,0,.1)}.estimate b{font-size:17px;color:#fff;display:block;margin-top:4px}
+.ride-item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.ride-item .top{display:flex;justify-content:space-between;margin-bottom:10px}.ride-item .top b{font-size:15px}.ride-item .top .price{color:var(--orange);font-weight:900;font-size:18px}
 .ride-item .route{color:var(--muted);font-size:12.5px;line-height:1.8}
-.ride-item .actions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
-.ride-item .actions button{flex:1;min-width:100px;padding:11px;border-radius:12px;font-weight:800;font-size:13px}
-.badge{display:inline-block;padding:4px 10px;border-radius:10px;font-size:10px;font-weight:800}
-.badge.pending{background:rgba(255,183,0,.15);color:#ffb000}
-.badge.accepted{background:rgba(16,185,129,.15);color:#34d399}
-.badge.done{background:rgba(59,130,246,.15);color:#93c5fd}
-.badge.cancelled,.badge.rejected{background:rgba(239,68,68,.15);color:#fca5a5}
-.badge.blocked{background:rgba(239,68,68,.3);color:#fca5a5;border:1px solid #ef444455}
-.badge.paid{background:rgba(16,185,129,.15);color:#34d399}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
-.stat{background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,.01));border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:18px;text-align:center}
-body.light .stat{background:#fff;border-color:#e5e7eb}
-.stat b{display:block;color:var(--orange);font-size:26px;margin-bottom:6px;font-weight:900}
-.stat small{color:var(--muted);font-size:11px}
-.table{width:100%;border-collapse:collapse;font-size:12px}
-.table th{text-align:start;padding:10px 8px;color:var(--muted);font-size:11px;border-bottom:1px solid rgba(255,255,255,.08);font-weight:600}
-.table td{padding:12px 8px;border-bottom:1px solid rgba(255,255,255,.05)}
-.table .green{color:var(--green)}
-.alert{background:rgba(239,68,68,.1);border:1px solid #ef444455;border-radius:12px;padding:14px;color:#fca5a5;font-size:13px;margin-bottom:12px;text-align:center}
-.alert b{color:var(--white)}
-.points-badge{background:linear-gradient(135deg,#8b5cf6,#a78bfa);color:#fff;padding:4px 10px;border-radius:10px;font-size:11px;font-weight:800}
-.sos-btn{position:fixed;bottom:20px;right:20px;z-index:200;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;font-size:22px;font-weight:900;box-shadow:0 8px 30px rgba(239,68,68,.6);animation:sosPulse 1.5s infinite;border:3px solid #fff3}
-@keyframes sosPulse{0%,100%{box-shadow:0 8px 30px rgba(239,68,68,.6)}50%{box-shadow:0 8px 50px rgba(239,68,68,.9)}}
-.stars{display:flex;gap:6px;justify-content:center;margin:12px 0}
-.stars button{background:transparent;font-size:32px;color:#4b5563;transition:.15s;padding:0}
-.stars button.on{color:#ffb000;transform:scale(1.1)}
-.modal{position:fixed;inset:0;z-index:3000;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(10px)}
-.modal.show{display:flex}
-.modal-content{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;max-width:420px;width:100%;text-align:center;max-height:90vh;overflow-y:auto}
-.modal-content h2{margin:0 0 14px;font-size:20px}
-.chat-box{max-height:200px;overflow-y:auto;background:rgba(0,0,0,.3);border-radius:12px;padding:12px;margin-bottom:10px;font-size:13px}
-.chat-msg{padding:6px 10px;margin:4px 0;border-radius:10px;max-width:80%;word-wrap:break-word}
-.chat-msg.me{background:#ff7900;color:#fff;margin-left:auto}
-.chat-msg.other{background:#374151;color:#fff}
-.chat-input{display:flex;gap:8px}
-.chat-input input{flex:1;background:var(--input);border:1px solid var(--line);color:var(--white);border-radius:10px;padding:10px}
-.chat-input button{padding:10px 16px;border-radius:10px;background:#ff7900;color:#fff;font-weight:800}
-.surge{background:linear-gradient(135deg,#ef4444,#f97316);color:#fff;padding:4px 10px;border-radius:10px;font-size:10px;font-weight:800;margin-inline-start:6px;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.7}}
-.qr-box{background:#fff;padding:16px;border-radius:16px;display:inline-block;margin:10px 0}
-.qr-box img{display:block;width:200px;height:200px}
-.wallet-card{background:linear-gradient(135deg,#8b5cf6,#a78bfa);border-radius:20px;padding:20px;color:#fff;margin-bottom:14px;position:relative;overflow:hidden}
-.wallet-card::after{content:"";position:absolute;top:-50%;right:-20%;width:200px;height:200px;background:rgba(255,255,255,.1);border-radius:50%}
-.wallet-card b{font-size:32px;display:block;margin:8px 0;position:relative}
-.wallet-card small{font-size:11px;opacity:.9;position:relative}
-.filter-tabs{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;padding-bottom:6px}
-.filter-tabs button{background:rgba(255,255,255,.06);color:var(--muted);padding:8px 14px;border-radius:10px;font-size:12px;font-weight:700;white-space:nowrap}
-.filter-tabs button.active{background:linear-gradient(100deg,#ff6500,#ffb000);color:#160d04}
-body.light .filter-tabs button{background:#e5e7eb}
-.rating{color:#ffb000;font-size:12px;font-weight:800}
-.top-badge{background:linear-gradient(135deg,#ffb000,#ff7900);color:#160d04;padding:3px 8px;border-radius:8px;font-size:10px;font-weight:900;margin-inline-start:6px}
-.eta-box{display:flex;gap:10px;margin:10px 0}
-.eta-card{flex:1;background:linear-gradient(135deg,rgba(59,130,246,.15),rgba(59,130,246,.05));border:1px solid #3b82f655;border-radius:14px;padding:12px;text-align:center}
-.eta-card b{display:block;font-size:22px;color:#93c5fd;font-weight:900}
-.eta-card small{color:var(--muted);font-size:10px}
-.eta-card.arrived{background:linear-gradient(135deg,rgba(16,185,129,.15),rgba(16,185,129,.05));border-color:#10b98155}
-.eta-card.arrived b{color:#34d399}
-.contact-row{display:flex;gap:8px;margin:10px 0}
-.contact-btn{flex:1;padding:12px;border-radius:12px;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:#fff;border:0;cursor:pointer}
-.contact-btn.call{background:linear-gradient(135deg,#10b981,#34d399)}
-.contact-btn.chat{background:linear-gradient(135deg,#3b82f6,#60a5fa)}
-.contact-btn:active{transform:scale(.97)}
-.cond-map{height:240px;border-radius:16px;border:1px solid rgba(255,255,255,.1);margin:10px 0;overflow:hidden;z-index:1}
-.live-dot{display:inline-block;width:8px;height:8px;background:#10b981;border-radius:50%;margin-inline-end:6px;animation:livePulse 1.5s infinite}
-@keyframes livePulse{0%,100%{box-shadow:0 0 0 0 #10b98188}50%{box-shadow:0 0 0 8px #10b98100}}
-.status-banner{background:linear-gradient(135deg,rgba(59,130,246,.15),rgba(59,130,246,.05));border:1px solid #3b82f655;border-radius:14px;padding:14px;margin-bottom:12px;display:flex;align-items:center;gap:12px}
-.status-banner .icon{font-size:28px}
-.status-banner .info{flex:1}
-.status-banner .info b{display:block;font-size:13px;margin-bottom:2px}
-.status-banner .info small{color:var(--muted);font-size:11px}
-.status-banner.done{background:linear-gradient(135deg,rgba(16,185,129,.15),rgba(16,185,129,.05));border-color:#10b98155}
-.driver-card{background:linear-gradient(135deg,rgba(16,185,129,.1),rgba(16,185,129,.03));border:1px solid #10b98155;border-radius:16px;padding:14px;margin:10px 0}
-.driver-card .avatar{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#10b981,#34d399);display:grid;place-items:center;font-size:24px;flex-shrink:0}
-.driver-card .top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.driver-card .name{flex:1}
-.driver-card .name b{display:block;font-size:15px}
-.driver-card .name small{color:var(--muted);font-size:11px}
-.debt-card{background:linear-gradient(135deg,#059669,#10b981);border-radius:20px;padding:20px;color:#fff;margin-bottom:14px;position:relative;overflow:hidden;box-shadow:0 8px 30px rgba(5,150,105,.3)}
-.debt-card.warn{background:linear-gradient(135deg,#d97706,#f59e0b);box-shadow:0 8px 30px rgba(217,119,6,.4)}
-.debt-card.danger{background:linear-gradient(135deg,#dc2626,#ef4444);box-shadow:0 8px 30px rgba(220,38,38,.4)}
-.debt-card::after{content:"";position:absolute;top:-50%;right:-20%;width:200px;height:200px;background:rgba(255,255,255,.1);border-radius:50%}
-.debt-card small{font-size:11px;opacity:.9;position:relative;display:block}
-.debt-card b{font-size:32px;display:block;margin:8px 0;position:relative;font-weight:900}
-.debt-card .info{font-size:12px;opacity:.95;position:relative;margin-top:8px;line-height:1.5}
-.debt-bar{height:8px;background:rgba(0,0,0,.3);border-radius:4px;overflow:hidden;margin-top:12px;position:relative}
-.debt-bar-fill{height:100%;background:rgba(255,255,255,.9);border-radius:4px;transition:width .5s}
-.blocked-banner{background:linear-gradient(135deg,#7f1d1d,#dc2626);border:2px solid #ef4444;border-radius:16px;padding:16px;margin-bottom:14px;text-align:center;animation:blockPulse 2s infinite}
-@keyframes blockPulse{0%,100%{box-shadow:0 0 0 0 #ef444488}50%{box-shadow:0 0 0 12px #ef444400}}
-.blocked-banner b{display:block;font-size:18px;color:#fff;margin-bottom:6px}
-.blocked-banner small{color:#fecaca;font-size:12px;display:block;margin-bottom:12px;line-height:1.6}
-.notif-banner{background:linear-gradient(135deg,rgba(239,68,68,.15),rgba(239,68,68,.05));border:1px solid #ef444455;border-radius:14px;padding:12px;margin-bottom:12px;display:flex;align-items:center;gap:10px;color:#fca5a5;font-size:13px}
-.notif-banner .icon{font-size:22px}
-.notif-banner.warn{background:linear-gradient(135deg,rgba(245,158,11,.15),rgba(245,158,11,.05));border-color:#f59e0b55;color:#fbbf24}
-.notif-banner.info{background:linear-gradient(135deg,rgba(59,130,246,.15),rgba(59,130,246,.05));border-color:#3b82f655;color:#93c5fd}
-.pay-method{padding:16px;border:2px solid var(--line);border-radius:14px;margin:10px 0;cursor:pointer;display:flex;align-items:center;gap:12px;transition:.2s;text-align:start;background:var(--input)}
-.pay-method:hover{border-color:#ffb000;background:rgba(255,183,0,.05)}
-.pay-method .ico{font-size:28px}
-.pay-method .info{flex:1}
-.pay-method .info b{display:block;font-size:14px}
-.pay-method .info small{color:var(--muted);font-size:11px}
-.bank-info{background:linear-gradient(135deg,rgba(59,130,246,.15),rgba(59,130,246,.05));border:1px solid #3b82f655;border-radius:14px;padding:16px;margin:12px 0;text-align:start}
-.bank-info .row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px}
-.bank-info .row:last-child{border-bottom:0}
-.bank-info .row span{color:var(--muted);font-size:11px}
-.bank-info .row b{color:#fff;font-family:monospace;letter-spacing:.5px;font-size:12px;word-break:break-all;text-align:end;max-width:60%}
-.copy-btn{background:rgba(59,130,246,.2);color:#93c5fd;padding:4px 10px;border-radius:8px;font-size:11px;font-weight:700;margin-inline-start:6px;border:1px solid #3b82f644;cursor:pointer}
+.badge{padding:4px 10px;border-radius:10px;font-size:10px;font-weight:800}.badge.pending{background:rgba(255,183,0,.15);color:#ffb000}.badge.accepted{background:rgba(16,185,129,.15);color:#34d399}.badge.done{background:rgba(59,130,246,.15);color:#93c5fd}
+.logout-btn{background:rgba(239,68,68,.15);color:#fca5a5;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700}
+.table{width:100%;border-collapse:collapse;font-size:12px;text-align:start}.table th{padding:10px 8px;color:var(--muted);border-bottom:1px solid var(--line)}.table td{padding:12px 8px;border-bottom:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}.stat b{display:block;color:var(--orange);font-size:26px;margin-bottom:6px}
+.modal{position:fixed;inset:0;z-index:3000;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}.modal-content{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;max-width:420px;width:100%;max-height:90vh;overflow-y:auto;text-align:center}
+.badge-admin{font-size:10px;padding:4px 8px;border-radius:6px;font-weight:900}.bg-super{background:#fbbf24;color:#000}.bg-chat{background:#3b82f6;color:#fff}.bg-finance{background:#10b981;color:#fff}.bg-ops{background:#8b5cf6;color:#fff}
+/* نظام الترقيات (XP) */
+.rank-banner{background:linear-gradient(135deg,rgba(255,255,255,.05),rgba(255,255,255,.01));border:2px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;display:flex;align-items:center;gap:16px;position:relative;overflow:hidden}
+.rank-banner.bronze{border-color:#cd7f32;background:linear-gradient(135deg,rgba(205,127,50,.15),transparent)}.rank-banner.silver{border-color:#c0c0c0;background:linear-gradient(135deg,rgba(192,192,192,.15),transparent)}.rank-banner.gold{border-color:#ffd700;background:linear-gradient(135deg,rgba(255,215,0,.15),transparent)}.rank-banner.diamond{border-color:#06b6d4;background:linear-gradient(135deg,rgba(6,182,212,.15),transparent)}
+.rank-icon{font-size:40px}.rank-info{flex:1}.rank-info h3{margin:0 0 4px;font-size:16px}.rank-info p{margin:0;font-size:11px;color:var(--muted)}
+.xp-bar{height:8px;background:rgba(0,0,0,.5);border-radius:4px;margin-top:10px;overflow:hidden}.xp-fill{height:100%;background:linear-gradient(90deg,#ffb000,#ff6500);border-radius:4px;transition:width .5s}
 </style>
 </head>
 <body>
 
-<div class="top-controls">
-  <div>
-    <button data-lang="ar" class="active">ع</button>
-    <button data-lang="fr">FR</button>
-    <button data-lang="it">IT</button>
-    <button data-lang="en">EN</button>
-  </div>
-  <div><button id="themeBtn" title="Theme">🌗</button></div>
-</div>
+<div class="top-controls"><div><button data-lang="ar" class="active">ع</button></div></div>
 
 <div id="roleSelector">
-  <div class="brand-block">
-    <div class="role-logo">R</div>
-    <h1 class="role-title">RIVO</h1>
-    <p class="role-sub">Taxi Moto Tunisia</p>
-  </div>
-  <p class="role-desc" data-i18n="role.desc">كيفاش تحب تستعمل RIVO؟</p>
+  <div class="role-logo"><svg viewBox="0 0 100 100"><path d="M 30 25 L 30 75 M 30 25 L 55 25 Q 68 25 68 40 Q 68 52 55 52 L 38 52 M 52 52 L 68 75" stroke="#08090b" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72" cy="22" r="5" fill="#fff" opacity="0.9"/><line x1="22" y1="82" x2="78" y2="82" stroke="#08090b" stroke-width="3" stroke-linecap="round" opacity="0.5"/></svg></div>
+  <h1 class="role-title">RIVO</h1><p class="role-sub">Taxi Moto Tunisia</p>
   <div class="role-choices">
-    <button class="role-btn passager" data-role="passager">
-      <div class="ico">👤</div>
-      <div class="info"><b data-i18n="role.passager">أنا حريف</b><small data-i18n="role.passager.sub">نطلب كورسا في ثواني</small></div>
-      <span class="arrow">→</span>
-    </button>
-    <button class="role-btn conducteur" data-role="conducteur">
-      <div class="ico">🏍️</div>
-      <div class="info"><b data-i18n="role.choufer">أنا choufer</b><small data-i18n="role.choufer.sub">ناخذ كورسات و نربح</small></div>
-      <span class="arrow">→</span>
-    </button>
-    <button class="role-btn admin" data-role="admin">
-      <div class="ico">👑</div>
-      <div class="info"><b data-i18n="role.admin">Admin RIVO</b><small data-i18n="role.admin.sub">نشرف على المنصة</small></div>
-      <span class="arrow">→</span>
-    </button>
-  </div>
-  <p class="footer-note">RIVO © 2026 — Taxi Moto Tunisia</p>
-</div>
-
-<div class="screen" id="screen-login-passager">
-  <div class="login-top">
-    <button class="back-btn" onclick="goHome()">←</button>
-    <div class="login-card">
-      <span class="login-role-badge passager">👤 <span data-i18n="role.passager">حريف</span></span>
-      <h1 class="login-h1" data-i18n="passager.welcome">مرحبا بيك</h1>
-      <p class="login-sub" data-i18n="passager.sub">اكتب اسمك و رقمك باش تطلب كورسا.</p>
-      <div class="field"><label data-i18n="passager.phone">رقم التيليفون</label>
-        <div class="phone-entry"><span>+216</span><input id="passagerPhone" inputmode="numeric" maxlength="8" placeholder="55 123 456"></div>
-      </div>
-      <div class="field"><label data-i18n="passager.name">الاسم</label><input id="passagerName" placeholder="أحمد"></div>
-      <button class="btn" id="passagerLoginBtn" data-i18n="btn.continue">متابعة ←</button>
-    </div>
+    <button class="role-btn passager" onclick="showScreen('screen-login-passager')"><div class="ico">👤</div><div class="info"><b>أنا حريف</b><small>نطلب كورسا</small></div></button>
+    <button class="role-btn conducteur" onclick="showScreen('screen-login-conducteur')"><div class="ico">🏍️</div><div class="info"><b>أنا choufer</b><small>ناخذ كورسات</small></div></button>
+    <button class="role-btn admin" onclick="showScreen('screen-login-admin')"><div class="ico">👑</div><div class="info"><b>فريق RIVO</b><small>دخول المسؤولين</small></div></button>
   </div>
 </div>
 
-<div class="screen" id="screen-login-conducteur">
-  <div class="login-top">
-    <button class="back-btn" onclick="goHome()">←</button>
-    <div class="login-card">
-      <span class="login-role-badge conducteur">🏍️ <span data-i18n="role.choufer">CHOUFER</span></span>
-      <h1 class="login-h1" data-i18n="cond.title">ولّي choufer</h1>
-      <p class="login-sub" data-i18n="cond.sub">سجّل و ابدأ تربح.</p>
-      <div class="price-info">
-        <span data-i18n="cond.price">💰 30 DT / شهر</span><br>
-        <small data-i18n="cond.price.sub">بعد 3 أشهر مدفوعة → الشهر الرابع مجاني 🎁</small>
-      </div>
-      <div class="field"><label data-i18n="cond.name">الاسم الكامل</label><input id="conducteurName" placeholder="كريم بن علي"></div>
-      <div class="field"><label data-i18n="cond.phone">رقم التيليفون</label>
-        <div class="phone-entry"><span>+216</span><input id="conducteurPhone" inputmode="numeric" maxlength="8" placeholder="55 123 456"></div>
-      </div>
-      <div class="field"><label data-i18n="cond.type">نوع العربية</label>
-        <select id="conducteurType">
-          <option value="moto" data-i18n="cond.moto">🏍️ موتور</option>
-          <option value="car" data-i18n="cond.car">🚗 كرهبة</option>
-          <option value="van" data-i18n="cond.van">🚐 فان</option>
-        </select>
-      </div>
-      <div class="field"><label data-i18n="cond.plate">رقم اللوحة</label><input id="conducteurPlate" placeholder="210 Tun 1234"></div>
-      <div class="field"><label data-i18n="cond.refcode">كود الإحالة (اختياري)</label><input id="conducteurRef" placeholder="KARIM2026"></div>
-      <button class="btn green" id="conducteurLoginBtn" data-i18n="cond.register">تسجيل (30 DT / شهر)</button>
-    </div>
-  </div>
-</div>
+<div class="screen" id="screen-login-passager"><div class="login-top"><button class="back-btn" onclick="goHome()">←</button><div class="login-card"><h1 class="login-h1">مرحبا بيك</h1><div class="field"><label>رقم التيليفون</label><div class="phone-entry"><span>+216</span><input id="passagerPhone" maxlength="8" inputmode="numeric" placeholder="55 123 456"></div></div><div class="field"><label>الاسم</label><input id="passagerName" placeholder="أحمد"></div><button class="btn" id="passagerLoginBtn">متابعة ←</button></div></div></div>
 
-<div class="screen" id="screen-login-admin">
-  <div class="login-top">
-    <button class="back-btn" onclick="goHome()">←</button>
-    <div class="login-card">
-      <span class="login-role-badge admin">👑 ADMIN</span>
-      <h1 class="login-h1">Admin RIVO</h1>
-      <p class="login-sub" data-i18n="admin.sub">دخول آمن للمشرف.</p>
-      <div class="field"><label data-i18n="admin.email">الإيميل</label><input id="adminEmail" value="mosrati60a@gmail.com" readonly></div>
-      <div class="field"><label data-i18n="admin.password">كلمة السر</label><input id="adminPass" type="password" placeholder="••••••••"></div>
-      <button class="btn purple" id="adminLoginBtn" data-i18n="btn.login">دخول ←</button>
-    </div>
-  </div>
-</div>
+<div class="screen" id="screen-login-conducteur"><div class="login-top"><button class="back-btn" onclick="goHome()">←</button><div class="login-card"><h1 class="login-h1">حساب الـ Choufer</h1><div class="field"><label>رقم التيليفون</label><div class="phone-entry"><span>+216</span><input id="conducteurPhone" maxlength="8" inputmode="numeric" placeholder="55 123 456"></div></div><button class="btn green" id="conducteurLoginBtn">دخول / تسجيل ←</button></div></div></div>
+
+<div class="screen" id="screen-login-admin"><div class="login-top"><button class="back-btn" onclick="goHome()">←</button><div class="login-card"><h1 class="login-h1">دخول الفريق</h1><div class="field"><label>الإيميل</label><input id="adminEmail" placeholder="admin@rivo.tn"></div><div class="field"><label>كلمة السر</label><input id="adminPass" type="password" placeholder="••••••••"></div><button class="btn purple" id="adminLoginBtn">دخول ←</button></div></div></div>
 
 <div class="dash" id="dash-passager">
-  <div class="dash-header">
-    <h1>🏍️ RIVO</h1>
-    <div class="user-info">
-      <span id="passagerNameShow">👤</span>
-      <button class="logout-btn" onclick="logout()" data-i18n="btn.logout">خرج</button>
-    </div>
-  </div>
+  <div class="dash-header"><h1>🏍️ RIVO</h1><button class="logout-btn" onclick="logout()">خرج</button></div>
   <div class="dash-content">
-    <div class="headline"><h2 data-i18n="passager.whereto">وين رايح؟</h2></div>
-    <div class="card">
-      <div id="surgeNotice"></div>
-      <div class="map" id="passagerMap"></div>
-      <div class="field"><label data-i18n="passager.from">📍 بلاصتك</label><input id="fromAddr" readonly value="..."></div>
-      <div class="field"><label data-i18n="passager.to">🎯 الوجهة</label><input id="toAddr" readonly placeholder="..."></div>
-      <div class="estimates" id="estimates" style="display:none">
-        <div class="estimate sel" data-type="moto"><span class="sym">🏍️</span><small data-i18n="cond.moto">موتور</small><b>—</b><span class="dist"></span></div>
-        <div class="estimate" data-type="car"><span class="sym">🚗</span><small data-i18n="cond.car">كرهبة</small><b>—</b><span class="dist"></span></div>
-        <div class="estimate" data-type="van"><span class="sym">🚐</span><small data-i18n="cond.van">فان</small><b>—</b><span class="dist"></span></div>
-      </div>
-      <button class="btn" id="orderBtn" disabled data-i18n="passager.chooseDest">اختر الوجهة أولاً</button>
-    </div>
-    <div id="passagerTracking"></div>
-    <div class="headline"><h2 data-i18n="passager.myrides">كورساتي</h2></div>
+    <div class="card"><div class="map" id="passagerMap"></div><div class="field"><label>📍 بلاصتك</label><input id="fromAddr" readonly></div><div class="field"><label>🎯 الوجهة</label><input id="toAddr" readonly></div><div class="estimates" id="estimates" style="display:none"><div class="estimate sel" data-type="moto"><small>🏍️ موتور</small><b>—</b></div></div><button class="btn" id="orderBtn" disabled onclick="requestRide()">اطلب كورسا</button></div>
     <div id="passagerRides"></div>
   </div>
-  <button class="sos-btn" onclick="window.sosAlert()" title="SOS">🆘</button>
 </div>
 
 <div class="dash" id="dash-conducteur">
-  <div class="dash-header">
-    <h1>🏍️ <span data-i18n="role.choufer">Choufer</span></h1>
-    <div class="user-info">
-      <span id="condPoints" class="points-badge">⭐ 0</span>
-      <span id="conducteurNameShow">👤</span>
-      <button class="logout-btn" onclick="logout()" data-i18n="btn.logout">خرج</button>
-    </div>
-  </div>
+  <div class="dash-header"><h1>🏍️ Choufer</h1><button class="logout-btn" onclick="logout()">خرج</button></div>
   <div class="dash-content">
-    <div id="condStatus"></div>
-    <div class="wallet-card">
-      <small data-i18n="cond.wallet">💳 محفظة RIVO (أرباحك)</small>
-      <b id="condWallet">0.00 DT</b>
-      <button class="btn dark" style="background:rgba(255,255,255,.2);color:#fff;margin-top:8px" onclick="window.openPayModal()" data-i18n="cond.paywallet">📤 خلّص / صبّ الفلوس</button>
-    </div>
-    <div class="stats">
-      <div class="stat"><b id="condGains">0 DT</b><small data-i18n="cond.gains">أرباحي</small></div>
-      <div class="stat"><b id="condRides">0</b><small data-i18n="cond.rides">كورسات</small></div>
-    </div>
-    <div id="condActiveRide"></div>
-    <div class="card">
-      <h2 style="margin:0 0 12px" data-i18n="cond.available">📋 الكورسات المتاحة</h2>
-      <div id="conducteurRides"></div>
-    </div>
-    <div class="card">
-      <h2 style="margin:0 0 12px" data-i18n="cond.myrides">📊 كورساتي</h2>
-      <div class="filter-tabs">
-        <button class="active" data-filter="today" data-i18n="filter.today">اليوم</button>
-        <button data-filter="week" data-i18n="filter.week">هذا الأسبوع</button>
-        <button data-filter="month" data-i18n="filter.month">هذا الشهر</button>
-        <button data-filter="all" data-i18n="filter.all">الكل</button>
-      </div>
-      <div id="condHistory"></div>
-    </div>
-    <div class="card">
-      <h2 style="margin:0 0 12px" data-i18n="cond.mypoints">🎁 نقاطي + كود الإحالة</h2>
-      <div style="text-align:center">
-        <div style="font-size:14px;color:var(--muted);margin-bottom:8px" data-i18n="cond.yourcode">كودك:</div>
-        <div id="condRefCode" style="font-size:24px;font-weight:900;color:#ffb000;letter-spacing:2px;margin-bottom:12px">---</div>
-        <div class="qr-box"><div id="qrContainer"></div></div>
-        <p style="font-size:11px;color:var(--muted);margin-top:8px" data-i18n="cond.qrinfo">كل حريف جديد يجي بكودك → +10 نقاط<br>10 نقاط = شهر مجاني 🎁</p>
-      </div>
-    </div>
+    <div id="condRankDisplay"></div>
+    <div class="stats"><div class="stat"><b id="condGains">0 DT</b><small>أرباحي</small></div><div class="stat"><b id="condRides">0</b><small>كورسات</small></div></div>
+    <div class="card"><h3>📋 المتاح</h3><div id="conducteurRides"></div></div>
   </div>
 </div>
 
 <div class="dash" id="dash-admin">
-  <div class="dash-header">
-    <h1>👑 Admin RIVO</h1>
-    <div class="user-info"><button class="logout-btn" onclick="logout()" data-i18n="btn.logout">خرج</button></div>
-  </div>
+  <div class="dash-header"><h1>👑 Admin</h1><div style="display:flex;gap:10px;align-items:center"><span id="adminRoleBadge" class="badge-admin bg-super">Super</span><button class="logout-btn" onclick="logout()">خرج</button></div></div>
   <div class="dash-content">
-    <div class="card">
-      <h2 style="margin:0 0 12px" data-i18n="admin.settings">⚙️ إعدادات المنصة</h2>
-      <div class="field">
-        <label data-i18n="admin.commission">نسبة العمولة (0-100)</label>
-        <input id="commissionInput" type="number" min="0" max="100" step="0.5" value="20">
-      </div>
-      <button class="btn purple" id="saveCommissionBtn" data-i18n="btn.save">حفظ النسبة</button>
-    </div>
-    <div class="stats">
-      <div class="stat"><b id="adminRides">0</b><small data-i18n="admin.totalrides">كورسات</small></div>
-      <div class="stat"><b id="adminCommission">0 DT</b><small data-i18n="admin.totalcomm">عمولة</small></div>
-    </div>
-    <div class="stats">
-      <div class="stat"><b id="adminDriversCount">0</b><small data-i18n="admin.driverscount">Choufers</small></div>
-      <div class="stat"><b id="adminActiveCount">0</b><small data-i18n="admin.activecount">نشط</small></div>
-    </div>
-    <div class="card">
-      <h2 style="margin:0 0 12px" data-i18n="admin.payments">💵 طلبات الدفع</h2>
-      <div id="adminPayments"></div>
-    </div>
-    <div class="card">
-      <h2 style="margin:0 0 12px" data-i18n="admin.drivers">🏍️ الـ Conducteurs</h2>
-      <div id="adminDrivers"></div>
-    </div>
-    <div class="card">
-      <h2 style="margin:0 0 12px" data-i18n="admin.sos">🆘 تنبيهات SOS</h2>
-      <div id="adminSOS"></div>
-    </div>
-    <div class="card">
-      <h2 style="margin:0 0 12px" data-i18n="admin.allrides">📋 كل الكورسات</h2>
-      <div id="adminRidesList"></div>
-    </div>
+    <div id="superAdminSection" style="display:none"><div class="card" style="border-color:#fbbf24"><h3>👑 إدارة الفريق</h3><div class="field"><label>إيميل المسؤول</label><input id="newAdminEmail" placeholder="chat@rivo.tn"></div><div class="field"><label>كلمة السر</label><input id="newAdminPass" placeholder="••••••"></div><div class="field"><label>الصلاحية</label><select id="newAdminRole"><option value="chat">💬 الشات</option><option value="finance">💵 الفلوس</option><option value="ops">📋 السائقين</option></select></div><button class="btn purple" onclick="createSubAdmin()">➕ إنشاء مسؤول</button></div></div>
+    <div id="opsAdminSection" class="card" style="display:none"><h3>📋 إدارة السائقين و الترقيات</h3><div id="adminDriversList"></div></div>
   </div>
 </div>
 
-<div class="modal" id="modal">
-  <div class="modal-content" id="modalContent"></div>
-</div>
-
+<div class="modal" id="modal"><div class="modal-content" id="modalContent"></div></div>
 <div class="toast" id="toast"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
-import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, query, orderBy, serverTimestamp, getDoc, setDoc, getDocs, increment } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, query, orderBy, serverTimestamp, getDoc, setDoc, increment, getDocs } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
 
-/* 🔥 بدّل بمفاتيحك */
-const firebaseConfig = {
-  apiKey: "حط-هنا-apiKey",
-  authDomain: "حط-هنا-authDomain",
-  projectId: "حط-هنا-projectId",
-  storageBucket: "حط-هنا-storageBucket",
-  messagingSenderId: "حط-هنا-messagingSenderId",
-  appId: "حط-هنا-appId"
-};
-
+const firebaseConfig = { apiKey: "حط-هنا", authDomain: "حط-هنا", projectId: "حط-هنا", storageBucket: "حط-هنا", messagingSenderId: "حط-هنا", appId: "حط-هنا" };
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+const auth = getAuth(app);
 
-/* ============================================================
-   ⚙️ معلومات الدفع والواتساب
-   ============================================================ */
-const ADMIN_EMAIL = 'mosrati60a@gmail.com';
-const ADMIN_PASSWORD = 'RIVO2026admin';
-const ADMIN_WHATSAPP = '21623348531'; // رقم الواتساب بدون +
+let currentUser = null, currentRole = null, adminRole = null, allRides = [], condData = null;
 
-const RIVO_BANK = {
-  bank: "BH Bank",
-  owner: "MOSRATI MOHAMED AMIN",
-  rip: "14062062131700170591"
-};
+window.toast = (msg, type='') => { const t = document.getElementById('toast'); t.textContent = msg; t.className = 'toast show ' + type; setTimeout(()=>t.classList.remove('show'), 3000); };
+window.showModal = (html) => { document.getElementById('modalContent').innerHTML = html; document.getElementById('modal').classList.add('show'); };
+window.closeModal = () => document.getElementById('modal').classList.remove('show');
+window.goHome = () => { document.querySelectorAll('.screen,.dash').forEach(s=>s.classList.remove('active')); document.getElementById('roleSelector').style.display='flex'; };
+window.showScreen = (id) => { document.querySelectorAll('.screen,.dash').forEach(s=>s.classList.remove('active')); document.getElementById('roleSelector').style.display='none'; document.getElementById(id).classList.add('active'); };
+window.logout = async () => { if(currentRole === 'admin') await signOut(auth); currentUser = null; currentRole = null; adminRole = null; goHome(); };
 
-const MONTHLY_FEE = 30;
-const FREE_AFTER_MONTHS = 3;
-const DEFAULT_COMMISSION = 0.20;
-const POINTS_PER_REFERRAL = 10;
-const POINTS_FOR_FREE_MONTH = 10;
-const MIN_RATING_FOR_RIDES = 3;
-const TOP_RATING_THRESHOLD = 4.5;
-const GRACE_PERIOD_DAYS = 3;
-
-let currentUser = null;
-let currentRole = null;
-let allRides = [];
-let allDrivers = [];
-let allSOS = [];
-let allPayments = [];
-let currentCommission = DEFAULT_COMMISSION;
-let currentLang = localStorage.getItem('rivo_lang') || 'ar';
-let historyFilter = 'today';
-let trackInterval = null;
-let chatUnsub = null;
-let condWatchId = null;
-
-const I18N = {
-  ar: {
-    "role.desc":"كيفاش تحب تستعمل RIVO؟","role.passager":"أنا حريف","role.passager.sub":"نطلب كورسا في ثواني",
-    "role.choufer":"أنا choufer","role.choufer.sub":"ناخذ كورسات و نربح","role.admin":"Admin RIVO","role.admin.sub":"نشرف على المنصة",
-    "passager.welcome":"مرحبا بيك","passager.sub":"اكتب اسمك و رقمك باش تطلب كورسا.",
-    "passager.phone":"رقم التيليفون","passager.name":"الاسم","passager.whereto":"وين رايح؟",
-    "passager.from":"📍 بلاصتك","passager.to":"🎯 الوجهة","passager.chooseDest":"اختر الوجهة أولاً","passager.myrides":"كورساتي",
-    "cond.title":"ولّي choufer","cond.sub":"سجّل و ابدأ تربح.","cond.price":"💰 30 DT / شهر",
-    "cond.price.sub":"بعد 3 أشهر مدفوعة → الشهر الرابع مجاني 🎁","cond.name":"الاسم الكامل",
-    "cond.phone":"رقم التيليفون","cond.type":"نوع العربية","cond.moto":"🏍️ موتور","cond.car":"🚗 كرهبة","cond.van":"🚐 فان",
-    "cond.plate":"رقم اللوحة","cond.refcode":"كود الإحالة (اختياري)","cond.register":"تسجيل (30 DT / شهر)",
-    "cond.gains":"أرباحي","cond.rides":"كورسات","cond.available":"📋 الكورسات المتاحة","cond.myrides":"📊 كورساتي",
-    "cond.mypoints":"🎁 نقاطي + كود الإحالة","cond.yourcode":"كودك:","cond.qrinfo":"كل حريف جديد يجي بكودك → +10 نقاط<br>10 نقاط = شهر مجاني 🎁",
-    "cond.wallet":"💳 محفظة RIVO (أرباحك)","cond.paywallet":"📤 خلّص / صبّ الفلوس",
-    "admin.sub":"دخول آمن للمشرف.","admin.email":"الإيميل","admin.password":"كلمة السر",
-    "admin.settings":"⚙️ إعدادات المنصة","admin.commission":"نسبة العمولة (0-100)",
-    "admin.totalrides":"كورسات","admin.totalcomm":"عمولة","admin.drivers":"🏍️ الـ Conducteurs","admin.allrides":"📋 كل الكورسات",
-    "admin.driverscount":"Choufers","admin.activecount":"نشط","admin.sos":"🆘 تنبيهات SOS","admin.payments":"💵 طلبات الدفع",
-    "btn.continue":"متابعة ←","btn.login":"دخول ←","btn.logout":"خرج","btn.save":"حفظ النسبة",
-    "btn.accept":"قبول","btn.reject":"رفض","btn.cancel":"إلغاء الطلب","btn.finish":"كمّلت الكورسا","btn.rate":"قيّم","btn.chat":"💬 شات",
-    "status.pending":"في الانتظار","status.accepted":"مقبولة","status.done":"مكملة","status.cancelled":"ملغاة","status.rejected":"مرفوضة",
-    "filter.today":"اليوم","filter.week":"هذا الأسبوع","filter.month":"هذا الشهر","filter.all":"الكل",
-    "rate.title":"قيّم الكورسا","rate.sub":"شحال كانت التجربة؟","rate.submit":"إرسال التقييم"
-  },
-  fr: {
-    "role.desc":"Comment utiliser RIVO ?","role.passager":"Je suis client","role.passager.sub":"Commander en secondes",
-    "role.choufer":"Je suis chauffeur","role.choufer.sub":"Accepter et gagner","role.admin":"Admin RIVO","role.admin.sub":"Gérer la plateforme",
-    "passager.welcome":"Bienvenue","passager.sub":"Entrez votre nom et numéro.",
-    "passager.phone":"Numéro","passager.name":"Nom","passager.whereto":"Où allez-vous ?",
-    "passager.from":"📍 Ma position","passager.to":"🎯 Destination","passager.chooseDest":"Choisir la destination","passager.myrides":"Mes courses",
-    "cond.title":"Devenir chauffeur","cond.sub":"Inscrivez-vous et gagnez.","cond.price":"💰 30 DT / mois",
-    "cond.price.sub":"Après 3 mois payés → 4ème mois gratuit 🎁","cond.name":"Nom complet",
-    "cond.phone":"Numéro","cond.type":"Type","cond.moto":"🏍️ Moto","cond.car":"🚗 Voiture","cond.van":"🚐 Van",
-    "cond.plate":"Immatriculation","cond.refcode":"Code de parrainage (optionnel)","cond.register":"S'inscrire (30 DT / mois)",
-    "cond.gains":"Gains","cond.rides":"Courses","cond.available":"📋 Courses disponibles","cond.myrides":"📊 Mes courses",
-    "cond.mypoints":"🎁 Points + Code de parrainage","cond.yourcode":"Votre code:","cond.qrinfo":"Chaque nouveau client → +10 points<br>10 points = mois gratuit 🎁",
-    "cond.wallet":"💳 Portefeuille RIVO","cond.paywallet":"Payer l'abonnement depuis le portefeuille",
-    "admin.sub":"Connexion sécurisée.","admin.email":"Email","admin.password":"Mot de passe",
-    "admin.settings":"⚙️ Paramètres","admin.commission":"Commission (0-100)",
-    "admin.totalrides":"Courses","admin.totalcomm":"Commission","admin.drivers":"🏍️ Chauffeurs","admin.allrides":"📋 Toutes les courses",
-    "admin.driverscount":"Chauffeurs","admin.activecount":"Actifs","admin.sos":"🆘 Alertes SOS","admin.payments":"💵 Demandes de paiement",
-    "btn.continue":"Continuer →","btn.login":"Connexion →","btn.logout":"Sortir","btn.save":"Enregistrer",
-    "btn.accept":"Accepter","btn.reject":"Refuser","btn.cancel":"Annuler","btn.finish":"Terminer","btn.rate":"Noter","btn.chat":"💬 Chat",
-    "status.pending":"En attente","status.accepted":"Acceptée","status.done":"Terminée","status.cancelled":"Annulée","status.rejected":"Refusée",
-    "filter.today":"Aujourd'hui","filter.week":"Cette semaine","filter.month":"Ce mois","filter.all":"Tout",
-    "rate.title":"Noter la course","rate.sub":"Comment était l'expérience ?","rate.submit":"Envoyer"
-  },
-  it: {
-    "role.desc":"Come usare RIVO?","role.passager":"Sono cliente","role.passager.sub":"Ordina in secondi",
-    "role.choufer":"Sono autista","role.choufer.sub":"Accetta e guadagna","role.admin":"Admin RIVO","role.admin.sub":"Gestisci la piattaforma",
-    "passager.welcome":"Benvenuto","passager.sub":"Inserisci nome e numero.",
-    "passager.phone":"Numero","passager.name":"Nome","passager.whereto":"Dove vai?",
-    "passager.from":"📍 Mia posizione","passager.to":"🎯 Destinazione","passager.chooseDest":"Scegli destinazione","passager.myrides":"Le mie corse",
-    "cond.title":"Diventa autista","cond.sub":"Iscriviti e guadagna.","cond.price":"💰 30 DT / mese",
-    "cond.price.sub":"Dopo 3 mesi pagati → 4° mese gratis 🎁","cond.name":"Nome completo",
-    "cond.phone":"Numero","cond.type":"Tipo","cond.moto":"🏍️ Moto","cond.car":"🚗 Auto","cond.van":"🚐 Van",
-    "cond.plate":"Targa","cond.refcode":"Codice referral (opzionale)","cond.register":"Iscriviti (30 DT / mese)",
-    "cond.gains":"Guadagni","cond.rides":"Corse","cond.available":"📋 Corse disponibili","cond.myrides":"📊 Le mie corse",
-    "cond.mypoints":"🎁 Punti + Codice referral","cond.yourcode":"Il tuo codice:","cond.qrinfo":"Ogni nuovo cliente → +10 punti<br>10 punti = mese gratis 🎁",
-    "cond.wallet":"💳 Portafoglio RIVO","cond.paywallet":"Paga abbonamento dal portafoglio",
-    "admin.sub":"Accesso sicuro.","admin.email":"Email","admin.password":"Password",
-    "admin.settings":"⚙️ Impostazioni","admin.commission":"Commissione (0-100)",
-    "admin.totalrides":"Corse","admin.totalcomm":"Commissione","admin.drivers":"🏍️ Autisti","admin.allrides":"📋 Tutte le corse",
-    "admin.driverscount":"Autisti","admin.activecount":"Attivi","admin.sos":"🆘 Avvisi SOS","admin.payments":"💵 Richieste di pagamento",
-    "btn.continue":"Continua →","btn.login":"Accedi →","btn.logout":"Esci","btn.save":"Salva",
-    "btn.accept":"Accetta","btn.reject":"Rifiuta","btn.cancel":"Annulla","btn.finish":"Termina","btn.rate":"Valuta","btn.chat":"💬 Chat",
-    "status.pending":"In attesa","status.accepted":"Accettata","status.done":"Completata","status.cancelled":"Annullata","status.rejected":"Rifiutata",
-    "filter.today":"Oggi","filter.week":"Questa settimana","filter.month":"Questo mese","filter.all":"Tutto",
-    "rate.title":"Valuta la corsa","rate.sub":"Com'è andata?","rate.submit":"Invia"
-  },
-  en: {
-    "role.desc":"How do you want to use RIVO?","role.passager":"I'm a passenger","role.passager.sub":"Order in seconds",
-    "role.choufer":"I'm a driver","role.choufer.sub":"Accept and earn","role.admin":"Admin RIVO","role.admin.sub":"Manage platform",
-    "passager.welcome":"Welcome","passager.sub":"Enter name and phone.",
-    "passager.phone":"Phone","passager.name":"Name","passager.whereto":"Where to?",
-    "passager.from":"📍 My location","passager.to":"🎯 Destination","passager.chooseDest":"Choose destination","passager.myrides":"My rides",
-    "cond.title":"Become a driver","cond.sub":"Sign up and earn.","cond.price":"💰 30 DT / month",
-    "cond.price.sub":"After 3 paid months → 4th month free 🎁","cond.name":"Full name",
-    "cond.phone":"Phone","cond.type":"Type","cond.moto":"🏍️ Moto","cond.car":"🚗 Car","cond.van":"🚐 Van",
-    "cond.plate":"Plate","cond.refcode":"Referral code (optional)","cond.register":"Register (30 DT / month)",
-    "cond.gains":"Earnings","cond.rides":"Rides","cond.available":"📋 Available rides","cond.myrides":"📊 My rides",
-    "cond.mypoints":"🎁 Points + Referral code","cond.yourcode":"Your code:","cond.qrinfo":"Each new client → +10 points<br>10 points = free month 🎁",
-    "cond.wallet":"💳 RIVO Wallet","cond.paywallet":"Pay subscription from wallet",
-    "admin.sub":"Secure login.","admin.email":"Email","admin.password":"Password",
-    "admin.settings":"⚙️ Settings","admin.commission":"Commission (0-100)",
-    "admin.totalrides":"Rides","admin.totalcomm":"Commission","admin.drivers":"🏍️ Drivers","admin.allrides":"📋 All rides",
-    "admin.driverscount":"Drivers","admin.activecount":"Active","admin.sos":"🆘 SOS Alerts","admin.payments":"💵 Payment Requests",
-    "btn.continue":"Continue →","btn.login":"Login →","btn.logout":"Logout","btn.save":"Save",
-    "btn.accept":"Accept","btn.reject":"Reject","btn.cancel":"Cancel","btn.finish":"Finish","btn.rate":"Rate","btn.chat":"💬 Chat",
-    "status.pending":"Pending","status.accepted":"Accepted","status.done":"Done","status.cancelled":"Cancelled","status.rejected":"Rejected",
-    "filter.today":"Today","filter.week":"This week","filter.month":"This month","filter.all":"All",
-    "rate.title":"Rate ride","rate.sub":"How was it?","rate.submit":"Submit"
-  }
-};
-const T = (k) => (I18N[currentLang] && I18N[currentLang][k]) || (I18N['ar'][k]) || k;
-
-function applyLang(lang){
-  currentLang = lang;
-  localStorage.setItem('rivo_lang', lang);
-  document.documentElement.lang = lang;
-  document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
-  document.querySelectorAll('[data-i18n]').forEach(el=>{
-    const v = T(el.dataset.i18n);
-    if(v) el.innerHTML = v;
-  });
-  document.querySelectorAll('.top-controls [data-lang]').forEach(b=>{
-    b.classList.toggle('active', b.dataset.lang === lang);
-  });
-  rerenderAll();
-}
-
-function rerenderAll(){
-  if(currentRole === 'passager'){ renderPassagerRides(); renderPassagerTracking(); }
-  if(currentRole === 'conducteur'){ renderConducteurDash(); renderCondActiveRide(); }
-  if(currentRole === 'admin') renderAdminDash();
-}
-
-document.querySelectorAll('.top-controls [data-lang]').forEach(b=>{
-  b.addEventListener('click', ()=>applyLang(b.dataset.lang));
-});
-
-document.getElementById('themeBtn').addEventListener('click', ()=>{
-  document.body.classList.toggle('light');
-  localStorage.setItem('rivo_theme', document.body.classList.contains('light') ? 'light' : 'dark');
-});
-if(localStorage.getItem('rivo_theme') === 'light') document.body.classList.add('light');
-
-window.toast = function(msg, type=''){
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.className = 'toast show ' + type;
-  setTimeout(()=>t.classList.remove('show'), 2800);
-}
-
-window.showModal = function(html){
-  document.getElementById('modalContent').innerHTML = html;
-  document.getElementById('modal').classList.add('show');
-}
-window.closeModal = function(){
-  document.getElementById('modal').classList.remove('show');
-  if(chatUnsub){ chatUnsub(); chatUnsub = null; }
-}
-document.getElementById('modal').addEventListener('click', e=>{
-  if(e.target.id === 'modal') closeModal();
-});
-
-function setLoading(btn, on){
-  if(!btn) return;
-  if(on) btn.classList.add('loading');
-  else btn.classList.remove('loading');
-}
-
-window.goHome = function(){
-  document.querySelectorAll('.screen, .dash').forEach(s=>s.classList.remove('active'));
-  document.getElementById('roleSelector').style.display = 'flex';
-  if(condWatchId){ navigator.geolocation.clearWatch(condWatchId); condWatchId = null; }
-  if(trackInterval){ clearInterval(trackInterval); trackInterval = null; }
-  closeModal();
-}
-window.showScreen = function(id){
-  document.querySelectorAll('.screen, .dash').forEach(s=>s.classList.remove('active'));
-  document.getElementById('roleSelector').style.display = 'none';
-  document.getElementById(id).classList.add('active');
-  if(id === 'dash-passager') initPassagerDash();
-  if(id === 'dash-conducteur'){ renderConducteurDash(); startCondLocationUpdates(); }
-  if(id === 'dash-admin') renderAdminDash();
-}
-window.logout = function(){
-  if(condWatchId){ navigator.geolocation.clearWatch(condWatchId); condWatchId = null; }
-  if(trackInterval){ clearInterval(trackInterval); trackInterval = null; }
-  if(window._condRideMap){ window._condRideMap.remove(); window._condRideMap = null; }
-  currentUser = null; currentRole = null;
-  goHome();
-}
-
-document.querySelectorAll('.role-btn').forEach(btn=>{
-  btn.addEventListener('click', ()=>{
-    document.getElementById('roleSelector').style.display = 'none';
-    document.getElementById('screen-login-' + btn.dataset.role).classList.add('active');
-  });
-});
-
-document.getElementById('passagerLoginBtn').addEventListener('click', async ()=>{
+/* ============ الحريف ============ */
+document.getElementById('passagerLoginBtn').onclick = () => {
   const phone = document.getElementById('passagerPhone').value.trim();
   const name = document.getElementById('passagerName').value.trim();
-  if(phone.length < 8){ toast('رقم التيليفون غالط', 'err'); return; }
-  if(!name){ toast('اكتب اسمك', 'err'); return; }
-  const btn = document.getElementById('passagerLoginBtn');
-  setLoading(btn, true);
-  try{
-    await setDoc(doc(db, 'passagers', phone), {
-      name, phone, lastLogin: serverTimestamp()
-    }, { merge: true });
-  }catch(e){ console.warn(e); }
-  currentUser = { role:'passager', phone, name };
-  currentRole = 'passager';
-  document.getElementById('passagerNameShow').textContent = '👤 ' + name;
-  showScreen('dash-passager');
-  setLoading(btn, false);
-  toast('مرحبا ' + name + ' 👋', 'ok');
-  creditReferral(phone).catch(()=>{});
-});
+  if(phone.length < 8 || !name) return toast('عمّر كل الخانات', 'err');
+  currentUser = { role:'passager', phone, name }; currentRole = 'passager';
+  showScreen('dash-passager'); initPassagerMap();
+};
 
-async function creditReferral(newPassagerPhone){
-  const ref = localStorage.getItem('rivo_ref');
-  if(!ref) return;
-  const seen = JSON.parse(localStorage.getItem('rivo_referrals') || '[]');
-  if(seen.includes(newPassagerPhone)) return;
-  seen.push(newPassagerPhone);
-  localStorage.setItem('rivo_referrals', JSON.stringify(seen));
-  try{
-    const refDoc = doc(db, 'conducteurs', ref);
-    const snap = await getDoc(refDoc);
-    if(snap.exists()){
-      const data = snap.data();
-      const newPoints = (data.points || 0) + POINTS_PER_REFERRAL;
-      const updates = { points: increment(POINTS_PER_REFERRAL) };
-      if(newPoints >= POINTS_FOR_FREE_MONTH && !(data.freeMonthGiven >= Math.floor(newPoints / POINTS_FOR_FREE_MONTH))){
-        const expiresAt = data.expiresAt || Date.now();
-        const newExpires = Math.max(expiresAt, Date.now()) + (30 * 24 * 60 * 60 * 1000);
-        updates.expiresAt = newExpires;
-        updates.freeMonthGiven = Math.floor(newPoints / POINTS_FOR_FREE_MONTH);
-        toast(`🎁 ${ref} ربح شهر مجاني!`, 'ok');
-      }
-      await updateDoc(refDoc, updates);
-    }
-  }catch(e){ console.warn(e); }
-}
-
-document.getElementById('conducteurLoginBtn').addEventListener('click', async ()=>{
-  const name = document.getElementById('conducteurName').value.trim();
-  const phone = document.getElementById('conducteurPhone').value.trim();
-  const type = document.getElementById('conducteurType').value;
-  const plate = document.getElementById('conducteurPlate').value.trim();
-  const refInput = document.getElementById('conducteurRef').value.trim();
-  if(!name || phone.length < 8 || !plate){ toast('عمّر كل الخانات', 'err'); return; }
-  const btn = document.getElementById('conducteurLoginBtn');
-  setLoading(btn, true);
-  try{
-    const ref = doc(db, 'conducteurs', phone);
-    const snap = await getDoc(ref);
-    const now = Date.now();
-    if(snap.exists()){
-      const data = snap.data();
-      await updateDoc(ref, { name, type, plate, lastLogin: now, active: true });
-      toast('✅ مرحبا بيك مرة أخرى', 'ok');
-    } else {
-      const expiresAt = now + (30 * 24 * 60 * 60 * 1000);
-      let referredBy = null;
-      if(refInput){
-        const refSnap = await getDoc(doc(db, 'conducteurs', refInput));
-        if(refSnap.exists()) referredBy = refInput;
-      }
-      await setDoc(ref, {
-        name, phone, type, plate,
-        gains: 0, rides: 0, points: 0, wallet: 0, debt: 0, unpaidCommission: 0,
-        rating: 0, ratingCount: 0, paidMonths: 1, freeMonthGiven: 0,
-        subscribedAt: now, expiresAt: expiresAt, lastPayment: now,
-        active: true, blocked: false, referredBy,
-        refCode: name.replace(/\s+/g,'').toUpperCase().slice(0,4) + phone.slice(-4),
-        lastLocation: null, createdAt: serverTimestamp()
-      });
-      if(referredBy){
-        try{ await updateDoc(doc(db, 'conducteurs', referredBy), { points: increment(POINTS_PER_REFERRAL) }); }catch(e){}
-      }
-      toast('✅ تسجلت! 30 DT للشهر الأول', 'ok');
-    }
-    currentUser = { role:'conducteur', phone, name };
-    currentRole = 'conducteur';
-    document.getElementById('conducteurNameShow').textContent = '🏍️ ' + name;
-    localStorage.setItem('rivo_ref', phone);
-    showScreen('dash-conducteur');
-  }catch(e){
-    console.error(e);
-    toast('خطأ: ' + e.message, 'err');
-  }finally{
-    setLoading(btn, false);
-  }
-});
-
-document.getElementById('adminLoginBtn').addEventListener('click', ()=>{
-  const email = document.getElementById('adminEmail').value.trim();
-  const pass = document.getElementById('adminPass').value;
-  if(email !== ADMIN_EMAIL){ toast('إيميل غالط', 'err'); return; }
-  if(pass !== ADMIN_PASSWORD){ toast('كلمة السر غالطة', 'err'); return; }
-  currentUser = { role:'admin', email };
-  currentRole = 'admin';
-  showScreen('dash-admin');
-  toast('مرحبا Admin 👑', 'ok');
-});
-
-document.getElementById('saveCommissionBtn').addEventListener('click', async ()=>{
-  const val = parseFloat(document.getElementById('commissionInput').value);
-  if(isNaN(val) || val < 0 || val > 100){ toast('نسبة غالطة (0-100)', 'err'); return; }
-  currentCommission = val / 100;
-  try{
-    await setDoc(doc(db, 'settings', 'commission'), { value: currentCommission });
-    toast(`✅ النسبة تحفظت: ${val}%`, 'ok');
-  }catch(e){ toast('خطأ: ' + e.message, 'err'); }
-});
-
-let passagerMap = null, gpsMarker = null, destMarker = null, routeLine = null, condMarker = null;
-
-function initPassagerDash(){
+let passagerMap, fromLatLng, toLatLng, routeKm = 0;
+function initPassagerMap() {
   setTimeout(()=>{
-    if(passagerMap){ passagerMap.remove(); passagerMap = null; }
+    if(passagerMap) passagerMap.remove();
     passagerMap = L.map('passagerMap').setView([36.8065, 10.1815], 13);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19}).addTo(passagerMap);
-    if(navigator.geolocation){
-      navigator.geolocation.watchPosition(pos=>{
-        const lat = pos.coords.latitude, lng = pos.coords.longitude;
-        window._fromLatLng = { lat, lng };
-        document.getElementById('fromAddr').value = `📍 ${lat.toFixed(4)}, ${lng.toFixed(4)}`;
-        if(gpsMarker) gpsMarker.setLatLng([lat, lng]);
-        else {
-          gpsMarker = L.marker([lat, lng], {icon: L.divIcon({html:'<div style="width:18px;height:18px;background:#3b82f6;border:3px solid #fff;border-radius:50%"></div>', iconSize:[24,24]})}).addTo(passagerMap);
-          passagerMap.setView([lat, lng], 15);
-        }
-      }, ()=>{}, {enableHighAccuracy:true});
-    }
-    passagerMap.on('click', e=>{
-      window._toLatLng = { lat: e.latlng.lat, lng: e.latlng.lng };
-      document.getElementById('toAddr').value = `🎯 ${e.latlng.lat.toFixed(4)}, ${e.latlng.lng.toFixed(4)}`;
-      if(destMarker) destMarker.setLatLng(e.latlng);
-      else destMarker = L.marker(e.latlng, {icon: L.divIcon({html:'<div style="font-size:28px">📍</div>', iconSize:[32,32]})}).addTo(passagerMap);
-      drawRoute();
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(passagerMap);
+    navigator.geolocation.watchPosition(pos => {
+      fromLatLng = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+      document.getElementById('fromAddr').value = `📍 ${fromLatLng.lat.toFixed(4)}, ${fromLatLng.lng.toFixed(4)}`;
+      passagerMap.setView([fromLatLng.lat, fromLatLng.lng], 15);
+    });
+    passagerMap.on('click', e => {
+      toLatLng = { lat: e.latlng.lat, lng: e.latlng.lng };
+      document.getElementById('toAddr').value = `🎯 ${toLatLng.lat.toFixed(4)}, ${toLatLng.lng.toFixed(4)}`;
+      routeKm = passagerMap.distance([fromLatLng.lat, fromLatLng.lng], [toLatLng.lat, toLatLng.lng]) / 1000;
+      document.getElementById('estimates').style.display = 'grid';
+      document.querySelectorAll('.estimate').forEach(el => {
+        el.querySelector('b').textContent = (2 + routeKm * 1.2).toFixed(2) + ' DT';
+      });
+      document.getElementById('orderBtn').disabled = false;
     });
     setTimeout(()=>passagerMap.invalidateSize(), 200);
   }, 100);
-  listenRides();
-  checkSurge();
 }
+window.requestRide = async () => {
+  await addDoc(collection(db, 'rides'), {
+    passager: currentUser.name, passagerPhone: currentUser.phone, from: fromLatLng, to: toLatLng, price: 2 + routeKm * 1.2, status: 'pending', createdAt: serverTimestamp()
+  });
+  toast('✅ تم الطلب', 'ok'); document.getElementById('orderBtn').disabled = true;
+};
 
-function haversineKm(lat1, lon1, lat2, lon2){
-  const R = 6371, toRad = d => d * Math.PI / 180;
-  const dLat = toRad(lat2 - lat1), dLon = toRad(lon2 - lon1);
-  const a = Math.sin(dLat/2)**2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon/2)**2;
-  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-}
-
-async function drawRoute(){
-  if(!window._fromLatLng || !window._toLatLng) return;
-  if(routeLine) passagerMap.removeLayer(routeLine);
-  const from = window._fromLatLng, to = window._toLatLng;
-  routeLine = L.polyline([[from.lat, from.lng], [to.lat, to.lng]], {color:'#ff7900', weight:4, dashArray:'10,10'}).addTo(passagerMap);
-  try {
-    const url = `https://router.project-osrm.org/route/v1/driving/${from.lng},${from.lat};${to.lng},${to.lat}?overview=full&geometries=geojson`;
-    const res = await fetch(url);
-    const data = await res.json();
-    if(data.code === 'Ok' && data.routes[0]){
-      const route = data.routes[0];
-      const coords = route.geometry.coordinates.map(c => [c[1], c[0]]);
-      passagerMap.removeLayer(routeLine);
-      routeLine = L.polyline(coords, {color:'#ff7900', weight:5}).addTo(passagerMap);
-      passagerMap.fitBounds(routeLine.getBounds(), {padding:[40,40]});
-      window._routeKm = route.distance / 1000;
-      updateEstimates();
-    }
-  } catch(e){ updateEstimates(); }
-}
-
-const TARIF = {moto:{base:1.5, perKm:0.9, min:3}, car:{base:2.5, perKm:1.6, min:5}, van:{base:3.5, perKm:2.2, min:7}};
-
-function isSurgeTime(){
-  const h = new Date().getHours();
-  return (h >= 7 && h < 9) || (h >= 17 && h < 19);
-}
-function getSurgeMultiplier(){ return isSurgeTime() ? 1.2 : 1; }
-
-function calcPrice(type){
-  let km = window._routeKm;
-  if(!km && window._fromLatLng && window._toLatLng) km = haversineKm(window._fromLatLng.lat, window._fromLatLng.lng, window._toLatLng.lat, window._toLatLng.lng);
-  if(!km) return null;
-  const t = TARIF[type];
-  const base = Math.max(t.min, t.base + t.perKm * km);
-  return Math.round(base * getSurgeMultiplier() * 100) / 100;
-}
-
-function checkSurge(){
-  const box = document.getElementById('surgeNotice');
-  if(!box) return;
-  if(isSurgeTime()){
-    box.innerHTML = `<div class="alert" style="background:rgba(239,68,68,.15);border-color:#ef444455;color:#fca5a5">⚡ <b>وقت الذروة</b> — الثمن +20%</div>`;
+/* ============ الـ Choufer (نظام الترقيات) ============ */
+document.getElementById('conducteurLoginBtn').onclick = async () => {
+  const phone = document.getElementById('conducteurPhone').value.trim();
+  if(phone.length < 8) return toast('رقم غالط', 'err');
+  const snap = await getDoc(doc(db, 'conducteurs', phone));
+  if(snap.exists()) {
+    currentUser = { role:'conducteur', phone, name: snap.data().name }; currentRole = 'conducteur';
+    showScreen('dash-conducteur'); listenRides();
   } else {
-    box.innerHTML = '';
+    const name = prompt('مرحبا! شنوّة اسمك الكامل؟'); if(!name) return;
+    await setDoc(doc(db, 'conducteurs', phone), { name, phone, xp: 0, rank: 'bronze', gains: 0, rides: 0, status: 'active', createdAt: serverTimestamp() });
+    currentUser = { role:'conducteur', phone, name }; currentRole = 'conducteur';
+    showScreen('dash-conducteur'); listenRides();
   }
-}
-
-function updateEstimates(){
-  const box = document.getElementById('estimates');
-  const km = window._routeKm || (window._fromLatLng && window._toLatLng ? haversineKm(window._fromLatLng.lat, window._fromLatLng.lng, window._toLatLng.lat, window._toLatLng.lng) : null);
-  if(!km){ box.style.display = 'none'; return; }
-  box.style.display = 'grid';
-  document.querySelectorAll('.estimate').forEach(el=>{
-    const type = el.dataset.type;
-    const price = calcPrice(type);
-    el.querySelector('b').textContent = price.toFixed(2) + ' DT';
-    el.querySelector('.dist').textContent = km.toFixed(1) + ' km';
-  });
-  const orderBtn = document.getElementById('orderBtn');
-  orderBtn.disabled = false;
-  const sel = document.querySelector('.estimate.sel');
-  const type = sel ? sel.dataset.type : 'moto';
-  const price = calcPrice(type);
-  orderBtn.textContent = `اطلب كورسا (${price.toFixed(2)} DT · ${km.toFixed(1)} km)`;
-}
-
-document.querySelectorAll('.estimate').forEach(el=>{
-  el.addEventListener('click', ()=>{
-    document.querySelectorAll('.estimate').forEach(x=>x.classList.remove('sel'));
-    el.classList.add('sel');
-    updateEstimates();
-  });
-});
-
-document.getElementById('orderBtn').addEventListener('click', async ()=>{
-  if(!window._fromLatLng || !window._toLatLng){ toast('اختر الوجهة', 'err'); return; }
-  const btn = document.getElementById('orderBtn');
-  setLoading(btn, true);
-  const type = document.querySelector('.estimate.sel')?.dataset.type || 'moto';
-  const price = calcPrice(type);
-  const km = window._routeKm || haversineKm(window._fromLatLng.lat, window._fromLatLng.lng, window._toLatLng.lat, window._toLatLng.lng);
-  try{
-    await addDoc(collection(db, 'rides'), {
-      passager: currentUser.name,
-      passagerPhone: currentUser.phone,
-      from: window._fromLatLng,
-      to: window._toLatLng,
-      type, price, km: km.toFixed(1),
-      commission: Math.round(price * currentCommission * 100) / 100,
-      surge: getSurgeMultiplier(),
-      status: 'pending',
-      conducteur: null,
-      conducteurPhone: null,
-      rating: 0,
-      createdAt: serverTimestamp(),
-      createdAtMs: Date.now()
-    });
-    toast('✅ طلبك مسجل', 'ok');
-    if(routeLine) passagerMap.removeLayer(routeLine);
-    if(destMarker) passagerMap.removeLayer(destMarker);
-    window._toLatLng = null;
-    document.getElementById('toAddr').value = '';
-    document.getElementById('estimates').style.display = 'none';
-    btn.disabled = true;
-    btn.textContent = T('passager.chooseDest');
-  }catch(e){
-    console.error(e);
-    toast('خطأ: ' + e.message, 'err');
-  }finally{
-    setLoading(btn, false);
-  }
-});
-
-function listenRides(){
-  const q = query(collection(db, 'rides'), orderBy('createdAt', 'desc'));
-  onSnapshot(q, snapshot=>{
-    allRides = [];
-    snapshot.forEach(doc=>{
-      allRides.push({ id: doc.id, ...doc.data() });
-    });
-    if(currentRole === 'passager'){ renderPassagerRides(); renderPassagerTracking(); }
-    if(currentRole === 'conducteur'){ renderConducteurDash(); renderCondActiveRide(); }
-    if(currentRole === 'admin') renderAdminDash();
-  });
-}
-
-function renderPassagerRides(){
-  if(!currentUser) return;
-  const box = document.getElementById('passagerRides');
-  if(!box) return;
-  const myRides = allRides.filter(r => r.passagerPhone === currentUser.phone);
-  if(!myRides.length){
-    box.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);font-size:13px">ما زلت ما طلبتش كورسا</div>';
-    return;
-  }
-  box.innerHTML = myRides.map(r=>{
-    const canCancel = r.status === 'pending';
-    const canRate = r.status === 'done' && !r.rating;
-    const canChat = (r.status === 'accepted' || r.status === 'done') && r.conducteurPhone;
-    return `
-    <div class="ride-item">
-      <div class="top"><b>${r.id.slice(0,8)}</b><span class="price">${r.price.toFixed(2)} DT${r.surge > 1 ? '<span class="surge">+20%</span>' : ''}</span></div>
-      <div class="route">
-        📍 ${r.from.lat.toFixed(3)}, ${r.from.lng.toFixed(3)}<br>
-        🎯 ${r.to.lat.toFixed(3)}, ${r.to.lng.toFixed(3)}<br>
-        ${r.type.toUpperCase()} · ${r.km} km · <span class="badge ${r.status}">${T('status.'+r.status)}</span>
-        ${r.conducteur ? '<br>🏍️ ' + r.conducteur : ''}
-      </div>
-      <div class="actions">
-        ${canCancel ? `<button class="btn red" onclick="window.cancelRide('${r.id}')">${T('btn.cancel')}</button>` : ''}
-        ${canRate ? `<button class="btn" onclick="window.openRateModal('${r.id}')">⭐ ${T('btn.rate')}</button>` : ''}
-        ${canChat ? `<button class="btn blue" onclick="window.openChat('${r.id}', 'passager')">${T('btn.chat')}</button>` : ''}
-      </div>
-    </div>`;
-  }).join('');
-}
-
-window.cancelRide = async function(id){
-  try{
-    await updateDoc(doc(db, 'rides', id), { status: 'cancelled' });
-    toast('✅ الطلب تلغى', 'ok');
-  }catch(e){ toast('خطأ: ' + e.message, 'err'); }
 };
 
-function renderPassagerTracking(){
-  if(!currentUser || currentRole !== 'passager') return;
-  const box = document.getElementById('passagerTracking');
-  if(!box) return;
-  const myActive = allRides.find(r => r.passagerPhone === currentUser.phone && (r.status === 'accepted' || r.status === 'done'));
-  if(!myActive){ box.innerHTML = ''; return; }
-  if(myActive.status === 'done'){
-    box.innerHTML = `<div class="status-banner done">
-      <div class="icon">✅</div>
-      <div class="info"><b>الكورسا كملت!</b><small>شكراً لاستعمال RIVO</small></div>
-    </div>`;
-    return;
-  }
-  box.innerHTML = `
-    <div class="status-banner">
-      <div class="icon">🏍️</div>
-      <div class="info">
-        <b><span class="live-dot"></span>الـ choufer في الطريق</b>
-        <small id="etaText">جاري حساب الوقت...</small>
-      </div>
-    </div>
-    <div class="driver-card">
-      <div class="top">
-        <div class="avatar">🏍️</div>
-        <div class="name">
-          <b>${myActive.conducteur || 'Choufer'}</b>
-          <small id="driverRating">⭐ —</small>
-        </div>
-      </div>
-      <div class="eta-box">
-        <div class="eta-card" id="etaCard">
-          <b id="etaValue">—</b>
-          <small>دقيقة للوصول</small>
-        </div>
-        <div class="eta-card">
-          <b id="distValue">—</b>
-          <small>كم بعيد</small>
-        </div>
-      </div>
-      <div class="contact-row">
-        <a class="contact-btn call" id="callBtn" href="#">📞 اتصال</a>
-        <button class="contact-btn chat" onclick="window.openChat('${myActive.id}', 'passager')">💬 شات</button>
-      </div>
-    </div>
-  `;
-  if(myActive.conducteurPhone){
-    const cb = document.getElementById('callBtn');
-    if(cb){
-      cb.href = 'tel:+216' + myActive.conducteurPhone;
-      cb.textContent = '📞 ' + myActive.conducteurPhone;
-    }
-  }
-  (async ()=>{
-    try{
-      const snap = await getDoc(doc(db, 'conducteurs', myActive.conducteurPhone));
-      if(snap.exists()){
-        const d = snap.data();
-        const el = document.getElementById('driverRating');
-        if(el) el.textContent = `⭐ ${(d.rating || 0).toFixed(1)}/5 (${d.ratingCount || 0} تقييم)`;
-      }
-    }catch(e){}
-  })();
-  updateETA(myActive);
+function getRankInfo(xp) {
+  if(xp >= 1000) return { name:'ماسي', icon:'💎', class:'diamond', next: 9999, comm: 0.10 };
+  if(xp >= 300) return { name:'ذهبي', icon:'🥇', class:'gold', next: 1000, comm: 0.15 };
+  if(xp >= 100) return { name:'فضي', icon:'🥈', class:'silver', next: 300, comm: 0.20 };
+  return { name:'برونزي', icon:'🥉', class:'bronze', next: 100, comm: 0.25 };
 }
 
-async function updateETA(ride){
-  if(!ride || !ride.conducteurPhone) return;
-  try{
-    const snap = await getDoc(doc(db, 'conducteurs', ride.conducteurPhone));
-    if(!snap.exists()) return;
-    const loc = snap.data().lastLocation;
-    const etaText = document.getElementById('etaText');
-    if(!loc){ if(etaText) etaText.textContent = 'الـ choufer مازال ما بعثش موقعو...'; return; }
-    const km = haversineKm(loc.lat, loc.lng, ride.from.lat, ride.from.lng);
-    const minutes = Math.max(1, Math.round(km / 0.4));
-    const etaValue = document.getElementById('etaValue');
-    const distValue = document.getElementById('distValue');
-    const etaCard = document.getElementById('etaCard');
-    if(etaValue) etaValue.textContent = minutes + ' min';
-    if(distValue) distValue.textContent = km.toFixed(1) + ' km';
-    if(km < 0.1){
-      if(etaText) etaText.textContent = '✅ الـ choufer وصل!';
-      if(etaCard){ etaCard.classList.add('arrived'); etaValue.textContent = '✅'; }
-    } else {
-      if(etaText) etaText.textContent = `الـ choufer جاي — باقي ${km.toFixed(1)} كم (${minutes} دقيقة)`;
-    }
-    if(passagerMap){
-      if(condMarker) condMarker.setLatLng([loc.lat, loc.lng]);
-      else {
-        condMarker = L.marker([loc.lat, loc.lng], {
-          icon: L.divIcon({html:'<div style="font-size:36px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))">🏍️</div>', iconSize:[40,40], iconAnchor:[20,20]})
-        }).addTo(passagerMap);
-      }
-    }
-  }catch(e){ console.warn(e); }
-}
-
-function startCondLocationUpdates(){
-  if(condWatchId){ navigator.geolocation.clearWatch(condWatchId); }
-  if(!navigator.geolocation) return;
-  condWatchId = navigator.geolocation.watchPosition(async pos=>{
-    if(!currentUser) return;
-    window._condLastLoc = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-    try{
-      await updateDoc(doc(db, 'conducteurs', currentUser.phone), {
-        lastLocation: { lat: pos.coords.latitude, lng: pos.coords.longitude, ts: Date.now() }
-      });
-    }catch(e){}
-  }, ()=>{}, {enableHighAccuracy:true, maximumAge:5000, timeout:15000});
-}
-
-async function renderConducteurDash(){
-  if(!currentUser) return;
-  let condData = null;
-  try{
-    const snap = await getDoc(doc(db, 'conducteurs', currentUser.phone));
-    if(snap.exists()) condData = snap.data();
-  }catch(e){}
-  if(condData){
-    document.getElementById('condGains').textContent = (condData.gains || 0).toFixed(2) + ' DT';
-    document.getElementById('condRides').textContent = condData.rides || 0;
-    document.getElementById('condPoints').textContent = '⭐ ' + (condData.points || 0);
-    document.getElementById('condWallet').textContent = (condData.wallet || 0).toFixed(2) + ' DT';
-    document.getElementById('condRefCode').textContent = condData.refCode || '---';
-    const qr = document.getElementById('qrContainer');
-    if(qr && !qr.hasChildNodes()){
-      try{
-        new QRCode(qr, {
-          text: `${location.origin}${location.pathname}?ref=${currentUser.phone}`,
-          width: 180, height: 180, colorDark: "#000", colorLight: "#fff"
-        });
-      }catch(e){ qr.innerHTML = '<div style="color:#999;font-size:12px">QR unavailable</div>'; }
-    }
-    
-    const now = Date.now();
-    const expiresAt = condData.expiresAt || 0;
-    const statusBox = document.getElementById('condStatus');
-    const rating = condData.rating || 0;
-    const ratingCount = condData.ratingCount || 0;
-    const debt = condData.debt || 0;
-    const unpaidComm = condData.unpaidCommission || 0;
-    const totalDue = debt + unpaidComm;
-    
-    // تحديث نظام الدين والبلوك
-    if(expiresAt < now && debt === 0){
-      await updateDoc(doc(db, 'conducteurs', currentUser.phone), { debt: MONTHLY_FEE });
-      condData.debt = MONTHLY_FEE;
-      return renderConducteurDash();
-    }
-    
-    const graceEnd = (condData.lastPayment || now) + (GRACE_PERIOD_DAYS * 24 * 60 * 60 * 1000);
-    const isBlocked = (condData.debt > 0 && now > graceEnd) || condData.blocked;
-    
-    if(isBlocked && !condData.blocked){
-      await updateDoc(doc(db, 'conducteurs', currentUser.phone), { blocked: true });
-      condData.blocked = true;
-      return renderConducteurDash();
-    }
-
-    if(totalDue > 0){
-      const daysLeft = Math.ceil((graceEnd - now) / (1000*60*60*24));
-      if(isBlocked){
-        statusBox.innerHTML = `<div class="blocked-banner">
-          <b>⛔ حسابك مسكّر</b>
-          <small>عندك ${totalDue.toFixed(2)} DT (اشتراك + عمولة).<br>صبّ الفلوس باش ترجع تخدم.</small>
-          <button class="btn red" onclick="window.openPayModal()">📤 صبّ توّا</button>
-        </div>`;
-      } else {
-        statusBox.innerHTML = `<div class="notif-banner warn">
-          <div class="icon">⚠️</div>
-          <div><b>عندك ${totalDue.toFixed(2)} DT مستحقة</b><br>باقي ${daysLeft} أيام باش تصبّ.</div>
-        </div>`;
-      }
-    } else {
-      const daysLeft = Math.ceil((expiresAt - now) / (1000*60*60*24));
-      statusBox.innerHTML = `<div style="background:rgba(16,185,129,.1);border:1px solid #10b98155;border-radius:12px;padding:12px;color:#34d399;font-size:12px;text-align:center;margin-bottom:12px">✅ حسابك نشط — باقي ${daysLeft} أيام</div>`;
-    }
-    
-    const available = allRides.filter(r => r.status === 'pending');
-    const box = document.getElementById('conducteurRides');
-    if(isBlocked || (ratingCount > 0 && rating < MIN_RATING_FOR_RIDES)){
-      box.innerHTML = '<div class="card" style="text-align:center;color:#fca5a5;font-size:13px">⛔ ما تنجمش تاخذ كورسات حالياً</div>';
-    } else if(!available.length){
-      box.innerHTML = '<div style="text-align:center;color:var(--muted);font-size:13px;padding:16px">ما فماش كورسات توّا</div>';
-    } else {
-      box.innerHTML = available.map(r=>`
-        <div class="ride-item">
-          <div class="top"><b>${r.passager}</b><span class="price">${r.price.toFixed(2)} DT</span></div>
-          <div class="route">📍 ${r.from.lat.toFixed(3)}, ${r.from.lng.toFixed(3)}<br>🎯 ${r.to.lat.toFixed(3)}, ${r.to.lng.toFixed(3)}<br>${r.type.toUpperCase()} · ${r.km} km</div>
-          <div class="actions">
-            <button class="btn green" onclick="window.acceptRide('${r.id}')">${T('btn.accept')}</button>
-            <button class="btn red" onclick="window.rejectRide('${r.id}')">${T('btn.reject')}</button>
-          </div>
-        </div>
-      `).join('');
-    }
-  }
-  renderCondHistory();
-}
-
-function renderCondHistory(){
-  const box = document.getElementById('condHistory');
-  if(!box || !currentUser) return;
-  let rides = allRides.filter(r => r.conducteurPhone === currentUser.phone && r.status === 'done');
-  const now = Date.now();
-  if(historyFilter === 'today'){
-    const start = new Date(); start.setHours(0,0,0,0);
-    rides = rides.filter(r => (r.createdAtMs || 0) >= start.getTime());
-  } else if(historyFilter === 'week'){
-    rides = rides.filter(r => (r.createdAtMs || 0) >= now - 7*24*60*60*1000);
-  } else if(historyFilter === 'month'){
-    rides = rides.filter(r => (r.createdAtMs || 0) >= now - 30*24*60*60*1000);
-  }
-  if(!rides.length){
-    box.innerHTML = '<div style="text-align:center;color:var(--muted);font-size:12px;padding:12px">ما فماش كورسات</div>';
-    return;
-  }
-  const total = rides.reduce((s,r)=>s + r.price * (1 - currentCommission), 0);
-  box.innerHTML = `<div style="background:rgba(16,185,129,.1);border:1px solid #10b98155;border-radius:12px;padding:10px;text-align:center;margin-bottom:12px;color:#34d399;font-weight:800">💰 ${total.toFixed(2)} DT (${rides.length} كورسا)</div>` +
-    rides.slice(0,20).map(r=>`
-      <div class="ride-item" style="padding:12px">
-        <div class="top"><b>${r.passager}</b><span class="price" style="font-size:14px">${r.price.toFixed(2)} DT</span></div>
-        <div class="route" style="font-size:11px">${r.km} km · ${r.type} · ${new Date(r.createdAtMs || Date.now()).toLocaleString('fr-FR')} ${r.rating ? '<br>⭐ ' + '⭐'.repeat(r.rating) : ''}</div>
-      </div>
-    `).join('');
-}
-
-document.querySelectorAll('.filter-tabs button').forEach(b=>{
-  b.addEventListener('click', ()=>{
-    document.querySelectorAll('.filter-tabs button').forEach(x=>x.classList.remove('active'));
-    b.classList.add('active');
-    historyFilter = b.dataset.filter;
-    renderCondHistory();
-  });
-});
-
-function renderCondActiveRide(){
-  if(!currentUser || currentRole !== 'conducteur') return;
-  const box = document.getElementById('condActiveRide');
-  if(!box) return;
-  const myRide = allRides.find(r => r.conducteurPhone === currentUser.phone && r.status === 'accepted');
-  if(!myRide){ box.innerHTML = ''; return; }
-  box.innerHTML = `
-    <div class="card" style="border-color:#10b98155">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-        <b style="font-size:15px">🏍️ كورسا نشطة</b>
-        <span style="color:#ffb000;font-weight:900">${myRide.price.toFixed(2)} DT</span>
-      </div>
-      <div style="background:rgba(59,130,246,.1);border:1px solid #3b82f655;border-radius:12px;padding:10px;margin-bottom:10px;font-size:12px">
-        <div style="display:flex;align-items:center;gap:8px">
-          <span style="font-size:20px">👤</span>
-          <div style="flex:1"><b style="display:block">${myRide.passager}</b><small style="color:#93c5fd">${myRide.passagerPhone}</small></div>
-        </div>
-      </div>
-      <div class="contact-row">
-        <a class="contact-btn call" href="tel:+216${myRide.passagerPhone}">📞 ${myRide.passagerPhone}</a>
-        <button class="contact-btn chat" onclick="window.openChat('${myRide.id}', 'conducteur')">💬 شات</button>
-      </div>
-      <div id="condMapBox" class="cond-map"></div>
-      <button class="btn green" style="margin-top:10px" onclick="window.finishRide('${myRide.id}')">✅ كمّلت الكورسا</button>
-    </div>
-  `;
-  setTimeout(()=>{
-    const mapBox = document.getElementById('condMapBox');
-    if(!mapBox) return;
-    if(window._condRideMap){ window._condRideMap.remove(); }
-    window._condRideMap = L.map('condMapBox').setView([myRide.from.lat, myRide.from.lng], 15);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19}).addTo(window._condRideMap);
-    L.marker([myRide.from.lat, myRide.from.lng], {icon: L.divIcon({html:'<div style="font-size:28px">👤</div>', iconSize:[32,32]})}).addTo(window._condRideMap);
-    if(navigator.geolocation){
-      navigator.geolocation.getCurrentPosition(pos=>{
-        const clat = pos.coords.latitude, clng = pos.coords.longitude;
-        L.marker([clat, clng], {icon: L.divIcon({html:'<div style="font-size:32px">🏍️</div>', iconSize:[36,36]})}).addTo(window._condRideMap);
-        L.polyline([[clat, clng], [myRide.from.lat, myRide.from.lng]], {color:'#10b981', weight:4, dashArray:'10,10'}).addTo(window._condRideMap);
-        window._condRideMap.fitBounds([[clat, clng], [myRide.from.lat, myRide.from.lng]], {padding:[40,40]});
-      }, ()=>{}, {enableHighAccuracy:true});
-    }
-  }, 200);
-}
-
-window.acceptRide = async function(id){
-  try{
-    await updateDoc(doc(db, 'rides', id), {
-      status: 'accepted', conducteur: currentUser.name, conducteurPhone: currentUser.phone, acceptedAt: Date.now()
-    });
-    toast('✅ قبلت الكورسا', 'ok');
-    setTimeout(()=>renderConducteurDash(), 400);
-  }catch(e){ toast('خطأ: ' + e.message, 'err'); }
-};
-
-window.rejectRide = async function(id){
-  try{
-    await updateDoc(doc(db, 'rides', id), { status: 'rejected' });
-    toast('❌ رفضت الكورسا', 'ok');
-  }catch(e){ toast('خطأ: ' + e.message, 'err'); }
-};
-
-window.finishRide = async function(id){
-  try{
-    const rideRef = doc(db, 'rides', id);
-    const rideSnap = await getDoc(rideRef);
-    if(!rideSnap.exists()) return;
-    const ride = rideSnap.data();
-    await updateDoc(rideRef, { status: 'done', doneAt: Date.now() });
-    
-    const condRef = doc(db, 'conducteurs', currentUser.phone);
-    const condSnap = await getDoc(condRef);
-    if(condSnap.exists()){
-      const cond = condSnap.data();
-      const commission = ride.price * currentCommission;
-      const netEarning = ride.price * (1 - currentCommission);
-      
-      const updates = {
-        gains: (cond.gains || 0) + netEarning,
-        rides: (cond.rides || 0) + 1,
-        wallet: (cond.wallet || 0) + netEarning,
-        unpaidCommission: (cond.unpaidCommission || 0) + commission
-      };
-      
-      // خصم الدين تلقائياً من أرباحه
-      if(cond.debt > 0) {
-         const payDebt = Math.min(netEarning, cond.debt);
-         updates.debt = cond.debt - payDebt;
-         updates.wallet = cond.wallet + netEarning - payDebt; // الباقي يمشي للمحفظة
-         if (updates.debt === 0) {
-             updates.expiresAt = Date.now() + (30 * 24 * 60 * 60 * 1000); // تجديد شهر
-             updates.blocked = false;
-             updates.lastPayment = Date.now();
-             toast('🎉 دينك تخلّص من الأرباح! رجعت تخدم', 'ok');
-         }
-      }
-      
-      await updateDoc(condRef, updates);
-    }
-    toast(`💰 كورسا كملت! +${(ride.price * (1 - currentCommission)).toFixed(2)} DT`, 'ok');
-    renderConducteurDash();
-  }catch(e){ toast('خطأ: ' + e.message, 'err'); }
-};
-
-/* ============================================================
-   💵 نظام الدفع عبر واتساب
-   ============================================================ */
-window.openPayModal = async function() {
+async function renderConducteurDash() {
   if(!currentUser) return;
   const snap = await getDoc(doc(db, 'conducteurs', currentUser.phone));
-  if(!snap.exists()) return;
-  const d = snap.data();
-  
-  const debt = d.debt || 0;
-  const comm = d.unpaidCommission || 0;
-  const total = debt + comm;
-  
-  if(total <= 0) {
-    toast('✅ ما عليكش فلوس توّا!', 'ok');
-    return;
-  }
-
-  const waMsg = `🏍️ RIVO — طلب تأكيد دفع\n\n👤 الاسم: ${d.name}\n📞 التيليفون: +216${d.phone}\n💰 المبلغ: ${total.toFixed(2)} DT\n   • اشتراك: ${debt.toFixed(2)} DT\n   • عمولة: ${comm.toFixed(2)} DT\n\n🏦 Bank: ${RIVO_BANK.bank}\nRIP: ${RIVO_BANK.rip}\n\n📎 (أرسل صورة الوصل هنا بعد هذه الرسالة)\n\n━━━━━━━━━━━━━\nأنا في انتظار تأكيدك ✅`;
-  const waUrl = `https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(waMsg)}`;
-
-  showModal(`
-    <h2>📤 خلّص / صبّ</h2>
-    <div style="text-align:center;margin-bottom:12px">
-      <small style="color:var(--muted)">المبلغ المطلوب:</small>
-      <div style="font-size:28px;font-weight:900;color:#ffb000;margin-top:4px">${total.toFixed(2)} DT</div>
-      <div style="font-size:11px;color:var(--muted)">اشتراك (${debt.toFixed(2)}) + عمولة (${comm.toFixed(2)})</div>
-    </div>
-
-    <div class="bank-info">
-      <div class="row"><span>البنك</span><b>${RIVO_BANK.bank}</b></div>
-      <div class="row"><span>صاحب الحساب</span><b>${RIVO_BANK.owner}</b></div>
-      <div class="row"><span>RIP / IBAN</span><b>${RIVO_BANK.rip} <button class="copy-btn" onclick="navigator.clipboard.writeText('${RIVO_BANK.rip}');toast('📋 تم النسخ','ok')">📋</button></b></div>
-    </div>
-
-    <p style="font-size:12px;color:var(--muted);line-height:1.6;margin:14px 0">
-      1️⃣ أمشي للبنك ولا D17 وصبّ <b>${total.toFixed(2)} DT</b>.<br>
-      2️⃣ خذ صورة الوصل.<br>
-      3️⃣ أرجع هنا وأضغط الزر الأخضر باش تفتح الواتساب وتبعث الوصل.
-    </p>
-
-    <div style="background:rgba(255,255,255,.05);padding:12px;border-radius:12px;margin:10px 0">
-      <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:6px">رقم الوصل (Reçu):</label>
-      <input id="receiptNum" placeholder="مثلاً: 123456" style="width:100%;background:var(--input);border:1px solid var(--line);color:#fff;border-radius:8px;padding:10px;margin-bottom:10px">
-      <a href="${waUrl}" target="_blank" class="btn green" style="text-decoration:none;display:block;text-align:center;background:linear-gradient(100deg,#25D366,#128C7E);color:#fff;font-weight:900;padding:14px;border-radius:30px" onclick="window.logPaymentRequest('${d.phone}', ${total}, ${debt}, ${comm})">
-        💬 فتح واتساب وإرسال الوصل
-      </a>
-    </div>
+  if(snap.exists()) {
+    condData = snap.data();
+    const rank = getRankInfo(condData.xp || 0);
+    const xpProgress = ((condData.xp || 0) / rank.next) * 100;
     
-    <button class="btn dark" onclick="closeModal()">إغلاق</button>
-  `);
-};
-
-window.logPaymentRequest = async function(phone, total, debt, comm) {
-  const receipt = document.getElementById('receiptNum').value.trim();
-  if(!receipt) {
-    toast('عمّر رقم الوصل قبل ما تبعث', 'err');
-    return;
-  }
-  try {
-    await addDoc(collection(db, 'payments'), {
-      conducteurPhone: phone,
-      conducteurName: currentUser.name,
-      total: total,
-      debt: debt,
-      commission: comm,
-      receiptNum: receipt,
-      status: 'pending',
-      createdAt: Date.now()
-    });
-    toast('✅ تسجل الطلب! أكمل الإرسال في واتساب', 'ok');
-    closeModal();
-  } catch(e) {
-    toast('خطأ: ' + e.message, 'err');
-  }
-};
-
-window.openRateModal = function(rideId){
-  showModal(`
-    <h2>⭐ ${T('rate.title')}</h2>
-    <p style="color:var(--muted);font-size:13px">${T('rate.sub')}</p>
-    <div class="stars" id="starsBox">${[1,2,3,4,5].map(i=>`<button data-star="${i}">★</button>`).join('')}</div>
-    <button class="btn" onclick="window.submitRating('${rideId}')">${T('rate.submit')}</button>
-  `);
-  let selected = 0;
-  document.querySelectorAll('#starsBox button').forEach(b=>{
-    b.addEventListener('click', ()=>{
-      selected = parseInt(b.dataset.star);
-      document.querySelectorAll('#starsBox button').forEach((x,i)=>x.classList.toggle('on', i < selected));
-    });
-  });
-  window._rateSelected = ()=>selected;
-};
-
-window.submitRating = async function(rideId){
-  const stars = window._rateSelected ? window._rateSelected() : 0;
-  if(!stars){ toast('اختر عدد النجوم', 'err'); return; }
-  try{
-    const rideRef = doc(db, 'rides', rideId);
-    const rideSnap = await getDoc(rideRef);
-    if(!rideSnap.exists()) return;
-    const ride = rideSnap.data();
-    await updateDoc(rideRef, { rating: stars });
-    if(ride.conducteurPhone){
-      const condRef = doc(db, 'conducteurs', ride.conducteurPhone);
-      const condSnap = await getDoc(condRef);
-      if(condSnap.exists()){
-        const c = condSnap.data();
-        const newCount = (c.ratingCount || 0) + 1;
-        const newRating = ((c.rating || 0) * (c.ratingCount || 0) + stars) / newCount;
-        await updateDoc(condRef, { rating: newRating, ratingCount: newCount });
-      }
-    }
-    closeModal();
-    toast('✅ شكراً على التقييم!', 'ok');
-  }catch(e){ toast('خطأ: ' + e.message, 'err'); }
-};
-
-window.openChat = async function(rideId, role){
-  const rideSnap = await getDoc(doc(db, 'rides', rideId));
-  if(!rideSnap.exists()) return;
-  showModal(`
-    <h2>💬 ${T('btn.chat')}</h2>
-    <div class="chat-box" id="chatBox"></div>
-    <div class="chat-input">
-      <input id="chatMsg" placeholder="...">
-      <button onclick="window.sendChat('${rideId}', '${role}')">→</button>
-    </div>
-  `);
-  if(chatUnsub) chatUnsub();
-  const q = query(collection(db, 'rides', rideId, 'messages'), orderBy('ts', 'asc'));
-  chatUnsub = onSnapshot(q, snap=>{
-    const box = document.getElementById('chatBox');
-    if(!box) return;
-    box.innerHTML = '';
-    snap.forEach(d=>{
-      const m = d.data();
-      const div = document.createElement('div');
-      div.className = 'chat-msg ' + (m.sender === role ? 'me' : 'other');
-      div.textContent = m.text;
-      box.appendChild(div);
-    });
-    box.scrollTop = box.scrollHeight;
-  });
-};
-
-window.sendChat = async function(rideId, role){
-  const input = document.getElementById('chatMsg');
-  const text = input.value.trim();
-  if(!text) return;
-  input.value = '';
-  try{
-    await addDoc(collection(db, 'rides', rideId, 'messages'), {
-      sender: role, text, ts: serverTimestamp()
-    });
-  }catch(e){ toast('خطأ: ' + e.message, 'err'); }
-};
-
-window.sosAlert = async function(){
-  if(!confirm('🆘 إرسال تنبيه طارئ للمشرف؟')) return;
-  try{
-    let loc = window._fromLatLng || null;
-    await addDoc(collection(db, 'sos'), {
-      passager: currentUser.name, passagerPhone: currentUser.phone,
-      location: loc, ts: serverTimestamp(), tsMs: Date.now(), resolved: false
-    });
-    toast('🆘 تنبيه ترسل للمشرف', 'ok');
-    if(confirm('تحب تتصل بـ الشرطة (197)؟')){ window.location.href = 'tel:197'; }
-  }catch(e){ toast('خطأ: ' + e.message, 'err'); }
-};
-
-async function renderAdminDash(){
-  try{
-    const settingsSnap = await getDoc(doc(db, 'settings', 'commission'));
-    if(settingsSnap.exists()){
-      currentCommission = settingsSnap.data().value || DEFAULT_COMMISSION;
-      document.getElementById('commissionInput').value = Math.round(currentCommission * 100 * 10) / 10;
-    }
-  }catch(e){}
-  const doneRides = allRides.filter(r => r.status === 'done');
-  const totalCommission = doneRides.reduce((sum, r) => sum + (r.price * currentCommission), 0);
-  document.getElementById('adminRides').textContent = allRides.length;
-  document.getElementById('adminCommission').textContent = totalCommission.toFixed(2) + ' DT';
-  
-  try{
-    const snapshot = await getDocs(collection(db, 'conducteurs'));
-    allDrivers = [];
-    snapshot.forEach(doc=>{ allDrivers.push({ id: doc.id, ...doc.data() }); });
-    document.getElementById('adminDriversCount').textContent = allDrivers.length;
-    document.getElementById('adminActiveCount').textContent = allDrivers.filter(c => !c.blocked).length;
-    
-    const driversBox = document.getElementById('adminDrivers');
-    if(!allDrivers.length){ driversBox.innerHTML = '<div style="text-align:center;color:var(--muted);font-size:13px;padding:16px">ما فماش conducteurs</div>'; }
-    else {
-      driversBox.innerHTML = `<table class="table">
-        <thead><tr><th>Name</th><th>Phone</th><th>Debt</th><th>Wallet</th><th>Status</th></tr></thead>
-        <tbody>${allDrivers.map(c=>{
-          const isBlocked = c.blocked;
-          const due = (c.debt||0) + (c.unpaidCommission||0);
-          return `<tr>
-            <td><b>${c.name}</b></td>
-            <td>${c.phone}</td>
-            <td class="${due > 0 ? 'rating' : 'green'}">${due.toFixed(2)} DT</td>
-            <td>${(c.wallet || 0).toFixed(2)} DT</td>
-            <td>${isBlocked ? '<span class="badge rejected">مسكّر</span>' : '<span class="badge accepted">نشط</span>'}</td>
-          </tr>`;
-        }).join('')}</tbody>
-      </table>`;
-    }
-  }catch(e){}
-
-  // طلبات الدفع
-  try {
-    const paySnap = await getDocs(query(collection(db, 'payments'), orderBy('createdAt', 'desc')));
-    allPayments = [];
-    paySnap.forEach(d => allPayments.push({ id: d.id, ...d.data() }));
-    const payBox = document.getElementById('adminPayments');
-    const pendingPays = allPayments.filter(p => p.status === 'pending');
-    if(!pendingPays.length) {
-      payBox.innerHTML = '<div style="text-align:center;color:var(--muted);font-size:13px;padding:12px">ما فماش طلبات</div>';
-    } else {
-      payBox.innerHTML = pendingPays.map(p => `
-        <div class="ride-item" style="border-color:#ffb00055">
-          <div class="top"><b>💵 ${p.conducteurName}</b><span class="price" style="color:#ffb000">${p.total.toFixed(2)} DT</span></div>
-          <div class="route">
-            📞 ${p.conducteurPhone}<br>
-            📎 وصل: <b>${p.receiptNum}</b><br>
-            <small>${new Date(p.createdAt).toLocaleString('fr-FR')}</small>
-          </div>
-          <div class="actions">
-            <button class="btn green" onclick="window.confirmPayment('${p.id}', '${p.conducteurPhone}')">✅ أكّد الدفع</button>
-            <button class="btn red" onclick="window.rejectPayment('${p.id}')">❌ ارفض</button>
-          </div>
+    // رسم شريط الترقية
+    document.getElementById('condRankDisplay').innerHTML = `
+      <div class="rank-banner ${rank.class}">
+        <div class="rank-icon">${rank.icon}</div>
+        <div class="rank-info">
+          <h3>رتبتك: ${rank.name}</h3>
+          <p>العمولة: ${(rank.comm*100)}% | XP: ${condData.xp || 0} / ${rank.next}</p>
+          <div class="xp-bar"><div class="xp-fill" style="width:${xpProgress}%"></div></div>
         </div>
-      `).join('');
-    }
-  } catch(e) {}
-
-  // SOS
-  try{
-    const sosSnap = await getDocs(query(collection(db, 'sos'), orderBy('ts', 'desc')));
-    allSOS = [];
-    sosSnap.forEach(d=> allSOS.push({ id: d.id, ...d.data() }));
-    const sosBox = document.getElementById('adminSOS');
-    const unresolved = allSOS.filter(s => !s.resolved);
-    if(!unresolved.length){
-      sosBox.innerHTML = '<div style="text-align:center;color:var(--muted);font-size:13px;padding:12px">ما فماش تنبيهات SOS</div>';
-    } else {
-      sosBox.innerHTML = unresolved.map(s=>`
-        <div class="ride-item" style="border-color:#ef444455">
-          <div class="top"><b>🆘 ${s.passager}</b><span style="color:#fca5a5;font-size:12px">${new Date(s.tsMs||Date.now()).toLocaleString('fr-FR')}</span></div>
-          <div class="route">📞 ${s.passagerPhone}</div>
-          <div class="actions"><button class="btn green" onclick="window.resolveSOS('${s.id}')">✅ حلّيت</button></div>
-        </div>
-      `).join('');
-    }
-  }catch(e){}
+      </div>
+      ${condData.status === 'blocked' ? '<div class="badge" style="background:var(--red);padding:10px;margin-bottom:10px;display:block;text-align:center">⛔ حسابك محظور بسبب رفض الكورسات. اتصل بالإدارة</div>' : ''}
+    `;
+    document.getElementById('condGains').textContent = (condData.gains || 0).toFixed(2) + ' DT';
+    document.getElementById('condRides').textContent = condData.rides || 0;
+  }
 }
 
-window.confirmPayment = async function(payId, condPhone) {
-  if(!confirm('تأكيد استلام الفلوس؟ سيتم تصفير الدين وإرجاع الحساب للخدمة.')) return;
-  try {
-    const payRef = doc(db, 'payments', payId);
-    const paySnap = await getDoc(payRef);
-    if(!paySnap.exists()) return;
-    const payData = paySnap.data();
-    
-    await updateDoc(payRef, { status: 'confirmed', confirmedAt: Date.now() });
-    
-    const condRef = doc(db, 'conducteurs', condPhone);
-    const condSnap = await getDoc(condRef);
-    if(condSnap.exists()) {
-      const cond = condSnap.data();
-      const newDebt = Math.max(0, (cond.debt || 0) - payData.debt);
-      const newComm = Math.max(0, (cond.unpaidCommission || 0) - payData.commission);
-      const updates = {
-        debt: newDebt,
-        unpaidCommission: newComm,
-        lastPayment: Date.now()
-      };
-      
-      // إذا تخلص الدين كامل، يترجع يخدم
-      if(newDebt === 0 && newComm === 0) {
-        updates.blocked = false;
-        updates.expiresAt = Date.now() + (30 * 24 * 60 * 60 * 1000);
+function listenRides() {
+  onSnapshot(query(collection(db, 'rides'), orderBy('createdAt', 'desc')), snap => {
+    allRides = []; snap.forEach(d => allRides.push({ id: d.id, ...d.data() }));
+    if(currentRole === 'conducteur') {
+      const pending = allRides.filter(r => r.status === 'pending');
+      const box = document.getElementById('conducteurRides');
+      if(condData?.status === 'blocked') {
+        box.innerHTML = '<p style="color:var(--red)">أنت محظور مؤقتاً. لا يمكنك قبول الطلبات.</p>';
+      } else if(!pending.length) {
+        box.innerHTML = '<p>ما فماش كورسات توّا</p>';
+      } else {
+        box.innerHTML = pending.map(r => `
+          <div class="ride-item">
+            <div class="top"><b>${r.passager}</b><span class="price">${r.price.toFixed(2)} DT</span></div>
+            <div style="display:flex;gap:10px;margin-top:10px">
+              <button class="btn green" onclick="acceptRide('${r.id}')">قبول</button>
+              <button class="btn red" onclick="rejectRide('${r.id}')">رفض</button>
+            </div>
+          </div>
+        `).join('');
       }
-      await updateDoc(condRef, updates);
-      toast('✅ تم تأكيد الدفع وتفعيل الحساب', 'ok');
     }
-    renderAdminDash();
-  } catch(e) {
-    toast('خطأ: ' + e.message, 'err');
-  }
+    if(currentRole === 'admin') loadAdminData();
+  });
+}
+
+window.acceptRide = async (id) => {
+  await updateDoc(doc(db, 'rides', id), { status: 'accepted', conducteur: currentUser.name, conducteurPhone: currentUser.phone });
+  toast('✅ قبلت الكورسا', 'ok');
+  setTimeout(() => finishRide(id), 5000); // محاكاة إكمال الكورسا
 };
 
-window.rejectPayment = async function(payId) {
-  if(!confirm('رفض هذا الوصل؟ لن يتم تغيير حالة حساب الـ choufer.')) return;
+window.rejectRide = async (id) => {
+  if(!confirm('رفض الكورسا ينقصلك 5 نقاط XP! متأكد؟')) return;
+  await updateDoc(doc(db, 'rides', id), { status: 'rejected' });
+  // عقوبة: تنقيص XP
+  const newXp = Math.max(0, (condData.xp || 0) - 5);
+  await updateDoc(doc(db, 'conducteurs', currentUser.phone), { xp: newXp });
+  
+  // إذا طاح في الـ XP، ممكن يتحظر
+  if(newXp < 20) await updateDoc(doc(db, 'conducteurs', currentUser.phone), { status: 'blocked' });
+  
+  toast('❌ رفضت الكورسا (-5 XP)', 'err');
+  renderConducteurDash();
+};
+
+window.finishRide = async (id) => {
+  const rank = getRankInfo(condData?.xp || 0);
+  const earnings = 10 * (1 - rank.comm); // 10 DT كورسا
+  await updateDoc(doc(db, 'rides', id), { status: 'done' });
+  // مكافأة: تزيد XP
+  await updateDoc(doc(db, 'conducteurs', currentUser.phone), {
+    xp: increment(10),
+    gains: increment(earnings),
+    rides: increment(1)
+  });
+  toast('💰 كورسا كملت! +10 XP', 'ok');
+  renderConducteurDash();
+};
+
+/* ============ Admin (نظام الصلاحيات) ============ */
+document.getElementById('adminLoginBtn').onclick = async () => {
+  const email = document.getElementById('adminEmail').value.trim();
+  const pass = document.getElementById('adminPass').value;
   try {
-    await updateDoc(doc(db, 'payments', payId), { status: 'rejected', confirmedAt: Date.now() });
-    toast('❌ تم رفض الوصل', 'ok');
-    renderAdminDash();
-  } catch(e) {}
+    const cred = await signInWithEmailAndPassword(auth, email, pass);
+    const snap = await getDoc(doc(db, 'admins', cred.user.uid));
+    if(snap.exists()) {
+      adminRole = snap.data().role; currentRole = 'admin';
+      document.getElementById('superAdminSection').style.display = (adminRole === 'super') ? 'block' : 'none';
+      document.getElementById('opsAdminSection').style.display = (adminRole === 'super' || adminRole === 'ops') ? 'block' : 'none';
+      document.getElementById('adminRoleBadge').textContent = adminRole.toUpperCase();
+      showScreen('dash-admin'); loadAdminData();
+    } else {
+      toast('ماعندكش صلاحية', 'err'); await signOut(auth);
+    }
+  } catch(e) { toast('خطأ: ' + e.message, 'err'); }
 };
 
-window.resolveSOS = async function(id){
-  try{
-    await updateDoc(doc(db, 'sos', id), { resolved: true });
-    toast('✅ SOS اتحل', 'ok');
-    renderAdminDash();
-  }catch(e){ toast('خطأ: ' + e.message, 'err'); }
+window.createSubAdmin = async () => {
+  const email = document.getElementById('newAdminEmail').value.trim();
+  const pass = document.getElementById('newAdminPass').value;
+  const role = document.getElementById('newAdminRole').value;
+  if(!email || pass.length < 6) return toast('إيميل أو باسورد غالط', 'err');
+  try {
+    const secondaryApp = initializeApp(firebaseConfig, "Secondary" + Date.now());
+    const secAuth = getAuth(secondaryApp);
+    const cred = await createUserWithEmailAndPassword(secAuth, email, pass);
+    await setDoc(doc(db, 'admins', cred.user.uid), { email, role, createdAt: serverTimestamp() });
+    await signOut(secAuth);
+    toast('✅ تم إنشاء الحساب', 'ok');
+  } catch(e) { toast('خطأ: ' + e.message, 'err'); }
 };
 
-(function(){
-  const params = new URLSearchParams(location.search);
-  const ref = params.get('ref');
-  if(ref){
-    localStorage.setItem('rivo_ref', ref);
-    setTimeout(()=>{
-      const inp = document.getElementById('conducteurRef');
-      if(inp) inp.value = ref;
-    }, 500);
+async function loadAdminData() {
+  if(adminRole === 'super' || adminRole === 'ops') {
+    const snap = await getDocs(collection(db, 'conducteurs'));
+    let html = '<table class="table"><tr><th>الاسم</th><th>XP</th><th>الرتبة</th><th>الحالة</th></tr>';
+    snap.forEach(d => {
+      const c = d.data(); const rank = getRankInfo(c.xp || 0);
+      html += `<tr><td>${c.name}</td><td>${c.xp || 0}</td><td>${rank.icon} ${rank.name}</td><td>${c.status === 'blocked' ? '⛔ محظور' : '✅ نشط'}</td></tr>`;
+    });
+    html += '</table>';
+    document.getElementById('adminDriversList').innerHTML = html;
   }
-})();
-
-setInterval(()=>{
-  if(currentRole === 'passager' && currentUser){
-    const active = allRides.find(r => r.passagerPhone === currentUser.phone && r.status === 'accepted');
-    if(active) updateETA(active);
-  }
-}, 5000);
-
-applyLang(currentLang);
-listenRides();
-setInterval(checkSurge, 5 * 60 * 1000);
-console.log('🚀 RIVO loaded with WhatsApp Payment');
+}
 </script>
 </body>
 </html>
