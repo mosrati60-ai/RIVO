@@ -14,10 +14,11 @@ button,input,select,textarea{font:inherit;border:0}button{cursor:pointer}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .btn.green{background:linear-gradient(100deg,#10b981,#34d399);color:#fff}.btn.purple{background:linear-gradient(100deg,#8b5cf6,#a78bfa);color:#fff}.btn.red{background:#391719;color:#ff9292}.btn.dark{background:#252930;color:var(--white);border:1px solid #414751}.btn.blue{background:linear-gradient(100deg,#3b82f6,#60a5fa);color:#fff}
 .field{margin:12px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.field input,.field select{width:100%;background:var(--input);border:1px solid var(--line);color:var(--white);border-radius:10px;padding:12px}
-.phone-entry{display:flex;align-items:center;gap:10px;background:var(--input);border:1px solid var(--line);border-radius:10px;padding:0 12px}.phone-entry span{font-weight:900;color:#ffad36;border-inline-end:1px solid var(--line);padding:12px 10px 12px 0}.phone-entry input{border:0!important;background:transparent!important;outline:0;text-align:left}
+.phone-entry{display:flex;align-items:center;gap:10px;background:var(--input);border:1px solid var(--line);border-radius:10px;padding:0 12px}.phone-entry span{font-weight:900;color:#ffad36;border-inline-end:1px solid var(--line);padding:12px 10px 12px 0}.phone-entry input{border:0!important;background:transparent!important;outline:0;text-align:left;font-size:16px}
 .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#1f2937;color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;z-index:2000;opacity:0;transition:.3s;pointer-events:none;border:1px solid #374151;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(-10px)}.toast.ok{border-color:#10b981;background:#064e3b}.toast.err{border-color:#ef4444;background:#7f1d1d}
 
+/* أزرار اللغات */
 .top-controls{position:fixed;top:15px;right:15px;z-index:150;display:flex;background:rgba(0,0,0,.7);padding:5px;border-radius:12px;border:1px solid rgba(255,255,255,.1);gap:5px;backdrop-filter:blur(10px)}
 .top-controls button{background:transparent;color:#a4a9b1;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:700;transition:.2s}
 .top-controls button.active{background:var(--orange);color:#160d04}
@@ -77,38 +78,38 @@ button,input,select,textarea{font:inherit;border:0}button{cursor:pointer}
   <div class="role-logo"><svg viewBox="0 0 100 100"><path d="M 30 25 L 30 75 M 30 25 L 55 25 Q 68 25 68 40 Q 68 52 55 52 L 38 52 M 52 52 L 68 75" stroke="#08090b" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72" cy="22" r="5" fill="#fff" opacity="0.9"/><line x1="22" y1="82" x2="78" y2="82" stroke="#08090b" stroke-width="3" stroke-linecap="round" opacity="0.5"/></svg></div>
   <h1 class="role-title">RIVO</h1><p class="role-sub">Taxi Moto Tunisia</p>
   <div class="role-choices">
-    <button class="role-btn passager" onclick="showScreen('screen-login-passager')"><div class="ico">👤</div><div class="info"><b>Je suis client</b><small>Commander en secondes</small></div></button>
-    <button class="role-btn conducteur" onclick="showScreen('screen-login-conducteur')"><div class="ico">🏍️</div><div class="info"><b>Je suis chauffeur</b><small>Accepter et gagner</small></div></button>
-    <button class="role-btn admin" onclick="showScreen('screen-login-admin')"><div class="ico">👑</div><div class="info"><b>Équipe RIVO</b><small>Espace responsable</small></div></button>
+    <button class="role-btn passager" onclick="showScreen('screen-login-passager')"><div class="ico">👤</div><div class="info"><b data-i18n="role.passager">Je suis client</b><small data-i18n="role.passager.sub">Commander en secondes</small></div></button>
+    <button class="role-btn conducteur" onclick="showScreen('screen-login-conducteur')"><div class="ico">🏍️</div><div class="info"><b data-i18n="role.choufer">Je suis chauffeur</b><small data-i18n="role.choufer.sub">Accepter et gagner</small></div></button>
+    <button class="role-btn admin" onclick="showScreen('screen-login-admin')"><div class="ico">👑</div><div class="info"><b data-i18n="role.admin">Équipe RIVO</b><small data-i18n="role.admin.sub">Espace responsable</small></div></button>
   </div>
 </div>
 
 <!-- Passager -->
-<div class="screen" id="screen-login-passager"><div class="login-top"><button class="back-btn" onclick="goHome()">←</button><div class="login-card"><h1 class="login-h1">Bienvenue</h1><div class="field"><label>Numéro</label><div class="phone-entry"><span>+216</span><input id="passagerPhone" maxlength="8" inputmode="numeric" placeholder="55 123 456"></div></div><div class="field"><label>Nom</label><input id="passagerName" placeholder="Ahmed"></div><button class="btn" id="passagerLoginBtn">Continuer →</button></div></div></div>
+<div class="screen" id="screen-login-passager"><div class="login-top"><button class="back-btn" onclick="goHome()">←</button><div class="login-card"><h1 class="login-h1" data-i18n="passager.title">Bienvenue</h1><div class="field"><label data-i18n="passager.phone">Numéro</label><div class="phone-entry"><span>+216</span><input id="passagerPhone" maxlength="8" inputmode="numeric" placeholder="55 123 456"></div></div><div class="field"><label data-i18n="passager.name">Nom</label><input id="passagerName" placeholder="Ahmed"></div><button class="btn" id="passagerLoginBtn" data-i18n="btn.continue">Continuer →</button></div></div></div>
 
 <!-- Conducteur -->
-<div class="screen" id="screen-login-conducteur"><div class="login-top"><button class="back-btn" onclick="goHome()">←</button><div class="login-card"><h1 class="login-h1">Devenir chauffeur</h1>
-  <div class="field"><label>Numéro</label><div class="phone-entry"><span>+216</span><input id="conducteurPhone" maxlength="8" inputmode="numeric" placeholder="55 123 456"></div></div>
-  <div class="field"><label>Nom Complet</label><input id="condName" placeholder="Karim Ben Ali"></div>
-  <div class="field"><label>Immatriculation</label><input id="condPlate" placeholder="210 Tun 1234"></div>
-  <button class="btn green" id="conducteurLoginBtn">Connexion / S'inscrire →</button></div></div></div>
+<div class="screen" id="screen-login-conducteur"><div class="login-top"><button class="back-btn" onclick="goHome()">←</button><div class="login-card"><h1 class="login-h1" data-i18n="cond.title">Devenir chauffeur</h1>
+  <div class="field"><label data-i18n="cond.phone">Numéro</label><div class="phone-entry"><span>+216</span><input id="conducteurPhone" maxlength="8" inputmode="numeric" placeholder="55 123 456"></div></div>
+  <div class="field"><label data-i18n="cond.name">Nom Complet</label><input id="condName" placeholder="Karim Ben Ali"></div>
+  <div class="field"><label data-i18n="cond.plate">Immatriculation</label><input id="condPlate" placeholder="210 Tun 1234"></div>
+  <button class="btn green" id="conducteurLoginBtn" data-i18n="cond.btn">Connexion / S'inscrire →</button></div></div></div>
 
 <!-- Admin -->
-<div class="screen" id="screen-login-admin"><div class="login-top"><button class="back-btn" onclick="goHome()">←</button><div class="login-card"><h1 class="login-h1">Espace Équipe</h1><div class="field"><label>Email</label><input id="adminEmail" placeholder="admin@rivo.tn"></div><div class="field"><label>Mot de passe</label><input id="adminPass" type="password" placeholder="••••••••"></div><button class="btn purple" id="adminLoginBtn">Connexion →</button></div></div></div>
+<div class="screen" id="screen-login-admin"><div class="login-top"><button class="back-btn" onclick="goHome()">←</button><div class="login-card"><h1 class="login-h1" data-i18n="admin.title">Espace Équipe</h1><div class="field"><label data-i18n="admin.email">Email</label><input id="adminEmail" placeholder="admin@rivo.tn"></div><div class="field"><label data-i18n="admin.password">Mot de passe</label><input id="adminPass" type="password" placeholder="••••••••"></div><button class="btn purple" id="adminLoginBtn" data-i18n="btn.login">Connexion →</button></div></div></div>
 
 <!-- Dash Passager -->
 <div class="dash" id="dash-passager">
-  <div class="dash-header"><h1>🏍️ RIVO</h1><button class="logout-btn" onclick="logout()">Quitter</button></div>
+  <div class="dash-header"><h1>🏍️ RIVO</h1><button class="logout-btn" onclick="logout()" data-i18n="btn.logout">Quitter</button></div>
   <div class="dash-content">
     <div class="card">
       <div class="map" id="passagerMap"></div>
-      <div style="font-size:12px;color:var(--muted);text-align:center;margin-bottom:10px">Touchez la carte pour choisir votre destination</div>
+      <div style="font-size:12px;color:var(--muted);text-align:center;margin-bottom:10px" data-i18n="passager.hint">Touchez la carte pour choisir votre destination</div>
       <div class="price-box" id="priceBox">
-        <small>Prix estimé:</small>
+        <small data-i18n="passager.est_price">Prix estimé:</small>
         <b id="estimatedPrice">0.00 DT</b>
         <small id="distanceText">0 km</small>
       </div>
-      <button class="btn" id="orderBtn" disabled onclick="requestRide()">Commander</button>
+      <button class="btn" id="orderBtn" disabled onclick="requestRide()" data-i18n="passager.order">Commander</button>
     </div>
     <div id="passagerRides"></div>
   </div>
@@ -116,20 +117,20 @@ button,input,select,textarea{font:inherit;border:0}button{cursor:pointer}
 
 <!-- Dash Choufer -->
 <div class="dash" id="dash-conducteur">
-  <div class="dash-header"><h1>🏍️ Choufer</h1><button class="logout-btn" onclick="logout()">Quitter</button></div>
+  <div class="dash-header"><h1>🏍️ Choufer</h1><button class="logout-btn" onclick="logout()" data-i18n="btn.logout">Quitter</button></div>
   <div class="dash-content">
     <div id="condRankDisplay"></div>
-    <div class="stats"><div class="stat"><b id="condGains">0 DT</b><small>Gains</small></div><div class="stat"><b id="condRides">0</b><small>Courses</small></div></div>
-    <div class="card"><h3>Courses disponibles</h3><div id="conducteurRides"></div></div>
+    <div class="stats"><div class="stat"><b id="condGains">0 DT</b><small data-i18n="cond.gains">Gains</small></div><div class="stat"><b id="condRides">0</b><small data-i18n="cond.rides">Courses</small></div></div>
+    <div class="card"><h3 data-i18n="cond.available">Courses disponibles</h3><div id="conducteurRides"></div></div>
   </div>
 </div>
 
 <!-- Dash Admin -->
 <div class="dash" id="dash-admin">
-  <div class="dash-header"><h1>👑 Admin</h1><div style="display:flex;gap:10px;align-items:center"><span id="adminRoleBadge" class="badge-admin bg-super" style="padding:4px 8px;border-radius:6px;font-size:10px;background:#fbbf24;color:#000;font-weight:900">Super</span><button class="logout-btn" onclick="logout()">Quitter</button></div></div>
+  <div class="dash-header"><h1>👑 Admin</h1><div style="display:flex;gap:10px;align-items:center"><span id="adminRoleBadge" class="badge-admin bg-super" style="padding:4px 8px;border-radius:6px;font-size:10px;background:#fbbf24;color:#000;font-weight:900">Super</span><button class="logout-btn" onclick="logout()" data-i18n="btn.logout">Quitter</button></div></div>
   <div class="dash-content">
-    <div id="superAdminSection" style="display:none"><div class="card" style="border-color:#fbbf24"><h3>Gestion de l'équipe</h3><div class="field"><label>Email</label><input id="newAdminEmail" placeholder="chat@rivo.tn"></div><div class="field"><label>Mot de passe</label><input id="newAdminPass" placeholder="••••••"></div><div class="field"><label>Rôle</label><select id="newAdminRole"><option value="chat">💬 Chat</option><option value="finance">💵 Finance</option><option value="ops">📋 Ops</option></select></div><button class="btn purple" onclick="createSubAdmin()">Créer un responsable</button></div></div>
-    <div id="opsAdminSection" class="card" style="display:none"><h3>Gestion des chauffeurs</h3><div id="adminDriversList"></div></div>
+    <div id="superAdminSection" style="display:none"><div class="card" style="border-color:#fbbf24"><h3 data-i18n="admin.team">Gestion de l'équipe</h3><div class="field"><label>Email</label><input id="newAdminEmail" placeholder="chat@rivo.tn"></div><div class="field"><label>Mot de passe</label><input id="newAdminPass" placeholder="••••••"></div><div class="field"><label>Rôle</label><select id="newAdminRole"><option value="chat">💬 Chat</option><option value="finance">💵 Finance</option><option value="ops">📋 Ops</option></select></div><button class="btn purple" onclick="createSubAdmin()" data-i18n="admin.create">Créer un responsable</button></div></div>
+    <div id="opsAdminSection" class="card" style="display:none"><h3 data-i18n="admin.drivers">Gestion des chauffeurs</h3><div id="adminDriversList"></div></div>
   </div>
 </div>
 
@@ -160,6 +161,35 @@ let currentUser = null, currentRole = null, adminRole = null, allRides = [];
 let passagerMap, fromLatLng, toLatLng, currentDistance = 0, currentPrice = 0;
 let fromMarker, toMarker;
 
+/* ============ الترجمة ============ */
+const I18N = {
+  fr: { 
+    "role.passager":"Je suis client","role.passager.sub":"Commander en secondes","role.choufer":"Je suis chauffeur","role.choufer.sub":"Accepter et gagner","role.admin":"Équipe RIVO","role.admin.sub":"Espace responsable",
+    "passager.title":"Bienvenue","passager.phone":"Numéro","passager.name":"Nom","btn.continue":"Continuer →","passager.hint":"Touchez la carte pour choisir votre destination","passager.est_price":"Prix estimé:","passager.order":"Commander",
+    "cond.title":"Devenir chauffeur","cond.phone":"Numéro","cond.name":"Nom Complet","cond.plate":"Immatriculation","cond.btn":"Connexion / S'inscrire →","cond.gains":"Gains","cond.rides":"Courses","cond.available":"Courses disponibles",
+    "admin.title":"Espace Équipe","admin.email":"Email","admin.password":"Mot de passe","btn.login":"Connexion →","btn.logout":"Quitter","admin.team":"Gestion de l'équipe","admin.create":"Créer un responsable","admin.drivers":"Gestion des chauffeurs"
+  },
+  ar: { 
+    "role.passager":"أنا حريف","role.passager.sub":"نطلب كورسا","role.choufer":"أنا شوفور","role.choufer.sub":"ناخذ كورسات","role.admin":"فريق RIVO","role.admin.sub":"دخول المسؤولين",
+    "passager.title":"مرحبا بيك","passager.phone":"رقم التيليفون","passager.name":"الاسم","btn.continue":"متابعة ←","passager.hint":"أضغط على الخريطة باش تختار وجهتك","passager.est_price":"الثمن التقديري:","passager.order":"اطلب كورسا",
+    "cond.title":"حساب الشوفور","cond.phone":"رقم التيليفون","cond.name":"الاسم الكامل","cond.plate":"رقم اللوحة","cond.btn":"دخول / تسجيل ←","cond.gains":"أرباحي","cond.rides":"كورسات","cond.available":"الكورسات المتاحة",
+    "admin.title":"دخول الفريق","admin.email":"الإيميل","admin.password":"كلمة السر","btn.login":"دخول ←","btn.logout":"خرج","admin.team":"إدارة الفريق","admin.create":"إنشاء مسؤول","admin.drivers":"إدارة السائقين"
+  }
+};
+
+let currentLang = 'fr';
+window.setLang = (lang) => {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if(I18N[lang] && I18N[lang][key]) el.innerText = I18N[lang][key];
+  });
+  document.querySelectorAll('.top-controls button').forEach(b => b.classList.remove('active'));
+  document.getElementById('btn-' + lang).classList.add('active');
+};
+
 window.toast = (msg, type='') => { const t = document.getElementById('toast'); t.textContent = msg; t.className = 'toast show ' + type; setTimeout(()=>t.classList.remove('show'), 3000); };
 window.showModal = (html) => { document.getElementById('modalContent').innerHTML = html; document.getElementById('modal').classList.add('show'); };
 window.closeModal = () => document.getElementById('modal').classList.remove('show');
@@ -171,7 +201,7 @@ window.logout = async () => { if(currentRole === 'admin') await signOut(auth); c
 document.getElementById('passagerLoginBtn').onclick = () => {
   const phone = document.getElementById('passagerPhone').value.trim();
   const name = document.getElementById('passagerName').value.trim();
-  if(phone.length < 8 || !name) return toast('Remplissez tous les champs', 'err');
+  if(phone.length < 8 || !name) return toast(currentLang==='fr'?'Remplissez tous les champs':'عمّر كل الخانات', 'err');
   currentUser = { role:'passager', phone, name }; currentRole = 'passager';
   showScreen('dash-passager'); initPassagerMap(); listenMyRides();
 };
@@ -181,6 +211,7 @@ function initPassagerMap() {
     if(passagerMap) passagerMap.remove();
     passagerMap = L.map('passagerMap').setView([36.8065, 10.1815], 13);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(passagerMap);
+    
     if(navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(pos => {
         fromLatLng = { lat: pos.coords.latitude, lng: pos.coords.longitude };
@@ -188,12 +219,15 @@ function initPassagerMap() {
         fromMarker = L.marker([fromLatLng.lat, fromLatLng.lng], {icon: L.divIcon({html:'<div style="font-size:30px">📍</div>', iconSize:[30,30]})}).addTo(passagerMap);
       });
     }
+    
     passagerMap.on('click', e => {
       toLatLng = { lat: e.latlng.lat, lng: e.latlng.lng };
       if(toMarker) passagerMap.removeLayer(toMarker);
       toMarker = L.marker([toLatLng.lat, toLatLng.lng], {icon: L.divIcon({html:'<div style="font-size:30px">🎯</div>', iconSize:[30,30]})}).addTo(passagerMap);
+      
       if(fromLatLng) {
         currentDistance = passagerMap.distance([fromLatLng.lat, fromLatLng.lng], [toLatLng.lat, toLatLng.lng]) / 1000;
+        // حساب الثمن: 2 DT قاعدة + 1.2 DT للكيلومتر
         currentPrice = 2 + (currentDistance * 1.2);
         document.getElementById('priceBox').style.display = 'block';
         document.getElementById('estimatedPrice').textContent = currentPrice.toFixed(2) + ' DT';
@@ -215,7 +249,7 @@ window.requestRide = async () => {
     });
     toast('✅ Course commandée !', 'ok');
     document.getElementById('orderBtn').disabled = true;
-    document.getElementById('orderBtn').textContent = 'En attente...';
+    document.getElementById('orderBtn').textContent = currentLang==='fr'?'En attente...':'في الانتظار...';
   } catch(e) { toast('Erreur: ' + e.message, 'err'); }
 };
 
@@ -245,7 +279,7 @@ document.getElementById('conducteurLoginBtn').onclick = async () => {
   const phone = document.getElementById('conducteurPhone').value.trim();
   const name = document.getElementById('condName').value.trim();
   const plate = document.getElementById('condPlate').value.trim();
-  if(phone.length < 8 || !name || !plate) return toast('Remplissez tous les champs', 'err');
+  if(phone.length < 8 || !name || !plate) return toast(currentLang==='fr'?'Remplissez tous les champs':'عمّر كل الخانات', 'err');
   
   try {
     const snap = await getDoc(doc(db, 'conducteurs', phone));
@@ -283,7 +317,9 @@ async function renderConducteurDash() {
           <div class="xp-bar"><div class="xp-fill" style="width:${xpProgress}%"></div></div>
         </div>
       </div>`;
-    document.getElementById('condGains').textContent = (d.gains || 0).toFixed(2) + ' DT';
+    // تحديث الأرباح (خصم العمولة من الواجهة)
+    const netGains = (d.gains || 0) * (1 - rank.comm);
+    document.getElementById('condGains').textContent = netGains.toFixed(2) + ' DT';
     document.getElementById('condRides').textContent = d.rides || 0;
   }
 }
@@ -326,10 +362,12 @@ window.finishRide = async (id) => {
     await updateDoc(doc(db, 'rides', id), { status: 'done' });
     const snap = await getDoc(doc(db, 'rides', id));
     const price = snap.data().price;
+    
+    // تخزين الثمن الإجمالي (العمولة تتخصم ديناميكياً)
     await updateDoc(doc(db, 'conducteurs', currentUser.phone), { 
       gains: increment(price), 
       rides: increment(1),
-      xp: increment(10) // +10 XP per ride
+      xp: increment(10) 
     });
     closeModal();
     toast('💰 Course terminée ! (+10 XP)', 'ok');
