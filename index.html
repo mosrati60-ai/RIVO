@@ -72,6 +72,8 @@ button,input,select,textarea{font:inherit;border:0}button{cursor:pointer}
 <div class="top-controls">
   <button onclick="setLang('fr')" class="active" id="btn-fr">FR</button>
   <button onclick="setLang('ar')" id="btn-ar">ع</button>
+  <button onclick="setLang('en')" id="btn-en">EN</button>
+  <button onclick="setLang('it')" id="btn-it">IT</button>
 </div>
 
 <div id="roleSelector">
@@ -87,12 +89,20 @@ button,input,select,textarea{font:inherit;border:0}button{cursor:pointer}
 <!-- Passager -->
 <div class="screen" id="screen-login-passager"><div class="login-top"><button class="back-btn" onclick="goHome()">←</button><div class="login-card"><h1 class="login-h1" data-i18n="passager.title">Bienvenue</h1><div class="field"><label data-i18n="passager.phone">Numéro</label><div class="phone-entry"><span>+216</span><input id="passagerPhone" maxlength="8" inputmode="numeric" placeholder="55 123 456"></div></div><div class="field"><label data-i18n="passager.name">Nom</label><input id="passagerName" placeholder="Ahmed"></div><button class="btn" id="passagerLoginBtn" data-i18n="btn.continue">Continuer →</button></div></div></div>
 
-<!-- Conducteur -->
+<!-- Conducteur (تم فصل التسجيل عن الدخول) -->
 <div class="screen" id="screen-login-conducteur"><div class="login-top"><button class="back-btn" onclick="goHome()">←</button><div class="login-card"><h1 class="login-h1" data-i18n="cond.title">Devenir chauffeur</h1>
   <div class="field"><label data-i18n="cond.phone">Numéro</label><div class="phone-entry"><span>+216</span><input id="conducteurPhone" maxlength="8" inputmode="numeric" placeholder="55 123 456"></div></div>
-  <div class="field"><label data-i18n="cond.name">Nom Complet</label><input id="condName" placeholder="Karim Ben Ali"></div>
-  <div class="field"><label data-i18n="cond.plate">Immatriculation</label><input id="condPlate" placeholder="210 Tun 1234"></div>
-  <button class="btn green" id="conducteurLoginBtn" data-i18n="cond.btn">Connexion / S'inscrire →</button></div></div></div>
+  
+  <div id="condRegisterFields" style="display:none">
+    <div class="field"><label data-i18n="cond.name">Nom Complet</label><input id="condName" placeholder="Karim Ben Ali"></div>
+    <div class="field"><label data-i18n="cond.plate">Immatriculation</label><input id="condPlate" placeholder="210 Tun 1234"></div>
+  </div>
+
+  <div style="display:flex;gap:10px;margin-top:15px">
+    <button class="btn green" style="flex:1" id="condLoginBtn" data-i18n="cond.login">Se connecter</button>
+    <button class="btn blue" style="flex:1" id="condRegisterBtn" data-i18n="cond.register">S'inscrire</button>
+  </div>
+</div></div></div>
 
 <!-- Admin -->
 <div class="screen" id="screen-login-admin"><div class="login-top"><button class="back-btn" onclick="goHome()">←</button><div class="login-card"><h1 class="login-h1" data-i18n="admin.title">Espace Équipe</h1><div class="field"><label data-i18n="admin.email">Email</label><input id="adminEmail" placeholder="admin@rivo.tn"></div><div class="field"><label data-i18n="admin.password">Mot de passe</label><input id="adminPass" type="password" placeholder="••••••••"></div><button class="btn purple" id="adminLoginBtn" data-i18n="btn.login">Connexion →</button></div></div></div>
@@ -161,19 +171,30 @@ let currentUser = null, currentRole = null, adminRole = null, allRides = [];
 let passagerMap, fromLatLng, toLatLng, currentDistance = 0, currentPrice = 0;
 let fromMarker, toMarker;
 
-/* ============ الترجمة ============ */
 const I18N = {
   fr: { 
     "role.passager":"Je suis client","role.passager.sub":"Commander en secondes","role.choufer":"Je suis chauffeur","role.choufer.sub":"Accepter et gagner","role.admin":"Équipe RIVO","role.admin.sub":"Espace responsable",
     "passager.title":"Bienvenue","passager.phone":"Numéro","passager.name":"Nom","btn.continue":"Continuer →","passager.hint":"Touchez la carte pour choisir votre destination","passager.est_price":"Prix estimé:","passager.order":"Commander",
-    "cond.title":"Devenir chauffeur","cond.phone":"Numéro","cond.name":"Nom Complet","cond.plate":"Immatriculation","cond.btn":"Connexion / S'inscrire →","cond.gains":"Gains","cond.rides":"Courses","cond.available":"Courses disponibles",
+    "cond.title":"Devenir chauffeur","cond.phone":"Numéro","cond.name":"Nom Complet","cond.plate":"Immatriculation","cond.login":"Se connecter","cond.register":"S'inscrire","cond.gains":"Gains","cond.rides":"Courses","cond.available":"Courses disponibles",
     "admin.title":"Espace Équipe","admin.email":"Email","admin.password":"Mot de passe","btn.login":"Connexion →","btn.logout":"Quitter","admin.team":"Gestion de l'équipe","admin.create":"Créer un responsable","admin.drivers":"Gestion des chauffeurs"
   },
   ar: { 
     "role.passager":"أنا حريف","role.passager.sub":"نطلب كورسا","role.choufer":"أنا شوفور","role.choufer.sub":"ناخذ كورسات","role.admin":"فريق RIVO","role.admin.sub":"دخول المسؤولين",
     "passager.title":"مرحبا بيك","passager.phone":"رقم التيليفون","passager.name":"الاسم","btn.continue":"متابعة ←","passager.hint":"أضغط على الخريطة باش تختار وجهتك","passager.est_price":"الثمن التقديري:","passager.order":"اطلب كورسا",
-    "cond.title":"حساب الشوفور","cond.phone":"رقم التيليفون","cond.name":"الاسم الكامل","cond.plate":"رقم اللوحة","cond.btn":"دخول / تسجيل ←","cond.gains":"أرباحي","cond.rides":"كورسات","cond.available":"الكورسات المتاحة",
+    "cond.title":"حساب الشوفور","cond.phone":"رقم التيليفون","cond.name":"الاسم الكامل","cond.plate":"رقم اللوحة","cond.login":"تسجيل الدخول","cond.register":"إنشاء حساب","cond.gains":"أرباحي","cond.rides":"كورسات","cond.available":"الكورسات المتاحة",
     "admin.title":"دخول الفريق","admin.email":"الإيميل","admin.password":"كلمة السر","btn.login":"دخول ←","btn.logout":"خرج","admin.team":"إدارة الفريق","admin.create":"إنشاء مسؤول","admin.drivers":"إدارة السائقين"
+  },
+  en: { 
+    "role.passager":"I'm a client","role.passager.sub":"Order in seconds","role.choufer":"I'm a driver","role.choufer.sub":"Accept and earn","role.admin":"RIVO Team","role.admin.sub":"Admin Space",
+    "passager.title":"Welcome","passager.phone":"Phone","passager.name":"Name","btn.continue":"Continue →","passager.hint":"Tap the map to choose destination","passager.est_price":"Est. price:","passager.order":"Order",
+    "cond.title":"Driver Account","cond.phone":"Phone","cond.name":"Full Name","cond.plate":"Plate","cond.login":"Login","cond.register":"Register","cond.gains":"Earnings","cond.rides":"Rides","cond.available":"Available Rides",
+    "admin.title":"Team Login","admin.email":"Email","admin.password":"Password","btn.login":"Login →","btn.logout":"Logout","admin.team":"Team Management","admin.create":"Create Admin","admin.drivers":"Drivers Management"
+  },
+  it: { 
+    "role.passager":"Sono cliente","role.passager.sub":"Ordina in secondi","role.choufer":"Sono autista","role.choufer.sub":"Accetta e guadagna","role.admin":"Team RIVO","role.admin.sub":"Area admin",
+    "passager.title":"Benvenuto","passager.phone":"Numero","passager.name":"Nome","btn.continue":"Continua →","passager.hint":"Tocca la mappa per scegliere la destinazione","passager.est_price":"Prezzo stimato:","passager.order":"Ordina",
+    "cond.title":"Account Autista","cond.phone":"Numero","cond.name":"Nome Completo","cond.plate":"Targa","cond.login":"Accedi","cond.register":"Registrati","cond.gains":"Guadagni","cond.rides":"Corse","cond.available":"Corse disponibili",
+    "admin.title":"Accesso Team","admin.email":"Email","admin.password":"Password","btn.login":"Accedi →","btn.logout":"Esci","admin.team":"Gestione Team","admin.create":"Crea Admin","admin.drivers":"Gestione Autisti"
   }
 };
 
@@ -227,7 +248,6 @@ function initPassagerMap() {
       
       if(fromLatLng) {
         currentDistance = passagerMap.distance([fromLatLng.lat, fromLatLng.lng], [toLatLng.lat, toLatLng.lng]) / 1000;
-        // حساب الثمن: 2 DT قاعدة + 1.2 DT للكيلومتر
         currentPrice = 2 + (currentDistance * 1.2);
         document.getElementById('priceBox').style.display = 'block';
         document.getElementById('estimatedPrice').textContent = currentPrice.toFixed(2) + ' DT';
@@ -275,21 +295,39 @@ function listenMyRides() {
 }
 
 /* ============ CHOUFER ============ */
-document.getElementById('conducteurLoginBtn').onclick = async () => {
+document.getElementById('condRegisterBtn').onclick = () => {
+  const fields = document.getElementById('condRegisterFields');
+  fields.style.display = fields.style.display === 'none' ? 'block' : 'none';
+};
+
+document.getElementById('condLoginBtn').onclick = async () => {
   const phone = document.getElementById('conducteurPhone').value.trim();
-  const name = document.getElementById('condName').value.trim();
-  const plate = document.getElementById('condPlate').value.trim();
-  if(phone.length < 8 || !name || !plate) return toast(currentLang==='fr'?'Remplissez tous les champs':'عمّر كل الخانات', 'err');
+  if(phone.length < 8) return toast(currentLang==='fr'?'Numéro invalide':'رقم غالط', 'err');
   
   try {
     const snap = await getDoc(doc(db, 'conducteurs', phone));
     if(snap.exists()) {
-      await updateDoc(doc(db, 'conducteurs', phone), { name, plate, status: 'active' });
-      currentUser = { role:'conducteur', phone, name }; currentRole = 'conducteur';
+      currentUser = { role:'conducteur', phone, name: snap.data().name }; currentRole = 'conducteur';
+      showScreen('dash-conducteur'); listenAvailableRides(); renderConducteurDash();
     } else {
-      await setDoc(doc(db, 'conducteurs', phone), { name, phone, plate, xp: 0, gains: 0, rides: 0, status: 'active', createdAt: serverTimestamp() });
-      currentUser = { role:'conducteur', phone, name }; currentRole = 'conducteur';
+      toast(currentLang==='fr'?'Compte introuvable. Veuillez vous inscrire.':'الحساب ما موجودش. يلزمك تسجل.', 'err');
     }
+  } catch(e) { toast('Erreur Firebase: ' + e.message, 'err'); }
+};
+
+document.getElementById('condRegisterBtn').onclick = async () => {
+  const phone = document.getElementById('conducteurPhone').value.trim();
+  const name = document.getElementById('condName').value.trim();
+  const plate = document.getElementById('condPlate').value.trim();
+  
+  if(phone.length < 8 || !name || !plate) return toast(currentLang==='fr'?'Remplissez tous les champs':'عمّر كل الخانات', 'err');
+  
+  try {
+    const snap = await getDoc(doc(db, 'conducteurs', phone));
+    if(snap.exists()) return toast(currentLang==='fr'?'Ce numéro est déjà inscrit. Connectez-vous.':'الرقم هذا مسجل من قبل. سجل دخول.', 'err');
+    
+    await setDoc(doc(db, 'conducteurs', phone), { name, phone, plate, xp: 0, gains: 0, rides: 0, status: 'active', createdAt: serverTimestamp() });
+    currentUser = { role:'conducteur', phone, name }; currentRole = 'conducteur';
     showScreen('dash-conducteur'); listenAvailableRides(); renderConducteurDash();
   } catch(e) { toast('Erreur Firebase: ' + e.message, 'err'); }
 };
@@ -317,7 +355,6 @@ async function renderConducteurDash() {
           <div class="xp-bar"><div class="xp-fill" style="width:${xpProgress}%"></div></div>
         </div>
       </div>`;
-    // تحديث الأرباح (خصم العمولة من الواجهة)
     const netGains = (d.gains || 0) * (1 - rank.comm);
     document.getElementById('condGains').textContent = netGains.toFixed(2) + ' DT';
     document.getElementById('condRides').textContent = d.rides || 0;
@@ -363,7 +400,6 @@ window.finishRide = async (id) => {
     const snap = await getDoc(doc(db, 'rides', id));
     const price = snap.data().price;
     
-    // تخزين الثمن الإجمالي (العمولة تتخصم ديناميكياً)
     await updateDoc(doc(db, 'conducteurs', currentUser.phone), { 
       gains: increment(price), 
       rides: increment(1),
@@ -432,6 +468,21 @@ async function loadAdminData() {
   html += '</table>';
   document.getElementById('adminDriversList').innerHTML = html;
 }
+
+window.createSubAdmin = async () => {
+  const email = document.getElementById('newAdminEmail').value.trim();
+  const pass = document.getElementById('newAdminPass').value;
+  const role = document.getElementById('newAdminRole').value;
+  if(!email || pass.length < 6) return toast('Email ou mdp invalide', 'err');
+  try {
+    const secondaryApp = initializeApp(firebaseConfig, "Secondary" + Date.now());
+    const secAuth = getAuth(secondaryApp);
+    const cred = await createUserWithEmailAndPassword(secAuth, email, pass);
+    await setDoc(doc(db, 'admins', cred.user.uid), { email, role, createdAt: serverTimestamp() });
+    await signOut(secAuth);
+    toast('✅ Compte créé', 'ok');
+  } catch(e) { toast('Erreur: ' + e.message, 'err'); }
+};
 </script>
 </body>
 </html>
