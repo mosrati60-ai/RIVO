@@ -28,10 +28,9 @@ button,input,select,textarea { font:inherit; border:0; outline:none; color:inher
 .phone-entry input { border:0 !important; background:transparent !important; padding:14px 0; font-size:16px; }
 .toast { position:fixed; bottom:30px; left:50%; transform:translateX(-50%) translateY(20px); background:#1f2937; color:#fff; padding:14px 24px; border-radius:14px; font-size:14px; z-index:9999; opacity:0; transition:.3s; pointer-events:none; box-shadow:0 10px 25px rgba(0,0,0,.5); text-align:center; font-weight:600; max-width:90%; }
 .toast.show { opacity:1; transform:translateX(-50%) translateY(0); } .toast.ok { border-left:4px solid var(--green); } .toast.err { border-left:4px solid var(--red); }
-#splashScreen { position:fixed; inset:0; z-index:99999; background:linear-gradient(-45deg,#0f1115,#2a1810); display:flex; flex-direction:column; justify-content:center; align-items:center; }
-@keyframes splashFade { 0%{opacity:1} 80%{opacity:1} 100%{opacity:0;pointer-events:none} }
-@keyframes logoBounce { 0%{transform:scale(.3) rotate(-10deg);opacity:0} 60%{transform:scale(1.1) rotate(5deg);opacity:1} 100%{transform:scale(1) rotate(0)} }
-.splash-anim { animation:splashFade 2.5s ease forwards; }
+#splashScreen { position:fixed; inset:0; z-index:99999; background:radial-gradient(circle at 50% 50%, #1a0f08 0%, #0f1115 70%); display:flex; flex-direction:column; justify-content:center; align-items:center; }
+@keyframes splashFade { 0%{opacity:1} 85%{opacity:1} 100%{opacity:0;pointer-events:none} }
+.splash-anim { animation:splashFade 3s ease forwards; }
 @keyframes meshMove { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
 @keyframes pulseGlow { 0%,100%{opacity:.3;transform:scale(1)} 50%{opacity:.6;transform:scale(1.1)} }
 #roleSelector,.screen { position:fixed; inset:0; background:linear-gradient(-45deg,var(--bg),#1a1210,#2a1810,var(--bg)); background-size:400% 400%; animation:meshMove 15s ease infinite; overflow-y:auto; }
@@ -54,19 +53,19 @@ button,input,select,textarea { font:inherit; border:0; outline:none; color:inher
 .screen { display:none; padding:24px; }
 .login-card { background:var(--card); border:1px solid var(--line); border-radius:24px; padding:30px; max-width:400px; margin:40px auto; backdrop-filter:blur(20px); }
 .back-btn { background:rgba(255,255,255,.05); color:var(--white); font-size:18px; width:40px; height:40px; border-radius:12px; margin-bottom:20px; border:1px solid var(--line); }
-.dash-header { position:sticky; top:0; z-index:500; background:rgba(15,17,21,.9); backdrop-filter:blur(15px); border-bottom:1px solid var(--line); padding:16px 20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+.dash-header { position:sticky; top:0; z-index:500; background:rgba(15,17,21,.92); backdrop-filter:blur(15px); border-bottom:1px solid var(--line); padding:16px 20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
 .dash-header h1 { margin:0; font-size:20px; font-weight:800; display:flex; align-items:center; gap:8px; }
 .logout-btn { background:rgba(239,68,68,.1); color:#fca5a5; padding:8px 14px; border-radius:10px; font-size:13px; font-weight:700; display:inline-flex; align-items:center; gap:6px; }
 .dash-content { padding:20px; max-width:800px; margin:0 auto; }
 .card { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:20px; margin-bottom:16px; }
-#dash-passager { padding:0; overflow:hidden; } #dash-passager .dash-header { position:absolute; top:0; width:100%; background:transparent; border:none; pointer-events:none; }
-#dash-passager .dash-header button { pointer-events:auto; }
 #passagerMap { height:100vh; width:100%; z-index:1; }
-.bottom-sheet { position:absolute; bottom:0; left:0; right:0; background:var(--card); border-radius:24px 24px 0 0; padding:20px; z-index:1000; box-shadow:0 -10px 30px rgba(0,0,0,.5); max-height:80vh; overflow-y:auto; }
-.sheet-handle { width:40px; height:4px; background:var(--line); border-radius:2px; margin:0 auto 15px; }
+.bottom-sheet { position:absolute; bottom:0; left:0; right:0; background:var(--card); border-radius:24px 24px 0 0; padding:20px; z-index:1000; box-shadow:0 -10px 30px rgba(0,0,0,.5); max-height:80vh; overflow-y:auto; transition:transform .3s; }
+.bottom-sheet.collapsed { transform:translateY(calc(100% - 100px)); }
+.sheet-handle { width:40px; height:4px; background:var(--line); border-radius:2px; margin:0 auto 15px; cursor:pointer; }
 .vehicle-selector { display:flex; gap:8px; margin-bottom:15px; }
-.vehicle-btn { flex:1; background:var(--bg); border:1px solid var(--line); padding:12px 5px; border-radius:12px; color:var(--muted); font-size:12px; font-weight:bold; display:flex; flex-direction:column; align-items:center; gap:5px; transition:.2s; cursor:pointer; text-align:center; }
+.vehicle-btn { flex:1; background:var(--bg); border:1px solid var(--line); padding:12px 5px; border-radius:12px; color:var(--muted); font-size:11px; font-weight:bold; display:flex; flex-direction:column; align-items:center; gap:5px; transition:.2s; cursor:pointer; text-align:center; }
 .vehicle-btn i { font-size:20px; } .vehicle-btn.active { border-color:var(--orange); color:var(--white); background:rgba(255,123,0,.1); }
+.vehicle-btn .vprice { color:var(--orange); font-size:11px; margin-top:2px; }
 .stats { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-bottom:16px; }
 .stat { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; text-align:center; }
 .stat b { display:block; color:var(--orange); font-size:26px; margin-bottom:5px; }
@@ -74,6 +73,7 @@ button,input,select,textarea { font:inherit; border:0; outline:none; color:inher
 .badge.pending { background:rgba(255,183,0,.15); color:#ffb000; } .badge.accepted { background:rgba(16,185,129,.15); color:#34d399; }
 .badge.in_progress { background:rgba(139,92,246,.15); color:#a78bfa; } .badge.done { background:rgba(59,130,246,.15); color:#93c5fd; }
 @keyframes pulse { 0%{opacity:1} 50%{opacity:.5} 100%{opacity:1} }
+@keyframes spin { from{transform:rotate(0)} to{transform:rotate(360deg)} }
 .admin-tabs { display:flex; gap:8px; overflow-x:auto; margin-bottom:20px; padding-bottom:5px; }
 .admin-tab { background:var(--card); border:1px solid var(--line); padding:10px 16px; border-radius:12px; color:var(--muted); font-size:13px; font-weight:700; white-space:nowrap; }
 .admin-tab.active { background:var(--orange); color:#fff; border-color:var(--orange); }
@@ -81,7 +81,7 @@ button,input,select,textarea { font:inherit; border:0; outline:none; color:inher
 .ride-item .top { display:flex; justify-content:space-between; margin-bottom:10px; align-items:center; gap:8px; }
 .ride-item .top .price { color:var(--orange); font-weight:900; font-size:18px; }
 .ride-item .route { color:var(--muted); font-size:13px; line-height:1.8; }
-.sos-btn { position:fixed; bottom:20px; right:20px; width:55px; height:55px; border-radius:50%; background:var(--red); color:white; font-size:22px; display:grid; place-items:center; box-shadow:0 4px 15px rgba(239,68,68,.5); z-index:2000; border:3px solid #fff; animation:pulse 1.5s infinite; }
+.sos-btn { position:fixed; top:85px; right:20px; width:55px; height:55px; border-radius:50%; background:var(--red); color:white; font-size:22px; display:grid; place-items:center; box-shadow:0 4px 15px rgba(239,68,68,.5); z-index:2000; border:3px solid #fff; animation:pulse 1.5s infinite; }
 .modal { position:fixed; inset:0; z-index:3000; background:rgba(0,0,0,.85); display:none; align-items:center; justify-content:center; padding:20px; backdrop-filter:blur(5px); }
 .modal.show { display:flex; } .modal-content { background:var(--card); border:1px solid var(--line); border-radius:24px; padding:24px; width:100%; max-width:420px; position:relative; max-height:90vh; overflow-y:auto; }
 .chat-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; }
@@ -100,20 +100,70 @@ button,input,select,textarea { font:inherit; border:0; outline:none; color:inher
 .gps-row input { flex:1; background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:14px; color:var(--white); }
 .gps-row .gps-btn { background:var(--blue); color:#fff; border-radius:12px; padding:0 16px; font-size:16px; display:grid; place-items:center; min-width:50px; }
 .gps-row .gps-btn:active { transform:scale(.95); }
+.chip-row { display:flex; gap:6px; overflow-x:auto; margin:8px 0; padding-bottom:4px; }
+.chip { background:var(--bg); border:1px solid var(--line); color:var(--muted); padding:6px 12px; border-radius:20px; font-size:11px; white-space:nowrap; cursor:pointer; display:inline-flex; align-items:center; gap:5px; }
+.chip:active { background:var(--orange); color:#fff; border-color:var(--orange); }
+.eta-box { background:linear-gradient(135deg,rgba(16,185,129,.15),rgba(59,130,246,.15)); border:1px solid var(--green); border-radius:14px; padding:14px; margin-top:10px; text-align:center; }
+.eta-box b { font-size:22px; color:var(--green); display:block; }
+.payment-options { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px; }
+.payment-btn { background:var(--bg); border:1px solid var(--line); padding:12px 5px; border-radius:12px; color:var(--muted); font-size:11px; display:flex; flex-direction:column; align-items:center; gap:4px; cursor:pointer; }
+.payment-btn.active { border-color:var(--green); color:var(--white); background:rgba(16,185,129,.1); }
+.payment-btn i { font-size:18px; }
 </style>
 </head>
 <body data-theme="dark">
 
+<!-- ===== SPLASH ANIMÉ ===== -->
 <div id="splashScreen" class="splash-anim">
-    <div style="animation:logoBounce 1s ease-out;">
-        <svg viewBox="0 0 200 200" width="130" height="130">
-            <defs><linearGradient id="sg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#ff7b00"/><stop offset="100%" style="stop-color:#ffb700"/></linearGradient></defs>
-            <circle cx="100" cy="100" r="70" fill="none" stroke="url(#sg)" stroke-width="8"/>
-            <path d="M 75 50 L 75 150 M 75 50 L 120 50 Q 145 50 145 80 Q 145 105 120 105 L 85 105 M 110 105 L 140 150" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-        </svg>
-    </div>
-    <h1 style="color:#fff; font-size:44px; letter-spacing:10px; margin-top:20px; font-weight:800;">RIVO</h1>
-    <p style="color:#ff7b00; font-size:11px; letter-spacing:6px; font-weight:600;">TAXI & CARGO</p>
+    <svg viewBox="0 0 200 200" width="180" height="180">
+        <defs>
+            <linearGradient id="gr" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ff7b00"/>
+                <stop offset="100%" stop-color="#ffb700"/>
+            </linearGradient>
+            <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <circle cx="100" cy="100" r="78" fill="url(#gr)" opacity="0.08" filter="url(#glow)">
+            <animate attributeName="opacity" values="0.05;0.25;0.05" dur="2s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="100" cy="100" r="68" fill="none" stroke="url(#gr)" stroke-width="2.5" stroke-dasharray="5 5" opacity="0.6">
+            <animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="12s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="100" cy="100" r="62" fill="none" stroke="url(#gr)" stroke-width="1" opacity="0.4"/>
+        <g opacity="0.85">
+            <line x1="18" y1="82" x2="38" y2="82" stroke="url(#gr)" stroke-width="2.5" stroke-linecap="round">
+                <animate attributeName="x1" values="18;24;18" dur="0.9s" repeatCount="indefinite"/>
+            </line>
+            <line x1="14" y1="100" x2="36" y2="100" stroke="url(#gr)" stroke-width="2.5" stroke-linecap="round">
+                <animate attributeName="x1" values="14;22;14" dur="1.1s" repeatCount="indefinite"/>
+            </line>
+            <line x1="18" y1="118" x2="38" y2="118" stroke="url(#gr)" stroke-width="2.5" stroke-linecap="round">
+                <animate attributeName="x1" values="18;24;18" dur="0.85s" repeatCount="indefinite"/>
+            </line>
+        </g>
+        <line x1="82" y1="70" x2="82" y2="130" stroke="white" stroke-width="8" stroke-linecap="round">
+            <animate attributeName="opacity" values="0;1" dur="0.4s" fill="freeze"/>
+        </line>
+        <path d="M 82 70 L 106 70 Q 126 70 126 88 Q 126 106 106 106 L 87 106" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="100" stroke-dashoffset="100">
+            <animate attributeName="stroke-dashoffset" from="100" to="0" dur="0.7s" begin="0.3s" fill="freeze"/>
+        </path>
+        <line x1="106" y1="106" x2="126" y2="130" stroke="white" stroke-width="8" stroke-linecap="round">
+            <animate attributeName="opacity" values="0;1" dur="0.3s" begin="0.9s" fill="freeze"/>
+        </line>
+        <line x1="107" y1="107" x2="125" y2="128" stroke="url(#gr)" stroke-width="2" stroke-dasharray="3 3" opacity="0.9">
+            <animate attributeName="opacity" values="0;1" dur="0.3s" begin="1.1s" fill="freeze"/>
+        </line>
+        <circle cx="126" cy="130" r="5" fill="url(#gr)" filter="url(#glow)">
+            <animate attributeName="r" values="4;6;4" dur="1.4s" begin="1.2s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="126" cy="130" r="10" fill="url(#gr)" opacity="0.4">
+            <animate attributeName="r" values="8;16;8" dur="1.4s" begin="1.2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.4;0;0.4" dur="1.4s" begin="1.2s" repeatCount="indefinite"/>
+        </circle>
+    </svg>
+    <h1 style="color:#fff; font-size:48px; letter-spacing:12px; margin:18px 0 4px; font-weight:800; text-shadow:0 0 20px rgba(255,123,0,.5);">RIVO</h1>
+    <p style="color:#ff7b00; font-size:11px; letter-spacing:8px; font-weight:600; margin:0;">TAXI & CARGO</p>
+    <p style="color:#8b949e; font-size:9px; letter-spacing:3px; margin-top:20px;">🇹🇳 TUNISIA</p>
 </div>
 
 <div class="top-controls">
@@ -122,36 +172,29 @@ button,input,select,textarea { font:inherit; border:0; outline:none; color:inher
   <button onclick="toggleTheme()" id="themeBtn" style="font-size:16px;">🌙</button>
 </div>
 
+<!-- Onboarding -->
 <div class="screen" id="onboardingScreen" style="z-index:9999;">
-    <div class="onboarding-slide">
-        <i class="fa-solid fa-motorcycle"></i>
-        <h2>Bienvenue sur RIVO</h2>
-        <p>Commandez une moto, une voiture ou un fourgon en quelques secondes.</p>
-    </div>
-    <div class="onboarding-slide" style="display:none;">
-        <i class="fa-solid fa-bolt"></i>
-        <h2>Rapide & Fiable</h2>
-        <p>Chauffeurs vérifiés, suivi en temps réel, paiement sécurisé.</p>
-    </div>
-    <div class="onboarding-slide" style="display:none;">
-        <i class="fa-solid fa-gift"></i>
-        <h2>Gagnez des Points</h2>
-        <p>Chaque course = 10 points. 100 points = course gratuite !</p>
-        <button class="btn" onclick="finishOnboarding()">Commencer 🚀</button>
-    </div>
-    <div style="position:absolute; bottom:40px; left:0; right:0; text-align:center;">
-        <span id="obDots">● ○ ○</span>
-    </div>
+    <div class="onboarding-slide"><i class="fa-solid fa-motorcycle"></i><h2>Bienvenue sur RIVO</h2><p>Commandez une moto, une voiture ou un fourgon en quelques secondes.</p></div>
+    <div class="onboarding-slide" style="display:none;"><i class="fa-solid fa-bolt"></i><h2>Rapide & Fiable</h2><p>Chauffeurs vérifiés, suivi en temps réel, paiement sécurisé.</p></div>
+    <div class="onboarding-slide" style="display:none;"><i class="fa-solid fa-gift"></i><h2>Gagnez des Points</h2><p>Chaque course = 10 points. 100 points = course gratuite !</p><button class="btn" onclick="finishOnboarding()">Commencer 🚀</button></div>
+    <div style="position:absolute; bottom:40px; left:0; right:0; text-align:center;"><span id="obDots">● ○ ○</span></div>
 </div>
 
+<!-- Role Selector -->
 <div id="roleSelector">
-  <div style="width:130px; height:130px;">
+  <div style="width:140px; height:140px;">
     <svg viewBox="0 0 200 200">
         <defs><linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#ff7b00"/><stop offset="100%" style="stop-color:#ffb700"/></linearGradient><filter id="gl"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-        <line x1="10" y1="100" x2="55" y2="100" stroke="url(#g1)" stroke-width="6" stroke-linecap="round" opacity=".4"/>
-        <line x1="20" y1="115" x2="50" y2="115" stroke="url(#g1)" stroke-width="4" stroke-linecap="round" opacity=".3"/>
-        <circle cx="110" cy="100" r="70" fill="none" stroke="url(#g1)" stroke-width="8" filter="url(#gl)"/>
-        <path d="M 80 50 L 80 150 M 80 50 L 125 50 Q 150 50 150 80 Q 150 105 125 105 L 90 105 M 115 105 L 145 150" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <circle cx="100" cy="100" r="72" fill="none" stroke="url(#g1)" stroke-width="2" stroke-dasharray="4 4" opacity="0.5"><animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="20s" repeatCount="indefinite"/></circle>
+        <circle cx="100" cy="100" r="66" fill="none" stroke="url(#g1)" stroke-width="5" filter="url(#gl)"/>
+        <line x1="30" y1="85" x2="55" y2="85" stroke="url(#g1)" stroke-width="2" stroke-linecap="round" opacity="0.7"><animate attributeName="opacity" values="0.3;0.9;0.3" dur="1.5s" repeatCount="indefinite"/></line>
+        <line x1="25" y1="100" x2="50" y2="100" stroke="url(#g1)" stroke-width="2" stroke-linecap="round" opacity="0.5"><animate attributeName="opacity" values="0.5;1;0.5" dur="1.5s" repeatCount="indefinite" begin="0.3s"/></line>
+        <line x1="30" y1="115" x2="55" y2="115" stroke="url(#g1)" stroke-width="2" stroke-linecap="round" opacity="0.7"><animate attributeName="opacity" values="0.3;0.9;0.3" dur="1.5s" repeatCount="indefinite" begin="0.6s"/></line>
+        <line x1="82" y1="65" x2="82" y2="135" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+        <path d="M 82 65 L 106 65 Q 128 65 128 85 Q 128 105 106 105 L 88 105" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <line x1="105" y1="105" x2="128" y2="135" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+        <line x1="107" y1="110" x2="126" y2="132" stroke="url(#g1)" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.9"/>
+        <circle cx="128" cy="135" r="5" fill="url(#g1)" filter="url(#gl)"><animate attributeName="r" values="4;6;4" dur="2s" repeatCount="indefinite"/></circle>
     </svg>
   </div>
   <h1 class="role-title">RIVO</h1>
@@ -163,6 +206,7 @@ button,input,select,textarea { font:inherit; border:0; outline:none; color:inher
   </div>
 </div>
 
+<!-- Login Passager -->
 <div class="screen" id="screen-login-passager">
   <button class="back-btn" onclick="goHome()"><i class="fa-solid fa-arrow-left"></i></button>
   <div class="login-card">
@@ -173,6 +217,7 @@ button,input,select,textarea { font:inherit; border:0; outline:none; color:inher
   </div>
 </div>
 
+<!-- Login Conducteur -->
 <div class="screen" id="screen-login-conducteur">
   <button class="back-btn" onclick="goHome()"><i class="fa-solid fa-arrow-left"></i></button>
   <div class="login-card">
@@ -190,6 +235,7 @@ button,input,select,textarea { font:inherit; border:0; outline:none; color:inher
   </div>
 </div>
 
+<!-- Login Admin -->
 <div class="screen" id="screen-login-admin">
   <button class="back-btn" onclick="goHome()"><i class="fa-solid fa-arrow-left"></i></button>
   <div class="login-card">
@@ -201,39 +247,60 @@ button,input,select,textarea { font:inherit; border:0; outline:none; color:inher
   </div>
 </div>
 
+<!-- Dash Passager -->
 <div class="dash" id="dash-passager">
   <div class="dash-header">
     <h1 style="color:#fff; text-shadow:0 2px 10px #000;"><i class="fa-solid fa-motorcycle" style="color:var(--orange)"></i> RIVO</h1>
     <div style="display:flex; gap:8px;">
         <button class="logout-btn" style="background:rgba(255,215,0,.2); color:#ffd700;" onclick="showPassagerProfile()"><i class="fa-solid fa-user-circle"></i></button>
+        <button class="logout-btn" style="background:rgba(59,130,246,.2); color:#93c5fd;" onclick="showRideHistory()"><i class="fa-solid fa-clock-rotate-left"></i></button>
         <button class="logout-btn" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Quitter</button>
     </div>
   </div>
   <div id="passagerMap"></div>
   <div class="bottom-sheet" id="passagerSheet">
-    <div class="sheet-handle"></div>
+    <div class="sheet-handle" onclick="toggleSheet()"></div>
     <div class="points-display">
         <div style="display:flex; align-items:center; gap:10px;">
             <i class="fa-solid fa-coins" style="font-size:24px; color:var(--gold);"></i>
             <div><b style="font-size:16px; display:block;" id="passagerPointsLabel">0 points</b><small style="color:var(--muted);font-size:11px;">Fidélité RIVO</small></div>
         </div>
+        <i class="fa-solid fa-chevron-right" style="color:var(--muted);"></i>
     </div>
     <h3 style="margin:0 0 10px; font-size:16px;">Où allez-vous ?</h3>
     <div class="vehicle-selector" id="vehicleSelector">
-        <button class="vehicle-btn active" data-vehicle="moto" onclick="selectVehicle('moto')"><i class="fa-solid fa-motorcycle"></i>Moto</button>
-        <button class="vehicle-btn" data-vehicle="car" onclick="selectVehicle('car')"><i class="fa-solid fa-car"></i>Voiture</button>
-        <button class="vehicle-btn" data-vehicle="commercial" onclick="selectVehicle('commercial')"><i class="fa-solid fa-truck"></i>Iveco/Partner</button>
+        <button class="vehicle-btn active" data-vehicle="moto" onclick="selectVehicle('moto')"><i class="fa-solid fa-motorcycle"></i>Moto<span class="vprice">5 DT</span></button>
+        <button class="vehicle-btn" data-vehicle="car" onclick="selectVehicle('car')"><i class="fa-solid fa-car"></i>Voiture<span class="vprice">9 DT</span></button>
+        <button class="vehicle-btn" data-vehicle="commercial" onclick="selectVehicle('commercial')"><i class="fa-solid fa-truck"></i>Iveco<span class="vprice">15 DT</span></button>
     </div>
     <div class="field">
         <label><i class="fa-solid fa-location-dot" style="color:var(--green)"></i> Point de départ</label>
         <div class="gps-row">
             <input id="passagerPickup" placeholder="Adresse ou GPS">
-            <button class="gps-btn" onclick="getGPSLocation('passagerPickup', 'passagerMap')" title="Me localiser"><i class="fa-solid fa-crosshairs"></i></button>
+            <button class="gps-btn" onclick="getGPSLocation('passagerPickup', 'passagerMap')" title="GPS"><i class="fa-solid fa-crosshairs"></i></button>
         </div>
+        <div class="chip-row" id="pickupChips"></div>
     </div>
     <div class="field">
         <label><i class="fa-solid fa-flag-checkered" style="color:var(--orange)"></i> Destination</label>
-        <input id="passagerDestination" placeholder="Où allez-vous ?">
+        <div class="gps-row">
+            <input id="passagerDestination" placeholder="Où allez-vous ?" oninput="updatePriceEstimate()">
+            <button class="gps-btn" style="background:var(--purple);" onclick="voiceInput('passagerDestination')" title="Vocal"><i class="fa-solid fa-microphone"></i></button>
+        </div>
+        <div class="chip-row" id="destChips"></div>
+    </div>
+    <div class="field">
+        <label><i class="fa-solid fa-percent"></i> Code promo (optionnel)</label>
+        <input id="promoCode" placeholder="Ex: RIVO10" oninput="checkPromo()">
+        <small id="promoStatus" style="color:var(--muted);font-size:11px;"></small>
+    </div>
+    <div class="field">
+        <label><i class="fa-solid fa-credit-card"></i> Paiement</label>
+        <div class="payment-options">
+            <button class="payment-btn active" data-pay="cash" onclick="selectPayment('cash')"><i class="fa-solid fa-money-bill"></i>Espèces</button>
+            <button class="payment-btn" data-pay="card" onclick="selectPayment('card')"><i class="fa-solid fa-credit-card"></i>Carte</button>
+            <button class="payment-btn" data-pay="wallet" onclick="selectPayment('wallet')"><i class="fa-solid fa-wallet"></i>Wallet</button>
+        </div>
     </div>
     <button class="btn" onclick="commanderCourse()">Commander RIVO <i class="fa-solid fa-paper-plane"></i></button>
     <div id="rideStatusCard" style="display:none; margin-top:15px;" class="card"></div>
@@ -241,6 +308,7 @@ button,input,select,textarea { font:inherit; border:0; outline:none; color:inher
   <button class="sos-btn" onclick="triggerSOS()"><i class="fa-solid fa-triangle-exclamation"></i></button>
 </div>
 
+<!-- Dash Conducteur -->
 <div class="dash" id="dash-conducteur">
   <div class="dash-header">
     <h1><i class="fa-solid fa-motorcycle" style="color:var(--orange)"></i> Chauffeur</h1>
@@ -257,16 +325,11 @@ button,input,select,textarea { font:inherit; border:0; outline:none; color:inher
         <div class="stat"><b>100%</b><small>Acceptation</small></div>
     </div>
     <div class="card">
-        <label style="display:block;font-weight:700;margin-bottom:8px;font-size:14px;">
-            <i class="fa-solid fa-location-crosshairs" style="color:var(--blue)"></i> Ma position actuelle
-        </label>
+        <label style="display:block;font-weight:700;margin-bottom:8px;font-size:14px;"><i class="fa-solid fa-location-crosshairs" style="color:var(--blue)"></i> Ma position actuelle</label>
         <div class="gps-row">
             <input id="driverLocation" placeholder="Adresse ou GPS">
-            <button class="gps-btn" onclick="getGPSLocation('driverLocation', 'driverMap')" title="Me localiser"><i class="fa-solid fa-crosshairs"></i></button>
+            <button class="gps-btn" onclick="getGPSLocation('driverLocation', 'driverMap')" title="GPS"><i class="fa-solid fa-crosshairs"></i></button>
         </div>
-        <small style="color:var(--muted);font-size:11px;display:block;margin-top:6px;">
-            <i class="fa-solid fa-info-circle"></i> GPS = détection auto · ou tapez votre adresse
-        </small>
     </div>
     <div id="driverMap" style="height:300px; border-radius:16px; margin-bottom:16px;"></div>
     <h3>Courses disponibles</h3>
@@ -275,6 +338,7 @@ button,input,select,textarea { font:inherit; border:0; outline:none; color:inher
   <button class="sos-btn" onclick="triggerSOS()"><i class="fa-solid fa-triangle-exclamation"></i></button>
 </div>
 
+<!-- Dash Admin -->
 <div class="dash" id="dash-admin">
   <div class="dash-header">
     <h1><i class="fa-solid fa-crown" style="color:var(--gold)"></i> Admin RIVO</h1>
@@ -310,10 +374,7 @@ button,input,select,textarea { font:inherit; border:0; outline:none; color:inher
                     <option value="tech">💻 Technique</option>
                 </select>
             </div>
-            <div class="field">
-                <label>% Commission sur la part RIVO</label>
-                <input id="asstCommission" type="number" min="0" max="50" step="0.5" placeholder="Ex: 10">
-            </div>
+            <div class="field"><label>% Commission sur la part RIVO</label><input id="asstCommission" type="number" min="0" max="50" step="0.5" placeholder="Ex: 10"></div>
             <button class="btn purple" onclick="addAssistant()"><i class="fa-solid fa-plus"></i> Ajouter</button>
         </div>
         <h3 style="margin-top:24px;"><i class="fa-solid fa-users-gear"></i> Assistants actuels</h3>
@@ -327,6 +388,7 @@ button,input,select,textarea { font:inherit; border:0; outline:none; color:inher
   </div>
 </div>
 
+<!-- Modals -->
 <div class="modal" id="chatModal">
   <div class="modal-content">
     <div class="chat-header"><h3 style="margin:0;">💬 Chat</h3><button class="close-chat-btn" onclick="closeChat()"><i class="fa-solid fa-xmark"></i></button></div>
@@ -344,6 +406,7 @@ button,input,select,textarea { font:inherit; border:0; outline:none; color:inher
     <div class="rating-stars" id="ratingStars">
         <i class="fa-solid fa-star" data-val="1"></i><i class="fa-solid fa-star" data-val="2"></i><i class="fa-solid fa-star" data-val="3"></i><i class="fa-solid fa-star" data-val="4"></i><i class="fa-solid fa-star" data-val="5"></i>
     </div>
+    <textarea id="ratingComment" rows="2" placeholder="Commentaire (optionnel)" style="width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--white);"></textarea>
     <button class="btn gold" onclick="submitRating()">Envoyer</button>
   </div>
 </div>
@@ -353,7 +416,11 @@ button,input,select,textarea { font:inherit; border:0; outline:none; color:inher
     <div style="font-size:60px;color:var(--red);margin-bottom:10px;"><i class="fa-solid fa-triangle-exclamation"></i></div>
     <h3 style="color:var(--red);">Alerte SOS activée</h3>
     <p style="color:var(--muted);font-size:14px;">Position partagée avec l'équipe RIVO.</p>
-    <button class="btn red" onclick="document.getElementById('sosModal').classList.remove('show')">Fermer</button>
+    <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;justify-content:center;">
+        <a href="tel:197" class="btn red" style="text-decoration:none;"><i class="fa-solid fa-phone"></i> Police 197</a>
+        <a href="tel:190" class="btn red" style="text-decoration:none;"><i class="fa-solid fa-phone"></i> SAMU 190</a>
+    </div>
+    <button class="btn dark" onclick="document.getElementById('sosModal').classList.remove('show')">Fermer</button>
   </div>
 </div>
 
@@ -369,12 +436,32 @@ button,input,select,textarea { font:inherit; border:0; outline:none; color:inher
   </div>
 </div>
 
+<div class="modal" id="historyModal">
+  <div class="modal-content">
+    <div class="chat-header"><h3 style="margin:0;">📜 Historique</h3><button class="close-chat-btn" onclick="document.getElementById('historyModal').classList.remove('show')"><i class="fa-solid fa-xmark"></i></button></div>
+    <div id="historyList"></div>
+  </div>
+</div>
+
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-const state = { lang:'fr', theme:'dark', currentUser:null, ride:null, rides:[], assistants:[], broadcast:[], map:null, driverMap:null, vehicle:'moto', points:0, rating:0, customerMarker:null, driverMarker:null };
+// ===== STATE =====
+const state = {
+  lang:'fr', theme:'dark', currentUser:null, ride:null, rides:[],
+  assistants:[], broadcast:[], map:null, driverMap:null,
+  vehicle:'moto', points:0, rating:0, ratingRideId:null,
+  customerMarker:null, driverMarker:null,
+  favorites: JSON.parse(localStorage.getItem('rivo_favorites') || '{"pickup":["Ma position"],"dest":["Avenue Habib Bourguiba","Aéroport Tunis-Carthage"]}'),
+  payment:'cash', promoDiscount:0, promoCode:null,
+  etaTimer:null, driverMoveTimer:null
+};
 
+const PROMO_CODES = { RIVO10:0.10, WELCOME:0.15, CARGO50:0.50, VIP20:0.20 };
+const PRICES = { moto:5, car:9, commercial:15 };
+
+// ===== INIT =====
 document.addEventListener('DOMContentLoaded', () => {
-  setTimeout(() => { const sp=document.getElementById('splashScreen'); if(sp) sp.style.display='none'; }, 2600);
+  setTimeout(() => { const sp=document.getElementById('splashScreen'); if(sp) sp.style.display='none'; }, 3200);
   showOnboardingIfNeeded();
   loadFromStorage();
   setTimeout(initLeaflet, 500);
@@ -382,29 +469,33 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function showOnboardingIfNeeded() {
-  if (localStorage.getItem('rivo_onboarded')) document.getElementById('onboardingScreen').style.display='none';
+  if(localStorage.getItem('rivo_onboarded')) document.getElementById('onboardingScreen').style.display='none';
   else { document.getElementById('onboardingScreen').style.display='block'; initOnboarding(); }
 }
 function initOnboarding() {
   const slides=document.querySelectorAll('.onboarding-slide'); let idx=0;
   const dots=document.getElementById('obDots');
-  slides.forEach((s,i)=>{ s.style.display = i===0?'flex':'none'; });
+  slides.forEach((s,i)=>{ s.style.display=i===0?'flex':'none'; });
   setInterval(()=>{
     if(!document.getElementById('onboardingScreen')||document.getElementById('onboardingScreen').style.display==='none') return;
     idx=(idx+1)%slides.length;
-    slides.forEach((s,i)=>{ s.style.display = i===idx?'flex':'none'; });
-    if(dots) dots.textContent = Array.from({length:slides.length},(_,i)=>i===idx?'●':'○').join(' ');
+    slides.forEach((s,i)=>{ s.style.display=i===idx?'flex':'none'; });
+    if(dots) dots.textContent=Array.from({length:slides.length},(_,i)=>i===idx?'●':'○').join(' ');
   },3500);
 }
 function finishOnboarding(){ localStorage.setItem('rivo_onboarded','1'); document.getElementById('onboardingScreen').style.display='none'; toast('Bienvenue 🚀'); }
 
+// ===== NAV =====
 function goHome() {
   document.querySelectorAll('.screen,.dash').forEach(el=>{ el.classList.remove('active'); el.style.display='none'; });
   document.getElementById('roleSelector').style.display='flex';
   state.currentUser=null; state.ride=null;
+  if(state.etaTimer){ clearInterval(state.etaTimer); state.etaTimer=null; }
+  if(state.driverMoveTimer){ clearInterval(state.driverMoveTimer); state.driverMoveTimer=null; }
   const rc=document.getElementById('rideStatusCard'); if(rc){ rc.style.display='none'; rc.innerHTML=''; }
   saveToStorage();
 }
+
 function showScreen(id) {
   document.querySelectorAll('.screen,.dash').forEach(el=>{ el.style.display='none'; el.classList.remove('active'); });
   document.getElementById('roleSelector').style.display='none';
@@ -413,13 +504,19 @@ function showScreen(id) {
   el.style.display='block'; el.classList.add('active');
   if(id==='screen-login-conducteur'){ const f=document.getElementById('condRegisterFields'); if(f) f.style.display='none'; const b=document.getElementById('condRegisterBtn'); if(b) b.textContent='S\'inscrire'; }
   if(id==='dash-conducteur'){ setTimeout(()=>{ if(!state.driverMap) initLeaflet(); else state.driverMap.invalidateSize(); },200); }
-  if(id==='dash-passager'){ setTimeout(()=>{ if(!state.map) initLeaflet(); else state.map.invalidateSize(); },200); }
+  if(id==='dash-passager'){ setTimeout(()=>{ if(!state.map) initLeaflet(); else state.map.invalidateSize(); renderChips(); },200); }
 }
+
 function toggleTheme(){ state.theme=state.theme==='dark'?'light':'dark'; document.body.dataset.theme=state.theme; document.getElementById('themeBtn').textContent=state.theme==='dark'?'🌙':'☀️'; saveToStorage(); }
 function setLang(l){ state.lang=l; document.getElementById('btn-fr').classList.toggle('active',l==='fr'); document.getElementById('btn-ar').classList.toggle('active',l==='ar'); document.documentElement.dir=l==='ar'?'rtl':'ltr'; document.documentElement.lang=l; }
 function toast(msg,type='ok'){ let t=document.querySelector('.toast'); if(!t){ t=document.createElement('div'); t.className='toast'; document.body.appendChild(t); } t.textContent=msg; t.className='toast '+type+' show'; clearTimeout(t._timeout); t._timeout=setTimeout(()=>t.classList.remove('show'),3500); }
 
-function saveToStorage(){ try{ localStorage.setItem('rivo_state',JSON.stringify({currentUser:state.currentUser,points:state.points,theme:state.theme,rides:state.rides.slice(-20),assistants:state.assistants,broadcast:state.broadcast})); }catch(e){} }
+// ===== STORAGE =====
+function saveToStorage(){
+  try{ localStorage.setItem('rivo_state',JSON.stringify({currentUser:state.currentUser,points:state.points,theme:state.theme,rides:state.rides.slice(-30),assistants:state.assistants,broadcast:state.broadcast}));
+    localStorage.setItem('rivo_favorites',JSON.stringify(state.favorites));
+  }catch(e){}
+}
 function loadFromStorage(){
   try{
     const s=JSON.parse(localStorage.getItem('rivo_state'));
@@ -427,6 +524,7 @@ function loadFromStorage(){
   }catch(e){}
 }
 
+// ===== MAPS =====
 function initLeaflet(){
   const c=[36.8065,10.1815];
   if(document.getElementById('passagerMap') && !state.map){
@@ -441,6 +539,7 @@ function initLeaflet(){
   }
 }
 
+// ===== GPS =====
 function getGPSLocation(inputId, mapId){
   if(!navigator.geolocation){ toast('GPS non supporté','err'); return; }
   toast('Détection en cours...');
@@ -449,7 +548,7 @@ function getGPSLocation(inputId, mapId){
       const lat=pos.coords.latitude, lng=pos.coords.longitude;
       const input=document.getElementById(inputId);
       if(input) input.value=`GPS: ${lat.toFixed(4)}, ${lng.toFixed(4)}`;
-      const map = mapId==='driverMap'?state.driverMap:state.map;
+      const map=mapId==='driverMap'?state.driverMap:state.map;
       if(map){
         map.setView([lat,lng],15);
         if(mapId==='passagerMap'){
@@ -467,12 +566,61 @@ function getGPSLocation(inputId, mapId){
   );
 }
 
+// ===== VOICE INPUT =====
+function voiceInput(inputId){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ toast('Vocal non supporté par ce navigateur','err'); return; }
+  const rec = new SR();
+  rec.lang = state.lang === 'ar' ? 'ar-TN' : 'fr-FR';
+  rec.interimResults = false;
+  rec.onresult = e => { const text = e.results[0][0].transcript; document.getElementById(inputId).value = text; updatePriceEstimate(); toast('🎤 '+text); };
+  rec.onerror = () => toast('Erreur vocale','err');
+  rec.start();
+  toast('🎤 Parlez maintenant...');
+}
+
+// ===== CHIPS (adresses récentes) =====
+function renderChips(){
+  const pc=document.getElementById('pickupChips'), dc=document.getElementById('destChips');
+  if(pc) pc.innerHTML = state.favorites.pickup.map(a=>`<button class="chip" onclick="document.getElementById('passagerPickup').value='${a.replace(/'/g,'\\\'')}'"><i class="fa-solid fa-location-dot"></i> ${a}</button>`).join('');
+  if(dc) dc.innerHTML = state.favorites.dest.map(a=>`<button class="chip" onclick="document.getElementById('passagerDestination').value='${a.replace(/'/g,'\\\'')}';updatePriceEstimate()"><i class="fa-solid fa-clock-rotate-left"></i> ${a}</button>`).join('');
+}
+
+function addRecentDest(dest){
+  if(!dest) return;
+  state.favorites.dest = state.favorites.dest.filter(d=>d!==dest);
+  state.favorites.dest.unshift(dest);
+  state.favorites.dest = state.favorites.dest.slice(0,5);
+  localStorage.setItem('rivo_favorites', JSON.stringify(state.favorites));
+}
+
+// ===== PRICE =====
+function selectVehicle(v){ state.vehicle=v; document.querySelectorAll('.vehicle-btn').forEach(b=>b.classList.remove('active')); document.querySelector('.vehicle-btn[data-vehicle="'+v+'"]')?.classList.add('active'); updatePriceEstimate(); }
+function selectPayment(p){ state.payment=p; document.querySelectorAll('.payment-btn').forEach(b=>b.classList.remove('active')); document.querySelector('.payment-btn[data-pay="'+p+'"]')?.classList.add('active'); }
+function updatePriceEstimate(){ /* Prices are already shown on buttons */ }
+function checkPromo(){
+  const code = document.getElementById('promoCode').value.trim().toUpperCase();
+  const status = document.getElementById('promoStatus');
+  if(!code){ state.promoDiscount=0; state.promoCode=null; status.textContent=''; status.style.color='var(--muted)'; return; }
+  if(PROMO_CODES[code]){
+    state.promoDiscount = PROMO_CODES[code];
+    state.promoCode = code;
+    status.textContent = `✓ Code "${code}" appliqué : -${(state.promoDiscount*100).toFixed(0)}%`;
+    status.style.color = 'var(--green)';
+  } else {
+    state.promoDiscount = 0; state.promoCode = null;
+    status.textContent = '✗ Code invalide';
+    status.style.color = 'var(--red)';
+  }
+}
+
+// ===== LOGIN =====
 function loginPassager(){
   const phone=document.getElementById('passagerPhone').value.trim();
   const name=document.getElementById('passagerName').value.trim()||'Client';
   if(phone.length<8){ toast('Numéro invalide (8 chiffres)','err'); return; }
   state.currentUser={role:'passager',name,phone,points:state.points||0};
-  showScreen('dash-passager'); refreshPassagerUI(); toast('Bienvenue '+name); saveToStorage();
+  showScreen('dash-passager'); refreshPassagerUI(); renderChips(); toast('Bienvenue '+name); saveToStorage();
 }
 
 function loginConducteur(register){
@@ -480,10 +628,7 @@ function loginConducteur(register){
   if(register){
     const fields=document.getElementById('condRegisterFields');
     const btn=document.getElementById('condRegisterBtn');
-    if(fields.style.display==='none' || !fields.style.display){
-      fields.style.display='block'; btn.textContent='Confirmer';
-      return;
-    }
+    if(fields.style.display==='none' || !fields.style.display){ fields.style.display='block'; btn.textContent='Confirmer'; return; }
     const name=document.getElementById('condName').value.trim();
     const plate=document.getElementById('condPlate').value.trim();
     const type=document.getElementById('condVehicleType').value;
@@ -519,44 +664,93 @@ function loginAdmin(){
 
 function logout(){
   if(state.currentUser && state.currentUser.role==='conducteur') state.currentUser.online=false;
+  if(state.etaTimer){ clearInterval(state.etaTimer); state.etaTimer=null; }
+  if(state.driverMoveTimer){ clearInterval(state.driverMoveTimer); state.driverMoveTimer=null; }
   state.currentUser=null; state.ride=null; goHome(); toast('Déconnecté'); saveToStorage();
 }
 
-function selectVehicle(v){ state.vehicle=v; document.querySelectorAll('.vehicle-btn').forEach(b=>b.classList.remove('active')); document.querySelector('.vehicle-btn[data-vehicle="'+v+'"]')?.classList.add('active'); }
 function refreshPassagerUI(){ const p=document.getElementById('passagerPointsLabel'); if(p) p.textContent=(state.points||0)+' points'; }
+function toggleSheet(){ document.getElementById('passagerSheet').classList.toggle('collapsed'); }
 
+// ===== COMMANDER =====
 function commanderCourse(){
   if(!state.currentUser || state.currentUser.role!=='passager'){ toast('Connectez-vous','err'); return; }
   const pickup=document.getElementById('passagerPickup').value.trim()||'Ma position';
   const dest=document.getElementById('passagerDestination').value.trim();
   if(!dest){ toast('Entrez une destination','err'); return; }
-  const prices={moto:5,car:9,commercial:15};
-  const ride={id:Date.now(),passengerName:state.currentUser.name,passengerPhone:state.currentUser.phone,from:pickup,to:dest,vehicle:state.vehicle,price:prices[state.vehicle]||7,status:'pending',driver:null,createdAt:new Date().toISOString(),messages:[]};
+  let price = PRICES[state.vehicle] || 7;
+  if(state.promoDiscount > 0) price = Math.round(price * (1 - state.promoDiscount) * 10) / 10;
+  addRecentDest(dest);
+  const ride={
+    id:Date.now(), passengerName:state.currentUser.name, passengerPhone:state.currentUser.phone,
+    from:pickup, to:dest, vehicle:state.vehicle, price, originalPrice: PRICES[state.vehicle],
+    promo: state.promoCode, payment: state.payment,
+    status:'pending', driver:null, createdAt:new Date().toISOString(), messages:[],
+    eta: 0, driverPos: {lat:36.80,lng:10.18}, passengerPos: {lat:36.8065,lng:10.1815}
+  };
   state.rides.push(ride); state.ride=ride;
-  toast('Course commandée ! Recherche chauffeur...');
+  toast('Course commandée !');
   renderRideStatus();
+  // Accepter après 4s
   setTimeout(()=>{
-    if(ride.status==='pending'){
-      ride.status='accepted';
-      ride.driver={id:Date.now(),name:'Karim B.',phone:'55 123 456',plate:'210 Tun 1234',rating:4.8};
-      toast('Chauffeur '+ride.driver.name+' a accepté !');
+    if(ride.status!=='pending') return;
+    ride.status='accepted';
+    ride.driver={id:Date.now(),name:'Karim B.',phone:'55 123 456',plate:'210 Tun 1234',rating:4.8};
+    ride.eta = 5*60;
+    toast('Chauffeur '+ride.driver.name+' a accepté !');
+    renderRideStatus();
+    startETACountdown(ride);
+    startDriverMove(ride);
+    // En cours après ~15s
+    setTimeout(()=>{
+      if(ride.status!=='accepted') return;
+      ride.status='in_progress';
+      if(state.driverMoveTimer){ clearInterval(state.driverMoveTimer); state.driverMoveTimer=null; }
       renderRideStatus();
+      // Terminée après 8s
       setTimeout(()=>{
-        if(ride.status==='accepted'){
-          ride.status='in_progress'; renderRideStatus();
-          setTimeout(()=>{
-            if(ride.status==='in_progress'){
-              ride.status='done'; state.points+=10; state.currentUser.points=state.points;
-              refreshPassagerUI(); toast('Terminée ! +10 points'); renderRideStatus();
-              document.getElementById('ratingModal').classList.add('show');
-              saveToStorage();
-            }
-          },6000);
-        }
-      },5000);
-    }
-  },4000);
+        if(ride.status!=='in_progress') return;
+        ride.status='done';
+        state.points += 10;
+        state.currentUser.points = state.points;
+        refreshPassagerUI();
+        if(state.etaTimer){ clearInterval(state.etaTimer); state.etaTimer=null; }
+        toast('Terminée ! +10 points');
+        renderRideStatus();
+        state.ratingRideId = ride.id;
+        document.getElementById('ratingModal').classList.add('show');
+        saveToStorage();
+      }, 8000);
+    }, 15000);
+  }, 4000);
   refreshAdminUI(); saveToStorage();
+}
+
+function startETACountdown(ride){
+  if(state.etaTimer) clearInterval(state.etaTimer);
+  state.etaTimer = setInterval(()=>{
+    if(ride.status!=='accepted'){ clearInterval(state.etaTimer); state.etaTimer=null; return; }
+    ride.eta -= 10;
+    if(ride.eta < 0) ride.eta = 0;
+    renderRideStatus();
+  }, 1000);
+}
+
+function startDriverMove(ride){
+  if(state.driverMoveTimer) clearInterval(state.driverMoveTimer);
+  if(!state.map) return;
+  // Start driver far, move toward passenger
+  let dlng = 10.15, dlat = 36.78;
+  if(state.driverMarker) state.map.removeLayer(state.driverMarker);
+  state.driverMarker = L.marker([dlat,dlng], {icon:L.divIcon({className:'',html:'<div style="font-size:28px;">🏍️</div>',iconSize:[30,30]})}).addTo(state.map);
+  const targetLat = 36.8065, targetLng = 10.1815;
+  state.driverMoveTimer = setInterval(()=>{
+    dlat += (targetLat - dlat) * 0.15;
+    dlng += (targetLng - dlng) * 0.15;
+    state.driverMarker.setLatLng([dlat,dlng]);
+    ride.driverPos = {lat:dlat, lng:dlng};
+    if(Math.abs(dlat-targetLat)<0.001 && Math.abs(dlng-targetLng)<0.001){ clearInterval(state.driverMoveTimer); state.driverMoveTimer=null; }
+  }, 800);
 }
 
 function renderRideStatus(){
@@ -564,21 +758,47 @@ function renderRideStatus(){
   if(!state.ride){ card.style.display='none'; return; }
   const r=state.ride;
   const labels={pending:'🔍 Recherche',accepted:'✅ En route',in_progress:'🚗 En cours',done:'🏁 Terminée'};
+  const payLabel = {cash:'💵 Espèces',card:'💳 Carte',wallet:'👛 Wallet'}[r.payment] || r.payment;
+  let etaHtml = '';
+  if(r.status==='accepted' && r.eta > 0){
+    const m = Math.floor(r.eta/60), s = r.eta % 60;
+    etaHtml = `<div class="eta-box"><b>⏱️ ${m}:${s.toString().padStart(2,'0')}</b><small style="color:var(--muted);">Arrivée du chauffeur</small></div>`;
+  }
   card.style.display='block';
   card.innerHTML=
-    '<div style="display:flex;justify-content:space-between;align-items:center;"><span class="badge '+r.status+'">'+labels[r.status]+'</span><span style="color:var(--orange);font-weight:900;font-size:18px;">'+r.price+' DT</span></div>'+
-    '<div style="margin-top:10px;font-size:13px;color:var(--muted);"><div>📍 '+r.from+'</div><div>🏁 '+r.to+'</div>'+
-    (r.driver?'<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line);">👤 '+r.driver.name+' · '+r.driver.plate+' · ⭐ '+r.driver.rating+'</div>':'')+'</div>'+
-    (r.driver&&r.status!=='done'?'<button class="btn-sm btn dark" style="margin-top:10px;" onclick="openChat()">💬 Chat</button>':'');
+    `<div style="display:flex;justify-content:space-between;align-items:center;"><span class="badge ${r.status}">${labels[r.status]}</span><span style="color:var(--orange);font-weight:900;font-size:18px;">${r.price.toFixed(1)} DT</span></div>`+
+    (r.promo?`<div style="font-size:11px;color:var(--green);margin-top:4px;">🎟️ Promo ${r.promo} (-${(state.promoDiscount*100).toFixed(0)}%)</div>`:'')+
+    `<div style="margin-top:10px;font-size:13px;color:var(--muted);"><div>📍 ${r.from}</div><div>🏁 ${r.to}</div><div>${payLabel}</div>`+
+    (r.driver?`<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line);">👤 ${r.driver.name} · ${r.driver.plate} · ⭐ ${r.driver.rating}</div>`:'')+`</div>`+
+    etaHtml+
+    (r.driver&&r.status!=='done'?`<div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;"><button class="btn-sm btn dark" onclick="openChat()">💬 Chat</button><button class="btn-sm btn dark" onclick="shareRide()">📤 Partager</button></div>`:'');
+}
+
+function shareRide(){
+  if(!state.ride) return;
+  const text = `Ma course RIVO : ${state.ride.from} → ${state.ride.to} · ${state.ride.price.toFixed(1)} DT`;
+  if(navigator.share){ navigator.share({title:'RIVO', text}).catch(()=>{}); }
+  else { navigator.clipboard?.writeText(text).then(()=>toast('Copié ✓')).catch(()=>toast('Impossible','err')); }
 }
 
 function showPassagerProfile(){
   document.getElementById('profilePoints').textContent=state.points+' pts';
   const ach=[{name:'Première course',unlocked:state.rides.length>0,icon:'🚕'},{name:'5 courses',unlocked:state.rides.length>=5,icon:'🌟'},{name:'50 points',unlocked:state.points>=50,icon:'❤️'},{name:'100 points',unlocked:state.points>=100,icon:'💎'}];
-  document.getElementById('achievementsList').innerHTML=ach.map(a=>'<div class="achievement '+(a.unlocked?'':'locked')+'"><div class="achievement-icon">'+a.icon+'</div><div><b>'+a.name+'</b><br><small style="color:var(--muted);">'+(a.unlocked?'Débloqué':'Verrouillé')+'</small></div></div>').join('');
+  document.getElementById('achievementsList').innerHTML=ach.map(a=>`<div class="achievement ${a.unlocked?'':'locked'}"><div class="achievement-icon">${a.icon}</div><div><b>${a.name}</b><br><small style="color:var(--muted);">${a.unlocked?'Débloqué':'Verrouillé'}</small></div></div>`).join('');
   document.getElementById('profileModal').classList.add('show');
 }
 
+function showRideHistory(){
+  const list = document.getElementById('historyList');
+  const my = state.rides.filter(r=>r.passengerPhone===state.currentUser?.phone).reverse();
+  if(my.length===0){ list.innerHTML='<p style="color:var(--muted);text-align:center;padding:20px;">Aucune course encore.</p>'; }
+  else {
+    list.innerHTML = my.map(r=>`<div class="ride-item"><div class="top"><span class="badge ${r.status}">${r.status}</span><span class="price">${r.price.toFixed(1)} DT</span></div><div class="route">${r.from} → ${r.to}<br><small>${new Date(r.createdAt).toLocaleString()}</small></div></div>`).join('');
+  }
+  document.getElementById('historyModal').classList.add('show');
+}
+
+// ===== RATING =====
 function initRatingStars(){
   document.getElementById('ratingStars')?.addEventListener('click',e=>{
     if(e.target.tagName==='I'){
@@ -590,9 +810,10 @@ function initRatingStars(){
 function submitRating(){
   if(state.rating===0){ toast('Notez d\'abord','err'); return; }
   document.getElementById('ratingModal').classList.remove('show');
-  toast('Merci !'); state.rating=0;
+  toast('Merci ! Note: '+state.rating+'/5'); state.rating=0; state.ratingRideId=null;
 }
 
+// ===== CHAT =====
 function openChat(){ if(!state.ride||!state.ride.driver) return; document.getElementById('chatModal').classList.add('show'); renderChatMessages(); }
 function closeChat(){ document.getElementById('chatModal').classList.remove('show'); }
 function sendChatMessage(){
@@ -604,15 +825,15 @@ function sendChatMessage(){
 }
 function renderChatMessages(){
   const c=document.getElementById('chatMessages'); if(!c||!state.ride) return;
-  c.innerHTML=state.ride.messages.map(m=>'<div style="margin-bottom:8px;text-align:'+(m.from==='me'?'right':'left')+';"><span style="display:inline-block;padding:8px 12px;border-radius:12px;background:'+(m.from==='me'?'var(--orange)':'var(--bg)')+';color:'+(m.from==='me'?'#fff':'var(--white)')+';max-width:80%;">'+m.text+'</span><div style="font-size:10px;color:var(--muted);margin-top:2px;">'+m.time+'</div></div>').join('');
+  c.innerHTML=state.ride.messages.map(m=>`<div style="margin-bottom:8px;text-align:${m.from==='me'?'right':'left'};"><span style="display:inline-block;padding:8px 12px;border-radius:12px;background:${m.from==='me'?'var(--orange)':'var(--bg)'};color:${m.from==='me'?'#fff':'var(--white)'};max-width:80%;">${m.text}</span><div style="font-size:10px;color:var(--muted);margin-top:2px;">${m.time}</div></div>`).join('');
   c.scrollTop=c.scrollHeight;
 }
 
+// ===== DRIVER =====
 function toggleDriverOnline(){
   if(!state.currentUser||state.currentUser.role!=='conducteur') return;
   state.currentUser.online=!state.currentUser.online;
-  updateOnlineBtn();
-  toast(state.currentUser.online?'En ligne':'Hors-ligne');
+  updateOnlineBtn(); toast(state.currentUser.online?'En ligne':'Hors-ligne');
   refreshDriverRidesList(); saveToStorage();
 }
 function updateOnlineBtn(){
@@ -624,7 +845,7 @@ function refreshDriverRidesList(){
   const list=document.getElementById('driverRidesList'); if(!list) return;
   const avail=state.rides.filter(r=>r.status==='pending'&&!r.driver);
   if(avail.length===0){ list.innerHTML='<p style="color:var(--muted);font-size:13px;">Aucune course.</p>'; return; }
-  list.innerHTML=avail.map(r=>'<div class="ride-item"><div class="top"><span class="badge pending">Dispo</span><span class="price">'+r.price+' DT</span></div><div class="route">'+r.from+' → '+r.to+'<br><small>'+r.passengerName+'</small></div><button class="btn green btn-sm" style="margin-top:10px;" onclick="acceptRide('+r.id+')">Accepter</button></div>').join('');
+  list.innerHTML=avail.map(r=>`<div class="ride-item"><div class="top"><span class="badge pending">Dispo</span><span class="price">${r.price.toFixed(1)} DT</span></div><div class="route">${r.from} → ${r.to}<br><small>${r.passengerName}</small></div><button class="btn green btn-sm" style="margin-top:10px;" onclick="acceptRide(${r.id})">Accepter</button></div>`).join('');
 }
 function acceptRide(id){
   const ride=state.rides.find(r=>r.id===id);
@@ -634,17 +855,18 @@ function acceptRide(id){
   state.currentUser.rides=(state.currentUser.rides||0)+1;
   state.currentUser.earnings=(state.currentUser.earnings||0)+ride.price;
   document.getElementById('driverRidesCount').textContent=state.currentUser.rides;
-  document.getElementById('driverEarnings').textContent=state.currentUser.earnings+' DT';
+  document.getElementById('driverEarnings').textContent=state.currentUser.earnings.toFixed(1)+' DT';
   toast('Course acceptée !'); refreshDriverRidesList(); refreshAdminUI(); saveToStorage();
 }
 
+// ===== ADMIN =====
 function refreshAdminUI(){
   if(!document.getElementById('dash-admin')?.classList.contains('active')) return;
   document.getElementById('adminTotalRides').textContent=state.rides.length;
   document.getElementById('adminOnlineDrivers').textContent=1;
   const rev=state.rides.reduce((s,r)=>s+(r.status==='done'?r.price:0),0);
-  document.getElementById('adminRevenue').textContent=rev+' DT';
-  document.getElementById('adminRidesList').innerHTML=state.rides.slice(-10).reverse().map(r=>'<div class="ride-item"><div class="top"><span class="badge '+r.status+'">'+r.status+'</span><span class="price">'+r.price+' DT</span></div><div class="route">'+r.passengerName+' : '+r.from+' → '+r.to+'<br><small>'+(r.driver?'Chauffeur: '+r.driver.name:'Non assigné')+'</small></div></div>').join('')||'<p style="color:var(--muted);">Aucune course.</p>';
+  document.getElementById('adminRevenue').textContent=rev.toFixed(1)+' DT';
+  document.getElementById('adminRidesList').innerHTML=state.rides.slice(-10).reverse().map(r=>`<div class="ride-item"><div class="top"><span class="badge ${r.status}">${r.status}</span><span class="price">${r.price.toFixed(1)} DT</span></div><div class="route">${r.passengerName} : ${r.from} → ${r.to}<br><small>${r.driver?'Chauffeur: '+r.driver.name:'Non assigné'}</small></div></div>`).join('')||'<p style="color:var(--muted);">Aucune course.</p>';
 }
 function adminTab(tab){
   document.querySelectorAll('.admin-tab').forEach(t=>t.classList.remove('active'));
@@ -670,12 +892,12 @@ function addAssistant(){
 function renderAssistants(){
   const list=document.getElementById('assistantsList'); if(!list) return;
   if(state.assistants.length===0){ list.innerHTML='<p style="color:var(--muted);text-align:center;padding:20px;">Aucun assistant.</p>'; return; }
-  list.innerHTML=state.assistants.map(a=>'<div class="asst-item"><div style="display:flex;justify-content:space-between;align-items:start;gap:8px;"><div><b>'+a.name+'</b><br><small style="color:var(--muted);">📞 '+a.phone+'</small></div><button class="btn-sm btn red" style="margin:0;padding:4px 10px;" onclick="removeAssistant('+a.id+')">🗑</button></div><div style="margin-top:8px;font-size:13px;color:var(--muted);"><div>💼 '+(SPECIALTIES[a.specialty]||a.specialty)+'</div><div>💰 Commission RIVO : <b style="color:var(--gold);">'+a.commission+'%</b></div></div></div>').join('');
+  list.innerHTML=state.assistants.map(a=>`<div class="asst-item"><div style="display:flex;justify-content:space-between;align-items:start;gap:8px;"><div><b>${a.name}</b><br><small style="color:var(--muted);">📞 ${a.phone}</small></div><button class="btn-sm btn red" style="margin:0;padding:4px 10px;" onclick="removeAssistant(${a.id})">🗑</button></div><div style="margin-top:8px;font-size:13px;color:var(--muted);"><div>💼 ${SPECIALTIES[a.specialty]||a.specialty}</div><div>💰 Commission RIVO : <b style="color:var(--gold);">${a.commission}%</b></div></div></div>`).join('');
 }
 function removeAssistant(id){ if(!confirm('Supprimer ?')) return; state.assistants=state.assistants.filter(a=>a.id!==id); toast('Supprimé'); renderAssistants(); saveToStorage(); }
 function renderBroadcastHistory(){
   const el=document.getElementById('broadcastHistory'); if(!el) return;
-  el.innerHTML=state.broadcast.map(b=>'<div class="broadcast-item">'+b.text+'<br><small style="color:var(--muted);">'+b.time+'</small></div>').join('')||'<p style="color:var(--muted);">Aucun message.</p>';
+  el.innerHTML=state.broadcast.map(b=>`<div class="broadcast-item">${b.text}<br><small style="color:var(--muted);">${b.time}</small></div>`).join('')||'<p style="color:var(--muted);">Aucun message.</p>';
 }
 function sendBroadcast(){
   const msg=document.getElementById('broadcastMsg').value.trim();
@@ -685,6 +907,7 @@ function sendBroadcast(){
   toast('Diffusé ✓'); renderBroadcastHistory(); saveToStorage();
 }
 
+// ===== SOS =====
 function triggerSOS(){ document.getElementById('sosModal').classList.add('show'); toast('🚨 SOS envoyé','err'); }
 </script>
 </body>
