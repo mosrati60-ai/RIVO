@@ -13,12 +13,11 @@ button,input,select,textarea{font:inherit;border:0}button{cursor:pointer}
 .btn{width:100%;padding:14px;border-radius:30px;background:linear-gradient(100deg,#ff6500,#ffb000);font-weight:900;color:#160d04;margin-top:10px;font-size:16px;transition:.2s}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .btn.green{background:linear-gradient(100deg,#10b981,#34d399);color:#fff}.btn.purple{background:linear-gradient(100deg,#8b5cf6,#a78bfa);color:#fff}.btn.red{background:#391719;color:#ff9292}.btn.dark{background:#252930;color:var(--white);border:1px solid #414751}.btn.blue{background:linear-gradient(100deg,#3b82f6,#60a5fa);color:#fff}
-.field{margin:12px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.field input,.field select{width:100%;background:var(--input);border:1px solid var(--line);color:var(--white);border-radius:10px;padding:12px}
+.field{margin:12px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;background:var(--input);border:1px solid var(--line);color:var(--white);border-radius:10px;padding:12px}
 .phone-entry{display:flex;align-items:center;gap:10px;background:var(--input);border:1px solid var(--line);border-radius:10px;padding:0 12px}.phone-entry span{font-weight:900;color:#ffad36;border-inline-end:1px solid var(--line);padding:12px 10px 12px 0}.phone-entry input{border:0!important;background:transparent!important;outline:0;text-align:left;font-size:16px}
 .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#1f2937;color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;z-index:2000;opacity:0;transition:.3s;pointer-events:none;border:1px solid #374151;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(-10px)}.toast.ok{border-color:#10b981;background:#064e3b}.toast.err{border-color:#ef4444;background:#7f1d1d}
 
-/* أزرار اللغات */
 .top-controls{position:fixed;top:15px;right:15px;z-index:150;display:flex;background:rgba(0,0,0,.7);padding:5px;border-radius:12px;border:1px solid rgba(255,255,255,.1);gap:5px;backdrop-filter:blur(10px)}
 .top-controls button{background:transparent;color:#a4a9b1;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:700;transition:.2s}
 .top-controls button.active{background:var(--orange);color:#160d04}
@@ -113,7 +112,11 @@ button,input,select,textarea{font:inherit;border:0}button{cursor:pointer}
   <div class="dash-content">
     <div class="card">
       <div class="map" id="passagerMap"></div>
-      <div style="font-size:12px;color:var(--muted);text-align:center;margin-bottom:10px" data-i18n="passager.hint">Touchez la carte pour choisir votre destination</div>
+      <div class="field">
+        <button class="btn dark" style="margin-top:0;margin-bottom:10px;font-size:14px" onclick="getPassagerLocation()">📍 Utiliser ma position GPS</button>
+        <input id="fromInput" readonly placeholder="📍 Cliquez sur la carte pour le départ" style="background:var(--input);border:1px solid var(--line);color:var(--white);border-radius:10px;padding:12px;width:100%;margin-bottom:10px">
+        <input id="toInput" readonly placeholder="🎯 Cliquez sur la carte pour la destination" style="background:var(--input);border:1px solid var(--line);color:var(--white);border-radius:10px;padding:12px;width:100%">
+      </div>
       <div class="price-box" id="priceBox">
         <small data-i18n="passager.est_price">Prix estimé:</small>
         <b id="estimatedPrice">0.00 DT</b>
@@ -122,6 +125,11 @@ button,input,select,textarea{font:inherit;border:0}button{cursor:pointer}
       <button class="btn" id="orderBtn" disabled onclick="requestRide()" data-i18n="passager.order">Commander</button>
     </div>
     <div id="passagerRides"></div>
+    <div class="card">
+      <h3 style="margin-top:0">📩 Réclamation</h3>
+      <div class="field"><textarea id="complaintMsg" placeholder="Écrivez votre problème ici..." rows="3"></textarea></div>
+      <button class="btn red" onclick="sendComplaint()">Envoyer la réclamation</button>
+    </div>
   </div>
 </div>
 
@@ -140,6 +148,7 @@ button,input,select,textarea{font:inherit;border:0}button{cursor:pointer}
   <div class="dash-header"><h1>👑 Admin</h1><div style="display:flex;gap:10px;align-items:center"><span id="adminRoleBadge" class="badge-admin bg-super" style="padding:4px 8px;border-radius:6px;font-size:10px;background:#fbbf24;color:#000;font-weight:900">Super</span><button class="logout-btn" onclick="logout()" data-i18n="btn.logout">Quitter</button></div></div>
   <div class="dash-content">
     <div id="superAdminSection" style="display:none"><div class="card" style="border-color:#fbbf24"><h3 data-i18n="admin.team">Gestion de l'équipe</h3><div class="field"><label>Email</label><input id="newAdminEmail" placeholder="chat@rivo.tn"></div><div class="field"><label>Mot de passe</label><input id="newAdminPass" placeholder="••••••"></div><div class="field"><label>Rôle</label><select id="newAdminRole"><option value="chat">💬 Chat</option><option value="finance">💵 Finance</option><option value="ops">📋 Ops</option></select></div><button class="btn purple" onclick="createSubAdmin()" data-i18n="admin.create">Créer un responsable</button></div></div>
+    <div class="card"><h3>📩 Réclamations</h3><div id="adminComplaints">Aucune réclamation.</div></div>
     <div id="opsAdminSection" class="card" style="display:none"><h3 data-i18n="admin.drivers">Gestion des chauffeurs</h3><div id="adminDriversList"></div></div>
   </div>
 </div>
@@ -153,17 +162,16 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebas
 import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, query, orderBy, serverTimestamp, getDoc, setDoc, increment, getDocs } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
 import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
 
-// ⚠️ حط المفاتيح متاعك هنا
+// ⚠️ حط المفاتيح متاعك هنا (تأكد من الـ apiKey)
 const firebaseConfig = {
   apiKey: "AIzaSyDKtgkcpFcnDwiWICFRVjhwPr5bF0aHlVM",
   authDomain: "taxi-motor-120b3.firebaseapp.com",
-  databaseURL: "https://taxi-motor-120b3-default-rtdb.europe-west1.firebasedatabase.app",
   projectId: "taxi-motor-120b3",
   storageBucket: "taxi-motor-120b3.firebasestorage.app",
   messagingSenderId: "965740197595",
-  appId: "1:965740197595:web:a947e69f8e6e4be01d3efe",
-  measurementId: "G-MEL92X7K7X"
+  appId: "1:965740197595:web:a947e69f8e6e4be01d3efe"
 };
+
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);
@@ -184,21 +192,8 @@ const I18N = {
     "passager.title":"مرحبا بيك","passager.phone":"رقم التيليفون","passager.name":"الاسم","btn.continue":"متابعة ←","passager.hint":"أضغط على الخريطة باش تختار وجهتك","passager.est_price":"الثمن التقديري:","passager.order":"اطلب كورسا",
     "cond.title":"حساب الشوفور","cond.phone":"رقم التيليفون","cond.name":"الاسم الكامل","cond.plate":"رقم اللوحة","cond.login":"تسجيل الدخول","cond.register":"إنشاء حساب","cond.gains":"أرباحي","cond.rides":"كورسات","cond.available":"الكورسات المتاحة",
     "admin.title":"دخول الفريق","admin.email":"الإيميل","admin.password":"كلمة السر","btn.login":"دخول ←","btn.logout":"خرج","admin.team":"إدارة الفريق","admin.create":"إنشاء مسؤول","admin.drivers":"إدارة السائقين"
-  },
-  en: { 
-    "role.passager":"I'm a client","role.passager.sub":"Order in seconds","role.choufer":"I'm a driver","role.choufer.sub":"Accept and earn","role.admin":"RIVO Team","role.admin.sub":"Admin Space",
-    "passager.title":"Welcome","passager.phone":"Phone","passager.name":"Name","btn.continue":"Continue →","passager.hint":"Tap the map to choose destination","passager.est_price":"Est. price:","passager.order":"Order",
-    "cond.title":"Driver Account","cond.phone":"Phone","cond.name":"Full Name","cond.plate":"Plate","cond.login":"Login","cond.register":"Register","cond.gains":"Earnings","cond.rides":"Rides","cond.available":"Available Rides",
-    "admin.title":"Team Login","admin.email":"Email","admin.password":"Password","btn.login":"Login →","btn.logout":"Logout","admin.team":"Team Management","admin.create":"Create Admin","admin.drivers":"Drivers Management"
-  },
-  it: { 
-    "role.passager":"Sono cliente","role.passager.sub":"Ordina in secondi","role.choufer":"Sono autista","role.choufer.sub":"Accetta e guadagna","role.admin":"Team RIVO","role.admin.sub":"Area admin",
-    "passager.title":"Benvenuto","passager.phone":"Numero","passager.name":"Nome","btn.continue":"Continua →","passager.hint":"Tocca la mappa per scegliere la destinazione","passager.est_price":"Prezzo stimato:","passager.order":"Ordina",
-    "cond.title":"Account Autista","cond.phone":"Numero","cond.name":"Nome Completo","cond.plate":"Targa","cond.login":"Accedi","cond.register":"Registrati","cond.gains":"Guadagni","cond.rides":"Corse","cond.available":"Corse disponibili",
-    "admin.title":"Accesso Team","admin.email":"Email","admin.password":"Password","btn.login":"Accedi →","btn.logout":"Esci","admin.team":"Gestione Team","admin.create":"Crea Admin","admin.drivers":"Gestione Autisti"
   }
 };
-
 let currentLang = 'fr';
 window.setLang = (lang) => {
   currentLang = lang;
@@ -234,20 +229,18 @@ function initPassagerMap() {
     passagerMap = L.map('passagerMap').setView([36.8065, 10.1815], 13);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(passagerMap);
     
-    if(navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(pos => {
-        fromLatLng = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-        passagerMap.setView([fromLatLng.lat, fromLatLng.lng], 15);
-        fromMarker = L.marker([fromLatLng.lat, fromLatLng.lng], {icon: L.divIcon({html:'<div style="font-size:30px">📍</div>', iconSize:[30,30]})}).addTo(passagerMap);
-      });
-    }
-    
     passagerMap.on('click', e => {
-      toLatLng = { lat: e.latlng.lat, lng: e.latlng.lng };
-      if(toMarker) passagerMap.removeLayer(toMarker);
-      toMarker = L.marker([toLatLng.lat, toLatLng.lng], {icon: L.divIcon({html:'<div style="font-size:30px">🎯</div>', iconSize:[30,30]})}).addTo(passagerMap);
-      
-      if(fromLatLng) {
+      if(!fromLatLng) {
+        fromLatLng = { lat: e.latlng.lat, lng: e.latlng.lng };
+        document.getElementById('fromInput').value = `📍 Départ: ${fromLatLng.lat.toFixed(3)}, ${fromLatLng.lng.toFixed(3)}`;
+        if(fromMarker) passagerMap.removeLayer(fromMarker);
+        fromMarker = L.marker([fromLatLng.lat, fromLatLng.lng], {icon: L.divIcon({html:'<div style="font-size:30px">📍</div>', iconSize:[30,30]})}).addTo(passagerMap);
+      } else {
+        toLatLng = { lat: e.latlng.lat, lng: e.latlng.lng };
+        document.getElementById('toInput').value = `🎯 Destination: ${toLatLng.lat.toFixed(3)}, ${toLatLng.lng.toFixed(3)}`;
+        if(toMarker) passagerMap.removeLayer(toMarker);
+        toMarker = L.marker([toLatLng.lat, toLatLng.lng], {icon: L.divIcon({html:'<div style="font-size:30px">🎯</div>', iconSize:[30,30]})}).addTo(passagerMap);
+        
         currentDistance = passagerMap.distance([fromLatLng.lat, fromLatLng.lng], [toLatLng.lat, toLatLng.lng]) / 1000;
         currentPrice = 2 + (currentDistance * 1.2);
         document.getElementById('priceBox').style.display = 'block';
@@ -260,8 +253,20 @@ function initPassagerMap() {
   }, 100);
 }
 
+window.getPassagerLocation = () => {
+  if(navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(pos => {
+      fromLatLng = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+      document.getElementById('fromInput').value = `📍 Ma position: ${fromLatLng.lat.toFixed(3)}, ${fromLatLng.lng.toFixed(3)}`;
+      if(fromMarker) passagerMap.removeLayer(fromMarker);
+      fromMarker = L.marker([fromLatLng.lat, fromLatLng.lng], {icon: L.divIcon({html:'<div style="font-size:30px">📍</div>', iconSize:[30,30]})}).addTo(passagerMap);
+      passagerMap.setView([fromLatLng.lat, fromLatLng.lng], 15);
+    }, ()=>toast('GPS introuvable', 'err'));
+  }
+};
+
 window.requestRide = async () => {
-  if(!fromLatLng) return toast('GPS introuvable', 'err');
+  if(!fromLatLng || !toLatLng) return toast('Sélectionnez départ et destination', 'err');
   try {
     await addDoc(collection(db, 'rides'), {
       passager: currentUser.name, passagerPhone: currentUser.phone,
@@ -295,6 +300,18 @@ function listenMyRides() {
   });
 }
 
+window.sendComplaint = async () => {
+  const msg = document.getElementById('complaintMsg').value.trim();
+  if(!msg) return toast('Écrivez votre réclamation', 'err');
+  try {
+    await addDoc(collection(db, 'complaints'), {
+      passagerName: currentUser.name, passagerPhone: currentUser.phone, message: msg, createdAt: serverTimestamp()
+    });
+    toast('✅ Réclamation envoyée', 'ok');
+    document.getElementById('complaintMsg').value = '';
+  } catch(e) { toast('Erreur: ' + e.message, 'err'); }
+};
+
 /* ============ CHOUFER ============ */
 document.getElementById('condRegisterBtn').onclick = () => {
   const fields = document.getElementById('condRegisterFields');
@@ -303,17 +320,14 @@ document.getElementById('condRegisterBtn').onclick = () => {
 
 document.getElementById('condLoginBtn').onclick = async () => {
   const phone = document.getElementById('conducteurPhone').value.trim();
-  if(phone.length < 8) return toast(currentLang==='fr'?'Numéro invalide':'رقم غالط', 'err');
-  
+  if(phone.length < 8) return toast('Numéro invalide', 'err');
   try {
     const snap = await getDoc(doc(db, 'conducteurs', phone));
     if(snap.exists()) {
       currentUser = { role:'conducteur', phone, name: snap.data().name }; currentRole = 'conducteur';
       showScreen('dash-conducteur'); listenAvailableRides(); renderConducteurDash();
-    } else {
-      toast(currentLang==='fr'?'Compte introuvable. Veuillez vous inscrire.':'الحساب ما موجودش. يلزمك تسجل.', 'err');
-    }
-  } catch(e) { toast('Erreur Firebase: ' + e.message, 'err'); }
+    } else { toast('Compte introuvable', 'err'); }
+  } catch(e) { toast('Erreur: ' + e.message, 'err'); }
 };
 
 document.getElementById('condRegisterBtn').onclick = async () => {
@@ -321,16 +335,20 @@ document.getElementById('condRegisterBtn').onclick = async () => {
   const name = document.getElementById('condName').value.trim();
   const plate = document.getElementById('condPlate').value.trim();
   
-  if(phone.length < 8 || !name || !plate) return toast(currentLang==='fr'?'Remplissez tous les champs':'عمّر كل الخانات', 'err');
+  if(phone.length < 8 || !name || !plate) {
+    // إظهار الخانات باش المستخدم يعمرها
+    document.getElementById('condRegisterFields').style.display = 'block';
+    return toast('Remplissez tous les champs', 'err');
+  }
   
   try {
     const snap = await getDoc(doc(db, 'conducteurs', phone));
-    if(snap.exists()) return toast(currentLang==='fr'?'Ce numéro est déjà inscrit. Connectez-vous.':'الرقم هذا مسجل من قبل. سجل دخول.', 'err');
+    if(snap.exists()) return toast('Numéro déjà inscrit', 'err');
     
     await setDoc(doc(db, 'conducteurs', phone), { name, phone, plate, xp: 0, gains: 0, rides: 0, status: 'active', createdAt: serverTimestamp() });
     currentUser = { role:'conducteur', phone, name }; currentRole = 'conducteur';
     showScreen('dash-conducteur'); listenAvailableRides(); renderConducteurDash();
-  } catch(e) { toast('Erreur Firebase: ' + e.message, 'err'); }
+  } catch(e) { toast('Erreur: ' + e.message, 'err'); }
 };
 
 function getRankInfo(xp) {
@@ -367,15 +385,12 @@ function listenAvailableRides() {
     const pending = [];
     snap.forEach(d => { const r = d.data(); if(r.status === 'pending') pending.push({id: d.id, ...r}); });
     const box = document.getElementById('conducteurRides');
-    if(!pending.length) { box.innerHTML = '<p style="color:var(--muted);text-align:center">Aucune course pour le moment...</p>'; return; }
+    if(!pending.length) { box.innerHTML = '<p style="color:var(--muted);text-align:center">Aucune course...</p>'; return; }
     
     box.innerHTML = pending.map(r => `
       <div class="ride-item">
         <div class="top"><b>${r.passager}</b><span class="price">${r.price.toFixed(2)} DT</span></div>
-        <div class="route">
-          📏 Distance: ${r.distance.toFixed(1)} km<br>
-          📍 Départ: ${r.from.lat.toFixed(3)}, ${r.from.lng.toFixed(3)}
-        </div>
+        <div class="route">📏 Distance: ${r.distance.toFixed(1)} km<br>📍 Départ: ${r.from.lat.toFixed(3)}, ${r.from.lng.toFixed(3)}</div>
         <button class="btn green" onclick="acceptRide('${r.id}')" style="margin-top:10px">Accepter</button>
       </div>
     `).join('');
@@ -388,7 +403,7 @@ window.acceptRide = async (id) => {
     toast('✅ Course acceptée', 'ok');
     showModal(`
       <h3>Course Acceptée</h3>
-      <p>Contactez le client ou discutez avec lui.</p>
+      <p>Contactez le client.</p>
       <button class="btn blue" onclick="openChat('${id}', 'conducteur')">💬 Chat avec le client</button>
       <button class="btn green" onclick="finishRide('${id}')" style="margin-top:10px">Terminer la course</button>
     `);
@@ -400,15 +415,8 @@ window.finishRide = async (id) => {
     await updateDoc(doc(db, 'rides', id), { status: 'done' });
     const snap = await getDoc(doc(db, 'rides', id));
     const price = snap.data().price;
-    
-    await updateDoc(doc(db, 'conducteurs', currentUser.phone), { 
-      gains: increment(price), 
-      rides: increment(1),
-      xp: increment(10) 
-    });
-    closeModal();
-    toast('💰 Course terminée ! (+10 XP)', 'ok');
-    renderConducteurDash();
+    await updateDoc(doc(db, 'conducteurs', currentUser.phone), { gains: increment(price), rides: increment(1), xp: increment(10) });
+    closeModal(); toast('💰 Course terminée ! (+10 XP)', 'ok'); renderConducteurDash();
   } catch(e) { toast('Erreur', 'err'); }
 };
 
@@ -426,14 +434,11 @@ window.openChat = async (rideId, role) => {
   if(chatUnsub) chatUnsub();
   chatUnsub = onSnapshot(query(collection(db, 'rides', rideId, 'messages'), orderBy('ts', 'asc')), snap => {
     const box = document.getElementById('chatBox');
-    if(!box) return;
-    box.innerHTML = '';
+    if(!box) return; box.innerHTML = '';
     snap.forEach(d => {
-      const m = d.data();
-      const div = document.createElement('div');
+      const m = d.data(); const div = document.createElement('div');
       div.className = 'chat-msg ' + (m.sender === role ? 'me' : 'other');
-      div.textContent = m.text;
-      box.appendChild(div);
+      div.textContent = m.text; box.appendChild(div);
     });
     box.scrollTop = box.scrollHeight;
   });
@@ -441,12 +446,8 @@ window.openChat = async (rideId, role) => {
 
 window.sendChat = async (rideId, role) => {
   const input = document.getElementById('chatMsg');
-  const text = input.value.trim();
-  if(!text) return;
-  input.value = '';
-  try {
-    await addDoc(collection(db, 'rides', rideId, 'messages'), { sender: role, text, ts: serverTimestamp() });
-  } catch(e) { toast('Erreur', 'err'); }
+  const text = input.value.trim(); if(!text) return; input.value = '';
+  try { await addDoc(collection(db, 'rides', rideId, 'messages'), { sender: role, text, ts: serverTimestamp() }); } catch(e) {}
 };
 
 /* ============ ADMIN ============ */
@@ -454,20 +455,31 @@ document.getElementById('adminLoginBtn').onclick = async () => {
   const email = document.getElementById('adminEmail').value.trim();
   const pass = document.getElementById('adminPass').value;
   try {
-    const cred = await signInWithEmailAndPassword(auth, email, pass);
+    await signInWithEmailAndPassword(auth, email, pass);
     currentRole = 'admin'; showScreen('dash-admin');
     document.getElementById('superAdminSection').style.display = 'block';
     document.getElementById('opsAdminSection').style.display = 'block';
-    loadAdminData();
-  } catch(e) { toast('Erreur Auth: ' + e.message, 'err'); }
+    loadAdminData(); loadComplaints();
+  } catch(e) { toast('Auth Error: ' + e.message, 'err'); }
 };
 
 async function loadAdminData() {
   const snap = await getDocs(collection(db, 'conducteurs'));
   let html = '<table style="width:100%;text-align:start;font-size:12px"><tr><th>Nom</th><th>Gains</th><th>Status</th></tr>';
   snap.forEach(d => { const c = d.data(); html += `<tr><td>${c.name}</td><td>${c.gains} DT</td><td>${c.status}</td></tr>`; });
-  html += '</table>';
-  document.getElementById('adminDriversList').innerHTML = html;
+  document.getElementById('adminDriversList').innerHTML = html + '</table>';
+}
+
+async function loadComplaints() {
+  onSnapshot(collection(db, 'complaints'), snap => {
+    const box = document.getElementById('adminComplaints');
+    if(snap.empty) { box.innerHTML = 'Aucune réclamation.'; return; }
+    box.innerHTML = '';
+    snap.forEach(d => {
+      const c = d.data();
+      box.innerHTML += `<div class="ride-item" style="padding:10px"><b>${c.passagerName} (${c.passagerPhone})</b><br><small style="color:#a4a9b1">${c.message}</small></div>`;
+    });
+  });
 }
 
 window.createSubAdmin = async () => {
