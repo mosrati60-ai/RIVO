@@ -23,46 +23,78 @@
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background-color: var(--black);
             display: flex; flex-direction: column; justify-content: center; align-items: center;
-            z-index: 99999;
-            transition: opacity 0.5s ease-out;
+            z-index: 99999; transition: opacity 0.5s ease-out;
         }
-        #splash-screen.hidden { 
-            opacity: 0; 
-            pointer-events: none; /* باش ما تمنعش الكليكات */
-        }
+        #splash-screen.hidden { opacity: 0; pointer-events: none; }
         #splash-logo {
             width: 85%; max-width: 400px; max-height: 60vh;
-            object-fit: contain; border-radius: 15px;
-            animation: pulse 1.5s infinite alternate;
+            object-fit: contain; border-radius: 15px; animation: pulse 1.5s infinite alternate;
         }
         @keyframes pulse {
             0% { transform: scale(1); filter: drop-shadow(0 0 0px var(--orange)); }
             100% { transform: scale(1.05); filter: drop-shadow(0 0 20px var(--orange)); }
         }
         .loading-dots { display: flex; gap: 8px; margin-top: 25px; }
-        .loading-dots span {
-            width: 12px; height: 12px; background-color: var(--orange); border-radius: 50%;
-            animation: bounce 1.4s infinite ease-in-out both;
-        }
+        .loading-dots span { width: 12px; height: 12px; background-color: var(--orange); border-radius: 50%; animation: bounce 1.4s infinite ease-in-out both; }
         .loading-dots span:nth-child(1) { animation-delay: -0.32s; }
         .loading-dots span:nth-child(2) { animation-delay: -0.16s; }
         @keyframes bounce { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
 
         /* الهيدر */
-        header { background-color: var(--black); color: var(--white); padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.2); position: sticky; top: 0; z-index: 100; }
-        .secret-trigger { display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
-        .logo-img { height: 50px; width: 50px; object-fit: cover; border-radius: 50%; border: 2px solid var(--orange); background-color: var(--orange); }
-        .logo-text { font-size: 20px; font-weight: 900; color: var(--white); }
+        header { background-color: var(--black); color: var(--white); padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.2); position: sticky; top: 0; z-index: 100; }
+        .secret-trigger { display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+        .logo-img { height: 45px; width: 45px; object-fit: cover; border-radius: 50%; border: 2px solid var(--orange); background-color: var(--orange); }
+        .logo-text { font-size: 18px; font-weight: 900; color: var(--white); }
         .logo-text span { color: var(--orange); }
         
         .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
-        .header-phone { font-weight: 700; font-size: 18px; color: var(--orange); text-decoration: none; display: flex; align-items: center; gap: 5px; direction: ltr; }
+        .header-phone { font-weight: 700; font-size: 16px; color: var(--orange); text-decoration: none; display: flex; align-items: center; gap: 5px; direction: ltr; }
         .header-buttons { display: flex; gap: 5px; align-items: center; }
         
-        .lang-switcher select { background: var(--dark-grey); color: white; border: 1px solid var(--orange); padding: 3px 5px; border-radius: 5px; font-size: 12px; cursor: pointer; outline: none; }
-        
-        .facebook-btn { background: #1877f2; color: white; font-size: 12px; padding: 3px 10px; border-radius: 5px; cursor: pointer; display: flex; align-items: center; gap: 5px; border: none; text-decoration: none; transition: 0.3s; }
-        .reclamation-btn { background: #dc3545; color: white; font-size: 12px; padding: 3px 10px; border-radius: 5px; cursor: pointer; display: flex; align-items: center; gap: 5px; border: none; transition: 0.3s; }
+        /* 🔥 التصميم الجديد لقائمة اللغات (واضح وكبير) */
+        .lang-switcher {
+            position: relative;
+            display: inline-block;
+        }
+        .lang-switcher i.fa-globe {
+            position: absolute;
+            left: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--orange);
+            pointer-events: none;
+            font-size: 14px;
+        }
+        .lang-switcher select {
+            appearance: none;
+            -webkit-appearance: none;
+            background-color: var(--white);
+            color: var(--black);
+            border: 2px solid var(--orange);
+            padding: 4px 25px 4px 28px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            outline: none;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            font-family: 'Cairo', sans-serif;
+        }
+        .lang-switcher::after {
+            content: '\f107'; /* FontAwesome angle-down */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--black);
+            pointer-events: none;
+            font-size: 12px;
+        }
+
+        .facebook-btn { background: #1877f2; color: white; font-size: 12px; padding: 4px 8px; border-radius: 20px; cursor: pointer; display: flex; align-items: center; gap: 5px; border: none; text-decoration: none; transition: 0.3s; box-shadow: 0 2px 5px rgba(0,0,0,0.2);}
+        .reclamation-btn { background: #dc3545; color: white; font-size: 12px; padding: 4px 8px; border-radius: 20px; cursor: pointer; display: flex; align-items: center; gap: 5px; border: none; transition: 0.3s; box-shadow: 0 2px 5px rgba(0,0,0,0.2);}
 
         /* الهيرو والخدمات */
         .hero { background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?q=80&w=1920&auto=format&fit=crop') center/cover; color: var(--white); text-align: center; padding: 60px 20px; }
@@ -91,7 +123,7 @@
         .btn { background-color: var(--orange); color: var(--white); padding: 15px; font-size: 18px; font-weight: 700; border-radius: 10px; border: none; width: 100%; cursor: pointer; transition: 0.3s; display: flex; justify-content: center; align-items: center; gap: 10px; font-family: 'Cairo', sans-serif; margin-top: 10px;}
         
         .map-instructions { font-size: 13px; color: #555; text-align: center; margin-bottom: 10px; background: #eef2f5; padding: 8px; border-radius: 8px; }
-        .btn-gps { background-color: var(--black); color: var(--white); padding: 12px; font-size: 16px; font-weight: 700; border-radius: 10px; border: none; width: 100%; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 10px; transition: 0.3s; }
+        .btn-gps { background-color: var(--black); color: var(--white); padding: 12px; font-size: 16px; font-weight: 700; border-radius: 10px; border: none; width: 100%; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 5px; transition: 0.3s; }
         
         .modal-price-box { background: #fff3e0; border: 2px dashed var(--orange); padding: 10px; text-align: center; border-radius: 10px; margin-bottom: 5px; display: none; }
         .modal-price-box span { color: var(--orange); font-size: 24px; font-weight: 900; }
@@ -110,6 +142,8 @@
         .tab-content { display: none; }
         .tab-content.active { display: block; }
         .success-msg { color: green; text-align: center; display: none; margin-top: 15px; font-weight: bold; }
+        
+        .admin-section-title { color: var(--orange); font-size: 16px; margin: 15px 0 10px 0; border-bottom: 2px solid var(--orange); padding-bottom: 5px; }
 
         [dir="ltr"] .form-group { text-align: left; }
         [dir="ltr"] .form-group label i { margin-left: 0; margin-right: 5px; }
@@ -119,12 +153,9 @@
 </head>
 <body>
 
-    <!-- شاشة التحميل -->
     <div id="splash-screen">
         <img src="splash.png" id="splash-logo" alt="Mosrati Express" onerror="this.src='logo.png'">
-        <div class="loading-dots">
-            <span></span><span></span><span></span>
-        </div>
+        <div class="loading-dots"><span></span><span></span><span></span></div>
     </div>
 
     <header>
@@ -135,14 +166,18 @@
         <div class="header-right">
             <a href="tel:+21623348531" class="header-phone"><i class="fas fa-phone-alt"></i> 23 348 531</a>
             <div class="header-buttons">
+                
+                <!-- 🔥 قائمة اللغات بالتصميم الجديد -->
                 <div class="lang-switcher">
+                    <i class="fas fa-globe"></i>
                     <select id="langSelect" onchange="changeLanguage(this.value)">
-                        <option value="ar">AR</option>
+                        <option value="ar">العربية</option>
                         <option value="fr">FR</option>
                         <option value="en">EN</option>
                         <option value="it">IT</option>
                     </select>
                 </div>
+
                 <a href="https://www.facebook.com/share/1Mt1LxrL7c/" target="_blank" class="facebook-btn"><i class="fab fa-facebook-f"></i></a>
                 <button class="reclamation-btn" onclick="openModal('modal-reclamation')"><i class="fas fa-headset"></i> <span data-i18n="btn_reclamation">شكاوى</span></button>
             </div>
@@ -233,7 +268,12 @@
                 <div class="modal-price-box" id="colis-price-box"><h3><span data-i18n="lbl_est_price">السعر التقديري:</span> <span class="amount" id="colis-amount">0</span> <span data-i18n="currency">دينار</span></h3></div>
                 <p class="price-disclaimer" id="colis-disclaimer" data-i18n="disclaimer_colis">* السعر تقديري وقد يتغير حسب الحجم الفعلي.</p>
                 <div class="form-group"><label><i class="fas fa-home"></i> <span data-i18n="lbl_from">منين ناخذو الطرد؟</span></label><input type="text" name="from" required data-i18n-ph="ph_from_colis" placeholder="عنوان المرسل"></div>
-                <div class="form-group"><label><i class="fas fa-flag-checkered"></i> <span data-i18n="lbl_to">لوين نوصولوه؟</span></label><input type="text" name="to" required data-i18n-ph="ph_to_colis" placeholder="عنوان المستقبل"></div>
+                <!-- GPS للعنوان -->
+                <div class="form-group">
+                    <label><i class="fas fa-map-marker-alt"></i> <span data-i18n="lbl_address_gps">وين نوصولوه؟ (موقعك الدقيق)</span></label>
+                    <button type="button" class="btn-gps" onclick="getAddressLocation('colis')"><i class="fas fa-location-arrow"></i> <span data-i18n="btn_get_loc">حدد موقعي بدقة (GPS)</span></button>
+                    <input type="text" name="address" id="colis-address" required readonly data-i18n-ph="ph_address_loc" placeholder="مثال: موقع محدد (GPS)">
+                </div>
                 <button type="submit" class="btn"><i class="fab fa-whatsapp"></i> <span data-i18n="btn_send">إرسال الطلب للواتساب</span></button>
             </form>
         </div>
@@ -255,7 +295,12 @@
                 <p class="price-disclaimer" id="mat3em-disclaimer" data-i18n="disclaimer_normal">* السعر تقديري.</p>
                 <div class="form-group"><label><i class="fas fa-store"></i> <span data-i18n="lbl_shop">اسم المطعم</span></label><input type="text" name="shop" required data-i18n-ph="ph_shop" placeholder="منين الماكلة؟"></div>
                 <div class="form-group"><label><i class="fas fa-utensils"></i> <span data-i18n="lbl_food">شنوة تحب تاكل؟</span></label><textarea name="details" required rows="2" data-i18n-ph="ph_food" placeholder="مثال: بيتزا، برغر..."></textarea></div>
-                <div class="form-group"><label><i class="fas fa-home"></i> <span data-i18n="lbl_address">وين نوصولوه؟</span></label><input type="text" name="address" required data-i18n-ph="ph_address" placeholder="عنوانك بالتفصيل"></div>
+                <!-- GPS للعنوان -->
+                <div class="form-group">
+                    <label><i class="fas fa-map-marker-alt"></i> <span data-i18n="lbl_address_gps">وين نوصولوه؟ (موقعك الدقيق)</span></label>
+                    <button type="button" class="btn-gps" onclick="getAddressLocation('mat3em')"><i class="fas fa-location-arrow"></i> <span data-i18n="btn_get_loc">حدد موقعي بدقة (GPS)</span></button>
+                    <input type="text" name="address" id="mat3em-address" required readonly data-i18n-ph="ph_address_loc" placeholder="مثال: موقع محدد (GPS)">
+                </div>
                 <button type="submit" class="btn"><i class="fab fa-whatsapp"></i> <span data-i18n="btn_send">إرسال الطلب للواتساب</span></button>
             </form>
         </div>
@@ -282,6 +327,12 @@
                 <div class="form-group"><label><i class="fas fa-store"></i> <span data-i18n="lbl_shop">اسم المحل</span></label><input type="text" name="shop" required data-i18n-ph="ph_shop" placeholder="وين نشريو؟"></div>
                 <div class="form-group"><label><i class="fas fa-shopping-basket"></i> <span data-i18n="lbl_items">شنوة نشريولك؟</span></label><textarea name="details" required rows="2" data-i18n-ph="ph_items" placeholder="كسكروت، ماء..."></textarea></div>
                 <div class="form-group"><label><i class="fas fa-money-bill-wave"></i> <span data-i18n="lbl_items_price">قداش سعر الحوايج؟</span></label><input type="text" name="price_est" required data-i18n-ph="ph_items_price" placeholder="20 دينار"></div>
+                <!-- GPS للعنوان -->
+                <div class="form-group">
+                    <label><i class="fas fa-map-marker-alt"></i> <span data-i18n="lbl_address_gps">وين نوصولوه؟ (موقعك الدقيق)</span></label>
+                    <button type="button" class="btn-gps" onclick="getAddressLocation('achat')"><i class="fas fa-location-arrow"></i> <span data-i18n="btn_get_loc">حدد موقعي بدقة (GPS)</span></button>
+                    <input type="text" name="address" id="achat-address" required readonly data-i18n-ph="ph_address_loc" placeholder="مثال: موقع محدد (GPS)">
+                </div>
                 <button type="submit" class="btn"><i class="fab fa-whatsapp"></i> <span data-i18n="btn_send">إرسال الطلب للواتساب</span></button>
             </form>
         </div>
@@ -302,7 +353,12 @@
                 <div class="modal-price-box" id="facture-price-box"><h3><span data-i18n="lbl_est_price">السعر التقديري:</span> <span class="amount" id="facture-amount">0</span> <span data-i18n="currency">دينار</span></h3></div>
                 <p class="price-disclaimer" id="facture-disclaimer" data-i18n="disclaimer_normal">* السعر تقديري.</p>
                 <div class="form-group"><label><i class="fas fa-file-invoice"></i> <span data-i18n="lbl_bill_type">نوع الفاتورة</span></label><select name="type" required><option value="STEG">STEG</option><option value="SONEDE">SONEDE</option></select></div>
-                <div class="form-group"><label><i class="fas fa-map-marker-alt"></i> <span data-i18n="lbl_address_bill">وين ناخذوها؟</span></label><input type="text" name="address" required data-i18n-ph="ph_address" placeholder="عنوانك"></div>
+                <!-- GPS للعنوان -->
+                <div class="form-group">
+                    <label><i class="fas fa-map-marker-alt"></i> <span data-i18n="lbl_address_gps">وين ناخذوها؟ (موقعك الدقيق)</span></label>
+                    <button type="button" class="btn-gps" onclick="getAddressLocation('facture')"><i class="fas fa-location-arrow"></i> <span data-i18n="btn_get_loc">حدد موقعي بدقة (GPS)</span></button>
+                    <input type="text" name="address" id="facture-address" required readonly data-i18n-ph="ph_address_loc" placeholder="مثال: موقع محدد (GPS)">
+                </div>
                 <button type="submit" class="btn"><i class="fab fa-whatsapp"></i> <span data-i18n="btn_send">إرسال الطلب</span></button>
             </form>
         </div>
@@ -348,10 +404,18 @@
                         <button onclick="addNewZone()" style="background: #28a745;" data-i18n="admin_btn_add">أضف</button>
                     </div>
                 </div>
+                
+                <!-- 🔥 فصل تسعيرة السيارة عن الموتور -->
                 <div id="tab-pricing" class="tab-content">
-                    <div class="form-group"><label data-i18n="admin_base_fare">سوم الفتحة (Départ)</label><input type="number" id="adminBaseFare" step="0.5"></div>
-                    <div class="form-group"><label data-i18n="admin_per_km">سعر الكيلومتر (Par KM)</label><input type="number" id="adminPricePerKm" step="0.1"></div>
+                    <div class="admin-section-title">تسعيرة السيارة (Taxi)</div>
+                    <div class="form-group"><label>سوم الفتحة (Départ)</label><input type="number" id="adminCarBaseFare" step="0.5"></div>
+                    <div class="form-group"><label>سعر الكيلومتر (Par KM)</label><input type="number" id="adminCarPricePerKm" step="0.1"></div>
+                    
+                    <div class="admin-section-title">تسعيرة الموتور (Moto)</div>
+                    <div class="form-group"><label>سوم الفتحة (Départ)</label><input type="number" id="adminMotoBaseFare" step="0.5"></div>
+                    <div class="form-group"><label>سعر الكيلومتر (Par KM)</label><input type="number" id="adminMotoPricePerKm" step="0.1"></div>
                 </div>
+
                 <button class="btn" style="margin-top: 20px; background: #28a745;" onclick="saveAdminChanges()" data-i18n="admin_btn_save">حفظ التغييرات</button>
                 <p class="success-msg" id="saveMsg" data-i18n="admin_success">تم الحفظ بنجاح!</p>
             </div>
@@ -362,26 +426,24 @@
     <script src="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.js"></script>
     
     <script>
-        // 🔥 الحل النهائي: سكران شاشة التحميل بالوقت، مش بالـ window.load
+        // إخفاء شاشة التحميل
         setTimeout(function() {
             var splash = document.getElementById('splash-screen');
             if (splash) {
                 splash.classList.add('hidden');
-                // نحوه خالص من الشاشة بعد الأنيميشن
-                setTimeout(function() {
-                    splash.style.display = 'none';
-                }, 600); 
+                setTimeout(function() { splash.style.display = 'none'; }, 600); 
             }
-        }, 2000); // تسكر بعد ثانيتين
+        }, 2000);
 
-        // ==========================================
+        // تخزين اللينكات
+        let addressCoords = {};
+
         // الترجمة
-        // ==========================================
         const translations = {
-            ar: { hero_title: "إنت ما تتحركش... Mosrati Express تتحرك عليك!", hero_sub: "شريكك الموثوق", services_title: "خدماتنا", svc_moto: "التنقل بالموتور", svc_taxi: "التنقل بالسيارة", svc_colis: "توصيل الطلبات والهدايا", svc_mat3em: "جلب الماكلة", svc_facture: "خلاص الفواتير", svc_achat: "قضاء الحاجيات", lbl_name: "الاسم", ph_name: "اسمك", lbl_phone: "رقم الهاتف", ph_phone: "رقم هاتفك", lbl_from: "منين؟", ph_from: "موقعك من GPS ولا أكتب الحومة", ph_from_colis: "عنوان المرسل", lbl_to: "لوين؟", ph_to: "كليكي على الخريطة ولا أكتب الوجهة", ph_to_colis: "عنوان المستقبل", lbl_time: "وقتاش تحب الكراية؟", ph_time: "مثال: توة فيسع", lbl_est_price: "السعر التقديري:", currency: "دينار", btn_gps: "1. حدد موقعي (GPS)", btn_send: "إرسال الطلب للواتساب", btn_reclamation: "شكاوى", map_inst: "2. كليكي على الخريطة باش تحدد وجهتك", disclaimer_taxi: "* السعر تقديري حسب المسافة المباشرة.", disclaimer_colis: "* السعر تقديري وقد يتغير حسب الحجم الفعلي للطرد.", disclaimer_achat: "* السعر تقديري وقد يتغير حسب قيمة المشتريات.", disclaimer_normal: "* السعر تقديري.", lbl_zone: "الحومة / المنطقة", lbl_size: "حجم الطرد / الهدية", lbl_extra: "عمولة إضافية (اختياري)", size_small: "صغير (عادي)", size_med: "متوسط (+2 دينار)", size_large: "كبير (+4 دينار)", lbl_details: "شنوة ننقلولك؟", ph_details: "شخص ولا حوايج؟", lbl_shop: "اسم المحل", ph_shop: "وين نشريو؟", lbl_food: "شنوة تحب تاكل؟", ph_food: "مثال: بيتزا، برغر...", lbl_address: "وين نوصولوه؟", ph_address: "عنوانك بالتفصيل", lbl_items: "شنوة نشريولك؟", ph_items: "كسكروت، ماء...", lbl_items_price: "قداش سعر الحوايج؟", ph_items_price: "20 دينار", lbl_bill_type: "نوع الفاتورة", lbl_address_bill: "وين ناخذوها؟", lbl_issue: "المشكل شنوة؟", ph_issue: "أكتب الشكوى هنا...", title_taxi: "التنقل بالسيارة", title_moto: "التنقل بالموتور", title_colis: "توصيل الطلبات والهدايا", title_mat3em: "جلب الماكلة", title_achat: "قضاء الحاجيات", title_facture: "خلاص فواتير", title_reclamation: "شكوى", admin_login: "تسجيل الدخول", admin_email: "الإيميل", admin_pass: "كلمة المرور", admin_btn_login: "دخول", admin_err: "بيانات خاطئة!", admin_dashboard: "لوحة التحكم", admin_tab_zones: "الولايات", admin_tab_pricing: "تسعيرة التاكسي", admin_ph_zone: "اسم الولاية / الحومة", admin_ph_price: "السعر", admin_btn_add: "أضف", admin_base_fare: "سوم الفتحة (Départ)", admin_per_km: "سعر الكيلومتر (Par KM)", admin_btn_save: "حفظ التغييرات", admin_success: "تم الحفظ بنجاح!" },
-            fr: { hero_title: "Ne bougez pas... Mosrati Express bouge pour vous !", hero_sub: "Votre partenaire de confiance", services_title: "Nos Services", svc_moto: "Transport Moto", svc_taxi: "Transport Voiture", svc_colis: "Livraison Colis & Cadeaux", svc_mat3em: "Livraison Repas", svc_facture: "Paiement Factures", svc_achat: "Courses / Achat", lbl_name: "Nom", ph_name: "Votre nom", lbl_phone: "Téléphone", ph_phone: "Votre numéro", lbl_from: "Départ", ph_from: "Votre position GPS ou quartier", ph_from_colis: "Adresse de l'expéditeur", lbl_to: "Destination", ph_to: "Cliquez sur la carte ou écrivez", ph_to_colis: "Adresse du destinataire", lbl_time: "À quelle heure ?", ph_time: "Ex: Tout de suite", lbl_est_price: "Prix estimé :", currency: "DT", btn_gps: "1. Ma position (GPS)", btn_send: "Envoyer via WhatsApp", btn_reclamation: "Réclamation", map_inst: "2. Cliquez sur la carte pour choisir la destination", disclaimer_taxi: "* Le prix est estimé selon la distance directe.", disclaimer_colis: "* Le prix est estimé et peut changer selon la taille réelle.", disclaimer_achat: "* Le prix est estimé et peut changer selon la valeur des achats.", disclaimer_normal: "* Le prix est estimé.", lbl_zone: "Quartier / Zone", lbl_size: "Taille du colis / cadeau", lbl_extra: "Commission (Optionnel)", size_small: "Petit (Standard)", size_med: "Moyen (+2 DT)", size_large: "Grand (+4 DT)", lbl_details: "Que transportons-nous ?", ph_details: "Personne ou objets ?", lbl_shop: "Nom du magasin", ph_shop: "Où acheter ?", lbl_food: "Que voulez-vous manger ?", ph_food: "Ex: Pizza, Burger...", lbl_address: "Où livrer ?", ph_address: "Votre adresse complète", lbl_items: "Quoi acheter ?", ph_items: "Eau, pain...", lbl_items_price: "Prix des articles ?", ph_items_price: "20 DT", lbl_bill_type: "Type de facture", lbl_address_bill: "Où récupérer ?", lbl_issue: "Quel est le problème ?", ph_issue: "Écrivez votre réclamation...", title_taxi: "Transport Voiture", title_moto: "Transport Moto", title_colis: "Livraison Colis & Cadeaux", title_mat3em: "Livraison Repas", title_achat: "Courses", title_facture: "Paiement Factures", title_reclamation: "Réclamation", admin_login: "Connexion", admin_email: "Email", admin_pass: "Mot de passe", admin_btn_login: "Se connecter", admin_err: "Données incorrectes !", admin_dashboard: "Tableau de bord", admin_tab_zones: "Quartiers", admin_tab_pricing: "Tarif Taxi", admin_ph_zone: "Nom du quartier", admin_ph_price: "Prix", admin_btn_add: "Ajouter", admin_base_fare: "Frais de départ", admin_per_km: "Prix par KM", admin_btn_save: "Enregistrer", admin_success: "Enregistré avec succès !" },
-            en: { hero_title: "Don't move... Mosrati Express moves for you!", hero_sub: "Your trusted partner", services_title: "Our Services", svc_moto: "Moto Transport", svc_taxi: "Car Transport", svc_colis: "Parcel & Gift Delivery", svc_mat3em: "Food Delivery", svc_facture: "Bill Payment", svc_achat: "Shopping", lbl_name: "Name", ph_name: "Your name", lbl_phone: "Phone", ph_phone: "Your phone", lbl_from: "From", ph_from: "GPS location or area", ph_from_colis: "Sender address", lbl_to: "To", ph_to: "Click on map or type", ph_to_colis: "Receiver address", lbl_time: "What time?", ph_time: "Ex: Right now", lbl_est_price: "Estimated price:", currency: "DT", btn_gps: "1. My Location (GPS)", btn_send: "Send via WhatsApp", btn_reclamation: "Reclamation", map_inst: "2. Click on the map to select destination", disclaimer_taxi: "* Price is estimated based on direct distance.", disclaimer_colis: "* Price is estimated and may change based on actual size.", disclaimer_achat: "* Price is estimated and may change based on purchase value.", disclaimer_normal: "* Price is estimated.", lbl_zone: "Area / Zone", lbl_size: "Parcel / Gift Size", lbl_extra: "Extra Fee (Optional)", size_small: "Small (Standard)", size_med: "Medium (+2 DT)", size_large: "Large (+4 DT)", lbl_details: "What to transport?", ph_details: "Person or items?", lbl_shop: "Shop Name", ph_shop: "Where to buy?", lbl_food: "What to eat?", ph_food: "Ex: Pizza, Burger...", lbl_address: "Where to deliver?", ph_address: "Your full address", lbl_items: "What to buy?", ph_items: "Water, bread...", lbl_items_price: "Items price?", ph_items_price: "20 DT", lbl_bill_type: "Bill Type", lbl_address_bill: "Where to pickup?", lbl_issue: "What is the issue?", ph_issue: "Write your reclamation...", title_taxi: "Car Transport", title_moto: "Moto Transport", title_colis: "Parcel & Gift Delivery", title_mat3em: "Food Delivery", title_achat: "Shopping", title_facture: "Bill Payment", title_reclamation: "Reclamation", admin_login: "Login", admin_email: "Email", admin_pass: "Password", admin_btn_login: "Login", admin_err: "Wrong credentials!", admin_dashboard: "Dashboard", admin_tab_zones: "Areas", admin_tab_pricing: "Taxi Pricing", admin_ph_zone: "Area name", admin_ph_price: "Price", admin_btn_add: "Add", admin_base_fare: "Base Fare", admin_per_km: "Price per KM", admin_btn_save: "Save Changes", admin_success: "Saved successfully!" },
-            it: { hero_title: "Non muoverti... Mosrati Express si muove per te!", hero_sub: "Il tuo partner di fiducia", services_title: "I Nostri Servizi", svc_moto: "Trasporto Moto", svc_taxi: "Trasporto Auto", svc_colis: "Consegna Pacchi e Regali", svc_mat3em: "Consegna Cibo", svc_facture: "Pagamento Bollette", svc_achat: "Spesa / Acquisti", lbl_name: "Nome", ph_name: "Il tuo nome", lbl_phone: "Telefono", ph_phone: "Il tuo numero", lbl_from: "Da", ph_from: "Posizione GPS o zona", ph_from_colis: "Indirizzo mittente", lbl_to: "A", ph_to: "Clicca sulla mappa o scrivi", ph_to_colis: "Indirizzo destinatario", lbl_time: "A che ora?", ph_time: "Es: Subito", lbl_est_price: "Prezzo stimato:", currency: "DT", btn_gps: "1. La mia posizione (GPS)", btn_send: "Invia via WhatsApp", btn_reclamation: "Reclamo", map_inst: "2. Clicca sulla mappa per scegliere la destinazione", disclaimer_taxi: "* Il prezzo è stimato in base alla distanza diretta.", disclaimer_colis: "* Il prezzo è stimato e potrebbe variare in base alle dimensioni effettive.", disclaimer_achat: "* Il prezzo è stimato e potrebbe variare in base al valore degli acquisti.", disclaimer_normal: "* Il prezzo è stimato.", lbl_zone: "Zona / Quartiere", lbl_size: "Dimensione pacco/regalo", lbl_extra: "Commissione (Opzionale)", size_small: "Piccolo (Standard)", size_med: "Medio (+2 DT)", size_large: "Grande (+4 DT)", lbl_details: "Cosa trasportiamo?", ph_details: "Persona o oggetti?", lbl_shop: "Nome del negozio", ph_shop: "Dove comprare?", lbl_food: "Cosa vuoi mangiare?", ph_food: "Es: Pizza, Burger...", lbl_address: "Dove consegnare?", ph_address: "Il tuo indirizzo completo", lbl_items: "Cosa comprare?", ph_items: "Acqua, pane...", lbl_items_price: "Prezzo degli articoli?", ph_items_price: "20 DT", lbl_bill_type: "Tipo di bolletta", lbl_address_bill: "Dove ritirare?", lbl_issue: "Qual è il problema?", ph_issue: "Scrivi il tuo reclamo...", title_taxi: "Trasporto Auto", title_moto: "Trasporto Moto", title_colis: "Consegna Pacchi e Regali", title_mat3em: "Consegna Cibo", title_achat: "Spesa", title_facture: "Pagamento Bollette", title_reclamation: "Reclamo", admin_login: "Accedi", admin_email: "Email", admin_pass: "Password", admin_btn_login: "Accedi", admin_err: "Credenziali errate!", admin_dashboard: "Dashboard", admin_tab_zones: "Zone", admin_tab_pricing: "Tariffe Taxi", admin_ph_zone: "Nome zona", admin_ph_price: "Prezzo", admin_btn_add: "Aggiungi", admin_base_fare: "Tariffa base", admin_per_km: "Prezzo per KM", admin_btn_save: "Salva modifiche", admin_success: "Salvato con successo!" }
+            ar: { hero_title: "إنت ما تتحركش... Mosrati Express تتحرك عليك!", hero_sub: "شريكك الموثوق", services_title: "خدماتنا", svc_moto: "التنقل بالموتور", svc_taxi: "التنقل بالسيارة", svc_colis: "توصيل الطلبات والهدايا", svc_mat3em: "جلب الماكلة", svc_facture: "خلاص الفواتير", svc_achat: "قضاء الحاجيات", lbl_name: "الاسم", ph_name: "اسمك", lbl_phone: "رقم الهاتف", ph_phone: "رقم هاتفك", lbl_from: "منين؟", ph_from: "موقعك من GPS ولا أكتب الحومة", ph_from_colis: "عنوان المرسل", lbl_to: "لوين؟", ph_to: "كليكي على الخريطة ولا أكتب الوجهة", ph_to_colis: "عنوان المستقبل", lbl_time: "وقتاش تحب الكراية؟", ph_time: "مثال: توة فيسع", lbl_est_price: "السعر التقديري:", currency: "دينار", btn_gps: "1. حدد موقعي (GPS)", btn_get_loc: "📍 حدد موقعك الدقيق (GPS)", btn_send: "إرسال الطلب للواتساب", btn_reclamation: "شكاوى", map_inst: "2. كليكي على الخريطة باش تحدد وجهتك", disclaimer_taxi: "* السعر تقديري حسب المسافة المباشرة.", disclaimer_colis: "* السعر تقديري وقد يتغير حسب الحجم الفعلي.", disclaimer_achat: "* السعر تقديري وقد يتغير حسب قيمة المشتريات.", disclaimer_normal: "* السعر تقديري.", lbl_zone: "الحومة / المنطقة", lbl_size: "حجم الطرد / الهدية", lbl_extra: "عمولة إضافية (اختياري)", size_small: "صغير (عادي)", size_med: "متوسط (+2 دينار)", size_large: "كبير (+4 دينار)", lbl_details: "شنوة ننقلولك؟", ph_details: "شخص ولا حوايج؟", lbl_shop: "اسم المحل", ph_shop: "وين نشريو؟", lbl_food: "شنوة تحب تاكل؟", ph_food: "مثال: بيتزا، برغر...", lbl_address_gps: "وين نوصولوه؟", ph_address_loc: "أضغط على الزر فوق لتحديد موقعك", lbl_items: "شنوة نشريولك؟", ph_items: "كسكروت، ماء...", lbl_items_price: "قداش سعر الحوايج؟", ph_items_price: "20 دينار", lbl_bill_type: "نوع الفاتورة", lbl_address_bill: "وين ناخذوها؟", lbl_issue: "المشكل شنوة؟", ph_issue: "أكتب الشكوى هنا...", title_taxi: "التنقل بالسيارة", title_moto: "التنقل بالموتور", title_colis: "توصيل الطلبات والهدايا", title_mat3em: "جلب الماكلة", title_achat: "قضاء الحاجيات", title_facture: "خلاص فواتير", title_reclamation: "شكوى", admin_login: "تسجيل الدخول", admin_email: "الإيميل", admin_pass: "كلمة المرور", admin_btn_login: "دخول", admin_err: "بيانات خاطئة!", admin_dashboard: "لوحة التحكم", admin_tab_zones: "الولايات", admin_tab_pricing: "تسعيرة التاكسي", admin_ph_zone: "اسم الولاية / الحومة", admin_ph_price: "السعر", admin_btn_add: "أضف", admin_base_fare: "سوم الفتحة (Départ)", admin_per_km: "سعر الكيلومتر (Par KM)", admin_btn_save: "حفظ التغييرات", admin_success: "تم الحفظ بنجاح!" },
+            fr: { hero_title: "Ne bougez pas... Mosrati Express bouge pour vous !", hero_sub: "Votre partenaire de confiance", services_title: "Nos Services", svc_moto: "Transport Moto", svc_taxi: "Transport Voiture", svc_colis: "Livraison Colis & Cadeaux", svc_mat3em: "Livraison Repas", svc_facture: "Paiement Factures", svc_achat: "Courses / Achat", lbl_name: "Nom", ph_name: "Votre nom", lbl_phone: "Téléphone", ph_phone: "Votre numéro", lbl_from: "Départ", ph_from: "Votre position GPS ou quartier", ph_from_colis: "Adresse de l'expéditeur", lbl_to: "Destination", ph_to: "Cliquez sur la carte ou écrivez", ph_to_colis: "Adresse du destinataire", lbl_time: "À quelle heure ?", ph_time: "Ex: Tout de suite", lbl_est_price: "Prix estimé :", currency: "DT", btn_gps: "1. Ma position (GPS)", btn_get_loc: "📍 Ma position exacte (GPS)", btn_send: "Envoyer via WhatsApp", btn_reclamation: "Réclamation", map_inst: "2. Cliquez sur la carte pour choisir la destination", disclaimer_taxi: "* Le prix est estimé selon la distance directe.", disclaimer_colis: "* Le prix est estimé et peut changer selon la taille réelle.", disclaimer_achat: "* Le prix est estimé et peut changer selon la valeur des achats.", disclaimer_normal: "* Le prix est estimé.", lbl_zone: "Quartier / Zone", lbl_size: "Taille du colis / cadeau", lbl_extra: "Commission (Optionnel)", size_small: "Petit (Standard)", size_med: "Moyen (+2 DT)", size_large: "Grand (+4 DT)", lbl_details: "Que transportons-nous ?", ph_details: "Personne ou objets ?", lbl_shop: "Nom du magasin", ph_shop: "Où acheter ?", lbl_food: "Que voulez-vous manger ?", ph_food: "Ex: Pizza, Burger...", lbl_address_gps: "Où livrer ?", ph_address_loc: "Cliquez sur le bouton ci-dessus", lbl_items: "Quoi acheter ?", ph_items: "Eau, pain...", lbl_items_price: "Prix des articles ?", ph_items_price: "20 DT", lbl_bill_type: "Type de facture", lbl_address_bill: "Où récupérer ?", lbl_issue: "Quel est le problème ?", ph_issue: "Écrivez votre réclamation...", title_taxi: "Transport Voiture", title_moto: "Transport Moto", title_colis: "Livraison Colis & Cadeaux", title_mat3em: "Livraison Repas", title_achat: "Courses", title_facture: "Paiement Factures", title_reclamation: "Réclamation", admin_login: "Connexion", admin_email: "Email", admin_pass: "Mot de passe", admin_btn_login: "Se connecter", admin_err: "Données incorrectes !", admin_dashboard: "Tableau de bord", admin_tab_zones: "Quartiers", admin_tab_pricing: "Tarif Taxi", admin_ph_zone: "Nom du quartier", admin_ph_price: "Prix", admin_btn_add: "Ajouter", admin_base_fare: "Frais de départ", admin_per_km: "Prix par KM", admin_btn_save: "Enregistrer", admin_success: "Enregistré avec succès !" },
+            en: { hero_title: "Don't move... Mosrati Express moves for you!", hero_sub: "Your trusted partner", services_title: "Our Services", svc_moto: "Moto Transport", svc_taxi: "Car Transport", svc_colis: "Parcel & Gift Delivery", svc_mat3em: "Food Delivery", svc_facture: "Bill Payment", svc_achat: "Shopping", lbl_name: "Name", ph_name: "Your name", lbl_phone: "Phone", ph_phone: "Your phone", lbl_from: "From", ph_from: "GPS location or area", ph_from_colis: "Sender address", lbl_to: "To", ph_to: "Click on map or type", ph_to_colis: "Receiver address", lbl_time: "What time?", ph_time: "Ex: Right now", lbl_est_price: "Estimated price:", currency: "DT", btn_gps: "1. My Location (GPS)", btn_get_loc: "📍 My exact location (GPS)", btn_send: "Send via WhatsApp", btn_reclamation: "Reclamation", map_inst: "2. Click on the map to select destination", disclaimer_taxi: "* Price is estimated based on direct distance.", disclaimer_colis: "* Price is estimated and may change based on actual size.", disclaimer_achat: "* Price is estimated and may change based on purchase value.", disclaimer_normal: "* Price is estimated.", lbl_zone: "Area / Zone", lbl_size: "Parcel / Gift Size", lbl_extra: "Extra Fee (Optional)", size_small: "Small (Standard)", size_med: "Medium (+2 DT)", size_large: "Large (+4 DT)", lbl_details: "What to transport?", ph_details: "Person or items?", lbl_shop: "Shop Name", ph_shop: "Where to buy?", lbl_food: "What to eat?", ph_food: "Ex: Pizza, Burger...", lbl_address_gps: "Where to deliver?", ph_address_loc: "Click button above to locate", lbl_items: "What to buy?", ph_items: "Water, bread...", lbl_items_price: "Items price?", ph_items_price: "20 DT", lbl_bill_type: "Bill Type", lbl_address_bill: "Where to pickup?", lbl_issue: "What is the issue?", ph_issue: "Write your reclamation...", title_taxi: "Car Transport", title_moto: "Moto Transport", title_colis: "Parcel & Gift Delivery", title_mat3em: "Food Delivery", title_achat: "Shopping", title_facture: "Bill Payment", title_reclamation: "Reclamation", admin_login: "Login", admin_email: "Email", admin_pass: "Password", admin_btn_login: "Login", admin_err: "Wrong credentials!", admin_dashboard: "Dashboard", admin_tab_zones: "Areas", admin_tab_pricing: "Taxi Pricing", admin_ph_zone: "Area name", admin_ph_price: "Price", admin_btn_add: "Add", admin_base_fare: "Base Fare", admin_per_km: "Price per KM", admin_btn_save: "Save Changes", admin_success: "Saved successfully!" },
+            it: { hero_title: "Non muoverti... Mosrati Express si muove per te!", hero_sub: "Il tuo partner di fiducia", services_title: "I Nostri Servizi", svc_moto: "Trasporto Moto", svc_taxi: "Trasporto Auto", svc_colis: "Consegna Pacchi e Regali", svc_mat3em: "Consegna Cibo", svc_facture: "Pagamento Bollette", svc_achat: "Spesa / Acquisti", lbl_name: "Nome", ph_name: "Il tuo nome", lbl_phone: "Telefono", ph_phone: "Il tuo numero", lbl_from: "Da", ph_from: "Posizione GPS o zona", ph_from_colis: "Indirizzo mittente", lbl_to: "A", ph_to: "Clicca sulla mappa o scrivi", ph_to_colis: "Indirizzo destinatario", lbl_time: "A che ora?", ph_time: "Es: Subito", lbl_est_price: "Prezzo stimato:", currency: "DT", btn_gps: "1. La mia posizione (GPS)", btn_get_loc: "📍 La mia posizione esatta (GPS)", btn_send: "Invia via WhatsApp", btn_reclamation: "Reclamo", map_inst: "2. Clicca sulla mappa per scegliere la destinazione", disclaimer_taxi: "* Il prezzo è stimato in base alla distanza diretta.", disclaimer_colis: "* Il prezzo è stimato e potrebbe variare in base alle dimensioni effettive.", disclaimer_achat: "* Il prezzo è stimato e potrebbe variare in base al valore degli acquisti.", disclaimer_normal: "* Il prezzo è stimato.", lbl_zone: "Zona / Quartiere", lbl_size: "Dimensione pacco/regalo", lbl_extra: "Commissione (Opzionale)", size_small: "Piccolo (Standard)", size_med: "Medio (+2 DT)", size_large: "Grande (+4 DT)", lbl_details: "Cosa trasportiamo?", ph_details: "Persona o oggetti?", lbl_shop: "Nome del negozio", ph_shop: "Dove comprare?", lbl_food: "Cosa vuoi mangiare?", ph_food: "Es: Pizza, Burger...", lbl_address_gps: "Dove consegnare?", ph_address_loc: "Clicca il bottone sopra", lbl_items: "Cosa comprare?", ph_items: "Acqua, pane...", lbl_items_price: "Prezzo degli articoli?", ph_items_price: "20 DT", lbl_bill_type: "Tipo di bolletta", lbl_address_bill: "Dove ritirare?", lbl_issue: "Qual è il problema?", ph_issue: "Scrivi il tuo reclamo...", title_taxi: "Trasporto Auto", title_moto: "Trasporto Moto", title_colis: "Consegna Pacchi e Regali", title_mat3em: "Consegna Cibo", title_achat: "Spesa", title_facture: "Pagamento Bollette", title_reclamation: "Reclamo", admin_login: "Accedi", admin_email: "Email", admin_pass: "Password", admin_btn_login: "Accedi", admin_err: "Credenziali errate!", admin_dashboard: "Dashboard", admin_tab_zones: "Zone", admin_tab_pricing: "Tariffe Taxi", admin_ph_zone: "Nome zona", admin_ph_price: "Prezzo", admin_btn_add: "Aggiungi", admin_base_fare: "Tariffa base", admin_per_km: "Prezzo per KM", admin_btn_save: "Salva modifiche", admin_success: "Salvato con successo!" }
         };
 
         function changeLanguage(lang) {
@@ -419,7 +481,13 @@
         });
 
         let defaultZones = [{ name: "تونس", price: 7 }, { name: "أريانة", price: 8 }, { name: "بن عروس", price: 8 }, { name: "منوبة", price: 9 }];
-        let pricingSettings = { baseFare: 2.0, pricePerKm: 1.5 };
+        
+        let pricingSettings = { 
+            carBaseFare: 2.0, 
+            carPricePerKm: 1.5,
+            motoBaseFare: 1.5, 
+            motoPricePerKm: 1.0
+        };
 
         function openModal(modalId) {
             var modal = document.getElementById(modalId);
@@ -441,6 +509,19 @@
                 
                 if(modalId === 'modal-taxi') resetMap('taxi'); 
                 if(modalId === 'modal-moto') resetMap('moto');
+
+                let type = modalId.replace('modal-', '');
+                if (addressCoords[type]) delete addressCoords[type];
+                let addrInput = document.getElementById(type + '-address');
+                if (addrInput) {
+                    addrInput.value = "";
+                    addrInput.style.borderColor = "#eee";
+                }
+                let gpsBtn = modal.querySelector('.btn-gps');
+                if (gpsBtn && gpsBtn.innerHTML.includes('fa-check')) {
+                    gpsBtn.innerHTML = `<i class="fas fa-location-arrow"></i> <span data-i18n="btn_get_loc">${translations[localStorage.getItem('mosrati_lang') || 'ar'].btn_get_loc}</span>`;
+                    gpsBtn.style.backgroundColor = "var(--black)";
+                }
             }
         }
 
@@ -493,9 +574,35 @@
                     document.getElementById(priceBoxId).style.display = 'none'; 
                     if(document.getElementById(disclaimerId)) document.getElementById(disclaimerId).style.display = 'none'; 
                 }
-            } catch(e) {
-                console.log("Price calc error:", e);
-            }
+            } catch(e) {}
+        }
+
+        function getAddressLocation(type) {
+            if (!navigator.geolocation) { alert("GPS non supporté / المتصفح ما يدعمش الـ GPS"); return; }
+            let btn = document.querySelector(`#modal-${type} .btn-gps`); 
+            let input = document.getElementById(type + '-address');
+            let originalText = btn.innerHTML; 
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ...';
+            
+            navigator.geolocation.getCurrentPosition(
+                function(position) { 
+                    let lat = position.coords.latitude;
+                    let lon = position.coords.longitude;
+                    let mapLink = `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`;
+                    
+                    addressCoords[type] = mapLink;
+                    input.value = "📍 موقع محدد بدقة من الـ GPS"; 
+                    input.style.borderColor = "green";
+                    
+                    btn.innerHTML = '<i class="fas fa-check"></i> تم تحديد الموقع'; 
+                    btn.style.backgroundColor = "green";
+                },
+                function(error) { 
+                    alert("ما نجمناش ناخذو موقعك. تأكد من الـ Location."); 
+                    btn.innerHTML = originalText; 
+                }, 
+                { enableHighAccuracy: true }
+            );
         }
 
         let maps = { taxi: null, moto: null }; 
@@ -605,7 +712,18 @@
             
             routingControls[type].on('routesfound', function(e) {
                 let distance = e.routes[0].summary.totalDistance / 1000; 
-                let total = pricingSettings.baseFare + (distance * pricingSettings.pricePerKm); 
+                
+                let base = 2.0;
+                let perKm = 1.5;
+                if (type === 'taxi') {
+                    base = pricingSettings.carBaseFare;
+                    perKm = pricingSettings.carPricePerKm;
+                } else if (type === 'moto') {
+                    base = pricingSettings.motoBaseFare;
+                    perKm = pricingSettings.motoPricePerKm;
+                }
+
+                let total = base + (distance * perKm); 
                 total = Math.ceil(total); 
                 document.getElementById(type + '-amount').innerText = total; 
                 document.getElementById(type + '-price-box').style.display = 'block'; 
@@ -635,7 +753,15 @@
             if(formData.get('from')) message += `🏠 *${T.lbl_from}:* ` + formData.get('from') + "\n"; 
             if(formData.get('to')) message += `🏁 *${T.lbl_to}:* ` + formData.get('to') + "\n";
             if(formData.get('time')) message += `⏰ *${T.lbl_time}:* ` + formData.get('time') + "\n"; 
-            if(formData.get('address')) message += `🏠 *${T.lbl_address}:* ` + formData.get('address') + "\n";
+            
+            let type = serviceName === 'توصيل مأكولات' ? 'mat3em' : serviceName === 'شيرة من محل' ? 'achat' : serviceName === 'فواتير' ? 'facture' : serviceName === 'طرود' ? 'colis' : '';
+            if(type && addressCoords[type]) {
+                message += `🏠 *${T.lbl_address_gps}:* ${formData.get('address')}\n`;
+                message += `📍 *لينك الموقع (Maps):* ${addressCoords[type]}\n`;
+            } else if(formData.get('address')) {
+                message += `🏠 *${T.lbl_address_gps}:* ${formData.get('address')}\n`;
+            }
+
             if(formData.get('shop')) message += `🏪 *${T.lbl_shop}:* ` + formData.get('shop') + "\n"; 
             if(formData.get('size') && formData.get('size') > 0) message += `📦 *${T.lbl_size}:* +` + formData.get('size') + " " + T.currency + "\n";
             if(formData.get('details')) message += `📝 *${T.lbl_details}:* ` + formData.get('details') + "\n"; 
@@ -685,7 +811,15 @@
             try { 
                 const docRef = doc(db, "settings", "pricing"); 
                 const docSnap = await getDoc(docRef); 
-                if (docSnap.exists()) { window.pricingSettings = docSnap.data(); } 
+                if (docSnap.exists()) { 
+                    let data = docSnap.data();
+                    window.pricingSettings = {
+                        carBaseFare: data.carBaseFare !== undefined ? data.carBaseFare : (data.baseFare || 2.0),
+                        carPricePerKm: data.carPricePerKm !== undefined ? data.carPricePerKm : (data.pricePerKm || 1.5),
+                        motoBaseFare: data.motoBaseFare !== undefined ? data.motoBaseFare : (data.baseFare || 1.5),
+                        motoPricePerKm: data.motoPricePerKm !== undefined ? data.motoPricePerKm : (data.pricePerKm || 1.0)
+                    };
+                } 
             } catch (error) {} 
         } 
         loadSettings();
@@ -720,14 +854,20 @@
                 if(currentZones.length === 0){ currentZones = [{name:"تونس", price:7}, {name:"أريانة", price:8}, {name:"بن عروس", price:8}, {name:"منوبة", price:9}]; } 
                 editingZones = JSON.parse(JSON.stringify(currentZones)); 
                 renderAdminList(); 
+                
                 const docRef = doc(db, "settings", "pricing"); 
                 const docSnap = await getDoc(docRef); 
                 if (docSnap.exists()) { 
-                    document.getElementById('adminBaseFare').value = docSnap.data().baseFare; 
-                    document.getElementById('adminPricePerKm').value = docSnap.data().pricePerKm; 
+                    let data = docSnap.data();
+                    document.getElementById('adminCarBaseFare').value = data.carBaseFare !== undefined ? data.carBaseFare : (data.baseFare || 2.0);
+                    document.getElementById('adminCarPricePerKm').value = data.carPricePerKm !== undefined ? data.carPricePerKm : (data.pricePerKm || 1.5);
+                    document.getElementById('adminMotoBaseFare').value = data.motoBaseFare !== undefined ? data.motoBaseFare : (data.baseFare || 1.5);
+                    document.getElementById('adminMotoPricePerKm').value = data.motoPricePerKm !== undefined ? data.motoPricePerKm : (data.pricePerKm || 1.0);
                 } else { 
-                    document.getElementById('adminBaseFare').value = 2.0; 
-                    document.getElementById('adminPricePerKm').value = 1.5; 
+                    document.getElementById('adminCarBaseFare').value = 2.0; 
+                    document.getElementById('adminCarPricePerKm').value = 1.5; 
+                    document.getElementById('adminMotoBaseFare').value = 1.5; 
+                    document.getElementById('adminMotoPricePerKm').value = 1.0; 
                 } 
             } catch (error) { document.getElementById('loginError').style.display = 'block'; } 
         }
@@ -769,11 +909,24 @@
                     await setDoc(doc(collection(db, "zones")), { name: editingZones[i].name, price: editingZones[i].price }); 
                 } 
                 window.populateSelects(editingZones); 
-                let base = parseFloat(document.getElementById('adminBaseFare').value); 
-                let perKm = parseFloat(document.getElementById('adminPricePerKm').value); 
-                await setDoc(doc(db, "settings", "pricing"), { baseFare: base, pricePerKm: perKm }); 
-                window.pricingSettings.baseFare = base; 
-                window.pricingSettings.pricePerKm = perKm; 
+                
+                let carBase = parseFloat(document.getElementById('adminCarBaseFare').value); 
+                let carPerKm = parseFloat(document.getElementById('adminCarPricePerKm').value); 
+                let motoBase = parseFloat(document.getElementById('adminMotoBaseFare').value); 
+                let motoPerKm = parseFloat(document.getElementById('adminMotoPricePerKm').value); 
+                
+                await setDoc(doc(db, "settings", "pricing"), { 
+                    carBaseFare: carBase, 
+                    carPricePerKm: carPerKm,
+                    motoBaseFare: motoBase,
+                    motoPricePerKm: motoPerKm
+                }); 
+                
+                window.pricingSettings.carBaseFare = carBase; 
+                window.pricingSettings.carPricePerKm = carPerKm; 
+                window.pricingSettings.motoBaseFare = motoBase; 
+                window.pricingSettings.motoPricePerKm = motoPerKm; 
+                
                 let msg = document.getElementById('saveMsg'); 
                 msg.style.display = 'block'; 
                 setTimeout(() => { msg.style.display = 'none'; }, 3000); 
