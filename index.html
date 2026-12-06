@@ -31,7 +31,7 @@
         
         /* زر الشكاوى الصغير */
         .reclamation-btn { 
-            background: #dc3545; color: white; font-size: 12px; padding: 2px 8px; border-radius: 5px; 
+            background: #dc3545; color: white; font-size: 12px; padding: 3px 10px; border-radius: 5px; 
             cursor: pointer; display: flex; align-items: center; gap: 5px; border: none; transition: 0.3s;
         }
         .reclamation-btn:hover { background: #a71d2a; }
@@ -53,25 +53,26 @@
 
         footer { text-align: center; padding: 20px; background: var(--black); color: #888; font-size: 14px; }
 
-        /* النوافذ المنبثقة */
+        /* النوافذ المنبثقة (Modals) */
         .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 9999; justify-content: center; align-items: center; backdrop-filter: blur(5px); }
         .modal-content { background: var(--white); padding: 25px; border-radius: 20px; width: 90%; max-width: 500px; max-height: 90vh; overflow-y: auto; position: relative; border-top: 5px solid var(--orange); }
-        .close-btn { position: absolute; top: 10px; left: 15px; font-size: 30px; cursor: pointer; color: var(--dark-grey); }
+        .close-btn { position: absolute; top: 10px; left: 15px; font-size: 30px; cursor: pointer; color: var(--dark-grey); font-weight: bold; }
         
         .form-group { margin-bottom: 15px; text-align: right; }
         .form-group label { display: block; margin-bottom: 5px; font-weight: 700; font-size: 14px; color: var(--dark-grey); }
         .form-group label i { color: var(--orange); margin-left: 5px; }
-        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px; border: 2px solid #eee; border-radius: 10px; font-size: 16px; font-family: 'Cairo', sans-serif; background: #fafafa; }
-        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--orange); outline: none; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px; border: 2px solid #eee; border-radius: 10px; font-size: 16px; font-family: 'Cairo', sans-serif; background: #fafafa; transition: 0.3s;}
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--orange); outline: none; background: #fff; }
         
         .btn { background-color: var(--orange); color: var(--white); padding: 15px; font-size: 18px; font-weight: 700; border-radius: 10px; border: none; width: 100%; cursor: pointer; transition: 0.3s; display: flex; justify-content: center; align-items: center; gap: 10px; font-family: 'Cairo', sans-serif; margin-top: 10px;}
+        .btn:hover { background-color: #d15d15; }
         
         /* صندوق السعر */
         .modal-price-box { background: #fff3e0; border: 2px dashed var(--orange); padding: 10px; text-align: center; border-radius: 10px; margin-bottom: 15px; display: none; }
         .modal-price-box span { color: var(--orange); font-size: 24px; font-weight: 900; }
 
         /* الخريطة اللي تظهر في النافذة */
-        .modal-map { height: 200px; width: 100%; border-radius: 10px; margin-top: 15px; border: 2px solid #ddd; display: none; }
+        .modal-map { height: 200px; width: 100%; border-radius: 10px; margin-top: 15px; border: 2px solid #ddd; display: none; z-index: 1;}
 
         /* لوحة التحكم */
         .admin-row { display: flex; gap: 10px; margin-bottom: 10px; align-items: center; }
@@ -83,6 +84,7 @@
 </head>
 <body>
 
+    <!-- الهيدر -->
     <header>
         <div class="secret-trigger" id="secretTrigger">
             <img src="logo.png" class="logo-img" alt="Mosrati Express" onerror="this.style.display='none'">
@@ -93,12 +95,14 @@
             <a href="tel:+21623348531" class="header-phone">
                 <i class="fas fa-phone-alt"></i> 23 348 531
             </a>
+            <!-- زر الشكاوى الصغير -->
             <button class="reclamation-btn" onclick="openServiceModal('reclamation')">
                 <i class="fas fa-headset"></i> شكاوى
             </button>
         </div>
     </header>
 
+    <!-- الهيرو -->
     <section class="hero">
         <h1>كل ما تحتاجه نوصولوهولك!</h1>
         <p>إنت تطلب... واحنا نتكفلو بالباقي</p>
@@ -120,7 +124,6 @@
             <div class="service-card" onclick="openServiceModal('facture')">
                 <i class="fas fa-file-invoice-dollar"></i><h3>خلاص الفواتير</h3>
             </div>
-            <!-- شيرة من محل ولا مغازة ولات كيما الباقي -->
             <div class="service-card" onclick="openServiceModal('achat')">
                 <i class="fas fa-shopping-cart"></i><h3>شيرة من محل / مغازة</h3>
             </div>
@@ -131,7 +134,9 @@
         <p>&copy; 2024 <span>Mosrati Express</span>. جميع الحقوق محفوظة.</p>
     </footer>
 
-    <!-- نافذة التاكسي -->
+    <!-- ===================== النوافذ (Modals) ===================== -->
+
+    <!-- التاكسي -->
     <div id="modal-taxi" class="modal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal('modal-taxi')">&times;</span>
@@ -159,7 +164,7 @@
         </div>
     </div>
 
-    <!-- نافذة الموتو -->
+    <!-- الموتو -->
     <div id="modal-moto" class="modal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal('modal-moto')">&times;</span>
@@ -187,7 +192,7 @@
         </div>
     </div>
 
-    <!-- نافذة الطرود -->
+    <!-- الطرود -->
     <div id="modal-colis" class="modal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal('modal-colis')">&times;</span>
@@ -215,7 +220,7 @@
         </div>
     </div>
 
-    <!-- نافذة الفواتير -->
+    <!-- الفواتير -->
     <div id="modal-facture" class="modal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal('modal-facture')">&times;</span>
@@ -239,7 +244,7 @@
         </div>
     </div>
 
-    <!-- نافذة شيرة من محل / مغازة -->
+    <!-- شيرة من محل -->
     <div id="modal-achat" class="modal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal('modal-achat')">&times;</span>
@@ -257,7 +262,7 @@
         </div>
     </div>
 
-    <!-- نافذة الشكاوى (Réclamation) -->
+    <!-- الشكاوى -->
     <div id="modal-reclamation" class="modal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal('modal-reclamation')">&times;</span>
@@ -271,10 +276,9 @@
         </div>
     </div>
 
-    <!-- نافذة لوحة التحكم (Admin) -->
+    <!-- لوحة التحكم (Admin) -->
     <div id="adminModal" class="modal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal('adminModal')">&times;</span>
             <div id="login-section">
-                <h2 style="text-align: center; color: var(--orange); margin-bottom: 20px;">تسجيل الدخول</h2>
-                <div class="form-group"><label>الإ
+    
