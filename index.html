@@ -13,11 +13,20 @@
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         body { background-color: var(--grey); color: var(--black); }
         
-        header { background-color: var(--black); color: var(--white); padding: 15px 20px; text-align: center; }
-        .logo { font-size: 24px; font-weight: bold; cursor: pointer; display: inline-block; user-select: none; -webkit-tap-highlight-color: transparent; }
-        .logo span { color: var(--orange); }
+        /* الهيدر */
+        header { background-color: var(--black); color: var(--white); padding: 10px 20px; text-align: center; }
         
-        .hero { background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?q=80&w=1920&auto=format&fit=crop') center/cover; color: var(--white); text-align: center; padding: 60px 20px; }
+        /* اللوغو الجديد */
+        .logo-img { 
+            height: 70px; /* حجم اللوغو */
+            cursor: pointer; 
+            user-select: none; 
+            -webkit-tap-highlight-color: transparent;
+            border-radius: 50%; /* باش يولي مدور كيما التصويرة */
+            border: 2px solid var(--orange);
+        }
+        
+        .hero { background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?q=80&w=1920&auto=format&fit=crop') center/cover; color: var(--white); text-align: center; padding: 40px 20px; }
         .hero h1 { color: var(--orange); margin-bottom: 10px; font-size: 28px; }
         .hero p { font-size: 18px; }
         
@@ -40,6 +49,7 @@
 
         footer { text-align: center; padding: 20px; background: var(--black); color: var(--white); font-size: 14px; }
 
+        /* لوحة التحكم */
         .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 9999; justify-content: center; align-items: center; }
         .modal-content { background: var(--white); padding: 25px; border-radius: 15px; width: 90%; max-width: 500px; max-height: 90vh; overflow-y: auto; position: relative; }
         .close-btn { position: absolute; top: 10px; left: 15px; font-size: 28px; cursor: pointer; color: var(--black); font-weight: bold; }
@@ -54,7 +64,8 @@
 <body>
 
     <header>
-        <div class="logo" id="secretLogo">Mosrati <span>Express</span></div>
+        <!-- هاهو اللوغو الجديد، كليكي عليه 5 مرات -->
+        <img src="logo.png" class="logo-img" id="secretLogo" alt="Mosrati Express">
     </header>
 
     <section class="hero">
@@ -75,14 +86,19 @@
             
             <div class="form-group">
                 <label for="zone">الولاية</label>
+                <!-- هاني حطيتلك الولايات الكبرى مباشرة، باش تخدم ديما حتى لو الانترنت ضعيف -->
                 <select id="zone" required onchange="calculatePrice()">
-                    <option value="" data-price="0">جاري تحميل الولايات...</option>
+                    <option value="" data-price="0">اختر الولاية...</option>
+                    <option value="تونس" data-price="7">تونس (7 دينار)</option>
+                    <option value="أريانة" data-price="8">أريانة (8 دينار)</option>
+                    <option value="بن عروس" data-price="8">بن عروس (8 دينار)</option>
+                    <option value="منوبة" data-price="9">منوبة (9 دينار)</option>
                 </select>
             </div>
 
             <div class="form-group">
                 <label for="address">العنوان بالتفصيل</label>
-                <input type="text" id="address" required placeholder="مثال: حومة السوق، جربة">
+                <input type="text" id="address" required placeholder="مثال: المنزه 6، جنب الجامع">
             </div>
             <div class="form-group">
                 <label for="details">تفاصيل الطلب</label>
@@ -148,13 +164,11 @@
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-    <!-- سكريبت Firebase (معدل باش ياخو الـ Config متاعك) -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getFirestore, collection, getDocs, doc, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
         import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
 
-        // 🔥 هذا هو الـ Config متاعك بالضبط
         const firebaseConfig = {
             apiKey: "AIzaSyDktgkcprfcndIW1CFRVjhvPr5bf0AHIVM",
             authDomain: "taxi-motor-120b3.firebaseapp.com",
@@ -174,51 +188,29 @@
         let editingZones = []; 
         let isAdmin = false;
 
-        // --- 1. الخريطة ---
+        // --- الخريطة ---
         var map = L.map('map').setView([36.8065, 10.1815], 12); 
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
         var marker = L.marker([36.8065, 10.1815]).addTo(map);
         marker.bindPopup("<b>Mosrati Express</b>").openPopup();
 
-        // --- 2. جلب البيانات من Firestore ---
+        // --- جلب البيانات من Firestore (تخدم كان الـ Admin حب يبدل) ---
         async function loadZones() {
             try {
                 const querySnapshot = await getDocs(collection(db, "zones"));
-                currentZones = [];
+                let dbZones = [];
                 querySnapshot.forEach((doc) => {
-                    currentZones.push({ id: doc.id, ...doc.data() });
+                    dbZones.push({ id: doc.id, ...doc.data() });
                 });
 
-                if (currentZones.length === 0) {
-                    await seedDefaultZones();
-                } else {
+                // كان فما داتا في فايربيز، نعوضوها في اللي مكتوبين في HTML
+                if (dbZones.length > 0) {
+                    currentZones = dbZones;
                     renderSelectOptions();
                 }
             } catch (error) {
-                console.error("Error loading zones: ", error);
-                document.getElementById('zone').innerHTML = '<option value="">خطأ في تحميل البيانات</option>';
+                console.log("Firebase error, keeping hardcoded HTML options.");
             }
-        }
-
-        async function seedDefaultZones() {
-            const defaultZones = [
-                { name: "تونس", price: 7 }, { name: "أريانة", price: 8 },
-                { name: "بن عروس", price: 8 }, { name: "منوبة", price: 9 },
-                { name: "نابل", price: 12 }, { name: "زغوان", price: 12 },
-                { name: "بنزرت", price: 13 }, { name: "باجة", price: 15 },
-                { name: "جندوبة", price: 16 }, { name: "الكاف", price: 17 },
-                { name: "سليانة", price: 15 }, { name: "القيروان", price: 15 },
-                { name: "القصرين", price: 18 }, { name: "سيدي بوزيد", price: 17 },
-                { name: "سوسة", price: 14 }, { name: "المنستير", price: 14 },
-                { name: "المهدية", price: 15 }, { name: "صفاقس", price: 18 },
-                { name: "قفصة", price: 20 }, { name: "توزر", price: 22 },
-                { name: "قبلي", price: 23 }, { name: "قابس", price: 20 },
-                { name: "مدنين", price: 23 }, { name: "تطاوين", price: 25 }
-            ];
-            for (let i = 0; i < defaultZones.length; i++) {
-                await setDoc(doc(collection(db, "zones")), defaultZones[i]);
-            }
-            loadZones(); 
         }
 
         function renderSelectOptions() {
@@ -233,7 +225,7 @@
             });
         }
 
-        // --- 3. الوظائف الأساسية ---
+        // --- حساب السعر ---
         window.calculatePrice = function() {
             let zoneSelect = document.getElementById('zone');
             let selectedOption = zoneSelect.options[zoneSelect.selectedIndex];
@@ -249,6 +241,7 @@
             }
         }
 
+        // --- إرسال الفورم ---
         document.getElementById('whatsappForm').addEventListener('submit', function(e) {
             e.preventDefault(); 
             let name = document.getElementById('name').value;
@@ -267,7 +260,7 @@
             window.open(`https://wa.me/${myPhone}?text=${message}`, '_blank');
         });
 
-        // --- 4. السر: كليكي 5 مرات ---
+        // --- السر: كليكي 5 مرات على اللوغو ---
         let clickCount = 0;
         let clickTimer;
         document.getElementById('secretLogo').addEventListener('click', function() {
@@ -280,7 +273,7 @@
             }
         });
 
-        // --- 5. نظام الإدارة (Admin مع Firebase Auth) ---
+        // --- نظام الإدارة ---
         window.closeAdminModal = function() {
             document.getElementById('adminModal').style.display = 'none';
             document.getElementById('login-section').style.display = 'block';
@@ -299,6 +292,17 @@
                 isAdmin = true;
                 document.getElementById('login-section').style.display = 'none';
                 document.getElementById('admin-section').style.display = 'block';
+                
+                // كان فايربيز خاوي، ناخذو اللي في HTML
+                if (currentZones.length === 0) {
+                    let select = document.getElementById('zone');
+                    for(let i = 1; i < select.options.length; i++) {
+                        currentZones.push({
+                            name: select.options[i].value,
+                            price: parseInt(select.options[i].getAttribute('data-price'))
+                        });
+                    }
+                }
                 
                 editingZones = JSON.parse(JSON.stringify(currentZones)); 
                 renderAdminList();
@@ -349,23 +353,29 @@
         window.saveAdminChanges = async function() {
             if (!isAdmin) return;
 
-            const querySnapshot = await getDocs(collection(db, "zones"));
-            for (const document of querySnapshot.docs) {
-                await deleteDoc(doc(db, "zones", document.id));
-            }
-            
-            for (let i = 0; i < editingZones.length; i++) {
-                await setDoc(doc(collection(db, "zones")), {
-                    name: editingZones[i].name,
-                    price: editingZones[i].price
-                });
-            }
+            try {
+                const querySnapshot = await getDocs(collection(db, "zones"));
+                for (const document of querySnapshot.docs) {
+                    await deleteDoc(doc(db, "zones", document.id));
+                }
+                
+                for (let i = 0; i < editingZones.length; i++) {
+                    await setDoc(doc(collection(db, "zones")), {
+                        name: editingZones[i].name,
+                        price: editingZones[i].price
+                    });
+                }
 
-            await loadZones();
-            
-            let msg = document.getElementById('saveMsg');
-            msg.style.display = 'block';
-            setTimeout(() => { msg.style.display = 'none'; }, 3000);
+                currentZones = JSON.parse(JSON.stringify(editingZones));
+                renderSelectOptions();
+                
+                let msg = document.getElementById('saveMsg');
+                msg.style.display = 'block';
+                setTimeout(() => { msg.style.display = 'none'; }, 3000);
+            } catch (error) {
+                alert("فما مشكل في الاتصال بـ Firebase. تأكد من الـ Rules والانترنت.");
+                console.error(error);
+            }
         }
 
         loadZones();
