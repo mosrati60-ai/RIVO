@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mosrati Express | توصيل سريع وآمن</title>
     
-    <!-- خط Cairo الاحترافي -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
@@ -19,40 +18,33 @@
         body { background-color: var(--grey); color: var(--black); }
         
         /* الهيدر */
-        header { 
-            background-color: var(--black); 
-            color: var(--white); 
-            padding: 10px 20px; 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
+        header { background-color: var(--black); color: var(--white); padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.2); position: sticky; top: 0; z-index: 100; }
         
         .logo-img { 
             height: 60px; 
+            width: 60px;
+            object-fit: cover;
             cursor: pointer; 
-            user-select: none; 
-            -webkit-tap-highlight-color: transparent;
             border-radius: 50%;
             border: 2px solid var(--orange);
-            transition: transform 0.3s;
+            background-color: var(--orange);
         }
-        .logo-img:hover { transform: scale(1.05); }
-
-        .header-phone { font-weight: 700; font-size: 18px; color: var(--orange); }
+        
+        /* تعديل الرقم باش يولي يطلب */
+        .header-phone { 
+            font-weight: 700; 
+            font-size: 18px; 
+            color: var(--orange); 
+            text-decoration: none; /* باش ما يطلعش خط تحت الرقم */
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            direction: ltr; /* باش الأرقام تظهر 23 348 531 موش معكوسة */
+        }
         .header-phone i { margin-left: 5px; }
 
         /* القسم الرئيسي */
-        .hero { 
-            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?q=80&w=1920&auto=format&fit=crop') center/cover; 
-            color: var(--white); 
-            text-align: center; 
-            padding: 70px 20px; 
-        }
+        .hero { background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?q=80&w=1920&auto=format&fit=crop') center/cover; color: var(--white); text-align: center; padding: 70px 20px; }
         .hero h1 { color: var(--orange); margin-bottom: 15px; font-size: 32px; font-weight: 900; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
         .hero p { font-size: 20px; font-weight: 600; }
         
@@ -60,13 +52,7 @@
         .services { padding: 40px 20px; text-align: center; background: var(--white); }
         .services h2 { margin-bottom: 30px; font-size: 28px; color: var(--black); }
         .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 15px; max-width: 900px; margin: 0 auto; }
-        .service-card { 
-            background: var(--grey); 
-            padding: 20px; 
-            border-radius: 15px; 
-            border-bottom: 4px solid var(--orange);
-            transition: 0.3s;
-        }
+        .service-card { background: var(--grey); padding: 20px; border-radius: 15px; border-bottom: 4px solid var(--orange); transition: 0.3s; }
         .service-card:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
         .service-card i { font-size: 35px; color: var(--orange); margin-bottom: 15px; }
         .service-card h3 { font-size: 16px; font-weight: 700; }
@@ -80,46 +66,18 @@
         .form-group label { display: block; margin-bottom: 8px; font-weight: 700; font-size: 14px; color: var(--dark-grey); }
         .form-group label i { color: var(--orange); margin-left: 5px; }
         
-        .form-group input, .form-group select, .form-group textarea { 
-            width: 100%; padding: 15px; border: 2px solid #eee; border-radius: 10px; font-size: 16px; font-family: 'Cairo', sans-serif; background: #fafafa;
-            transition: 0.3s;
-        }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 15px; border: 2px solid #eee; border-radius: 10px; font-size: 16px; font-family: 'Cairo', sans-serif; background: #fafafa; transition: 0.3s; }
         .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--orange); outline: none; background: var(--white); }
         
         /* صندوق السعر */
-        .price-box { 
-            background: #fff3e0; 
-            border: 2px dashed var(--orange); 
-            padding: 15px; 
-            text-align: center; 
-            border-radius: 10px; 
-            margin: 20px 0; 
-            display: none;
-            animation: fadeIn 0.5s;
-        }
+        .price-box { background: #fff3e0; border: 2px dashed var(--orange); padding: 15px; text-align: center; border-radius: 10px; margin: 20px 0; display: none; animation: fadeIn 0.5s; }
         .price-box h3 { color: var(--dark-grey); font-size: 16px; }
         .price-box .amount { color: var(--orange); font-size: 32px; font-weight: 900; }
 
         @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
 
         /* الزر */
-        .btn { 
-            background-color: var(--orange); 
-            color: var(--white); 
-            padding: 15px; 
-            font-size: 18px; 
-            font-weight: 700; 
-            border-radius: 10px; 
-            border: none; 
-            width: 100%; 
-            cursor: pointer; 
-            transition: 0.3s; 
-            display: flex; 
-            justify-content: center; 
-            align-items: center; 
-            gap: 10px; 
-            font-family: 'Cairo', sans-serif;
-        }
+        .btn { background-color: var(--orange); color: var(--white); padding: 15px; font-size: 18px; font-weight: 700; border-radius: 10px; border: none; width: 100%; cursor: pointer; transition: 0.3s; display: flex; justify-content: center; align-items: center; gap: 10px; font-family: 'Cairo', sans-serif; }
         .btn:hover { background-color: #d15d15; transform: scale(1.02); }
 
         /* الخريطة */
@@ -129,6 +87,9 @@
 
         footer { text-align: center; padding: 30px 20px; background: var(--black); color: #888; font-size: 14px; }
         footer span { color: var(--orange); font-weight: bold; }
+        
+        #adminBtn { margin-top: 15px; font-size: 12px; color: #555; cursor: pointer; text-decoration: underline; display: inline-block; }
+        #adminBtn:hover { color: var(--orange); }
 
         /* لوحة التحكم */
         .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 9999; justify-content: center; align-items: center; backdrop-filter: blur(5px); }
@@ -145,11 +106,14 @@
 <body>
 
     <header>
-        <!-- اللوغو هنا، كليكي 5 مرات باش تدخل للوحة التحكم -->
-        <img src="logo.png" class="logo-img" id="secretLogo" alt="Mosrati Express" onerror="this.src='https://via.placeholder.com/60/f37021/ffffff?text=ME'">
-        <div class="header-phone">
-            <i class="fas fa-phone-alt"></i> 23 348 531
-        </div>
+        <!-- اللوغو: تأكد إنك رفعت تصويرة سميتها logo.png في GitHub -->
+        <img src="logo.png" class="logo-img" id="secretLogo" alt="Mosrati Express">
+        
+        <!-- الرقم ولى رابط يطلب، ومرتب 23 348 531 -->
+        <a href="tel:+21623348531" class="header-phone">
+            <i class="fas fa-phone-alt"></i> 
+            23 348 531
+        </a>
     </header>
 
     <section class="hero">
@@ -157,7 +121,6 @@
         <p>إنت تطلب... واحنا نتكفلو بالباقي</p>
     </section>
 
-    <!-- قسم الخدمات الجديد -->
     <section class="services">
         <h2>خدماتنا</h2>
         <div class="services-grid">
@@ -168,7 +131,6 @@
         </div>
     </section>
 
-    <!-- الفورم -->
     <section class="order-section" id="order">
         <form class="order-form" id="whatsappForm">
             <h2>اطلب خدمتك الآن</h2>
@@ -184,7 +146,6 @@
             
             <div class="form-group">
                 <label for="zone"><i class="fas fa-map-marker-alt"></i> الولاية</label>
-                <!-- الولايات الأربعة المكتوبين مباشرة (باش ما يظهرش الخطأ) -->
                 <select id="zone" required onchange="calculatePrice()">
                     <option value="" data-price="0">اختر الولاية...</option>
                     <option value="تونس" data-price="7">تونس (7 دينار)</option>
@@ -221,6 +182,7 @@
 
     <footer>
         <p>&copy; 2024 <span>Mosrati Express</span>. جميع الحقوق محفوظة.</p>
+        <div id="adminBtn">Espace Admin</div>
     </footer>
 
     <!-- Admin Modal -->
@@ -261,6 +223,70 @@
     </div>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        var map = L.map('map').setView([36.8065, 10.1815], 12); 
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
+        var marker = L.marker([36.8065, 10.1815]).addTo(map);
+        marker.bindPopup("<b>Mosrati Express</b>").openPopup();
+
+        function calculatePrice() {
+            let zoneSelect = document.getElementById('zone');
+            let selectedOption = zoneSelect.options[zoneSelect.selectedIndex];
+            let price = selectedOption.getAttribute('data-price');
+            let priceBox = document.getElementById('priceBox');
+            let displayPrice = document.getElementById('displayPrice');
+
+            if (price > 0) {
+                displayPrice.innerText = price;
+                priceBox.style.display = 'block';
+            } else {
+                priceBox.style.display = 'none';
+            }
+        }
+
+        document.getElementById('whatsappForm').addEventListener('submit', function(e) {
+            e.preventDefault(); 
+            let name = document.getElementById('name').value;
+            let phone = document.getElementById('phone').value;
+            let zone = document.getElementById('zone').value;
+            let address = document.getElementById('address').value;
+            let details = document.getElementById('details').value;
+            let price = document.getElementById('displayPrice').innerText;
+
+            let myPhone = "21623348531"; 
+            let message = `مرحبا Mosrati Express،%0A*طلب توصيل جديد:*%0A`;
+            message += `👤 *الاسم:* ${name}%0A📞 *الهاتف:* ${phone}%0A`;
+            message += `📍 *الولاية:* ${zone}%0A🏠 *العنوان:* ${address}%0A`;
+            message += `💰 *السعر:* ${price} دينار%0A📝 *التفاصيل:* ${details}`;
+
+            window.open(`https://wa.me/${myPhone}?text=${message}`, '_blank');
+        });
+
+        document.getElementById('adminBtn').addEventListener('click', function() {
+            document.getElementById('adminModal').style.display = 'flex';
+        });
+
+        let clickCount = 0;
+        let clickTimer;
+        document.getElementById('secretLogo').addEventListener('click', function() {
+            clickCount++;
+            clearTimeout(clickTimer);
+            clickTimer = setTimeout(() => { clickCount = 0; }, 2000);
+            if (clickCount === 5) {
+                clickCount = 0; 
+                document.getElementById('adminModal').style.display = 'flex';
+            }
+        });
+
+        function closeAdminModal() {
+            document.getElementById('adminModal').style.display = 'none';
+            document.getElementById('login-section').style.display = 'block';
+            document.getElementById('admin-section').style.display = 'none';
+            document.getElementById('adminEmail').value = '';
+            document.getElementById('adminPassword').value = '';
+            document.getElementById('loginError').style.display = 'none';
+        }
+    </script>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
@@ -286,13 +312,6 @@
         let editingZones = []; 
         let isAdmin = false;
 
-        // --- الخريطة ---
-        var map = L.map('map').setView([36.8065, 10.1815], 12); 
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
-        var marker = L.marker([36.8065, 10.1815]).addTo(map);
-        marker.bindPopup("<b>Mosrati Express</b>").openPopup();
-
-        // --- جلب البيانات من Firestore ---
         async function loadZones() {
             try {
                 const querySnapshot = await getDocs(collection(db, "zones"));
@@ -300,86 +319,21 @@
                 querySnapshot.forEach((doc) => {
                     dbZones.push({ id: doc.id, ...doc.data() });
                 });
-
-                // كان فما داتا في فايربيز، نعوضوها في اللي مكتوبين في HTML
                 if (dbZones.length > 0) {
                     currentZones = dbZones;
-                    renderSelectOptions();
+                    let select = document.getElementById('zone');
+                    select.innerHTML = '<option value="" data-price="0">اختر الولاية...</option>';
+                    currentZones.forEach(zone => {
+                        let option = document.createElement('option');
+                        option.value = zone.name;
+                        option.setAttribute('data-price', zone.price);
+                        option.innerText = `${zone.name} (${zone.price} دينار)`;
+                        select.appendChild(option);
+                    });
                 }
             } catch (error) {
-                console.log("Firebase not configured correctly, using HTML defaults.");
-                // ما نعملو حتى حاجة، نخليو الولايات اللي في الـ HTML
+                console.log("Firebase error, using default HTML.");
             }
-        }
-
-        function renderSelectOptions() {
-            let select = document.getElementById('zone');
-            select.innerHTML = '<option value="" data-price="0">اختر الولاية...</option>';
-            currentZones.forEach(zone => {
-                let option = document.createElement('option');
-                option.value = zone.name;
-                option.setAttribute('data-price', zone.price);
-                option.innerText = `${zone.name} (${zone.price} دينار)`;
-                select.appendChild(option);
-            });
-        }
-
-        // --- حساب السعر ---
-        window.calculatePrice = function() {
-            let zoneSelect = document.getElementById('zone');
-            let selectedOption = zoneSelect.options[zoneSelect.selectedIndex];
-            let price = selectedOption.getAttribute('data-price');
-            let priceBox = document.getElementById('priceBox');
-            let displayPrice = document.getElementById('displayPrice');
-
-            if (price > 0) {
-                displayPrice.innerText = price;
-                priceBox.style.display = 'block';
-            } else {
-                priceBox.style.display = 'none';
-            }
-        }
-
-        // --- إرسال الفورم ---
-        document.getElementById('whatsappForm').addEventListener('submit', function(e) {
-            e.preventDefault(); 
-            let name = document.getElementById('name').value;
-            let phone = document.getElementById('phone').value;
-            let zone = document.getElementById('zone').value;
-            let address = document.getElementById('address').value;
-            let details = document.getElementById('details').value;
-            let price = document.getElementById('displayPrice').innerText;
-
-            let myPhone = "21623348531"; 
-            let message = `مرحبا Mosrati Express،%0A*طلب توصيل جديد:*%0A`;
-            message += `👤 *الاسم:* ${name}%0A📞 *الهاتف:* ${phone}%0A`;
-            message += `📍 *الولاية:* ${zone}%0A🏠 *العنوان:* ${address}%0A`;
-            message += `💰 *السعر:* ${price} دينار%0A📝 *التفاصيل:* ${details}`;
-
-            window.open(`https://wa.me/${myPhone}?text=${message}`, '_blank');
-        });
-
-        // --- السر: كليكي 5 مرات على اللوغو ---
-        let clickCount = 0;
-        let clickTimer;
-        document.getElementById('secretLogo').addEventListener('click', function() {
-            clickCount++;
-            clearTimeout(clickTimer);
-            clickTimer = setTimeout(() => { clickCount = 0; }, 2000);
-            if (clickCount === 5) {
-                clickCount = 0; 
-                document.getElementById('adminModal').style.display = 'flex';
-            }
-        });
-
-        // --- نظام الإدارة ---
-        window.closeAdminModal = function() {
-            document.getElementById('adminModal').style.display = 'none';
-            document.getElementById('login-section').style.display = 'block';
-            document.getElementById('admin-section').style.display = 'none';
-            document.getElementById('adminEmail').value = '';
-            document.getElementById('adminPassword').value = '';
-            document.getElementById('loginError').style.display = 'none';
         }
 
         window.loginAdmin = async function() {
@@ -392,7 +346,6 @@
                 document.getElementById('login-section').style.display = 'none';
                 document.getElementById('admin-section').style.display = 'block';
                 
-                // كان فايربيز خاوي، ناخذو اللي في HTML
                 if (currentZones.length === 0) {
                     let select = document.getElementById('zone');
                     for(let i = 1; i < select.options.length; i++) {
@@ -402,7 +355,6 @@
                         });
                     }
                 }
-                
                 editingZones = JSON.parse(JSON.stringify(currentZones)); 
                 renderAdminList();
             } catch (error) {
@@ -414,5 +366,71 @@
         function renderAdminList() {
             let list = document.getElementById('zones-list');
             list.innerHTML = '';
-            if(editingZones.length === 0) {
-                list.innerHTML = '<p style="text-align:center; color
+            editingZones.forEach((zone, index) => {
+                let row = document.createElement('div');
+                row.className = 'admin-row';
+                row.innerHTML = `
+                    <input type="text" value="${zone.name}" onchange="editingZones[${index}].name = this.value">
+                    <input type="number" value="${zone.price}" onchange="editingZones[${index}].price = this.value">
+                    <button onclick="deleteZone(${index})"><i class="fas fa-trash"></i></button>
+                `;
+                list.appendChild(row);
+            });
+        }
+
+        window.deleteZone = function(index) {
+            if(confirm('واش تحب تحذف هذه الولاية؟')) {
+                editingZones.splice(index, 1);
+                renderAdminList();
+            }
+        }
+
+        window.addNewZone = function() {
+            let name = document.getElementById('newZoneName').value;
+            let price = document.getElementById('newZonePrice').value;
+            if (name && price) {
+                editingZones.push({ name: name, price: parseInt(price) });
+                document.getElementById('newZoneName').value = '';
+                document.getElementById('newZonePrice').value = '';
+                renderAdminList();
+            }
+        }
+
+        window.saveAdminChanges = async function() {
+            if (!isAdmin) return;
+            try {
+                const querySnapshot = await getDocs(collection(db, "zones"));
+                for (const document of querySnapshot.docs) {
+                    await deleteDoc(doc(db, "zones", document.id));
+                }
+                for (let i = 0; i < editingZones.length; i++) {
+                    await setDoc(doc(collection(db, "zones")), {
+                        name: editingZones[i].name,
+                        price: editingZones[i].price
+                    });
+                }
+                currentZones = JSON.parse(JSON.stringify(editingZones));
+                
+                let select = document.getElementById('zone');
+                select.innerHTML = '<option value="" data-price="0">اختر الولاية...</option>';
+                currentZones.forEach(zone => {
+                    let option = document.createElement('option');
+                    option.value = zone.name;
+                    option.setAttribute('data-price', zone.price);
+                    option.innerText = `${zone.name} (${zone.price} دينار)`;
+                    select.appendChild(option);
+                });
+
+                let msg = document.getElementById('saveMsg');
+                msg.style.display = 'block';
+                setTimeout(() => { msg.style.display = 'none'; }, 3000);
+            } catch (error) {
+                alert("فما مشكل في الاتصال بـ Firebase. تأكد من الـ Rules.");
+                console.error(error);
+            }
+        }
+
+        loadZones();
+    </script>
+</body>
+</html>
