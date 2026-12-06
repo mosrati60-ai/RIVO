@@ -107,6 +107,19 @@
         .rating-stars i { font-size: 35px; cursor: pointer; color: #ccc; transition: 0.2s; }
         .rating-stars i.active, .rating-stars i:hover { color: #ffc107; }
 
+        /* Admin Dashboard Styles */
+        .admin-tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+        .admin-tab { flex: 1; padding: 10px; text-align: center; background: #eee; cursor: pointer; border-radius: 5px; font-weight: bold; }
+        .admin-tab.active { background: var(--orange); color: white; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .admin-list { max-height: 300px; overflow-y: auto; }
+        .admin-item { background: #fff; border: 1px solid #ddd; padding: 10px; margin-bottom: 10px; border-radius: 10px; }
+        .admin-item h4 { color: var(--orange); margin-bottom: 5px; }
+        .admin-item p { font-size: 12px; margin-bottom: 3px; }
+        .admin-item input { width: 100%; padding: 5px; margin-top: 5px; border: 1px solid #ccc; border-radius: 5px; }
+        .admin-item .btn-small { padding: 5px; font-size: 12px; margin-top: 5px; }
+
         [dir="ltr"] .form-group { text-align: left; }
         [dir="ltr"] .form-group label i { margin-left: 0; margin-right: 5px; }
         [dir="ltr"] .header-phone i { margin-left: 0; margin-right: 5px; }
@@ -237,6 +250,7 @@
                 <div class="form-group"><label><i class="fas fa-phone"></i> <span data-i18n="lbl_phone">رقم الهاتف</span></label><input type="tel" name="phone" required data-i18n-ph="ph_phone" placeholder="رقم هاتفك"></div>
                 <div class="form-group"><label><i class="fas fa-map-marker-alt"></i> <span data-i18n="lbl_address">وين تسكن</span></label><input type="text" name="from" required data-i18n-ph="ph_address" placeholder="عنوانك"></div>
                 <div class="form-group"><label><i class="fas fa-utensils"></i> <span data-i18n="lbl_food">شنوة تحب تاكل؟</span></label><input type="text" name="details" required data-i18n-ph="ph_food" placeholder="مثال: كسكروت..."></div>
+                <div class="form-group"><label><i class="fas fa-store"></i> <span data-i18n="lbl_ma7al">اسم المحل / l'7arif</span></label><input type="text" name="ma7al" required data-i18n-ph="ph_ma7al" placeholder="اسم المحل"></div>
                 <button type="submit" class="btn"><i class="fab fa-whatsapp"></i> <span data-i18n="btn_send_admin">إرسال الطلب للإدارة</span></button>
             </form>
         </div>
@@ -284,20 +298,31 @@
         </div>
     </div>
 
-    <!-- Admin -->
+    <!-- Admin Dashboard -->
     <div id="modal-admin" class="modal">
-        <div class="modal-content">
+        <div class="modal-content" style="max-width: 600px;">
             <span class="close-btn" onclick="closeModal('modal-admin')">&times;</span>
             <h2 style="text-align: center; color: var(--orange); margin-bottom: 20px;"><i class="fas fa-lock"></i> Espace Admin</h2>
-            <div class="form-group"><label><i class="fas fa-user"></i> <span data-i18n="lbl_name">إسم العميل</span></label><input type="text" id="admin-client-name" placeholder="إسم العميل"></div>
-            <div class="form-group"><label><i class="fas fa-phone"></i> <span data-i18n="lbl_phone">رقم الهاتف</span></label><input type="tel" id="admin-client-phone" placeholder="رقم هاتف العميل"></div>
-            <div class="form-group"><label><i class="fas fa-tag"></i> <span data-i18n="lbl_code">الكود (إنت تختارو)</span></label><input type="text" id="admin-code" placeholder="C1"></div>
-            <div class="form-group"><label><i class="fas fa-coins"></i> <span data-i18n="lbl_price">سوم الحاجة (DT)</span></label><input type="number" id="admin-soum" step="0.01" oninput="calculateAdminTotal()" placeholder="0.00"></div>
-            <div class="form-group"><label><i class="fas fa-percent"></i> <span data-i18n="lbl_percentage">النسبة (%)</span></label><input type="number" id="admin-nessba" step="0.1" oninput="calculateAdminTotal()" placeholder="0.0"></div>
-            <div class="form-group"><label><i class="fas fa-check-circle"></i> <span data-i18n="lbl_total">المجموع (تلقائي)</span></label><input type="text" id="admin-total" readonly style="background:#eee; font-weight:bold; color:var(--orange);"></div>
-            <button class="btn" onclick="sendToClient()"><i class="fab fa-whatsapp"></i> <span data-i18n="btn_send_client">إرسال الحساب للعميل</span></button>
-            <button class="btn" style="background: var(--black); margin-top:10px;" onclick="openModal('modal-tracking')"><i class="fas fa-search"></i> <span data-i18n="btn_open_tracking">فتح صفحة التتبع</span></button>
-            <p class="success-msg" id="admin-success" data-i18n="success_sent">تم الإرسال بنجاح!</p>
+            
+            <div class="admin-tabs">
+                <div class="admin-tab active" onclick="switchAdminTab('settings')">Paramètres</div>
+                <div class="admin-tab" onclick="switchAdminTab('orders')">Commandes</div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div id="tab-settings" class="tab-content active">
+                <h3 style="color: var(--orange); margin-bottom: 10px;">Paramètres</h3>
+                <div class="form-group"><label>Nessba Taxi/Moto/Colis (DT/km)</label><input type="number" id="setting-rate-km" step="0.001" value="0.800"></div>
+                <div class="form-group"><label>Nessba Mat3em/Fawtir/Achat (%)</label><input type="number" id="setting-rate-other" step="0.1" value="15"></div>
+                <button class="btn" onclick="saveSettings()">Enregistrer</button>
+                <p class="success-msg" id="settings-success">Paramètres sauvegardés!</p>
+            </div>
+
+            <!-- Orders Tab -->
+            <div id="tab-orders" class="tab-content">
+                <h3 style="color: var(--orange); margin-bottom: 10px;">Commandes</h3>
+                <div id="admin-orders-list" class="admin-list"></div>
+            </div>
         </div>
     </div>
 
@@ -341,6 +366,30 @@
         let mapTo = { taxi: null, moto: null, colis: null };
         let mapClickMode = { taxi: 'from', moto: 'from', colis: 'from' };
 
+        // Settings Storage
+        let settings = {
+            rateKm: 0.800,
+            rateOther: 15
+        };
+
+        // Load Settings
+        function loadSettings() {
+            const saved = localStorage.getItem('mosrati_settings');
+            if (saved) {
+                settings = JSON.parse(saved);
+            }
+            document.getElementById('setting-rate-km').value = settings.rateKm;
+            document.getElementById('setting-rate-other').value = settings.rateOther;
+        }
+
+        function saveSettings() {
+            settings.rateKm = parseFloat(document.getElementById('setting-rate-km').value) || 0.800;
+            settings.rateOther = parseFloat(document.getElementById('setting-rate-other').value) || 15;
+            localStorage.setItem('mosrati_settings', JSON.stringify(settings));
+            document.getElementById('settings-success').style.display = 'block';
+            setTimeout(() => document.getElementById('settings-success').style.display = 'none', 3000);
+        }
+
         // ===== Dictionnaire des langues =====
         const translations = {
             ar: {
@@ -371,6 +420,7 @@
                 lbl_time: "وقتاش تحب الكراية؟",
                 lbl_address: "وين تسكن",
                 lbl_food: "شنوة تحب تاكل؟",
+                lbl_ma7al: "اسم المحل",
                 lbl_facture_type: "شنوة نوع الفاتورة؟",
                 lbl_groceries: "شنوة تحب نشريلك؟",
                 lbl_est_price: "السعر التقديري:",
@@ -386,6 +436,7 @@
                 ph_time: "مثال: توة فيسع",
                 ph_address: "عنوانك",
                 ph_food: "مثال: كسكروت...",
+                ph_ma7al: "اسم المحل / l'7arif",
                 ph_facture: "STEG, SONEDE...",
                 ph_groceries: "قائمة الحاجيات",
                 title_tracking: "تتبع الطلب",
@@ -455,6 +506,7 @@
                 lbl_time: "À quelle heure ?",
                 lbl_address: "Votre Adresse",
                 lbl_food: "Que voulez-vous manger ?",
+                lbl_ma7al: "Nom du Magasin",
                 lbl_facture_type: "Type de facture ?",
                 lbl_groceries: "Quoi acheter ?",
                 lbl_est_price: "Prix estimé :",
@@ -470,6 +522,7 @@
                 ph_time: "Ex: Maintenant",
                 ph_address: "Votre adresse",
                 ph_food: "Ex: Sandwich...",
+                ph_ma7al: "Nom du magasin",
                 ph_facture: "STEG, SONEDE...",
                 ph_groceries: "Liste de courses",
                 title_tracking: "Suivi de Commande",
@@ -539,6 +592,7 @@
                 lbl_time: "When?",
                 lbl_address: "Your Address",
                 lbl_food: "What do you want to eat?",
+                lbl_ma7al: "Shop Name",
                 lbl_facture_type: "Bill Type?",
                 lbl_groceries: "What to buy?",
                 lbl_est_price: "Estimated Price:",
@@ -554,6 +608,7 @@
                 ph_time: "Ex: Now",
                 ph_address: "Your address",
                 ph_food: "Ex: Sandwich...",
+                ph_ma7al: "Shop name",
                 ph_facture: "STEG, SONEDE...",
                 ph_groceries: "Shopping list",
                 title_tracking: "Order Tracking",
@@ -623,6 +678,7 @@
                 lbl_time: "A che ora?",
                 lbl_address: "Il Tuo Indirizzo",
                 lbl_food: "Cosa vuoi mangiare?",
+                lbl_ma7al: "Nome Negozio",
                 lbl_facture_type: "Tipo di bolletta?",
                 lbl_groceries: "Cosa comprare?",
                 lbl_est_price: "Prezzo Stimato:",
@@ -638,6 +694,7 @@
                 ph_time: "Es: Adesso",
                 ph_address: "Il tuo indirizzo",
                 ph_food: "Es: Panino...",
+                ph_ma7al: "Nome negozio",
                 ph_facture: "STEG, SONEDE...",
                 ph_groceries: "Lista della spesa",
                 title_tracking: "Tracciamento Ordine",
@@ -768,9 +825,9 @@
             const fromCoords = from.replace('GPS: ', '').split(', ').map(Number);
             const toCoords = to.replace('GPS: ', '').split(', ').map(Number);
             const distance = L.latLng(fromCoords[0], fromCoords[1]).distanceTo(L.latLng(toCoords[0], toCoords[1])) / 1000;
-            let rate = 0.800;
-            if (type === 'moto') rate = 0.750;
-            if (type === 'colis') rate = 0.800;
+            let rate = settings.rateKm;
+            if (type === 'moto') rate = settings.rateKm - 0.05;
+            if (type === 'colis') rate = settings.rateKm;
             const price = (distance * rate).toFixed(2);
             document.getElementById(type + '-amount').textContent = price;
             document.getElementById(type + '-price-box').style.display = 'block';
@@ -784,8 +841,11 @@
             const phone = form.querySelector('[name="phone"]').value;
             const from = form.querySelector('[name="from"]').value;
             const details = form.querySelector('[name="details"]').value;
+            const ma7al = form.querySelector('[name="ma7al"]') ? form.querySelector('[name="ma7al"]').value : '';
 
-            const msgAdmin = `🚨 *طلب جديد* 🚨%0A*الخدمة:* ${service}%0A*الإسم:* ${name}%0A*الهاتف:* ${phone}%0A*المكان:* ${from}%0A*التفاصيل:* ${details}%0A%0A(أنا في إنتظار الكود والحساب)`;
+            let msgAdmin = `🚨 *طلب جديد* 🚨%0A*الخدمة:* ${service}%0A*الإسم:* ${name}%0A*الهاتف:* ${phone}%0A*المكان:* ${from}%0A*التفاصيل:* ${details}`;
+            if (ma7al) msgAdmin += `%0A*المحل:* ${ma7al}`;
+            msgAdmin += `%0A%0A(أنا في إنتظار الكود والحساب)`;
             
             window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${msgAdmin}`, '_blank');
             showToast(translations[currentLang]['toast_sent']);
@@ -812,6 +872,62 @@
             showToast(translations[currentLang]['toast_sent']);
             closeModal('modal-' + (service.includes('تاكسي') ? 'taxi' : service.includes('موتو') ? 'moto' : 'colis'));
             form.reset();
+        }
+
+        // Admin Dashboard Functions
+        function switchAdminTab(tab) {
+            document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            if (tab === 'settings') {
+                document.querySelector('.admin-tab:nth-child(1)').classList.add('active');
+                document.getElementById('tab-settings').classList.add('active');
+            } else {
+                document.querySelector('.admin-tab:nth-child(2)').classList.add('active');
+                document.getElementById('tab-orders').classList.add('active');
+                loadOrders();
+            }
+        }
+
+        function loadOrders() {
+            const list = document.getElementById('admin-orders-list');
+            const orders = JSON.parse(localStorage.getItem('mosrati_orders') || '[]');
+            list.innerHTML = '';
+            if (orders.length === 0) {
+                list.innerHTML = '<p style="text-align:center;">Aucune commande pour le moment.</p>';
+                return;
+            }
+            orders.forEach((order, index) => {
+                const item = document.createElement('div');
+                item.className = 'admin-item';
+                item.innerHTML = `
+                    <h4>${order.service} - ${order.code || 'N/A'}</h4>
+                    <p><b>Client:</b> ${order.name} (${order.phone})</p>
+                    <p><b>Détails:</b> ${order.details}</p>
+                    <p><b>GPS:</b> ${order.gps || 'N/A'}</p>
+                    <div class="form-group"><label>Soum (DT)</label><input type="number" step="0.01" value="${order.soum || 0}" onchange="updateOrder(${index}, 'soum', this.value)"></div>
+                    <div class="form-group"><label>Nessba (%)</label><input type="number" step="0.1" value="${order.nessba || 0}" onchange="updateOrder(${index}, 'nessba', this.value)"></div>
+                    <button class="btn btn-small" onclick="sendOrderToClient(${index})">Envoyer au Client</button>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        function updateOrder(index, field, value) {
+            const orders = JSON.parse(localStorage.getItem('mosrati_orders') || '[]');
+            if (orders[index]) {
+                orders[index][field] = parseFloat(value) || 0;
+                localStorage.setItem('mosrati_orders', JSON.stringify(orders));
+            }
+        }
+
+        function sendOrderToClient(index) {
+            const orders = JSON.parse(localStorage.getItem('mosrati_orders') || '[]');
+            const order = orders[index];
+            if (!order) return;
+            const total = order.soum + (order.soum * order.nessba / 100);
+            const msg = `مرحبا ${order.name}،%0A*طلبيتك:* ${order.code}%0A*سوم الحاجة:* ${order.soum} DT%0A*النسبة:* ${order.nessba}%0A*المجموع:* ${total.toFixed(2)} DT%0A%0A🔗 تتبع الطلب: ${window.location.origin}${window.location.pathname}?track=${order.code}`;
+            window.open(`https://wa.me/${order.phone}?text=${msg}`, '_blank');
+            showToast(translations[currentLang]['toast_sent_admin']);
         }
 
         function sendToClient() {
@@ -945,6 +1061,9 @@
         document.getElementById('langSelect').addEventListener('change', function() {
             localStorage.setItem('lang', this.value);
         });
+
+        // Init Settings
+        loadSettings();
 
         window.addEventListener('load', () => {
             if (window.location.search.includes('track=')) {
