@@ -25,15 +25,10 @@
         .logo-text { font-size: 20px; font-weight: 900; color: var(--white); }
         .logo-text span { color: var(--orange); }
 
-        /* بلاصة الرقم والشكاوى */
         .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
         .header-phone { font-weight: 700; font-size: 18px; color: var(--orange); text-decoration: none; display: flex; align-items: center; gap: 5px; direction: ltr; }
         
-        /* زر الشكاوى الصغير */
-        .reclamation-btn { 
-            background: #dc3545; color: white; font-size: 12px; padding: 3px 10px; border-radius: 5px; 
-            cursor: pointer; display: flex; align-items: center; gap: 5px; border: none; transition: 0.3s;
-        }
+        .reclamation-btn { background: #dc3545; color: white; font-size: 12px; padding: 3px 10px; border-radius: 5px; cursor: pointer; display: flex; align-items: center; gap: 5px; border: none; transition: 0.3s; }
         .reclamation-btn:hover { background: #a71d2a; }
 
         /* القسم الرئيسي */
@@ -55,6 +50,8 @@
 
         /* النوافذ المنبثقة (Modals) */
         .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 9999; justify-content: center; align-items: center; backdrop-filter: blur(5px); }
+        .modal.show { display: flex; } /* كلاس جديد باش نتحكموا في الظهور */
+        
         .modal-content { background: var(--white); padding: 25px; border-radius: 20px; width: 90%; max-width: 500px; max-height: 90vh; overflow-y: auto; position: relative; border-top: 5px solid var(--orange); }
         .close-btn { position: absolute; top: 10px; left: 15px; font-size: 30px; cursor: pointer; color: var(--dark-grey); font-weight: bold; }
         
@@ -71,7 +68,7 @@
         .modal-price-box { background: #fff3e0; border: 2px dashed var(--orange); padding: 10px; text-align: center; border-radius: 10px; margin-bottom: 15px; display: none; }
         .modal-price-box span { color: var(--orange); font-size: 24px; font-weight: 900; }
 
-        /* الخريطة اللي تظهر في النافذة */
+        /* الخريطة */
         .modal-map { height: 200px; width: 100%; border-radius: 10px; margin-top: 15px; border: 2px solid #ddd; display: none; z-index: 1;}
 
         /* لوحة التحكم */
@@ -84,7 +81,6 @@
 </head>
 <body>
 
-    <!-- الهيدر -->
     <header>
         <div class="secret-trigger" id="secretTrigger">
             <img src="logo.png" class="logo-img" alt="Mosrati Express" onerror="this.style.display='none'">
@@ -95,36 +91,33 @@
             <a href="tel:+21623348531" class="header-phone">
                 <i class="fas fa-phone-alt"></i> 23 348 531
             </a>
-            <!-- زر الشكاوى الصغير -->
-            <button class="reclamation-btn" onclick="openServiceModal('reclamation')">
+            <button class="reclamation-btn" id="btn-reclamation">
                 <i class="fas fa-headset"></i> شكاوى
             </button>
         </div>
     </header>
 
-    <!-- الهيرو -->
     <section class="hero">
         <h1>كل ما تحتاجه نوصولوهولك!</h1>
         <p>إنت تطلب... واحنا نتكفلو بالباقي</p>
     </section>
 
-    <!-- الخدمات -->
     <section class="services">
         <h2>خدماتنا</h2>
         <div class="services-grid">
-            <div class="service-card" onclick="openServiceModal('moto')">
+            <div class="service-card" data-service="moto">
                 <i class="fas fa-motorcycle"></i><h3>توصيل موتو</h3>
             </div>
-            <div class="service-card" onclick="openServiceModal('taxi')">
+            <div class="service-card" data-service="taxi">
                 <i class="fas fa-taxi"></i><h3>سيارة / تاكسي</h3>
             </div>
-            <div class="service-card" onclick="openServiceModal('colis')">
+            <div class="service-card" data-service="colis">
                 <i class="fas fa-box-open"></i><h3>توصيل الطرود</h3>
             </div>
-            <div class="service-card" onclick="openServiceModal('facture')">
+            <div class="service-card" data-service="facture">
                 <i class="fas fa-file-invoice-dollar"></i><h3>خلاص الفواتير</h3>
             </div>
-            <div class="service-card" onclick="openServiceModal('achat')">
+            <div class="service-card" data-service="achat">
                 <i class="fas fa-shopping-cart"></i><h3>شيرة من محل / مغازة</h3>
             </div>
         </div>
@@ -134,7 +127,7 @@
         <p>&copy; 2024 <span>Mosrati Express</span>. جميع الحقوق محفوظة.</p>
     </footer>
 
-    <!-- ===================== النوافذ (Modals) ===================== -->
+    <!-- ===================== النوافذ ===================== -->
 
     <!-- التاكسي -->
     <div id="modal-taxi" class="modal">
@@ -276,9 +269,260 @@
         </div>
     </div>
 
-    <!-- لوحة التحكم (Admin) -->
+    <!-- لوحة التحكم -->
     <div id="adminModal" class="modal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal('adminModal')">&times;</span>
             <div id="login-section">
-    
+                <h2 style="text-align: center; color: var(--orange); margin-bottom: 20px;">تسجيل الدخول</h2>
+                <div class="form-group"><label>الإيميل</label><input type="email" id="adminEmail" placeholder="mosrati60a@gmail.com"></div>
+                <div class="form-group"><label>كلمة المرور</label><input type="password" id="adminPassword" placeholder="******"></div>
+                <button class="btn" onclick="loginAdmin()">دخول</button>
+                <p id="loginError" style="color: red; text-align: center; display: none; margin-top: 10px;">بيانات خاطئة!</p>
+            </div>
+
+            <div id="admin-section" style="display: none;">
+                <h2 style="text-align: center; color: var(--orange); margin-bottom: 15px;">لوحة التحكم</h2>
+                <div id="zones-list" style="margin-bottom: 20px;"></div>
+                <hr style="margin: 20px 0; border: 1px solid #ccc;">
+                <h3 style="margin-bottom: 10px;">إضافة ولاية جديدة</h3>
+                <div class="admin-row">
+                    <input type="text" id="newZoneName" placeholder="اسم الولاية">
+                    <input type="number" id="newZonePrice" placeholder="السعر">
+                    <button onclick="addNewZone()" style="background: #28a745;">أضف</button>
+                </div>
+                <button class="btn" style="margin-top: 20px; background: #28a745;" onclick="saveAdminChanges()">حفظ التغييرات</button>
+                <p class="success-msg" id="saveMsg">تم الحفظ بنجاح!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== SCRIPTS ===================== -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // هذا الكود يضمن إنو الأزرار يخدمو 100% حتى لو فما مشكل في أي بلاصة أخرى
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // 1. فتح النوافذ كي نكليكيو على الأيقونات
+            const serviceCards = document.querySelectorAll('.service-card');
+            serviceCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    let service = this.getAttribute('data-service');
+                    let modal = document.getElementById('modal-' + service);
+                    if(modal) {
+                        modal.classList.add('show');
+                        
+                        // تحميل الخريطة إذا لزم الأمر
+                        if (['taxi', 'moto', 'colis', 'achat'].includes(service)) {
+                            let mapId = 'map-' + service;
+                            setTimeout(() => { loadMapInModal(mapId); }, 300);
+                        }
+                    }
+                });
+            });
+
+            // 2. زر الشكاوى في الهيدر
+            document.getElementById('btn-reclamation').addEventListener('click', function() {
+                document.getElementById('modal-reclamation').classList.add('show');
+            });
+
+            // 3. السر: 5 كليكات على اللوغو
+            let clickCount = 0;
+            let clickTimer;
+            document.getElementById('secretTrigger').addEventListener('click', function() {
+                clickCount++;
+                clearTimeout(clickTimer);
+                clickTimer = setTimeout(() => { clickCount = 0; }, 2000); 
+                if (clickCount === 5) {
+                    clickCount = 0; 
+                    document.getElementById('adminModal').classList.add('show');
+                }
+            });
+        });
+
+        // دالة إغلاق النافذة (نستعملو الكلاس show)
+        window.closeModal = function(modalId) {
+            let modal = document.getElementById(modalId);
+            if(modal) {
+                modal.classList.remove('show');
+                let priceBox = modal.querySelector('.modal-price-box');
+                if(priceBox) priceBox.style.display = 'none';
+                let select = modal.querySelector('select[name="zone"]');
+                if(select) select.value = "";
+            }
+        }
+
+        // الخرائط
+        let loadedMaps = {};
+        function loadMapInModal(containerId) {
+            let container = document.getElementById(containerId);
+            if (!container || typeof L === 'undefined') return;
+            
+            container.style.display = 'block';
+
+            if (loadedMaps[containerId]) {
+                loadedMaps[containerId].invalidateSize();
+                return;
+            }
+
+            let map = L.map(containerId).setView([36.8065, 10.1815], 12);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
+            L.marker([36.8065, 10.1815]).addTo(map).bindPopup("<b>Mosrati Express</b>").openPopup();
+            
+            loadedMaps[containerId] = map;
+            setTimeout(() => { map.invalidateSize(); }, 400);
+        }
+
+        // السعر
+        window.updatePrice = function(selectElement) {
+            let price = selectElement.options[selectElement.selectedIndex].getAttribute('data-price');
+            let form = selectElement.closest('form');
+            let priceBox = form.querySelector('.modal-price-box');
+            let amountSpan = form.querySelector('.amount');
+
+            if (price > 0) {
+                amountSpan.innerText = price;
+                priceBox.style.display = 'block';
+            } else {
+                priceBox.style.display = 'none';
+            }
+        }
+
+        // الواتساب
+        window.sendWhatsApp = function(event, serviceName) {
+            event.preventDefault(); 
+            let form = event.target;
+            let formData = new FormData(form);
+            let myPhone = "21623348531"; 
+            let message = `مرحبا Mosrati Express،%0A*${serviceName}:*%0A`;
+            
+            message += `👤 *الاسم:* ${formData.get('name')}%0A`;
+            message += `📞 *الهاتف:* ${formData.get('phone')}%0A`;
+            
+            if(formData.get('zone')) {
+                let zone = formData.get('zone');
+                let price = form.querySelector('.amount') ? form.querySelector('.amount').innerText : '0';
+                message += `📍 *الولاية:* ${zone} (${price} دينار)%0A`;
+            }
+            if(formData.get('shop')) message += `🏪 *المحل:* ${formData.get('shop')}%0A`;
+            if(formData.get('price_est')) message += `💰 *سعر الحوايج:* ${formData.get('price_est')}%0A`;
+            if(formData.get('from')) message += `🏠 *منين:* ${formData.get('from')}%0A`;
+            if(formData.get('to')) message += `🏁 *لوين:* ${formData.get('to')}%0A`;
+            if(formData.get('time')) message += `⏰ *الوقت:* ${formData.get('time')}%0A`;
+            if(formData.get('type')) message += `📄 *نوع الفاتورة:* ${formData.get('type')}%0A`;
+            if(formData.get('address')) message += `🏠 *العنوان:* ${formData.get('address')}%0A`;
+            if(formData.get('details')) message += `📝 *التفاصيل:* ${formData.get('details')}%0A`;
+
+            window.open(`https://wa.me/${myPhone}?text=${message}`, '_blank');
+            
+            form.closest('.modal').classList.remove('show');
+            form.reset();
+        }
+    </script>
+
+    <!-- Firebase -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+        import { getFirestore, collection, getDocs, doc, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+        import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDktgkcprfcndIW1CFRVjhvPr5bf0AHIVM",
+            authDomain: "taxi-motor-120b3.firebaseapp.com",
+            databaseURL: "https://taxi-motor-120b3-default-rtdb.europe-west1.firebasedatabase.app",
+            projectId: "taxi-motor-120b3",
+            storageBucket: "taxi-motor-120b3.firebasestorage.app",
+            messagingSenderId: "965740197595",
+            appId: "1:965740197595:web:86acdfb12f44850d1d3efe",
+            measurementId: "G-BTYHQ4CPMV"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        let currentZones = [];
+        let editingZones = []; 
+
+        window.loginAdmin = async function() {
+            let email = document.getElementById('adminEmail').value;
+            let pass = document.getElementById('adminPassword').value;
+            
+            try {
+                await signInWithEmailAndPassword(auth, email, pass);
+                document.getElementById('login-section').style.display = 'none';
+                document.getElementById('admin-section').style.display = 'block';
+                
+                const querySnapshot = await getDocs(collection(db, "zones"));
+                currentZones = [];
+                querySnapshot.forEach((doc) => {
+                    currentZones.push({ id: doc.id, ...doc.data() });
+                });
+                
+                if(currentZones.length === 0){
+                    currentZones = [{name:"تونس", price:7}, {name:"أريانة", price:8}, {name:"بن عروس", price:8}, {name:"منوبة", price:9}];
+                }
+
+                editingZones = JSON.parse(JSON.stringify(currentZones)); 
+                renderAdminList();
+            } catch (error) {
+                document.getElementById('loginError').style.display = 'block';
+                console.error(error);
+            }
+        }
+
+        function renderAdminList() {
+            let list = document.getElementById('zones-list');
+            list.innerHTML = '';
+            editingZones.forEach((zone, index) => {
+                let row = document.createElement('div');
+                row.className = 'admin-row';
+                row.innerHTML = `
+                    <input type="text" value="${zone.name}" onchange="editingZones[${index}].name = this.value">
+                    <input type="number" value="${zone.price}" onchange="editingZones[${index}].price = this.value">
+                    <button onclick="deleteZone(${index})"><i class="fas fa-trash"></i></button>
+                `;
+                list.appendChild(row);
+            });
+        }
+
+        window.deleteZone = function(index) {
+            if(confirm('واش تحب تحذف هذه الولاية؟')) {
+                editingZones.splice(index, 1);
+                renderAdminList();
+            }
+        }
+
+        window.addNewZone = function() {
+            let name = document.getElementById('newZoneName').value;
+            let price = document.getElementById('newZonePrice').value;
+            if (name && price) {
+                editingZones.push({ name: name, price: parseInt(price) });
+                document.getElementById('newZoneName').value = '';
+                document.getElementById('newZonePrice').value = '';
+                renderAdminList();
+            }
+        }
+
+        window.saveAdminChanges = async function() {
+            try {
+                const querySnapshot = await getDocs(collection(db, "zones"));
+                for (const document of querySnapshot.docs) {
+                    await deleteDoc(doc(db, "zones", document.id));
+                }
+                for (let i = 0; i < editingZones.length; i++) {
+                    await setDoc(doc(collection(db, "zones")), {
+                        name: editingZones[i].name,
+                        price: editingZones[i].price
+                    });
+                }
+                let msg = document.getElementById('saveMsg');
+                msg.style.display = 'block';
+                setTimeout(() => { msg.style.display = 'none'; }, 3000);
+            } catch (error) {
+                alert("فما مشكل في الاتصال بـ Firebase. تأكد من الـ Rules.");
+            }
+        }
+    </script>
+</body>
+</html>
