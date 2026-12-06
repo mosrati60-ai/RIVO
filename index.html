@@ -25,8 +25,17 @@
         .logo-text { font-size: 20px; font-weight: 900; color: var(--white); }
         .logo-text span { color: var(--orange); }
 
+        /* بلاصة الرقم والشكاوى */
+        .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
         .header-phone { font-weight: 700; font-size: 18px; color: var(--orange); text-decoration: none; display: flex; align-items: center; gap: 5px; direction: ltr; }
         
+        /* زر الشكاوى الصغير */
+        .reclamation-btn { 
+            background: #dc3545; color: white; font-size: 12px; padding: 2px 8px; border-radius: 5px; 
+            cursor: pointer; display: flex; align-items: center; gap: 5px; border: none; transition: 0.3s;
+        }
+        .reclamation-btn:hover { background: #a71d2a; }
+
         /* القسم الرئيسي */
         .hero { background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?q=80&w=1920&auto=format&fit=crop') center/cover; color: var(--white); text-align: center; padding: 60px 20px; }
         .hero h1 { color: var(--orange); margin-bottom: 10px; font-size: 32px; font-weight: 900; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
@@ -35,16 +44,12 @@
         /* الخدمات */
         .services { padding: 40px 20px; text-align: center; background: var(--white); }
         .services h2 { margin-bottom: 30px; font-size: 28px; }
-        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 15px; max-width: 900px; margin: 0 auto; }
-        .service-card { background: var(--grey); padding: 25px 20px; border-radius: 15px; border-bottom: 4px solid var(--orange); transition: 0.3s; cursor: pointer; }
+        .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; max-width: 900px; margin: 0 auto; }
+        
+        .service-card { background: var(--grey); padding: 25px 20px; border-radius: 15px; border-bottom: 4px solid var(--orange); transition: 0.3s; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; }
         .service-card:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); background: #fff3e0; }
         .service-card i { font-size: 40px; color: var(--orange); margin-bottom: 15px; }
-        .service-card h3 { font-size: 18px; font-weight: 700; }
-
-        /* الخريطة */
-        .map-section { padding: 20px; max-width: 800px; margin: 20px auto 40px auto; }
-        .map-section h2 { text-align: center; margin-bottom: 15px; color: var(--orange); font-size: 24px; }
-        #map { height: 300px; width: 100%; border-radius: 20px; border: 4px solid var(--white); box-shadow: 0 5px 15px rgba(0,0,0,0.2); z-index: 1; background: #ddd; display: flex; align-items: center; justify-content: center; color: #555;}
+        .service-card h3 { font-size: 16px; font-weight: 700; text-align: center; }
 
         footer { text-align: center; padding: 20px; background: var(--black); color: #888; font-size: 14px; }
 
@@ -65,6 +70,9 @@
         .modal-price-box { background: #fff3e0; border: 2px dashed var(--orange); padding: 10px; text-align: center; border-radius: 10px; margin-bottom: 15px; display: none; }
         .modal-price-box span { color: var(--orange); font-size: 24px; font-weight: 900; }
 
+        /* الخريطة اللي تظهر في النافذة */
+        .modal-map { height: 200px; width: 100%; border-radius: 10px; margin-top: 15px; border: 2px solid #ddd; display: none; }
+
         /* لوحة التحكم */
         .admin-row { display: flex; gap: 10px; margin-bottom: 10px; align-items: center; }
         .admin-row input[type="text"] { flex: 2; padding: 10px; border: 1px solid #ddd; border-radius: 5px; }
@@ -80,9 +88,15 @@
             <img src="logo.png" class="logo-img" alt="Mosrati Express" onerror="this.style.display='none'">
             <div class="logo-text">Mosrati <span>Express</span></div>
         </div>
-        <a href="tel:+21623348531" class="header-phone">
-            <i class="fas fa-phone-alt"></i> 23 348 531
-        </a>
+        
+        <div class="header-right">
+            <a href="tel:+21623348531" class="header-phone">
+                <i class="fas fa-phone-alt"></i> 23 348 531
+            </a>
+            <button class="reclamation-btn" onclick="openServiceModal('reclamation')">
+                <i class="fas fa-headset"></i> شكاوى
+            </button>
+        </div>
     </header>
 
     <section class="hero">
@@ -90,6 +104,7 @@
         <p>إنت تطلب... واحنا نتكفلو بالباقي</p>
     </section>
 
+    <!-- الخدمات -->
     <section class="services">
         <h2>خدماتنا</h2>
         <div class="services-grid">
@@ -105,25 +120,18 @@
             <div class="service-card" onclick="openServiceModal('facture')">
                 <i class="fas fa-file-invoice-dollar"></i><h3>خلاص الفواتير</h3>
             </div>
+            <!-- شيرة من محل ولا مغازة ولات كيما الباقي -->
             <div class="service-card" onclick="openServiceModal('achat')">
-                <i class="fas fa-shopping-cart"></i><h3>قضاء حاجيات</h3>
-            </div>
-            <div class="service-card" onclick="openServiceModal('reclamation')">
-                <i class="fas fa-headset"></i><h3>شكاوى / Réclamation</h3>
+                <i class="fas fa-shopping-cart"></i><h3>شيرة من محل / مغازة</h3>
             </div>
         </div>
-    </section>
-
-    <section class="map-section">
-        <h2><i class="fas fa-map-marked-alt"></i> موقعنا</h2>
-        <div id="map">جاري تحميل الخريطة...</div>
     </section>
 
     <footer>
         <p>&copy; 2024 <span>Mosrati Express</span>. جميع الحقوق محفوظة.</p>
     </footer>
 
-    <!-- نافذة التاكسي (سيارة) -->
+    <!-- نافذة التاكسي -->
     <div id="modal-taxi" class="modal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal('modal-taxi')">&times;</span>
@@ -142,15 +150,16 @@
                     </select>
                 </div>
                 <div class="modal-price-box"><h3>السعر التقديري: <span class="amount">0</span> دينار</h3></div>
-                <div class="form-group"><label><i class="fas fa-home"></i> منين؟ (نقطة الانطلاق)</label><input type="text" name="from" required placeholder="مثال: المنزه 6، جنب الجامع"></div>
+                <div class="form-group"><label><i class="fas fa-home"></i> منين؟ (نقطة الانطلاق)</label><input type="text" name="from" required placeholder="مثال: المنزه 6"></div>
                 <div class="form-group"><label><i class="fas fa-flag-checkered"></i> لوين؟ (الوجهة)</label><input type="text" name="to" required placeholder="مثال: مطار قرطاج"></div>
                 <div class="form-group"><label><i class="fas fa-clock"></i> وقتاش تحب التاكسي؟</label><input type="text" name="time" required placeholder="مثال: توة فيسع، ولا غدوة 8:00"></div>
                 <button type="submit" class="btn"><i class="fab fa-whatsapp"></i> إرسال الطلب للواتساب</button>
             </form>
+            <div id="map-taxi" class="modal-map"></div>
         </div>
     </div>
 
-    <!-- نافذة الموتو (تاكسي موتو / توصيل حوايج صغيرة) -->
+    <!-- نافذة الموتو -->
     <div id="modal-moto" class="modal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal('modal-moto')">&times;</span>
@@ -169,11 +178,12 @@
                     </select>
                 </div>
                 <div class="modal-price-box"><h3>السعر التقديري: <span class="amount">0</span> دينار</h3></div>
-                <div class="form-group"><label><i class="fas fa-home"></i> منين ناخذوك / ناخذو الحوايج؟</label><input type="text" name="from" required placeholder="عنوان الانطلاق"></div>
-                <div class="form-group"><label><i class="fas fa-flag-checkered"></i> لوين نوصولوك / نوصولو؟</label><input type="text" name="to" required placeholder="عنوان الوصول"></div>
-                <div class="form-group"><label><i class="fas fa-box"></i> شنوة اللي تحب ننقلوه؟ (شخص ولا حوايج؟)</label><input type="text" name="details" required placeholder="مثال: ننقل شخص، وثائق، ماكلة، حوايج صغيرة"></div>
+                <div class="form-group"><label><i class="fas fa-home"></i> منين ناخذوك؟</label><input type="text" name="from" required placeholder="عنوان الانطلاق"></div>
+                <div class="form-group"><label><i class="fas fa-flag-checkered"></i> لوين نوصولوك؟</label><input type="text" name="to" required placeholder="عنوان الوصول"></div>
+                <div class="form-group"><label><i class="fas fa-box"></i> شنوة ننقلولك؟</label><input type="text" name="details" required placeholder="شخص ولا حوايج؟"></div>
                 <button type="submit" class="btn"><i class="fab fa-whatsapp"></i> إرسال الطلب للواتساب</button>
             </form>
+            <div id="map-moto" class="modal-map"></div>
         </div>
     </div>
 
@@ -198,9 +208,10 @@
                 <div class="modal-price-box"><h3>السعر التقديري: <span class="amount">0</span> دينار</h3></div>
                 <div class="form-group"><label><i class="fas fa-home"></i> منين ناخذو الطرد؟</label><input type="text" name="from" required placeholder="عنوان المرسل"></div>
                 <div class="form-group"><label><i class="fas fa-flag-checkered"></i> لوين نوصولوه؟</label><input type="text" name="to" required placeholder="عنوان المستقبل"></div>
-                <div class="form-group"><label><i class="fas fa-weight-hanging"></i> حجم / وزن الطرد</label><input type="text" name="details" placeholder="مثال: صندوق صغير، 2 كيلو"></div>
+                <div class="form-group"><label><i class="fas fa-weight-hanging"></i> حجم / وزن الطرد</label><input type="text" name="details" placeholder="صندوق صغير، 2 كيلو"></div>
                 <button type="submit" class="btn"><i class="fab fa-whatsapp"></i> إرسال الطلب للواتساب</button>
             </form>
+            <div id="map-colis" class="modal-map"></div>
         </div>
     </div>
 
@@ -228,20 +239,21 @@
         </div>
     </div>
 
-    <!-- نافذة قضاء الحاجيات (Achat) -->
+    <!-- نافذة شيرة من محل / مغازة -->
     <div id="modal-achat" class="modal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal('modal-achat')">&times;</span>
-            <h2 style="text-align: center; color: var(--orange); margin-bottom: 20px;"><i class="fas fa-shopping-cart"></i> قضاء حاجيات (Achats)</h2>
-            <form onsubmit="sendWhatsApp(event, 'قضاء حاجيات')">
+            <h2 style="text-align: center; color: var(--orange); margin-bottom: 20px;"><i class="fas fa-shopping-cart"></i> شيرة من محل / مغازة</h2>
+            <form onsubmit="sendWhatsApp(event, 'شيرة من محل')">
                 <div class="form-group"><label><i class="fas fa-user"></i> الاسم</label><input type="text" name="name" required placeholder="اسمك"></div>
                 <div class="form-group"><label><i class="fas fa-phone"></i> رقم الهاتف</label><input type="tel" name="phone" required placeholder="رقم هاتفك"></div>
-                <div class="form-group"><label><i class="fas fa-store"></i> اسم المحل / وين نمشيو نشريو؟</label><input type="text" name="shop" required placeholder="مثال: مغازة كارفور، ولا محل في المنزه"></div>
-                <div class="form-group"><label><i class="fas fa-shopping-basket"></i> شنوة نشريولك بالضبط؟ (الكسكروت...)</label><textarea name="details" required rows="3" placeholder="مثال: كسكروت، ماء معدني، خبز..."></textarea></div>
+                <div class="form-group"><label><i class="fas fa-store"></i> اسم المحل / المغازة</label><input type="text" name="shop" required placeholder="مثال: كارفور، ولا محل في المنزه"></div>
+                <div class="form-group"><label><i class="fas fa-shopping-basket"></i> شنوة نشريولك بالضبط؟</label><textarea name="details" required rows="3" placeholder="مثال: كسكروت، ماء معدني، خبز..."></textarea></div>
                 <div class="form-group"><label><i class="fas fa-money-bill-wave"></i> قداش سعر الحوايج (تقديرياً)؟</label><input type="text" name="price_est" required placeholder="مثال: 20 دينار"></div>
                 <div class="form-group"><label><i class="fas fa-map-marker-alt"></i> وين نوصولهم؟</label><input type="text" name="address" required placeholder="عنوانك بالتفصيل"></div>
                 <button type="submit" class="btn"><i class="fab fa-whatsapp"></i> إرسال الطلب للواتساب</button>
             </form>
+            <div id="map-achat" class="modal-map"></div>
         </div>
     </div>
 
@@ -249,11 +261,11 @@
     <div id="modal-reclamation" class="modal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal('modal-reclamation')">&times;</span>
-            <h2 style="text-align: center; color: var(--orange); margin-bottom: 20px;"><i class="fas fa-headset"></i> شكوى / Réclamation</h2>
+            <h2 style="text-align: center; color: var(--orange); margin-bottom: 20px;"><i class="fas fa-headset"></i> شكوى</h2>
             <form onsubmit="sendWhatsApp(event, 'شكوى')">
                 <div class="form-group"><label><i class="fas fa-user"></i> الاسم</label><input type="text" name="name" required placeholder="اسمك"></div>
                 <div class="form-group"><label><i class="fas fa-phone"></i> رقم الهاتف</label><input type="tel" name="phone" required placeholder="رقم هاتفك"></div>
-                <div class="form-group"><label><i class="fas fa-exclamation-triangle"></i> المشكل شنوة بالضبط؟</label><textarea name="details" required rows="4" placeholder="أكتب الشكوى متاعك هنا بالتفصيل..."></textarea></div>
+                <div class="form-group"><label><i class="fas fa-exclamation-triangle"></i> المشكل شنوة؟</label><textarea name="details" required rows="4" placeholder="أكتب الشكوى متاعك هنا..."></textarea></div>
                 <button type="submit" class="btn" style="background-color: #dc3545;"><i class="fab fa-whatsapp"></i> إرسال الشكوى للواتساب</button>
             </form>
         </div>
@@ -265,6 +277,4 @@
             <span class="close-btn" onclick="closeModal('adminModal')">&times;</span>
             <div id="login-section">
                 <h2 style="text-align: center; color: var(--orange); margin-bottom: 20px;">تسجيل الدخول</h2>
-                <div class="form-group"><label>الإيميل</label><input type="email" id="adminEmail" placeholder="mosrati60a@gmail.com"></div>
-                <div class="form-group"><label>كلمة المرور</label><input type="password" id="adminPassword" placeholder="******"></div>
-                <button class="btn" onclick="loginAdmin()">دخول
+                <div class="form-group"><label>الإ
