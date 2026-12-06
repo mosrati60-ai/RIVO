@@ -18,43 +18,12 @@
         body { background-color: var(--grey); color: var(--black); }
         
         /* الهيدر */
-        header { 
-            background-color: var(--black); 
-            color: var(--white); 
-            padding: 10px 20px; 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
-            box-shadow: 0 2px 10px rgba(0,0,0,0.2); 
-            position: sticky; 
-            top: 0; 
-            z-index: 100; 
-        }
+        header { background-color: var(--black); color: var(--white); padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.2); position: sticky; top: 0; z-index: 100; }
         
-        /* السر: البلاصة اللي فيها اللوغو والكتابة، نكليكيو عليها 5 مرات */
-        .secret-trigger {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            cursor: pointer;
-            user-select: none;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        .logo-img { 
-            height: 50px; 
-            width: 50px; 
-            object-fit: cover; 
-            border-radius: 50%; 
-            border: 2px solid var(--orange); 
-            background-color: var(--orange); 
-        }
-        
-        .logo-text { 
-            font-size: 20px; 
-            font-weight: 900; 
-            color: var(--white); 
-        }
+        /* البلاصة السرية (5 كليكات) */
+        .secret-trigger { display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+        .logo-img { height: 50px; width: 50px; object-fit: cover; border-radius: 50%; border: 2px solid var(--orange); background-color: var(--orange); }
+        .logo-text { font-size: 20px; font-weight: 900; color: var(--white); }
         .logo-text span { color: var(--orange); }
 
         .header-phone { font-weight: 700; font-size: 18px; color: var(--orange); text-decoration: none; display: flex; align-items: center; gap: 5px; direction: ltr; }
@@ -76,11 +45,11 @@
         /* الخريطة */
         .map-section { padding: 20px; max-width: 800px; margin: 20px auto 40px auto; }
         .map-section h2 { text-align: center; margin-bottom: 15px; color: var(--orange); font-size: 24px; }
-        #map { height: 300px; width: 100%; border-radius: 20px; border: 4px solid var(--white); box-shadow: 0 5px 15px rgba(0,0,0,0.2); z-index: 1; }
+        #map { height: 300px; width: 100%; border-radius: 20px; border: 4px solid var(--white); box-shadow: 0 5px 15px rgba(0,0,0,0.2); z-index: 1; background: #ddd; display: flex; align-items: center; justify-content: center; color: #555;}
 
         footer { text-align: center; padding: 20px; background: var(--black); color: #888; font-size: 14px; }
 
-        /* تصميم النوافذ المنبثقة (Modals) */
+        /* النوافذ المنبثقة */
         .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 9999; justify-content: center; align-items: center; backdrop-filter: blur(5px); }
         .modal-content { background: var(--white); padding: 25px; border-radius: 20px; width: 90%; max-width: 500px; max-height: 90vh; overflow-y: auto; position: relative; border-top: 5px solid var(--orange); }
         .close-btn { position: absolute; top: 10px; left: 15px; font-size: 30px; cursor: pointer; color: var(--dark-grey); }
@@ -93,7 +62,6 @@
         
         .btn { background-color: var(--orange); color: var(--white); padding: 15px; font-size: 18px; font-weight: 700; border-radius: 10px; border: none; width: 100%; cursor: pointer; transition: 0.3s; display: flex; justify-content: center; align-items: center; gap: 10px; font-family: 'Cairo', sans-serif; margin-top: 10px;}
         
-        /* صندوق السعر اللي يظهر في النافذة */
         .modal-price-box { background: #fff3e0; border: 2px dashed var(--orange); padding: 10px; text-align: center; border-radius: 10px; margin-bottom: 15px; display: none; }
         .modal-price-box span { color: var(--orange); font-size: 24px; font-weight: 900; }
 
@@ -108,12 +76,10 @@
 <body>
 
     <header>
-        <!-- هذي هي البلاصة السرية: كليكي 5 مرات هنا (على الصورة أو الكتابة) -->
         <div class="secret-trigger" id="secretTrigger">
             <img src="logo.png" class="logo-img" alt="Mosrati Express" onerror="this.style.display='none'">
             <div class="logo-text">Mosrati <span>Express</span></div>
         </div>
-
         <a href="tel:+21623348531" class="header-phone">
             <i class="fas fa-phone-alt"></i> 23 348 531
         </a>
@@ -144,7 +110,7 @@
 
     <section class="map-section">
         <h2><i class="fas fa-map-marked-alt"></i> موقعنا</h2>
-        <div id="map"></div>
+        <div id="map">جاري تحميل الخريطة...</div>
     </section>
 
     <footer>
@@ -157,14 +123,8 @@
             <span class="close-btn" onclick="closeModal('modal-taxi')">&times;</span>
             <h2 style="text-align: center; color: var(--orange); margin-bottom: 20px;"><i class="fas fa-taxi"></i> طلب تاكسي</h2>
             <form onsubmit="sendWhatsApp(event, 'تاكسي')">
-                <div class="form-group">
-                    <label><i class="fas fa-user"></i> الاسم</label>
-                    <input type="text" name="name" required placeholder="اسمك">
-                </div>
-                <div class="form-group">
-                    <label><i class="fas fa-phone"></i> رقم الهاتف</label>
-                    <input type="tel" name="phone" required placeholder="رقم هاتفك">
-                </div>
+                <div class="form-group"><label><i class="fas fa-user"></i> الاسم</label><input type="text" name="name" required placeholder="اسمك"></div>
+                <div class="form-group"><label><i class="fas fa-phone"></i> رقم الهاتف</label><input type="tel" name="phone" required placeholder="رقم هاتفك"></div>
                 <div class="form-group">
                     <label><i class="fas fa-map-marker-alt"></i> الولاية</label>
                     <select name="zone" required onchange="updatePrice(this)">
@@ -175,21 +135,10 @@
                         <option value="منوبة" data-price="9">منوبة (9 دينار)</option>
                     </select>
                 </div>
-                <div class="modal-price-box">
-                    <h3>السعر التقديري: <span class="amount">0</span> دينار</h3>
-                </div>
-                <div class="form-group">
-                    <label><i class="fas fa-home"></i> العنوان بالتفصيل (منين؟)</label>
-                    <input type="text" name="from" required placeholder="مثال: المنزه 6، جنب الجامع">
-                </div>
-                <div class="form-group">
-                    <label><i class="fas fa-flag-checkered"></i> لوين (الوجهة)؟</label>
-                    <input type="text" name="to" required placeholder="مثال: مطار قرطاج">
-                </div>
-                <div class="form-group">
-                    <label><i class="fas fa-clock"></i> وقتاش تحب التاكسي؟</label>
-                    <input type="text" name="time" required placeholder="مثال: توة فيسع، ولا غدوة 8:00">
-                </div>
+                <div class="modal-price-box"><h3>السعر التقديري: <span class="amount">0</span> دينار</h3></div>
+                <div class="form-group"><label><i class="fas fa-home"></i> العنوان بالتفصيل (منين؟)</label><input type="text" name="from" required placeholder="مثال: المنزه 6، جنب الجامع"></div>
+                <div class="form-group"><label><i class="fas fa-flag-checkered"></i> لوين (الوجهة)؟</label><input type="text" name="to" required placeholder="مثال: مطار قرطاج"></div>
+                <div class="form-group"><label><i class="fas fa-clock"></i> وقتاش تحب التاكسي؟</label><input type="text" name="time" required placeholder="مثال: توة فيسع، ولا غدوة 8:00"></div>
                 <button type="submit" class="btn"><i class="fab fa-whatsapp"></i> إرسال الطلب للواتساب</button>
             </form>
         </div>
@@ -201,14 +150,8 @@
             <span class="close-btn" onclick="closeModal('modal-moto')">&times;</span>
             <h2 style="text-align: center; color: var(--orange); margin-bottom: 20px;"><i class="fas fa-motorcycle"></i> توصيل موتو</h2>
             <form onsubmit="sendWhatsApp(event, 'موتو')">
-                <div class="form-group">
-                    <label><i class="fas fa-user"></i> الاسم</label>
-                    <input type="text" name="name" required placeholder="اسمك">
-                </div>
-                <div class="form-group">
-                    <label><i class="fas fa-phone"></i> رقم الهاتف</label>
-                    <input type="tel" name="phone" required placeholder="رقم هاتفك">
-                </div>
+                <div class="form-group"><label><i class="fas fa-user"></i> الاسم</label><input type="text" name="name" required placeholder="اسمك"></div>
+                <div class="form-group"><label><i class="fas fa-phone"></i> رقم الهاتف</label><input type="tel" name="phone" required placeholder="رقم هاتفك"></div>
                 <div class="form-group">
                     <label><i class="fas fa-map-marker-alt"></i> الولاية</label>
                     <select name="zone" required onchange="updatePrice(this)">
@@ -219,21 +162,10 @@
                         <option value="منوبة" data-price="9">منوبة (9 دينار)</option>
                     </select>
                 </div>
-                <div class="modal-price-box">
-                    <h3>السعر التقديري: <span class="amount">0</span> دينار</h3>
-                </div>
-                <div class="form-group">
-                    <label><i class="fas fa-home"></i> العنوان بالتفصيل</label>
-                    <input type="text" name="from" required placeholder="العنوان اللي ناخذو منو">
-                </div>
-                <div class="form-group">
-                    <label><i class="fas fa-flag-checkered"></i> لوين نوصولو؟</label>
-                    <input type="text" name="to" required placeholder="العنوان اللي نوصولو ليه">
-                </div>
-                <div class="form-group">
-                    <label><i class="fas fa-box"></i> شنوة الطرد؟</label>
-                    <input type="text" name="details" placeholder="مثال: وثائق، ماكلة، حوايج صغيرة">
-                </div>
+                <div class="modal-price-box"><h3>السعر التقديري: <span class="amount">0</span> دينار</h3></div>
+                <div class="form-group"><label><i class="fas fa-home"></i> العنوان بالتفصيل</label><input type="text" name="from" required placeholder="العنوان اللي ناخذو منو"></div>
+                <div class="form-group"><label><i class="fas fa-flag-checkered"></i> لوين نوصولو؟</label><input type="text" name="to" required placeholder="العنوان اللي نوصولو ليه"></div>
+                <div class="form-group"><label><i class="fas fa-box"></i> شنوة الطرد؟</label><input type="text" name="details" placeholder="مثال: وثائق، ماكلة، حوايج صغيرة"></div>
                 <button type="submit" class="btn"><i class="fab fa-whatsapp"></i> إرسال الطلب للواتساب</button>
             </form>
         </div>
@@ -245,14 +177,8 @@
             <span class="close-btn" onclick="closeModal('modal-colis')">&times;</span>
             <h2 style="text-align: center; color: var(--orange); margin-bottom: 20px;"><i class="fas fa-box-open"></i> توصيل الطرود</h2>
             <form onsubmit="sendWhatsApp(event, 'طرود')">
-                <div class="form-group">
-                    <label><i class="fas fa-user"></i> الاسم</label>
-                    <input type="text" name="name" required placeholder="اسمك">
-                </div>
-                <div class="form-group">
-                    <label><i class="fas fa-phone"></i> رقم الهاتف</label>
-                    <input type="tel" name="phone" required placeholder="رقم هاتفك">
-                </div>
+                <div class="form-group"><label><i class="fas fa-user"></i> الاسم</label><input type="text" name="name" required placeholder="اسمك"></div>
+                <div class="form-group"><label><i class="fas fa-phone"></i> رقم الهاتف</label><input type="tel" name="phone" required placeholder="رقم هاتفك"></div>
                 <div class="form-group">
                     <label><i class="fas fa-map-marker-alt"></i> الولاية</label>
                     <select name="zone" required onchange="updatePrice(this)">
@@ -263,21 +189,10 @@
                         <option value="منوبة" data-price="9">منوبة (9 دينار)</option>
                     </select>
                 </div>
-                <div class="modal-price-box">
-                    <h3>السعر التقديري: <span class="amount">0</span> دينار</h3>
-                </div>
-                <div class="form-group">
-                    <label><i class="fas fa-home"></i> منين ناخذو الطرد؟</label>
-                    <input type="text" name="from" required placeholder="عنوان المرسل">
-                </div>
-                <div class="form-group">
-                    <label><i class="fas fa-flag-checkered"></i> لوين نوصولوه؟</label>
-                    <input type="text" name="to" required placeholder="عنوان المستقبل">
-                </div>
-                <div class="form-group">
-                    <label><i class="fas fa-weight-hanging"></i> حجم / وزن الطرد</label>
-                    <input type="text" name="details" placeholder="مثال: صندوق صغير، 2 كيلو">
-                </div>
+                <div class="modal-price-box"><h3>السعر التقديري: <span class="amount">0</span> دينار</h3></div>
+                <div class="form-group"><label><i class="fas fa-home"></i> منين ناخذو الطرد؟</label><input type="text" name="from" required placeholder="عنوان المرسل"></div>
+                <div class="form-group"><label><i class="fas fa-flag-checkered"></i> لوين نوصولوه؟</label><input type="text" name="to" required placeholder="عنوان المستقبل"></div>
+                <div class="form-group"><label><i class="fas fa-weight-hanging"></i> حجم / وزن الطرد</label><input type="text" name="details" placeholder="مثال: صندوق صغير، 2 كيلو"></div>
                 <button type="submit" class="btn"><i class="fab fa-whatsapp"></i> إرسال الطلب للواتساب</button>
             </form>
         </div>
@@ -289,14 +204,8 @@
             <span class="close-btn" onclick="closeModal('modal-facture')">&times;</span>
             <h2 style="text-align: center; color: var(--orange); margin-bottom: 20px;"><i class="fas fa-file-invoice-dollar"></i> خلاص فواتير</h2>
             <form onsubmit="sendWhatsApp(event, 'فواتير')">
-                <div class="form-group">
-                    <label><i class="fas fa-user"></i> الاسم</label>
-                    <input type="text" name="name" required placeholder="اسمك">
-                </div>
-                <div class="form-group">
-                    <label><i class="fas fa-phone"></i> رقم الهاتف</label>
-                    <input type="tel" name="phone" required placeholder="رقم هاتفك">
-                </div>
+                <div class="form-group"><label><i class="fas fa-user"></i> الاسم</label><input type="text" name="name" required placeholder="اسمك"></div>
+                <div class="form-group"><label><i class="fas fa-phone"></i> رقم الهاتف</label><input type="tel" name="phone" required placeholder="رقم هاتفك"></div>
                 <div class="form-group">
                     <label><i class="fas fa-file-invoice"></i> نوع الفاتورة</label>
                     <select name="type" required>
@@ -307,10 +216,7 @@
                         <option value="أخرى">أخرى</option>
                     </select>
                 </div>
-                <div class="form-group">
-                    <label><i class="fas fa-map-marker-alt"></i> وين ناخذو الفاتورة؟</label>
-                    <input type="text" name="address" required placeholder="عنوانك بالتفصيل">
-                </div>
+                <div class="form-group"><label><i class="fas fa-map-marker-alt"></i> وين ناخذو الفاتورة؟</label><input type="text" name="address" required placeholder="عنوانك بالتفصيل"></div>
                 <button type="submit" class="btn"><i class="fab fa-whatsapp"></i> إرسال الطلب للواتساب</button>
             </form>
         </div>
@@ -322,14 +228,8 @@
             <span class="close-btn" onclick="closeModal('adminModal')">&times;</span>
             <div id="login-section">
                 <h2 style="text-align: center; color: var(--orange); margin-bottom: 20px;">تسجيل الدخول</h2>
-                <div class="form-group">
-                    <label>الإيميل</label>
-                    <input type="email" id="adminEmail" placeholder="mosrati60a@gmail.com">
-                </div>
-                <div class="form-group">
-                    <label>كلمة المرور</label>
-                    <input type="password" id="adminPassword" placeholder="******">
-                </div>
+                <div class="form-group"><label>الإيميل</label><input type="email" id="adminEmail" placeholder="mosrati60a@gmail.com"></div>
+                <div class="form-group"><label>كلمة المرور</label><input type="password" id="adminPassword" placeholder="******"></div>
                 <button class="btn" onclick="loginAdmin()">دخول</button>
                 <p id="loginError" style="color: red; text-align: center; display: none; margin-top: 10px;">بيانات خاطئة!</p>
             </div>
@@ -350,14 +250,199 @@
         </div>
     </div>
 
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- ================= SCRIPTS ================= -->
     
+    <!-- 1. كود الأزرار والنوافذ (UI) -->
     <script>
-        // --- الخريطة ---
-        var map = L.map('map').setView([36.8065, 10.1815], 12); 
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
-        var marker = L.marker([36.8065, 10.1815]).addTo(map);
-        marker.bindPopup("<b>Mosrati Express</b>").openPopup();
+        window.openServiceModal = function(service) {
+            document.getElementById('modal-' + service).style.display = 'flex';
+        };
 
-        // --- النوافذ ---
-        function openServiceModal(service
+        window.closeModal = function(modalId) {
+            let modal = document.getElementById(modalId);
+            modal.style.display = 'none';
+            let priceBox = modal.querySelector('.modal-price-box');
+            if(priceBox) priceBox.style.display = 'none';
+            let select = modal.querySelector('select[name="zone"]');
+            if(select) select.value = "";
+        };
+
+        window.updatePrice = function(selectElement) {
+            let price = selectElement.options[selectElement.selectedIndex].getAttribute('data-price');
+            let form = selectElement.closest('form');
+            let priceBox = form.querySelector('.modal-price-box');
+            let amountSpan = form.querySelector('.amount');
+
+            if (price > 0) {
+                amountSpan.innerText = price;
+                priceBox.style.display = 'block';
+            } else {
+                priceBox.style.display = 'none';
+            }
+        };
+
+        window.sendWhatsApp = function(event, serviceName) {
+            event.preventDefault(); 
+            let form = event.target;
+            let formData = new FormData(form);
+            let myPhone = "21623348531"; 
+            let message = `مرحبا Mosrati Express،%0A*طلب ${serviceName} جديد:*%0A`;
+            
+            message += `👤 *الاسم:* ${formData.get('name')}%0A`;
+            message += `📞 *الهاتف:* ${formData.get('phone')}%0A`;
+            
+            if(formData.get('zone')) {
+                let zone = formData.get('zone');
+                let price = form.querySelector('.amount') ? form.querySelector('.amount').innerText : '0';
+                message += `📍 *الولاية:* ${zone} (${price} دينار)%0A`;
+            }
+            if(formData.get('from')) message += `🏠 *العنوان:* ${formData.get('from')}%0A`;
+            if(formData.get('to')) message += `🏁 *لوين:* ${formData.get('to')}%0A`;
+            if(formData.get('time')) message += `⏰ *الوقت:* ${formData.get('time')}%0A`;
+            if(formData.get('type')) message += `📄 *نوع الفاتورة:* ${formData.get('type')}%0A`;
+            if(formData.get('address')) message += `🏠 *العنوان:* ${formData.get('address')}%0A`;
+            if(formData.get('details')) message += `📝 *التفاصيل:* ${formData.get('details')}%0A`;
+
+            window.open(`https://wa.me/${myPhone}?text=${message}`, '_blank');
+            
+            form.closest('.modal').style.display = 'none';
+            form.reset();
+        };
+
+        // 5 كليكات للدخول
+        let clickCount = 0;
+        let clickTimer;
+        document.getElementById('secretTrigger').addEventListener('click', function() {
+            clickCount++;
+            clearTimeout(clickTimer);
+            clickTimer = setTimeout(() => { clickCount = 0; }, 2000); 
+            if (clickCount === 5) {
+                clickCount = 0; 
+                document.getElementById('adminModal').style.display = 'flex';
+            }
+        });
+    </script>
+
+    <!-- 2. كود الخريطة (معزول في try-catch باش ما يطيحش الموقع) -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        try {
+            if (typeof L !== 'undefined') {
+                var map = L.map('map').setView([36.8065, 10.1815], 12); 
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
+                var marker = L.marker([36.8065, 10.1815]).addTo(map);
+                marker.bindPopup("<b>Mosrati Express</b>").openPopup();
+                document.getElementById('map').innerHTML = ""; // نحيو النص القديم
+            }
+        } catch (e) {
+            document.getElementById('map').innerHTML = "<div style='padding:20px; text-align:center; color:red;'>الخريطة لا تعمل حالياً</div>";
+            console.log("Map Error: ", e);
+        }
+    </script>
+
+    <!-- 3. كود Firebase (مسؤولية الأدمن) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+        import { getFirestore, collection, getDocs, doc, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+        import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDktgkcprfcndIW1CFRVjhvPr5bf0AHIVM",
+            authDomain: "taxi-motor-120b3.firebaseapp.com",
+            databaseURL: "https://taxi-motor-120b3-default-rtdb.europe-west1.firebasedatabase.app",
+            projectId: "taxi-motor-120b3",
+            storageBucket: "taxi-motor-120b3.firebasestorage.app",
+            messagingSenderId: "965740197595",
+            appId: "1:965740197595:web:86acdfb12f44850d1d3efe",
+            measurementId: "G-BTYHQ4CPMV"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        let currentZones = [];
+        let editingZones = []; 
+
+        window.loginAdmin = async function() {
+            let email = document.getElementById('adminEmail').value;
+            let pass = document.getElementById('adminPassword').value;
+            
+            try {
+                await signInWithEmailAndPassword(auth, email, pass);
+                document.getElementById('login-section').style.display = 'none';
+                document.getElementById('admin-section').style.display = 'block';
+                
+                const querySnapshot = await getDocs(collection(db, "zones"));
+                currentZones = [];
+                querySnapshot.forEach((doc) => {
+                    currentZones.push({ id: doc.id, ...doc.data() });
+                });
+                
+                if(currentZones.length === 0){
+                    currentZones = [{name:"تونس", price:7}, {name:"أريانة", price:8}, {name:"بن عروس", price:8}, {name:"منوبة", price:9}];
+                }
+
+                editingZones = JSON.parse(JSON.stringify(currentZones)); 
+                renderAdminList();
+            } catch (error) {
+                document.getElementById('loginError').style.display = 'block';
+                console.error(error);
+            }
+        }
+
+        function renderAdminList() {
+            let list = document.getElementById('zones-list');
+            list.innerHTML = '';
+            editingZones.forEach((zone, index) => {
+                let row = document.createElement('div');
+                row.className = 'admin-row';
+                row.innerHTML = `
+                    <input type="text" value="${zone.name}" onchange="editingZones[${index}].name = this.value">
+                    <input type="number" value="${zone.price}" onchange="editingZones[${index}].price = this.value">
+                    <button onclick="deleteZone(${index})"><i class="fas fa-trash"></i></button>
+                `;
+                list.appendChild(row);
+            });
+        }
+
+        window.deleteZone = function(index) {
+            if(confirm('واش تحب تحذف هذه الولاية؟')) {
+                editingZones.splice(index, 1);
+                renderAdminList();
+            }
+        }
+
+        window.addNewZone = function() {
+            let name = document.getElementById('newZoneName').value;
+            let price = document.getElementById('newZonePrice').value;
+            if (name && price) {
+                editingZones.push({ name: name, price: parseInt(price) });
+                document.getElementById('newZoneName').value = '';
+                document.getElementById('newZonePrice').value = '';
+                renderAdminList();
+            }
+        }
+
+        window.saveAdminChanges = async function() {
+            try {
+                const querySnapshot = await getDocs(collection(db, "zones"));
+                for (const document of querySnapshot.docs) {
+                    await deleteDoc(doc(db, "zones", document.id));
+                }
+                for (let i = 0; i < editingZones.length; i++) {
+                    await setDoc(doc(collection(db, "zones")), {
+                        name: editingZones[i].name,
+                        price: editingZones[i].price
+                    });
+                }
+                let msg = document.getElementById('saveMsg');
+                msg.style.display = 'block';
+                setTimeout(() => { msg.style.display = 'none'; }, 3000);
+            } catch (error) {
+                alert("فما مشكل في الاتصال بـ Firebase. تأكد من الـ Rules.");
+            }
+        }
+    </script>
+</body>
+</html>
