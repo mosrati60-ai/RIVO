@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mosrati-cache-v1';
+const CACHE_NAME = 'mosrati-cache-v2';
 const urlsToCache = [
   './',
   './index.html',
@@ -6,16 +6,13 @@ const urlsToCache = [
   './logo.png'
 ];
 
-// Installation (تثبيت التطبيق)
 self.addEventListener('install', event => {
-  self.skipWaiting(); // تفعيل النسخة الجديدة فوراً
+  self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(urlsToCache))
+    caches.open(CACHE_NAME).then(cache => cache.addAll(urlsToCache))
   );
 });
 
-// Activate (مسح النسخ القديمة)
 self.addEventListener('activate', event => {
   const cacheWhitelist = [CACHE_NAME];
   event.waitUntil(
@@ -23,7 +20,7 @@ self.addEventListener('activate', event => {
       return Promise.all(
         cacheNames.map(cacheName => {
           if (cacheWhitelist.indexOf(cacheName) === -1) {
-            return caches.delete(cacheName); // مسح الكاش القديم
+            return caches.delete(cacheName);
           }
         })
       );
@@ -31,23 +28,17 @@ self.addEventListener('activate', event => {
   );
 });
 
-// Fetch (جلب التحديثات من الشبكة)
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
-
   event.respondWith(
     fetch(event.request)
       .then(response => {
-        // إذا فما تحديث جديد، نخزنو في الكاش
         const responseClone = response.clone();
         caches.open(CACHE_NAME).then(cache => {
           cache.put(event.request, responseClone);
         });
         return response;
       })
-      .catch(() => {
-        // إذا ما فماش إنترنت، نستعملو الكاش
-        return caches.match(event.request);
-      })
+      .catch(() => caches.match(event.request))
   );
 });
