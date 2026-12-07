@@ -718,46 +718,65 @@ async function getNeighborhoodName(lat, lng) {
             });
         }
 
-        function loadSettings() {
-            const saved = localStorage.getItem('mosrati_settings');
-            if (saved) { 
-                settings = JSON.parse(saved); 
-                if(!settings.rateTaxi) settings.rateTaxi = 0.800;
-                if(!settings.rateMoto) settings.rateMoto = 0.500;
-                if(!settings.rateColis) settings.rateColis = 0.800;
-                if(!settings.rateOther) settings.rateOther = 15;
-                if(!settings.livreurs) settings.livreurs = [];
-            }
-            const rateTaxiInput = document.getElementById('setting-rate-taxi');
-            const rateMotoInput = document.getElementById('setting-rate-moto');
-            const rateColisInput = document.getElementById('setting-rate-colis');
-            const rateOtherInput = document.getElementById('setting-rate-other');
-            if(rateTaxiInput) rateTaxiInput.value = settings.rateTaxi;
-            if(rateMotoInput) rateMotoInput.value = settings.rateMoto;
-            if(rateColisInput) rateColisInput.value = settings.rateColis;
-            if(rateOtherInput) rateOtherInput.value = settings.rateOther;
-            const livreursList = document.getElementById('livreurs-list');
+function loadSettings() {
+    // القيم الافتراضية في صورة ما كانش فما داتا
+    settings = { rateTaxi: 0.800, rateMoto: 0.500, rateColis: 0.800, rateOther: 15, livreurs: [] };
+    
+    // نتسناوو التحديثات من Firebase
+    onValue(ref(db, 'config/settings'), (snapshot) => {
+        if (snapshot.exists()) {
+            settings = snapshot.val();
+        } else {
+            // كان فارغ، نبعثو القيم الافتراضية
+            set(ref(db, 'config/settings'), settings);
+        }
+        
+        // نحدثو الـ Inputs في واجهة الأدمن
+        const rateTaxiInput = document.getElementById('setting-rate-taxi');
+        const rateMotoInput = document.getElementById('setting-rate-moto');
+        const rateColisInput = document.getElementById('setting-rate-colis');
+        const rateOtherInput = document.getElementById('setting-rate-other');
+        if(rateTaxiInput) rateTaxiInput.value = settings.rateTaxi || 0.800;
+        if(rateMotoInput) rateMotoInput.value = settings.rateMoto || 0.500;
+        if(rateColisInput) rateColisInput.value = settings.rateColis || 0.800;
+        if(rateOtherInput) rateOtherInput.value = settings.rateOther || 15;
+        
+        const livreursList = document.getElementById('livreurs-list');
+        if (livreursList) {
             livreursList.innerHTML = '';
-            if (settings.livreurs.length === 0) { addLivreurInput(); } else { settings.livreurs.forEach(l => addLivreurInput(l.name, l.phone)); }
+            if (!settings.livreurs || settings.livreurs.length === 0) { 
+                addLivreurInput(); 
+            } else { 
+                settings.livreurs.forEach(l => addLivreurInput(l.name, l.phone)); 
+            }
         }
+    });
+}
 
-        window.saveSettings = function() {
-            settings.rateTaxi = parseFloat(document.getElementById('setting-rate-taxi').value) || 0.800;
-            settings.rateMoto = parseFloat(document.getElementById('setting-rate-moto').value) || 0.500;
-            settings.rateColis = parseFloat(document.getElementById('setting-rate-colis').value) || 0.800;
-            settings.rateOther = parseFloat(document.getElementById('setting-rate-other').value) || 15;
-            const rows = document.querySelectorAll('.livreur-row');
-            settings.livreurs = [];
-            rows.forEach(row => {
-                const name = row.querySelector('.livreur-name').value.trim();
-                const phone = row.querySelector('.livreur-phone').value.trim();
-                if (name && phone) { settings.livreurs.push({ name, phone }); }
-            });
-            localStorage.setItem('mosrati_settings', JSON.stringify(settings));
-            document.getElementById('settings-success').style.display = 'block';
-            setTimeout(() => document.getElementById('settings-success').style.display = 'none', 3000);
-        }
+window.saveSettings = async function() {
+    const rateTaxi = parseFloat(document.getElementById('setting-rate-taxi').value) || 0.800;
+    const rateMoto = parseFloat(document.getElementById('setting-rate-moto').value) || 0.500;
+    const rateColis = parseFloat(document.getElementById('setting-rate-colis').value) || 0.800;
+    const rateOther = parseFloat(document.getElementById('setting-rate-other').value) || 15;
+    
+    const rows = document.querySelectorAll('.livreur-row');
+    const livreurs = [];
+    rows.forEach(row => {
+        const name = row.querySelector('.livreur-name').value.trim();
+        const phone = row.querySelector('.livreur-phone').value.trim();
+        if (name && phone) { livreurs.push({ name, phone }); }
+    });
 
+    const newSettings = { rateTaxi, rateMoto, rateColis, rateOther, livreurs };
+    
+    try {
+        await set(ref(db, 'config/settings'), newSettings);
+        document.getElementById('settings-success').style.display = 'block';
+        setTimeout(() => document.getElementById('settings-success').style.display = 'none', 3000);
+    } catch(e) {
+        showToast('Erreur sauvegarde: ' + e.message);
+    }
+}
         window.loginAdmin = function() {
             const email = document.getElementById('admin-email').value.trim();
             const pass = document.getElementById('admin-password').value;
