@@ -478,18 +478,14 @@
             const decodedEmail = atob(ADMIN_EMAIL_B64);
             const decodedPass = atob(ADMIN_PASS_B64);
 
-            console.log("Login attempt:", email, pass); // Debug log
-
             if (email === decodedEmail && pass === decodedPass) {
                 localStorage.setItem('mosrati_admin_logged', 'true');
                 document.getElementById('admin-login').classList.remove('active');
                 document.getElementById('admin-content').classList.add('active');
                 document.getElementById('login-error').style.display = 'none';
                 loadOrders();
-                console.log("Login success");
             } else {
                 document.getElementById('login-error').style.display = 'block';
-                console.log("Login failed");
             }
         }
 
@@ -583,8 +579,34 @@
             decoded.total = 0;
             decoded.status = 'pending';
             
+            // Calculate distance for Taxi/Moto/Colis to help admin
+            if (decoded.service.includes('تاكسي') || decoded.service.includes('موتو') || decoded.service.includes('كوليس')) {
+                try {
+                    const detailsStr = decoded.details || '';
+                    const gpsMatches = detailsStr.match(/GPS: ([\d.-]+), ([\d.-]+)/g);
+                    
+                    // Attempt to extract coordinates from 'from' and 'details' (which contains 'to')
+                    let fromCoords = null;
+                    let toCoords = null;
+                    
+                    const fromMatch = decoded.from.match(/GPS: ([\d.-]+), ([\d.-]+)/);
+                    if (fromMatch) fromCoords = [parseFloat(fromMatch[1]), parseFloat(fromMatch[2])];
+                    
+                    const toMatch = detailsStr.match(/لوين: GPS: ([\d.-]+), ([\d.-]+)/);
+                    if (toMatch) toCoords = [parseFloat(toMatch[1]), parseFloat(toMatch[2])];
+                    
+                    if (fromCoords && toCoords) {
+                        const dist = L.latLng(fromCoords[0], fromCoords[1]).distanceTo(L.latLng(toCoords[0], toCoords[1])) / 1000;
+                        decoded.distance = dist.toFixed(2);
+                        // Auto calculate suggested soum
+                        let rate = settings.rateKm;
+                        if (decoded.service.includes('موتو')) rate = settings.rateKm - 0.05;
+                        decoded.soum = (dist * rate).toFixed(2);
+                    }
+                } catch(e) { console.log("Distance calc error", e); }
+            }
+
             try {
-                console.log("Saving order to Firebase:", decoded);
                 await set(ref(db, 'commandes/' + decoded.code), decoded);
                 return decoded.code;
             } catch (e) {
@@ -699,13 +721,16 @@
                     ordersArray.forEach((order) => {
                         const item = document.createElement('div');
                         item.className = 'admin-item';
+                        // Added Distance and Auto-calculated Soum display
                         item.innerHTML = `
                             <h4>${order.service} - ${order.code || 'N/A'}</h4>
-                            <p><b>Client:</b> ${order.clientName || order.name} (${order.clientPhone || order.phone})</p>
+                            <p><b>Client:</b> ${order.name} (${order.phone})</p>
                             <p><b>Détails:</b> ${order.details} ${order.extra ? '('+order.extra+')' : ''}</p>
-                            <p><b>GPS/Adresse:</b> ${order.gps || order.from || 'N/A'}</p>
+                            <p><b>Adresse:</b> ${order.from || 'N/A'}</p>
+                            ${order.distance ? `<p><b style="color:green;">Distance: ${order.distance} km</b></p>` : ''}
                             <div class="form-group"><label>Soum (DT)</label><input type="number" step="0.01" value="${order.soum || 0}" id="soum-${order.code}"></div>
-                            <div class="form-group"><label>Nessba (%)</label><input type="number" step="0.1" value="${order.nessba || 0}" id="nessba-${order.code}"></div>
+                            <div class="form-group"><label>Nessba (%)</label><input type="number" step="0.1" value="${order.nessba || 0}" id="nessba-${order.code}" onchange="updateTotal('${order.code}')"></div>
+                            <div class="form-group"><label>Total (DT)</label><input type="text" value="${order.total || 0}" id="total-${order.code}" readonly style="background:#eee;"></div>
                             <button class="btn btn-small" onclick="sendOrderToClient('${order.code}')">Envoyer au Client</button>
                             <button class="btn btn-small" style="background:red; margin-top:5px;" onclick="deleteOrder('${order.code}')">Supprimer</button>
                         `;
@@ -718,6 +743,14 @@
                 console.error("Error loading orders:", e);
                 list.innerHTML = '<p style="text-align:center; color:red;">Erreur: ' + e.message + '</p>';
             }
+        }
+
+        // Auto-calculate Total when Nessba changes
+        window.updateTotal = function(code) {
+            const soum = parseFloat(document.getElementById('soum-' + code).value) || 0;
+            const nessba = parseFloat(document.getElementById('nessba-' + code).value) || 0;
+            const total = soum + (soum * nessba / 100);
+            document.getElementById('total-' + code).value = total.toFixed(2);
         }
 
         window.sendOrderToClient = async function(code) {
@@ -738,11 +771,12 @@
                         status: 'priced'
                     });
 
-                    const msg = `مرحبا ${order.clientName || order.name}،%0A*طلبيتك:* ${order.code}%0A*سوم الحاجة:* ${soum} DT%0A*النسبة:* ${nessba}%0A*المجموع:* ${total.toFixed(2)} DT%0A%0A🔗 تتبع الطلب: ${window.location.origin}${window.location.pathname}?track=${order.code}`;
+                    const msg = `مرحبا ${order.name}،%0A*طلبيتك:* ${order.code}%0A*سوم الحاجة:* ${soum} DT%0A*النسبة:* ${nessba}%0A*المجموع:* ${total.toFixed(2)} DT%0A%0A🔗 تتبع الطلب: ${window.location.origin}${window.location.pathname}?track=${order.code}`;
                     
-                    const waPhone = (order.clientPhone || order.phone).replace(/\D/g, '');
+                    const waPhone = (order.phone).replace(/\D/g, '');
                     window.open(`https://wa.me/216${waPhone}?text=${msg}`, '_blank');
                     showToast('تم إرسال الحساب للعميل!');
+                    loadOrders(); // Refresh list
                 }
             } catch (e) {
                 showToast('خطأ: ' + e.message);
@@ -773,14 +807,14 @@
                     resultDiv.style.display = 'block';
                     resultDiv.innerHTML = `
                         <h3 style="text-align:center;">الطلبية ${code}</h3>
-                        <p><b>الإسم:</b> ${data.clientName || data.name}</p>
-                        <p><b>الهاتف:</b> ${data.clientPhone || data.phone}</p>
+                        <p><b>الإسم:</b> ${data.name}</p>
+                        <p><b>الهاتف:</b> ${data.phone}</p>
                         <hr>
                         <p><b>سوم الحاجة:</b> ${data.soum} DT</p>
                         <p><b>النسبة:</b> ${data.nessba}%</p>
                         <p style="color:var(--orange); font-size:20px; text-align:center;"><b>المجموع:</b> ${data.total} DT</p>
                         <div class="tracking-actions">
-                            <button class="btn-confirm" onclick="confirmOrder('${code}', '${data.clientPhone || data.phone}')">تأكيد</button>
+                            <button class="btn-confirm" onclick="confirmOrder('${code}', '${data.phone}')">تأكيد</button>
                             <button class="btn-refuse" onclick="refuseOrder('${code}')">رفض</button>
                         </div>
                     `;
