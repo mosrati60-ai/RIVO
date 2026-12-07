@@ -1,25 +1,21 @@
-const CACHE_NAME = 'mosrati-cache-v2'; // Versioned
+const CACHE_NAME = 'mosrati-cache-v1';
 const urlsToCache = [
   './',
   './index.html',
   './manifest.json',
-  './logo.png',
-  './splash.png'
+  './logo.png'
 ];
 
-// Installation
+// Installation (تثبيت التطبيق)
 self.addEventListener('install', event => {
-  self.skipWaiting(); // Force activate new SW
+  self.skipWaiting(); // تفعيل النسخة الجديدة فوراً
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => {
-        console.log('Opened cache');
-        return cache.addAll(urlsToCache);
-      })
+      .then(cache => cache.addAll(urlsToCache))
   );
 });
 
-// Activate (Delete old caches)
+// Activate (مسح النسخ القديمة)
 self.addEventListener('activate', event => {
   const cacheWhitelist = [CACHE_NAME];
   event.waitUntil(
@@ -27,8 +23,7 @@ self.addEventListener('activate', event => {
       return Promise.all(
         cacheNames.map(cacheName => {
           if (cacheWhitelist.indexOf(cacheName) === -1) {
-            console.log('Deleting old cache:', cacheName);
-            return caches.delete(cacheName);
+            return caches.delete(cacheName); // مسح الكاش القديم
           }
         })
       );
@@ -36,26 +31,22 @@ self.addEventListener('activate', event => {
   );
 });
 
-// Fetch (Network First with Cache Fallback)
+// Fetch (جلب التحديثات من الشبكة)
 self.addEventListener('fetch', event => {
-  // Only cache GET requests
   if (event.request.method !== 'GET') return;
 
   event.respondWith(
     fetch(event.request)
       .then(response => {
-        // If network request succeeds, update cache with new response
+        // إذا فما تحديث جديد، نخزنو في الكاش
         const responseClone = response.clone();
         caches.open(CACHE_NAME).then(cache => {
-          // Check if the URL is in our cache list
-          if (urlsToCache.some(url => event.request.url.includes(url))) {
-            cache.put(event.request, responseClone);
-          }
+          cache.put(event.request, responseClone);
         });
         return response;
       })
       .catch(() => {
-        // If network fails, try to serve from cache
+        // إذا ما فماش إنترنت، نستعملو الكاش
         return caches.match(event.request);
       })
   );
