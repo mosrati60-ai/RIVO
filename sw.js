@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mosrati-cache-v2';
+const CACHE_NAME = 'mosrati-cache-v3'; // بدلت الرقم باش نمسحو الكاش القديم
 const urlsToCache = [
   './',
   './index.html',
@@ -7,16 +7,13 @@ const urlsToCache = [
   './splash.png'
 ];
 
-// Installation
 self.addEventListener('install', event => {
   self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(urlsToCache))
+    caches.open(CACHE_NAME).then(cache => cache.addAll(urlsToCache))
   );
 });
 
-// Activate
 self.addEventListener('activate', event => {
   const cacheWhitelist = [CACHE_NAME];
   event.waitUntil(
@@ -32,10 +29,8 @@ self.addEventListener('activate', event => {
   );
 });
 
-// Fetch
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
-
   event.respondWith(
     fetch(event.request)
       .then(response => {
@@ -47,8 +42,6 @@ self.addEventListener('fetch', event => {
         });
         return response;
       })
-      .catch(() => {
-        return caches.match(event.request);
-      })
+      .catch(() => caches.match(event.request))
   );
 });
