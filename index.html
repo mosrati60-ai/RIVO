@@ -797,9 +797,9 @@ window.saveSettings = async function() {
     
     // 1. Kharyta m3assra w wad7a (CartoDB Voyager)
     maps[type] = L.map('map-' + type).setView([36.8065, 10.1815], 13);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { 
-        attribution: '© OpenStreetMap © CARTO' 
-    }).addTo(maps[type]);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', { 
+    attribution: 'Tiles &copy; Esri' 
+}).addTo(maps[type]);
 
     // 2. Recherche m7soura f Tounes b7arfiya w auto-complete
     L.Control.geocoder({ 
