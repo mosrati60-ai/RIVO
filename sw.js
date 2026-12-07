@@ -1,5 +1,5 @@
-const CACHE_NAME = 'mosrati-cache-v3'; // بدلت الرقم باش نمسحو الكاش القديم
-const urlsToCache = [
+const CACHE_NAME = 'mosrati-v2'; // Version jdida
+const ASSETS = [
   './',
   './index.html',
   './manifest.json',
@@ -7,41 +7,46 @@ const urlsToCache = [
   './splash.png'
 ];
 
-self.addEventListener('install', event => {
-  self.skipWaiting();
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(urlsToCache))
+// Installation: n7ottou l'fichiers fel cache
+self.addEventListener('install', (e) => {
+  self.skipWaiting(); // Force l'activation direct
+  e.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
   );
 });
 
-self.addEventListener('activate', event => {
-  const cacheWhitelist = [CACHE_NAME];
-  event.waitUntil(
-    caches.keys().then(cacheNames => {
+// Activation: nfass5ou l'cache l9dim
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys().then((keys) => {
       return Promise.all(
-        cacheNames.map(cacheName => {
-          if (cacheWhitelist.indexOf(cacheName) === -1) {
-            return caches.delete(cacheName);
+        keys.map((key) => {
+          if (key !== CACHE_NAME) {
+            return caches.delete(key);
           }
         })
       );
-    }).then(() => self.clients.claim())
+    }).then(() => self.clients.claim()) // Force el contrôle direct
   );
 });
 
-self.addEventListener('fetch', event => {
-  if (event.request.method !== 'GET') return;
-  event.respondWith(
-    fetch(event.request)
-      .then(response => {
+// Fetch: Ki y7el l'app, ychouf fil reseau 9bal, ken ma l9ach yjib mel cache
+self.addEventListener('fetch', (e) => {
+  // Ma nkhedmouch l'cache m3a Firebase wala WhatsApp wala les maps APIs
+  if (e.request.url.includes('firebase') || e.request.url.includes('wa.me') || e.request.url.includes('arcgisonline') || e.request.url.includes('nominatim')) {
+    return;
+  }
+  
+  e.respondWith(
+    fetch(e.request)
+      .then((response) => {
+        // Nzidou l'fichier jdid fel cache
         const responseClone = response.clone();
-        caches.open(CACHE_NAME).then(cache => {
-          if (urlsToCache.some(url => event.request.url.includes(url))) {
-            cache.put(event.request, responseClone);
-          }
+        caches.open(CACHE_NAME).then((cache) => {
+          cache.put(e.request, responseClone);
         });
         return response;
       })
-      .catch(() => caches.match(event.request))
+      .catch(() => caches.match(e.request)) // Ken ma famach internet, njibou mel cache
   );
 });
