@@ -1077,6 +1077,14 @@ localStorage.setItem('client_phone', phone);
                 }
             } catch(e) { console.error("Error loading history:", e); list.innerHTML = '<p style="text-align:center; color:red;">Erreur: ' + e.message + '</p>'; }
         }
+        window.filterHistory = function() {
+    const term = document.getElementById('search-history').value.toLowerCase();
+    const items = document.querySelectorAll('#admin-history-orders .admin-item');
+    items.forEach(item => {
+        const text = item.innerText.toLowerCase();
+        item.style.display = text.includes(term) ? 'block' : 'none';
+    });
+        }
 
         // --- JDID: Fonction mte3 Négociation ---
         window.negotiateOrder = async function(code) {
