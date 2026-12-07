@@ -120,6 +120,11 @@
         .admin-item input { width: 100%; padding: 5px; margin-top: 5px; border: 1px solid #ccc; border-radius: 5px; }
         .admin-item .btn-small { padding: 5px; font-size: 12px; margin-top: 5px; }
 
+        .login-box { display: none; }
+        .login-box.active { display: block; }
+        .admin-content { display: none; }
+        .admin-content.active { display: block; }
+
         [dir="ltr"] .form-group { text-align: left; }
         [dir="ltr"] .form-group label i { margin-left: 0; margin-right: 5px; }
         [dir="ltr"] .header-phone i { margin-left: 0; margin-right: 5px; }
@@ -304,24 +309,35 @@
             <span class="close-btn" onclick="closeModal('modal-admin')">&times;</span>
             <h2 style="text-align: center; color: var(--orange); margin-bottom: 20px;"><i class="fas fa-lock"></i> Espace Admin</h2>
             
-            <div class="admin-tabs">
-                <div class="admin-tab active" onclick="switchAdminTab('settings')">Paramètres</div>
-                <div class="admin-tab" onclick="switchAdminTab('orders')">Commandes</div>
+            <!-- Login Box -->
+            <div id="admin-login" class="login-box active">
+                <div class="form-group"><label>Email</label><input type="email" id="admin-email" placeholder="admin@mosrati.tn"></div>
+                <div class="form-group"><label>Mot de passe</label><input type="password" id="admin-password" placeholder="********"></div>
+                <button class="btn" onclick="loginAdmin()">Connexion</button>
+                <p style="color:red; text-align:center; margin-top:10px; display:none;" id="login-error">Email wala Mot de passe ghalet!</p>
             </div>
 
-            <!-- Settings Tab -->
-            <div id="tab-settings" class="tab-content active">
-                <h3 style="color: var(--orange); margin-bottom: 10px;">Paramètres</h3>
-                <div class="form-group"><label>Nessba Taxi/Moto/Colis (DT/km)</label><input type="number" id="setting-rate-km" step="0.001" value="0.800"></div>
-                <div class="form-group"><label>Nessba Mat3em/Fawtir/Achat (%)</label><input type="number" id="setting-rate-other" step="0.1" value="15"></div>
-                <button class="btn" onclick="saveSettings()">Enregistrer</button>
-                <p class="success-msg" id="settings-success">Paramètres sauvegardés!</p>
-            </div>
+            <!-- Admin Content -->
+            <div id="admin-content" class="admin-content">
+                <button class="btn" style="background:#dc3545; margin-bottom:15px;" onclick="logoutAdmin()">Déconnexion</button>
+                
+                <div class="admin-tabs">
+                    <div class="admin-tab active" onclick="switchAdminTab('settings')">Paramètres</div>
+                    <div class="admin-tab" onclick="switchAdminTab('orders')">Commandes</div>
+                </div>
 
-            <!-- Orders Tab -->
-            <div id="tab-orders" class="tab-content">
-                <h3 style="color: var(--orange); margin-bottom: 10px;">Commandes</h3>
-                <div id="admin-orders-list" class="admin-list"></div>
+                <div id="tab-settings" class="tab-content active">
+                    <h3 style="color: var(--orange); margin-bottom: 10px;">Paramètres</h3>
+                    <div class="form-group"><label>Nessba Taxi/Moto/Colis (DT/km)</label><input type="number" id="setting-rate-km" step="0.001" value="0.800"></div>
+                    <div class="form-group"><label>Nessba Mat3em/Fawtir/Achat (%)</label><input type="number" id="setting-rate-other" step="0.1" value="15"></div>
+                    <button class="btn" onclick="saveSettings()">Enregistrer</button>
+                    <p class="success-msg" id="settings-success">Paramètres sauvegardés!</p>
+                </div>
+
+                <div id="tab-orders" class="tab-content">
+                    <h3 style="color: var(--orange); margin-bottom: 10px;">Commandes</h3>
+                    <div id="admin-orders-list" class="admin-list"></div>
+                </div>
             </div>
         </div>
     </div>
@@ -359,18 +375,20 @@
     </div>
 
     <script>
+        // ⚙️ Admin Credentials (Base64 Encoded - mch dharin)
+        // Email: mosrati60a@gmail.com -> bW9zcmF0aTYwYUBnbWFpbC5jb20=
+        // Pass: manoura154 -> bWFub3VyYTE1NA==
+        const ADMIN_EMAIL_B64 = "bW9zcmF0aTYwYUBnbWFpbC5jb20=";
+        const ADMIN_PASS_B64 = "bWFub3VyYTE1NA==";
         const ADMIN_WHATSAPP = "21623348531"; 
+
         let currentRating = 0;
         let maps = { taxi: null, moto: null, colis: null };
         let mapFrom = { taxi: null, moto: null, colis: null };
         let mapTo = { taxi: null, moto: null, colis: null };
         let mapClickMode = { taxi: 'from', moto: 'from', colis: 'from' };
 
-        // Settings Storage
-        let settings = {
-            rateKm: 0.800,
-            rateOther: 15
-        };
+        let settings = { rateKm: 0.800, rateOther: 15 };
 
         // Load Settings
         function loadSettings() {
@@ -378,8 +396,10 @@
             if (saved) {
                 settings = JSON.parse(saved);
             }
-            document.getElementById('setting-rate-km').value = settings.rateKm;
-            document.getElementById('setting-rate-other').value = settings.rateOther;
+            const rateKmInput = document.getElementById('setting-rate-km');
+            const rateOtherInput = document.getElementById('setting-rate-other');
+            if(rateKmInput) rateKmInput.value = settings.rateKm;
+            if(rateOtherInput) rateOtherInput.value = settings.rateOther;
         }
 
         function saveSettings() {
@@ -388,6 +408,40 @@
             localStorage.setItem('mosrati_settings', JSON.stringify(settings));
             document.getElementById('settings-success').style.display = 'block';
             setTimeout(() => document.getElementById('settings-success').style.display = 'none', 3000);
+        }
+
+        // ===== Login Logic =====
+        function loginAdmin() {
+            const email = document.getElementById('admin-email').value.trim();
+            const pass = document.getElementById('admin-password').value;
+            const decodedEmail = atob(ADMIN_EMAIL_B64);
+            const decodedPass = atob(ADMIN_PASS_B64);
+
+            if (email === decodedEmail && pass === decodedPass) {
+                localStorage.setItem('mosrati_admin_logged', 'true');
+                document.getElementById('admin-login').classList.remove('active');
+                document.getElementById('admin-content').classList.add('active');
+                document.getElementById('login-error').style.display = 'none';
+                loadOrders();
+            } else {
+                document.getElementById('login-error').style.display = 'block';
+            }
+        }
+
+        function logoutAdmin() {
+            localStorage.removeItem('mosrati_admin_logged');
+            document.getElementById('admin-content').classList.remove('active');
+            document.getElementById('admin-login').classList.add('active');
+            document.getElementById('admin-email').value = '';
+            document.getElementById('admin-password').value = '';
+        }
+
+        function checkAdminLogged() {
+            if (localStorage.getItem('mosrati_admin_logged') === 'true') {
+                document.getElementById('admin-login').classList.remove('active');
+                document.getElementById('admin-content').classList.add('active');
+                loadOrders();
+            }
         }
 
         // ===== Dictionnaire des langues =====
@@ -765,13 +819,7 @@
 
         setTimeout(() => { document.getElementById('splash-screen').classList.add('hidden'); }, 2000);
 
-        function calculateAdminTotal() {
-            const soum = parseFloat(document.getElementById('admin-soum').value) || 0;
-            const nessba = parseFloat(document.getElementById('admin-nessba').value) || 0;
-            const total = soum + (soum * nessba / 100);
-            document.getElementById('admin-total').value = total.toFixed(2) + ' DT';
-        }
-
+        // ===== Map Init =====
         function initMap(type) {
             if (maps[type]) return;
             const container = document.getElementById('map-' + type);
@@ -1062,8 +1110,9 @@
             localStorage.setItem('lang', this.value);
         });
 
-        // Init Settings
+        // Init Settings & Check Login
         loadSettings();
+        checkAdminLogged();
 
         window.addEventListener('load', () => {
             if (window.location.search.includes('track=')) {
