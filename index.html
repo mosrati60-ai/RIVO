@@ -22,40 +22,52 @@
     <style>
         :root { --orange: #f37021; --black: #111111; --white: #ffffff; --grey: #f8f9fa; --dark-grey: #222; }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
-        body { background-color: var(--grey); color: var(--black); }
+        body { background-color: var(--black); color: var(--black); }
         
-        #toast { visibility: hidden; min-width: 250px; background-color: var(--black); color: var(--white); text-align: center; border-radius: 30px; padding: 16px; position: fixed; z-index: 100000; left: 50%; bottom: 30px; transform: translateX(-50%); font-size: 16px; font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.3); border: 2px solid var(--orange); display: flex; align-items: center; justify-content: center; gap: 10px; opacity: 0; transition: opacity 0.3s, bottom 0.3s; }
-        #toast.show { visibility: visible; opacity: 1; bottom: 50px; }
-        #toast i { color: var(--orange); font-size: 20px; }
-
-        #splash-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: var(--black); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 99999; transition: opacity 0.5s ease-out; }
+        /* Splash Screen (L'image mte3ek) */
+        #splash-screen { 
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background-color: var(--black); display: flex; flex-direction: column; justify-content: center; align-items: center; 
+            z-index: 99999; transition: opacity 0.5s ease-out; 
+        }
         #splash-screen.hidden { opacity: 0; pointer-events: none; }
-        #splash-logo { width: 85%; max-width: 400px; max-height: 60vh; object-fit: contain; border-radius: 15px; animation: pulse 1.5s infinite alternate; }
-        @keyframes pulse { 0% { transform: scale(1); filter: drop-shadow(0 0 0px var(--orange)); } 100% { transform: scale(1.05); filter: drop-shadow(0 0 20px var(--orange)); } }
+        #splash-logo { 
+            width: 90%; max-width: 450px; max-height: 80vh; object-fit: contain; border-radius: 15px; 
+            animation: pulse 1.5s infinite alternate; 
+        }
+        @keyframes pulse { 0% { transform: scale(1); } 100% { transform: scale(1.02); } }
         .loading-dots { display: flex; gap: 8px; margin-top: 25px; }
         .loading-dots span { width: 12px; height: 12px; background-color: var(--orange); border-radius: 50%; animation: bounce 1.4s infinite ease-in-out both; }
         .loading-dots span:nth-child(1) { animation-delay: -0.32s; }
         .loading-dots span:nth-child(2) { animation-delay: -0.16s; }
         @keyframes bounce { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
 
+        /* Main Content (M5abbi 7ata tet7el l'Splash) */
+        #main-content { display: none; }
+        #main-content.active { display: block; background-color: var(--grey); }
+
+        /* Toast */
+        #toast { visibility: hidden; min-width: 250px; background-color: var(--black); color: var(--white); text-align: center; border-radius: 30px; padding: 16px; position: fixed; z-index: 100000; left: 50%; bottom: 30px; transform: translateX(-50%); font-size: 16px; font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.3); border: 2px solid var(--orange); display: flex; align-items: center; justify-content: center; gap: 10px; opacity: 0; transition: opacity 0.3s, bottom 0.3s; }
+        #toast.show { visibility: visible; opacity: 1; bottom: 50px; }
+        #toast i { color: var(--orange); font-size: 20px; }
+
+        /* Header */
         header { background-color: var(--black); color: var(--white); padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.2); position: sticky; top: 0; z-index: 100; }
         .secret-trigger { display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
         .logo-img { height: 45px; width: 45px; object-fit: cover; border-radius: 50%; border: 2px solid var(--orange); background-color: var(--orange); }
         .logo-text { font-size: 18px; font-weight: 900; color: var(--white); }
         .logo-text span { color: var(--orange); }
-        
         .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
         .header-phone { font-weight: 700; font-size: 16px; color: var(--orange); text-decoration: none; display: flex; align-items: center; gap: 5px; direction: ltr; }
         .header-buttons { display: flex; gap: 5px; align-items: center; }
-        
         .lang-switcher { position: relative; display: inline-block; }
         .lang-switcher i.fa-globe { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); color: var(--orange); pointer-events: none; font-size: 14px; }
         .lang-switcher select { appearance: none; -webkit-appearance: none; background-color: var(--white); color: var(--black); border: 2px solid var(--orange); padding: 4px 25px 4px 28px; border-radius: 20px; font-size: 13px; font-weight: bold; cursor: pointer; outline: none; box-shadow: 0 2px 5px rgba(0,0,0,0.2); font-family: 'Cairo', sans-serif; }
         .lang-switcher::after { content: '\f107'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; right: 8px; top: 50%; transform: translateY(-50%); color: var(--black); pointer-events: none; font-size: 12px; }
-
         .facebook-btn { background: #1877f2; color: white; font-size: 12px; padding: 4px 8px; border-radius: 20px; cursor: pointer; display: flex; align-items: center; gap: 5px; border: none; text-decoration: none; transition: 0.3s; box-shadow: 0 2px 5px rgba(0,0,0,0.2);}
         .reclamation-btn { background: #dc3545; color: white; font-size: 12px; padding: 4px 8px; border-radius: 20px; cursor: pointer; display: flex; align-items: center; gap: 5px; border: none; transition: 0.3s; box-shadow: 0 2px 5px rgba(0,0,0,0.2);}
 
+        /* Hero & Services */
         .hero { background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?q=80&w=1920&auto=format&fit=crop') center/cover; color: var(--white); text-align: center; padding: 60px 20px; }
         .hero h1 { color: var(--orange); margin-bottom: 10px; font-size: 32px; font-weight: 900; }
         .hero p { font-size: 20px; font-weight: 600; }
@@ -68,47 +80,37 @@
 
         footer { text-align: center; padding: 20px; background: var(--black); color: #888; font-size: 14px; }
 
+        /* Modals */
         .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 9999; justify-content: center; align-items: center; backdrop-filter: blur(5px); }
         .modal-content { background: var(--white); padding: 25px; border-radius: 20px; width: 90%; max-width: 500px; max-height: 90vh; overflow-y: auto; position: relative; border-top: 5px solid var(--orange); }
         .close-btn { position: absolute; top: 10px; left: 15px; font-size: 30px; cursor: pointer; color: var(--dark-grey); font-weight: bold; z-index: 10;}
-        
         .form-group { margin-bottom: 15px; text-align: right; }
         .form-group label { display: block; margin-bottom: 5px; font-weight: 700; font-size: 14px; color: var(--dark-grey); }
         .form-group label i { color: var(--orange); margin-left: 5px; margin-right: 5px; }
         .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px; border: 2px solid #eee; border-radius: 10px; font-size: 16px; font-family: 'Cairo', sans-serif; background: #fafafa; transition: 0.3s;}
         .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--orange); outline: none; background: #fff; }
-        
         .btn { background-color: var(--orange); color: var(--white); padding: 15px; font-size: 18px; font-weight: 700; border-radius: 10px; border: none; width: 100%; cursor: pointer; transition: 0.3s; display: flex; justify-content: center; align-items: center; gap: 10px; font-family: 'Cairo', sans-serif; margin-top: 10px;}
-        
         .map-instructions { font-size: 13px; color: #555; text-align: center; margin-bottom: 10px; background: #eef2f5; padding: 8px; border-radius: 8px; }
         .btn-gps { background-color: var(--black); color: var(--white); padding: 12px; font-size: 16px; font-weight: 700; border-radius: 10px; border: none; width: 100%; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 5px; transition: 0.3s; }
-        
         .modal-price-box { background: #fff3e0; border: 2px dashed var(--orange); padding: 10px; text-align: center; border-radius: 10px; margin-bottom: 5px; display: none; }
         .modal-price-box span { color: var(--orange); font-size: 24px; font-weight: 900; }
         .price-disclaimer { font-size: 11px; color: #777; text-align: center; margin-bottom: 15px; display: none; }
-        
         .modal-map-container { height: 250px; width: 100%; border-radius: 10px; margin-bottom: 10px; border: 2px solid #ddd; display: none; z-index: 1; }
         .leaflet-routing-container { display: none !important; }
-
         .leaflet-control-geocoder { background: #fff; border-radius: 10px; padding: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.3); width: 85% !important; max-width: 300px; margin: 10px auto !important; float: none !important; }
         .leaflet-control-geocoder-form input { font-family: 'Cairo', sans-serif; font-size: 15px; padding: 10px; border-radius: 5px; border: 1px solid #ccc; width: 100%; box-sizing: border-box; }
         .leaflet-control-geocoder-alternatives { background: #fff; border-radius: 5px; margin-top: 5px; max-height: 150px; overflow-y: auto; font-family: 'Cairo', sans-serif; font-size: 14px; }
         .leaflet-control-geocoder-alternatives li { padding: 10px; border-bottom: 1px solid #eee; cursor: pointer; }
         .leaflet-control-geocoder-alternatives li:hover { background: #f0f0f0; }
-
         .success-msg { color: green; text-align: center; display: none; margin-top: 15px; font-weight: bold; }
-        
         .tracking-box { background: #f9f9f9; border-radius: 15px; padding: 15px; margin-top: 15px; display: none; border: 2px dashed var(--orange); }
-        
         .tracking-actions { display: flex; gap: 10px; margin-top: 15px; }
         .tracking-actions button { flex: 1; padding: 12px; font-size: 14px; border-radius: 10px; border: none; cursor: pointer; font-family: 'Cairo', sans-serif; font-weight: bold; color: white; }
         .btn-confirm { background-color: #28a745; }
         .btn-refuse { background-color: #dc3545; }
-
         .rating-stars { display: flex; gap: 10px; justify-content: center; margin: 15px 0; }
         .rating-stars i { font-size: 35px; cursor: pointer; color: #ccc; transition: 0.2s; }
         .rating-stars i.active, .rating-stars i:hover { color: #ffc107; }
-
         .admin-tabs { display: flex; gap: 10px; margin-bottom: 20px; }
         .admin-tab { flex: 1; padding: 10px; text-align: center; background: #eee; cursor: pointer; border-radius: 5px; font-weight: bold; }
         .admin-tab.active { background: var(--orange); color: white; }
@@ -120,7 +122,6 @@
         .admin-item p { font-size: 12px; margin-bottom: 3px; }
         .admin-item input { width: 100%; padding: 5px; margin-top: 5px; border: 1px solid #ccc; border-radius: 5px; }
         .admin-item .btn-small { padding: 5px; font-size: 12px; margin-top: 5px; }
-
         .login-box { display: none; }
         .login-box.active { display: block; }
         .admin-content { display: none; }
@@ -134,268 +135,272 @@
 </head>
 <body>
 
-    <div id="toast"><i class="fas fa-check-circle"></i><span id="toast-message">جاري إرسال الطلب...</span></div>
-
+    <!-- Splash Screen (L'image mte3ek) -->
     <div id="splash-screen">
         <img src="splash.png" id="splash-logo" alt="Mosrati Express" onerror="this.src='logo.png'">
         <div class="loading-dots"><span></span><span></span><span></span></div>
     </div>
 
-    <header>
-        <div class="secret-trigger" onclick="triggerAdmin()">
-            <img src="logo.png" class="logo-img" alt="Mosrati Express" onerror="this.style.display='none'">
-            <div class="logo-text">Mosrati <span>Express</span></div>
-        </div>
-        <div class="header-right">
-            <a href="tel:+21623348531" class="header-phone"><i class="fas fa-phone-alt"></i> 23 348 531</a>
-            <div class="header-buttons">
-                <div class="lang-switcher">
-                    <i class="fas fa-globe"></i>
-                    <select id="langSelect" onchange="changeLanguage(this.value)">
-                        <option value="ar">العربية</option>
-                        <option value="fr">FR</option>
-                        <option value="en">EN</option>
-                        <option value="it">IT</option>
-                    </select>
-                </div>
-                <a href="https://www.facebook.com/share/1Mt1LxrL7c/" target="_blank" class="facebook-btn"><i class="fab fa-facebook-f"></i></a>
-                <button class="reclamation-btn" onclick="openModal('modal-reclamation')" data-i18n="btn_reclamation"><i class="fas fa-headset"></i> شكاوى</button>
+    <!-- Main Content (M5abbi) -->
+    <div id="main-content">
+        <div id="toast"><i class="fas fa-check-circle"></i><span id="toast-message">جاري إرسال الطلب...</span></div>
+
+        <header>
+            <div class="secret-trigger" onclick="triggerAdmin()">
+                <img src="logo.png" class="logo-img" alt="Mosrati Express" onerror="this.style.display='none'">
+                <div class="logo-text">Mosrati <span>Express</span></div>
             </div>
-        </div>
-    </header>
-
-    <section class="hero">
-        <h1 data-i18n="hero_title">إنت ما تتحركش... Mosrati Express تتحرك عليك!</h1>
-        <p data-i18n="hero_sub">شريكك الموثوق</p>
-    </section>
-
-    <section class="services">
-        <h2 data-i18n="services_title">خدماتنا</h2>
-        <div class="services-grid">
-            <div class="service-card" onclick="openModal('modal-taxi')"><i class="fas fa-car"></i><h3 data-i18n="svc_taxi">التنقل بالسيارة</h3></div>
-            <div class="service-card" onclick="openModal('modal-moto')"><i class="fas fa-motorcycle"></i><h3 data-i18n="svc_moto">التنقل بالموتور</h3></div>
-            <div class="service-card" onclick="openModal('modal-colis')"><i class="fas fa-box-open"></i><h3 data-i18n="svc_colis">توصيل الطلبات والهدايا</h3></div>
-            <div class="service-card" onclick="openModal('modal-mat3em')"><i class="fas fa-hamburger"></i><h3 data-i18n="svc_mat3em">جلب الماكلة / الكسكروت</h3></div>
-            <div class="service-card" onclick="openModal('modal-achat')"><i class="fas fa-shopping-cart"></i><h3 data-i18n="svc_achat">قضاء الحاجيات</h3></div>
-            <div class="service-card" onclick="openModal('modal-facture')"><i class="fas fa-file-invoice-dollar"></i><h3 data-i18n="svc_facture">خلاص الفواتير</h3></div>
-        </div>
-    </section>
-
-    <footer><p>&copy; 2024 <span>Mosrati Express</span>. <span data-i18n="footer_rights">جميع الحقوق محفوظة.</span></p></footer>
-
-    <!-- Taxi -->
-    <div id="modal-taxi" class="modal">
-        <div class="modal-content">
-            <span class="close-btn" onclick="closeModal('modal-taxi')">&times;</span>
-            <h2 style="text-align: center; color: var(--orange); margin-bottom: 20px;"><i class="fas fa-car"></i> <span data-i18n="title_taxi">التنقل بالسيارة</span></h2>
-            <button class="btn-gps" onclick="getLocation('taxi')"><i class="fas fa-location-arrow"></i> <span data-i18n="btn_gps">1. حدد موقعي (GPS)</span></button>
-            <div class="map-instructions" data-i18n="map_inst">2. أستعمل البحث فوق الخريطة، ولا كليكي مباشرة على الخريطة لتحديد وجهتك.</div>
-            <div id="map-taxi" class="modal-map-container"></div>
-            <form onsubmit="sendWhatsApp(event, 'تاكسي سيارة')">
-                <div class="form-group"><label><i class="fas fa-user"></i> <span data-i18n="lbl_name">الاسم</span></label><input type="text" name="name" required data-i18n-ph="ph_name" placeholder="اسمك"></div>
-                <div class="form-group"><label><i class="fas fa-phone"></i> <span data-i18n="lbl_phone">رقم الهاتف</span></label><input type="tel" name="phone" required data-i18n-ph="ph_phone" placeholder="رقم هاتفك"></div>
-                <div class="form-group"><label><i class="fas fa-home"></i> <span data-i18n="lbl_from">منين؟</span></label><input type="text" name="from" id="taxi-from" required data-i18n-ph="ph_from" placeholder="موقعك من GPS ولا أكتب الحومة"></div>
-                <div class="form-group"><label><i class="fas fa-flag-checkered"></i> <span data-i18n="lbl_to">لوين؟</span></label><input type="text" name="to" id="taxi-to" required data-i18n-ph="ph_to" placeholder="كليكي على الخريطة ولا أكتب الوجهة"></div>
-                <div class="modal-price-box" id="taxi-price-box"><h3><span data-i18n="lbl_est_price">السعر التقديري:</span> <span class="amount" id="taxi-amount">0</span> <span data-i18n="currency">دينار</span></h3></div>
-                <p class="price-disclaimer" id="taxi-disclaimer" data-i18n="disclaimer_taxi">* السعر تقديري حسب المسافة المباشرة.</p>
-                <div class="form-group"><label><i class="fas fa-clock"></i> <span data-i18n="lbl_time">وقتاش تحب الكراية؟</span></label><input type="text" name="time" required data-i18n-ph="ph_time" placeholder="مثال: توة فيسع"></div>
-                <button type="submit" class="btn"><i class="fab fa-whatsapp"></i> <span data-i18n="btn_send">إرسال الطلب للواتساب</span></button>
-            </form>
-        </div>
-    </div>
-
-    <!-- Moto -->
-    <div id="modal-moto" class="modal">
-        <div class="modal-content">
-            <span class="close-btn" onclick="closeModal('modal-moto')">&times;</span>
-            <h2 style="text-align: center; color: var(--orange); margin-bottom: 20px;"><i class="fas fa-motorcycle"></i> <span data-i18n="title_moto">التنقل بالموتور</span></h2>
-            <button class="btn-gps" onclick="getLocation('moto')"><i class="fas fa-location-arrow"></i> <span data-i18n="btn_gps">1. حدد موقعي (GPS)</span></button>
-            <div class="map-instructions" data-i18n="map_inst">2. أستعمل البحث فوق الخريطة، ولا كليكي مباشرة على الخريطة لتحديد وجهتك.</div>
-            <div id="map-moto" class="modal-map-container"></div>
-            <form onsubmit="sendWhatsApp(event, 'موتو')">
-                <div class="form-group"><label><i class="fas fa-user"></i> <span data-i18n="lbl_name">الاسم</span></label><input type="text" name="name" required data-i18n-ph="ph_name" placeholder="اسمك"></div>
-                <div class="form-group"><label><i class="fas fa-phone"></i> <span data-i18n="lbl_phone">رقم الهاتف</span></label><input type="tel" name="phone" required data-i18n-ph="ph_phone" placeholder="رقم هاتفك"></div>
-                <div class="form-group"><label><i class="fas fa-home"></i> <span data-i18n="lbl_from">منين؟</span></label><input type="text" name="from" id="moto-from" required data-i18n-ph="ph_from" placeholder="موقعك من GPS ولا أكتب الحومة"></div>
-                <div class="form-group"><label><i class="fas fa-flag-checkered"></i> <span data-i18n="lbl_to">لوين؟</span></label><input type="text" name="to" id="moto-to" required data-i18n-ph="ph_to" placeholder="كليكي على الخريطة ولا أكتب الوجهة"></div>
-                <div class="modal-price-box" id="moto-price-box"><h3><span data-i18n="lbl_est_price">السعر التقديري:</span> <span class="amount" id="moto-amount">0</span> <span data-i18n="currency">دينار</span></h3></div>
-                <p class="price-disclaimer" id="moto-disclaimer" data-i18n="disclaimer_taxi">* السعر تقديري حسب المسافة المباشرة.</p>
-                <div class="form-group"><label><i class="fas fa-box"></i> <span data-i18n="lbl_details">شنوة ننقلولك؟</span></label><input type="text" name="details" required data-i18n-ph="ph_details" placeholder="شخص ولا حوايج؟"></div>
-                <button type="submit" class="btn"><i class="fab fa-whatsapp"></i> <span data-i18n="btn_send">إرسال الطلب للواتساب</span></button>
-            </form>
-        </div>
-    </div>
-
-    <!-- Colis / Hadaya -->
-    <div id="modal-colis" class="modal">
-        <div class="modal-content">
-            <span class="close-btn" onclick="closeModal('modal-colis')">&times;</span>
-            <h2 style="text-align: center; color: var(--orange); margin-bottom: 20px;"><i class="fas fa-box-open"></i> <span data-i18n="title_colis">توصيل الطلبات والهدايا</span></h2>
-            <button class="btn-gps" onclick="getLocation('colis')"><i class="fas fa-location-arrow"></i> <span data-i18n="btn_gps">1. حدد موقعي (GPS)</span></button>
-            <div class="map-instructions" data-i18n="map_inst">2. أستعمل البحث فوق الخريطة، ولا كليكي مباشرة على الخريطة لتحديد وجهتك.</div>
-            <div id="map-colis" class="modal-map-container"></div>
-            <form onsubmit="sendWhatsApp(event, 'كوليس')">
-                <div class="form-group"><label><i class="fas fa-user"></i> <span data-i18n="lbl_name">الاسم</span></label><input type="text" name="name" required data-i18n-ph="ph_name" placeholder="اسمك"></div>
-                <div class="form-group"><label><i class="fas fa-phone"></i> <span data-i18n="lbl_phone">رقم الهاتف</span></label><input type="tel" name="phone" required data-i18n-ph="ph_phone" placeholder="رقم هاتفك"></div>
-                <div class="form-group"><label><i class="fas fa-home"></i> <span data-i18n="lbl_from">منين؟</span></label><input type="text" name="from" id="colis-from" required data-i18n-ph="ph_from" placeholder="موقعك من GPS ولا أكتب الحومة"></div>
-                <div class="form-group"><label><i class="fas fa-flag-checkered"></i> <span data-i18n="lbl_to">لوين؟</span></label><input type="text" name="to" id="colis-to" required data-i18n-ph="ph_to" placeholder="كليكي على الخريطة ولا أكتب الوجهة"></div>
-                <div class="modal-price-box" id="colis-price-box"><h3><span data-i18n="lbl_est_price">السعر التقديري:</span> <span class="amount" id="colis-amount">0</span> <span data-i18n="currency">دينار</span></h3></div>
-                <p class="price-disclaimer" id="colis-disclaimer" data-i18n="disclaimer_taxi">* السعر تقديري حسب المسافة المباشرة.</p>
-                <div class="form-group"><label><i class="fas fa-box"></i> <span data-i18n="lbl_details">شنوة ننقلولك؟</span></label><input type="text" name="details" required data-i18n-ph="ph_details" placeholder="وصف الطلب"></div>
-                <button type="submit" class="btn"><i class="fab fa-whatsapp"></i> <span data-i18n="btn_send">إرسال الطلب للواتساب</span></button>
-            </form>
-        </div>
-    </div>
-
-    <!-- Mat3em / Kaskrout -->
-    <div id="modal-mat3em" class="modal">
-        <div class="modal-content">
-            <span class="close-btn" onclick="closeModal('modal-mat3em')">&times;</span>
-            <h2 style="text-align: center; color: var(--orange); margin-bottom: 20px;"><i class="fas fa-hamburger"></i> <span data-i18n="title_mat3em">جلب الماكلة / الكسكروت</span></h2>
-            <form onsubmit="handleSubmit(event, 'Mekla / Kaskrout')">
-                <div class="form-group"><label><i class="fas fa-user"></i> <span data-i18n="lbl_name">الاسم</span></label><input type="text" name="name" required data-i18n-ph="ph_name" placeholder="اسمك"></div>
-                <div class="form-group"><label><i class="fas fa-phone"></i> <span data-i18n="lbl_phone">رقم الهاتف</span></label><input type="tel" name="phone" required data-i18n-ph="ph_phone" placeholder="رقم هاتفك"></div>
-                <div class="form-group"><label><i class="fas fa-map-marker-alt"></i> <span data-i18n="lbl_address">وين تسكن</span></label><input type="text" name="from" required data-i18n-ph="ph_address" placeholder="عنوانك"></div>
-                
-                <div class="form-group">
-                    <label><i class="fas fa-utensils"></i> شنوة تحب تاكل؟</label>
-                    <select name="details" required>
-                        <option value="">-- إختار --</option>
-                        <option value="Sandwich">Sandwich</option>
-                        <option value="Jus">Jus</option>
-                        <option value="Pizza">Pizza</option>
-                        <option value="Mlawi">Mlawi</option>
-                        <option value="Brik">Brik</option>
-                        <option value="Chapati">Chapati</option>
-                        <option value="Café">Café</option>
-                    </select>
-                </div>
-                
-                <div class="form-group"><label><i class="fas fa-store"></i> <span data-i18n="lbl_ma7al">اسم المحل / l'7arif</span></label><input type="text" name="ma7al" required data-i18n-ph="ph_ma7al" placeholder="اسم المحل"></div>
-                <button type="submit" class="btn"><i class="fab fa-whatsapp"></i> <span data-i18n="btn_send_admin">إرسال الطلب للإدارة</span></button>
-            </form>
-        </div>
-    </div>
-
-    <!-- Facture -->
-    <div id="modal-facture" class="modal">
-        <div class="modal-content">
-            <span class="close-btn" onclick="closeModal('modal-facture')">&times;</span>
-            <h2 style="text-align: center; color: var(--orange); margin-bottom: 20px;"><i class="fas fa-file-invoice-dollar"></i> <span data-i18n="title_facture">خلاص الفواتير</span></h2>
-            <form onsubmit="handleSubmit(event, 'Fawtir')">
-                <div class="form-group"><label><i class="fas fa-user"></i> <span data-i18n="lbl_name">الاسم</span></label><input type="text" name="name" required data-i18n-ph="ph_name" placeholder="اسمك"></div>
-                <div class="form-group"><label><i class="fas fa-phone"></i> <span data-i18n="lbl_phone">رقم الهاتف</span></label><input type="tel" name="phone" required data-i18n-ph="ph_phone" placeholder="رقم هاتفك"></div>
-                <div class="form-group"><label><i class="fas fa-map-marker-alt"></i> <span data-i18n="lbl_address">وين تسكن</span></label><input type="text" name="from" required data-i18n-ph="ph_address" placeholder="عنوانك"></div>
-                
-                <div class="form-group">
-                    <label><i class="fas fa-file-alt"></i> شنوة نوع الفاتورة؟</label>
-                    <select name="details" required>
-                        <option value="">-- إختار --</option>
-                        <option value="STEG">STEG</option>
-                        <option value="SONEDE">SONEDE</option>
-                        <option value="Internet">Internet</option>
-                        <option value="Téléphone">Téléphone</option>
-                    </select>
-                </div>
-                <button type="submit" class="btn"><i class="fab fa-whatsapp"></i> <span data-i18n="btn_send_admin">إرسال الطلب للإدارة</span></button>
-            </form>
-        </div>
-    </div>
-
-    <!-- Achat -->
-    <div id="modal-achat" class="modal">
-        <div class="modal-content">
-            <span class="close-btn" onclick="closeModal('modal-achat')">&times;</span>
-            <h2 style="text-align: center; color: var(--orange); margin-bottom: 20px;"><i class="fas fa-shopping-cart"></i> <span data-i18n="title_achat">قضاء الحاجيات</span></h2>
-            <form onsubmit="handleSubmit(event, 'Achat')">
-                <div class="form-group"><label><i class="fas fa-user"></i> <span data-i18n="lbl_name">الاسم</span></label><input type="text" name="name" required data-i18n-ph="ph_name" placeholder="اسمك"></div>
-                <div class="form-group"><label><i class="fas fa-phone"></i> <span data-i18n="lbl_phone">رقم الهاتف</span></label><input type="tel" name="phone" required data-i18n-ph="ph_phone" placeholder="رقم هاتفك"></div>
-                <div class="form-group"><label><i class="fas fa-map-marker-alt"></i> <span data-i18n="lbl_address">وين تسكن</span></label><input type="text" name="from" required data-i18n-ph="ph_address" placeholder="عنوانك"></div>
-                <div class="form-group"><label><i class="fas fa-shopping-basket"></i> <span data-i18n="lbl_groceries">شنوة تحب نشريلك؟</span></label><input type="text" name="details" required data-i18n-ph="ph_groceries" placeholder="قائمة الحاجيات"></div>
-                <button type="submit" class="btn"><i class="fab fa-whatsapp"></i> <span data-i18n="btn_send_admin">إرسال الطلب للإدارة</span></button>
-            </form>
-        </div>
-    </div>
-
-    <!-- Tracking Page -->
-    <div id="modal-tracking" class="modal">
-        <div class="modal-content">
-            <span class="close-btn" onclick="closeModal('modal-tracking')">&times;</span>
-            <h2 style="text-align: center; color: var(--orange); margin-bottom: 20px;"><i class="fas fa-search"></i> <span data-i18n="title_tracking">تتبع الطلب</span></h2>
-            <p style="text-align: center; font-size: 14px; margin-bottom: 10px;" data-i18n="tracking_inst">أدخل الكود الذي أعطاك إياه الأدمن</p>
-            <div class="form-group"><input type="text" id="tracking-code" placeholder="الكود (مثال: C1)" data-i18n-ph="ph_code"></div>
-            <button class="btn" onclick="getTracking()"><i class="fas fa-search"></i> <span data-i18n="btn_track">شوف الطلب</span></button>
-            <div id="tracking-result" class="tracking-box"></div>
-        </div>
-    </div>
-
-    <!-- Admin Dashboard -->
-    <div id="modal-admin" class="modal">
-        <div class="modal-content" style="max-width: 600px;">
-            <span class="close-btn" onclick="closeModal('modal-admin')">&times;</span>
-            <h2 style="text-align: center; color: var(--orange); margin-bottom: 20px;"><i class="fas fa-lock"></i> Espace Admin</h2>
-            
-            <div id="admin-login" class="login-box active">
-                <div class="form-group"><label>Email</label><input type="email" id="admin-email" placeholder="mosrati60@gmail.com"></div>
-                <div class="form-group"><label>Mot de passe</label><input type="password" id="admin-password" placeholder="********"></div>
-                <button class="btn" onclick="loginAdmin()">Connexion</button>
-                <p style="color:red; text-align:center; margin-top:10px; display:none;" id="login-error">Email wala Mot de passe ghalet!</p>
-            </div>
-
-            <div id="admin-content" class="admin-content">
-                <button class="btn" style="background:#dc3545; margin-bottom:15px;" onclick="logoutAdmin()">Déconnexion</button>
-                
-                <div class="admin-tabs">
-                    <div class="admin-tab active" onclick="switchAdminTab('settings')">Paramètres</div>
-                    <div class="admin-tab" onclick="switchAdminTab('orders')">Commandes</div>
-                </div>
-
-                <div id="tab-settings" class="tab-content active">
-                    <h3 style="color: var(--orange); margin-bottom: 10px;">Paramètres</h3>
-                    <div class="form-group"><label>Nessba Taxi/Moto/Colis (DT/km)</label><input type="number" id="setting-rate-km" step="0.001" value="0.800"></div>
-                    <div class="form-group"><label>Nessba Mat3em/Fawtir/Achat (%)</label><input type="number" id="setting-rate-other" step="0.1" value="15"></div>
-                    <button class="btn" onclick="saveSettings()">Enregistrer</button>
-                    <p class="success-msg" id="settings-success">Paramètres sauvegardés!</p>
-                </div>
-
-                <div id="tab-orders" class="tab-content">
-                    <h3 style="color: var(--orange); margin-bottom: 10px;">Commandes</h3>
-                    <div id="admin-orders-list" class="admin-list"></div>
+            <div class="header-right">
+                <a href="tel:+21623348531" class="header-phone"><i class="fas fa-phone-alt"></i> 23 348 531</a>
+                <div class="header-buttons">
+                    <div class="lang-switcher">
+                        <i class="fas fa-globe"></i>
+                        <select id="langSelect" onchange="changeLanguage(this.value)">
+                            <option value="ar">العربية</option>
+                            <option value="fr">FR</option>
+                            <option value="en">EN</option>
+                            <option value="it">IT</option>
+                        </select>
+                    </div>
+                    <a href="https://www.facebook.com/share/1Mt1LxrL7c/" target="_blank" class="facebook-btn"><i class="fab fa-facebook-f"></i></a>
+                    <button class="reclamation-btn" onclick="openModal('modal-reclamation')" data-i18n="btn_reclamation"><i class="fas fa-headset"></i> شكاوى</button>
                 </div>
             </div>
-        </div>
-    </div>
+        </header>
 
-    <!-- Rating (Ta9yem) -->
-    <div id="modal-avis" class="modal">
-        <div class="modal-content">
-            <span class="close-btn" onclick="closeModal('modal-avis')">&times;</span>
-            <h2 style="text-align: center; color: var(--orange); margin-bottom: 20px;"><i class="fas fa-star"></i> <span data-i18n="title_avis">تقييم الخدمة</span></h2>
-            <p style="text-align: center; font-size: 14px;" data-i18n="avis_inst">كيفاش كانت الخدمة؟</p>
-            <div class="rating-stars" id="rating-stars">
-                <i class="fas fa-star" data-value="1" onclick="setRating(1)"></i>
-                <i class="fas fa-star" data-value="2" onclick="setRating(2)"></i>
-                <i class="fas fa-star" data-value="3" onclick="setRating(3)"></i>
-                <i class="fas fa-star" data-value="4" onclick="setRating(4)"></i>
-                <i class="fas fa-star" data-value="5" onclick="setRating(5)"></i>
+        <section class="hero">
+            <h1 data-i18n="hero_title">إنت ما تتحركش... Mosrati Express تتحرك عليك!</h1>
+            <p data-i18n="hero_sub">شريكك الموثوق</p>
+        </section>
+
+        <section class="services">
+            <h2 data-i18n="services_title">خدماتنا</h2>
+            <div class="services-grid">
+                <div class="service-card" onclick="openModal('modal-taxi')"><i class="fas fa-car"></i><h3 data-i18n="svc_taxi">التنقل بالسيارة</h3></div>
+                <div class="service-card" onclick="openModal('modal-moto')"><i class="fas fa-motorcycle"></i><h3 data-i18n="svc_moto">التنقل بالموتور</h3></div>
+                <div class="service-card" onclick="openModal('modal-colis')"><i class="fas fa-box-open"></i><h3 data-i18n="svc_colis">توصيل الطلبات والهدايا</h3></div>
+                <div class="service-card" onclick="openModal('modal-mat3em')"><i class="fas fa-hamburger"></i><h3 data-i18n="svc_mat3em">جلب الماكلة / الكسكروت</h3></div>
+                <div class="service-card" onclick="openModal('modal-achat')"><i class="fas fa-shopping-cart"></i><h3 data-i18n="svc_achat">قضاء الحاجيات</h3></div>
+                <div class="service-card" onclick="openModal('modal-facture')"><i class="fas fa-file-invoice-dollar"></i><h3 data-i18n="svc_facture">خلاص الفواتير</h3></div>
             </div>
-            <div class="form-group"><label><i class="fas fa-comment"></i> <span data-i18n="lbl_comment">ملاحظة (اختياري)</span></label><textarea id="avis-comment" rows="3" data-i18n-ph="ph_comment" placeholder="شنوة عجبك؟ شنوة نجمنا نحسنو؟"></textarea></div>
-            <button class="btn" onclick="submitAvis()"><i class="fab fa-whatsapp"></i> <span data-i18n="btn_send_avis">إرسال التقييم</span></button>
-        </div>
-    </div>
+        </section>
 
-    <!-- Reclamation -->
-    <div id="modal-reclamation" class="modal">
-        <div class="modal-content">
-            <span class="close-btn" onclick="closeModal('modal-reclamation')">&times;</span>
-            <h2 style="text-align: center; color: var(--orange); margin-bottom: 20px;"><i class="fas fa-headset"></i> <span data-i18n="title_reclamation">شكاوى</span></h2>
-            <form onsubmit="sendWhatsApp(event, 'شكاوى')">
-                <div class="form-group"><label><i class="fas fa-user"></i> <span data-i18n="lbl_name">الاسم</span></label><input type="text" name="name" required data-i18n-ph="ph_name" placeholder="اسمك"></div>
-                <div class="form-group"><label><i class="fas fa-phone"></i> <span data-i18n="lbl_phone">رقم الهاتف</span></label><input type="tel" name="phone" required data-i18n-ph="ph_phone" placeholder="رقم هاتفك"></div>
-                <div class="form-group"><label><i class="fas fa-comment"></i> <span data-i18n="lbl_reclamation">ملاحظة</span></label><textarea name="details" rows="3" required data-i18n-ph="ph_reclamation" placeholder="شنوة المشكل؟"></textarea></div>
-                <button type="submit" class="btn"><i class="fab fa-whatsapp"></i> <span data-i18n="btn_send_reclamation">إرسال الشكوى</span></button>
-            </form>
+        <footer><p>&copy; 2024 <span>Mosrati Express</span>. <span data-i18n="footer_rights">جميع الحقوق محفوظة.</span></p></footer>
+
+        <!-- Taxi -->
+        <div id="modal-taxi" class="modal">
+            <div class="modal-content">
+                <span class="close-btn" onclick="closeModal('modal-taxi')">&times;</span>
+                <h2 style="text-align: center; color: var(--orange); margin-bottom: 20px;"><i class="fas fa-car"></i> <span data-i18n="title_taxi">التنقل بالسيارة</span></h2>
+                <button class="btn-gps" onclick="getLocation('taxi')"><i class="fas fa-location-arrow"></i> <span data-i18n="btn_gps">1. حدد موقعي (GPS)</span></button>
+                <div class="map-instructions" data-i18n="map_inst">2. أستعمل البحث فوق الخريطة، ولا كليكي مباشرة على الخريطة لتحديد وجهتك.</div>
+                <div id="map-taxi" class="modal-map-container"></div>
+                <form onsubmit="sendWhatsApp(event, 'تاكسي سيارة')">
+                    <div class="form-group"><label><i class="fas fa-user"></i> <span data-i18n="lbl_name">الاسم</span></label><input type="text" name="name" required data-i18n-ph="ph_name" placeholder="اسمك"></div>
+                    <div class="form-group"><label><i class="fas fa-phone"></i> <span data-i18n="lbl_phone">رقم الهاتف</span></label><input type="tel" name="phone" required data-i18n-ph="ph_phone" placeholder="رقم هاتفك"></div>
+                    <div class="form-group"><label><i class="fas fa-home"></i> <span data-i18n="lbl_from">منين؟</span></label><input type="text" name="from" id="taxi-from" required data-i18n-ph="ph_from" placeholder="موقعك من GPS ولا أكتب الحومة"></div>
+                    <div class="form-group"><label><i class="fas fa-flag-checkered"></i> <span data-i18n="lbl_to">لوين؟</span></label><input type="text" name="to" id="taxi-to" required data-i18n-ph="ph_to" placeholder="كليكي على الخريطة ولا أكتب الوجهة"></div>
+                    <div class="modal-price-box" id="taxi-price-box"><h3><span data-i18n="lbl_est_price">السعر التقديري:</span> <span class="amount" id="taxi-amount">0</span> <span data-i18n="currency">دينار</span></h3></div>
+                    <p class="price-disclaimer" id="taxi-disclaimer" data-i18n="disclaimer_taxi">* السعر تقديري حسب المسافة المباشرة.</p>
+                    <div class="form-group"><label><i class="fas fa-clock"></i> <span data-i18n="lbl_time">وقتاش تحب الكراية؟</span></label><input type="text" name="time" required data-i18n-ph="ph_time" placeholder="مثال: توة فيسع"></div>
+                    <button type="submit" class="btn"><i class="fab fa-whatsapp"></i> <span data-i18n="btn_send">إرسال الطلب للواتساب</span></button>
+                </form>
+            </div>
         </div>
-    </div>
+
+        <!-- Moto -->
+        <div id="modal-moto" class="modal">
+            <div class="modal-content">
+                <span class="close-btn" onclick="closeModal('modal-moto')">&times;</span>
+                <h2 style="text-align: center; color: var(--orange); margin-bottom: 20px;"><i class="fas fa-motorcycle"></i> <span data-i18n="title_moto">التنقل بالموتور</span></h2>
+                <button class="btn-gps" onclick="getLocation('moto')"><i class="fas fa-location-arrow"></i> <span data-i18n="btn_gps">1. حدد موقعي (GPS)</span></button>
+                <div class="map-instructions" data-i18n="map_inst">2. أستعمل البحث فوق الخريطة، ولا كليكي مباشرة على الخريطة لتحديد وجهتك.</div>
+                <div id="map-moto" class="modal-map-container"></div>
+                <form onsubmit="sendWhatsApp(event, 'موتو')">
+                    <div class="form-group"><label><i class="fas fa-user"></i> <span data-i18n="lbl_name">الاسم</span></label><input type="text" name="name" required data-i18n-ph="ph_name" placeholder="اسمك"></div>
+                    <div class="form-group"><label><i class="fas fa-phone"></i> <span data-i18n="lbl_phone">رقم الهاتف</span></label><input type="tel" name="phone" required data-i18n-ph="ph_phone" placeholder="رقم هاتفك"></div>
+                    <div class="form-group"><label><i class="fas fa-home"></i> <span data-i18n="lbl_from">منين؟</span></label><input type="text" name="from" id="moto-from" required data-i18n-ph="ph_from" placeholder="موقعك من GPS ولا أكتب الحومة"></div>
+                    <div class="form-group"><label><i class="fas fa-flag-checkered"></i> <span data-i18n="lbl_to">لوين؟</span></label><input type="text" name="to" id="moto-to" required data-i18n-ph="ph_to" placeholder="كليكي على الخريطة ولا أكتب الوجهة"></div>
+                    <div class="modal-price-box" id="moto-price-box"><h3><span data-i18n="lbl_est_price">السعر التقديري:</span> <span class="amount" id="moto-amount">0</span> <span data-i18n="currency">دينار</span></h3></div>
+                    <p class="price-disclaimer" id="moto-disclaimer" data-i18n="disclaimer_taxi">* السعر تقديري حسب المسافة المباشرة.</p>
+                    <div class="form-group"><label><i class="fas fa-box"></i> <span data-i18n="lbl_details">شنوة ننقلولك؟</span></label><input type="text" name="details" required data-i18n-ph="ph_details" placeholder="شخص ولا حوايج؟"></div>
+                    <button type="submit" class="btn"><i class="fab fa-whatsapp"></i> <span data-i18n="btn_send">إرسال الطلب للواتساب</span></button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Colis / Hadaya -->
+        <div id="modal-colis" class="modal">
+            <div class="modal-content">
+                <span class="close-btn" onclick="closeModal('modal-colis')">&times;</span>
+                <h2 style="text-align: center; color: var(--orange); margin-bottom: 20px;"><i class="fas fa-box-open"></i> <span data-i18n="title_colis">توصيل الطلبات والهدايا</span></h2>
+                <button class="btn-gps" onclick="getLocation('colis')"><i class="fas fa-location-arrow"></i> <span data-i18n="btn_gps">1. حدد موقعي (GPS)</span></button>
+                <div class="map-instructions" data-i18n="map_inst">2. أستعمل البحث فوق الخريطة، ولا كليكي مباشرة على الخريطة لتحديد وجهتك.</div>
+                <div id="map-colis" class="modal-map-container"></div>
+                <form onsubmit="sendWhatsApp(event, 'كوليس')">
+                    <div class="form-group"><label><i class="fas fa-user"></i> <span data-i18n="lbl_name">الاسم</span></label><input type="text" name="name" required data-i18n-ph="ph_name" placeholder="اسمك"></div>
+                    <div class="form-group"><label><i class="fas fa-phone"></i> <span data-i18n="lbl_phone">رقم الهاتف</span></label><input type="tel" name="phone" required data-i18n-ph="ph_phone" placeholder="رقم هاتفك"></div>
+                    <div class="form-group"><label><i class="fas fa-home"></i> <span data-i18n="lbl_from">منين؟</span></label><input type="text" name="from" id="colis-from" required data-i18n-ph="ph_from" placeholder="موقعك من GPS ولا أكتب الحومة"></div>
+                    <div class="form-group"><label><i class="fas fa-flag-checkered"></i> <span data-i18n="lbl_to">لوين؟</span></label><input type="text" name="to" id="colis-to" required data-i18n-ph="ph_to" placeholder="كليكي على الخريطة ولا أكتب الوجهة"></div>
+                    <div class="modal-price-box" id="colis-price-box"><h3><span data-i18n="lbl_est_price">السعر التقديري:</span> <span class="amount" id="colis-amount">0</span> <span data-i18n="currency">دينار</span></h3></div>
+                    <p class="price-disclaimer" id="colis-disclaimer" data-i18n="disclaimer_taxi">* السعر تقديري حسب المسافة المباشرة.</p>
+                    <div class="form-group"><label><i class="fas fa-box"></i> <span data-i18n="lbl_details">شنوة ننقلولك؟</span></label><input type="text" name="details" required data-i18n-ph="ph_details" placeholder="وصف الطلب"></div>
+                    <button type="submit" class="btn"><i class="fab fa-whatsapp"></i> <span data-i18n="btn_send">إرسال الطلب للواتساب</span></button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Mat3em / Kaskrout -->
+        <div id="modal-mat3em" class="modal">
+            <div class="modal-content">
+                <span class="close-btn" onclick="closeModal('modal-mat3em')">&times;</span>
+                <h2 style="text-align: center; color: var(--orange); margin-bottom: 20px;"><i class="fas fa-hamburger"></i> <span data-i18n="title_mat3em">جلب الماكلة / الكسكروت</span></h2>
+                <form onsubmit="handleSubmit(event, 'Mekla / Kaskrout')">
+                    <div class="form-group"><label><i class="fas fa-user"></i> <span data-i18n="lbl_name">الاسم</span></label><input type="text" name="name" required data-i18n-ph="ph_name" placeholder="اسمك"></div>
+                    <div class="form-group"><label><i class="fas fa-phone"></i> <span data-i18n="lbl_phone">رقم الهاتف</span></label><input type="tel" name="phone" required data-i18n-ph="ph_phone" placeholder="رقم هاتفك"></div>
+                    <div class="form-group"><label><i class="fas fa-map-marker-alt"></i> <span data-i18n="lbl_address">وين تسكن</span></label><input type="text" name="from" required data-i18n-ph="ph_address" placeholder="عنوانك"></div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-utensils"></i> شنوة تحب تاكل؟</label>
+                        <select name="details" required>
+                            <option value="">-- إختار --</option>
+                            <option value="Sandwich">Sandwich</option>
+                            <option value="Jus">Jus</option>
+                            <option value="Pizza">Pizza</option>
+                            <option value="Mlawi">Mlawi</option>
+                            <option value="Brik">Brik</option>
+                            <option value="Chapati">Chapati</option>
+                            <option value="Café">Café</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group"><label><i class="fas fa-store"></i> <span data-i18n="lbl_ma7al">اسم المحل / l'7arif</span></label><input type="text" name="ma7al" required data-i18n-ph="ph_ma7al" placeholder="اسم المحل"></div>
+                    <button type="submit" class="btn"><i class="fab fa-whatsapp"></i> <span data-i18n="btn_send_admin">إرسال الطلب للإدارة</span></button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Facture -->
+        <div id="modal-facture" class="modal">
+            <div class="modal-content">
+                <span class="close-btn" onclick="closeModal('modal-facture')">&times;</span>
+                <h2 style="text-align: center; color: var(--orange); margin-bottom: 20px;"><i class="fas fa-file-invoice-dollar"></i> <span data-i18n="title_facture">خلاص الفواتير</span></h2>
+                <form onsubmit="handleSubmit(event, 'Fawtir')">
+                    <div class="form-group"><label><i class="fas fa-user"></i> <span data-i18n="lbl_name">الاسم</span></label><input type="text" name="name" required data-i18n-ph="ph_name" placeholder="اسمك"></div>
+                    <div class="form-group"><label><i class="fas fa-phone"></i> <span data-i18n="lbl_phone">رقم الهاتف</span></label><input type="tel" name="phone" required data-i18n-ph="ph_phone" placeholder="رقم هاتفك"></div>
+                    <div class="form-group"><label><i class="fas fa-map-marker-alt"></i> <span data-i18n="lbl_address">وين تسكن</span></label><input type="text" name="from" required data-i18n-ph="ph_address" placeholder="عنوانك"></div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-file-alt"></i> شنوة نوع الفاتورة؟</label>
+                        <select name="details" required>
+                            <option value="">-- إختار --</option>
+                            <option value="STEG">STEG</option>
+                            <option value="SONEDE">SONEDE</option>
+                            <option value="Internet">Internet</option>
+                            <option value="Téléphone">Téléphone</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn"><i class="fab fa-whatsapp"></i> <span data-i18n="btn_send_admin">إرسال الطلب للإدارة</span></button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Achat -->
+        <div id="modal-achat" class="modal">
+            <div class="modal-content">
+                <span class="close-btn" onclick="closeModal('modal-achat')">&times;</span>
+                <h2 style="text-align: center; color: var(--orange); margin-bottom: 20px;"><i class="fas fa-shopping-cart"></i> <span data-i18n="title_achat">قضاء الحاجيات</span></h2>
+                <form onsubmit="handleSubmit(event, 'Achat')">
+                    <div class="form-group"><label><i class="fas fa-user"></i> <span data-i18n="lbl_name">الاسم</span></label><input type="text" name="name" required data-i18n-ph="ph_name" placeholder="اسمك"></div>
+                    <div class="form-group"><label><i class="fas fa-phone"></i> <span data-i18n="lbl_phone">رقم الهاتف</span></label><input type="tel" name="phone" required data-i18n-ph="ph_phone" placeholder="رقم هاتفك"></div>
+                    <div class="form-group"><label><i class="fas fa-map-marker-alt"></i> <span data-i18n="lbl_address">وين تسكن</span></label><input type="text" name="from" required data-i18n-ph="ph_address" placeholder="عنوانك"></div>
+                    <div class="form-group"><label><i class="fas fa-shopping-basket"></i> <span data-i18n="lbl_groceries">شنوة تحب نشريلك؟</span></label><input type="text" name="details" required data-i18n-ph="ph_groceries" placeholder="قائمة الحاجيات"></div>
+                    <button type="submit" class="btn"><i class="fab fa-whatsapp"></i> <span data-i18n="btn_send_admin">إرسال الطلب للإدارة</span></button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Tracking Page -->
+        <div id="modal-tracking" class="modal">
+            <div class="modal-content">
+                <span class="close-btn" onclick="closeModal('modal-tracking')">&times;</span>
+                <h2 style="text-align: center; color: var(--orange); margin-bottom: 20px;"><i class="fas fa-search"></i> <span data-i18n="title_tracking">تتبع الطلب</span></h2>
+                <p style="text-align: center; font-size: 14px; margin-bottom: 10px;" data-i18n="tracking_inst">أدخل الكود الذي أعطاك إياه الأدمن</p>
+                <div class="form-group"><input type="text" id="tracking-code" placeholder="الكود (مثال: C1)" data-i18n-ph="ph_code"></div>
+                <button class="btn" onclick="getTracking()"><i class="fas fa-search"></i> <span data-i18n="btn_track">شوف الطلب</span></button>
+                <div id="tracking-result" class="tracking-box"></div>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="modal-admin" class="modal">
+            <div class="modal-content" style="max-width: 600px;">
+                <span class="close-btn" onclick="closeModal('modal-admin')">&times;</span>
+                <h2 style="text-align: center; color: var(--orange); margin-bottom: 20px;"><i class="fas fa-lock"></i> Espace Admin</h2>
+                
+                <div id="admin-login" class="login-box active">
+                    <div class="form-group"><label>Email</label><input type="email" id="admin-email" placeholder="mosrati60@gmail.com"></div>
+                    <div class="form-group"><label>Mot de passe</label><input type="password" id="admin-password" placeholder="********"></div>
+                    <button class="btn" onclick="loginAdmin()">Connexion</button>
+                    <p style="color:red; text-align:center; margin-top:10px; display:none;" id="login-error">Email wala Mot de passe ghalet!</p>
+                </div>
+
+                <div id="admin-content" class="admin-content">
+                    <button class="btn" style="background:#dc3545; margin-bottom:15px;" onclick="logoutAdmin()">Déconnexion</button>
+                    
+                    <div class="admin-tabs">
+                        <div class="admin-tab active" onclick="switchAdminTab('settings')">Paramètres</div>
+                        <div class="admin-tab" onclick="switchAdminTab('orders')">Commandes</div>
+                    </div>
+
+                    <div id="tab-settings" class="tab-content active">
+                        <h3 style="color: var(--orange); margin-bottom: 10px;">Paramètres</h3>
+                        <div class="form-group"><label>Nessba Taxi/Moto/Colis (DT/km)</label><input type="number" id="setting-rate-km" step="0.001" value="0.800"></div>
+                        <div class="form-group"><label>Nessba Mat3em/Fawtir/Achat (%)</label><input type="number" id="setting-rate-other" step="0.1" value="15"></div>
+                        <button class="btn" onclick="saveSettings()">Enregistrer</button>
+                        <p class="success-msg" id="settings-success">Paramètres sauvegardés!</p>
+                    </div>
+
+                    <div id="tab-orders" class="tab-content">
+                        <h3 style="color: var(--orange); margin-bottom: 10px;">Commandes</h3>
+                        <div id="admin-orders-list" class="admin-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rating (Ta9yem) -->
+        <div id="modal-avis" class="modal">
+            <div class="modal-content">
+                <span class="close-btn" onclick="closeModal('modal-avis')">&times;</span>
+                <h2 style="text-align: center; color: var(--orange); margin-bottom: 20px;"><i class="fas fa-star"></i> <span data-i18n="title_avis">تقييم الخدمة</span></h2>
+                <p style="text-align: center; font-size: 14px;" data-i18n="avis_inst">كيفاش كانت الخدمة؟</p>
+                <div class="rating-stars" id="rating-stars">
+                    <i class="fas fa-star" data-value="1" onclick="setRating(1)"></i>
+                    <i class="fas fa-star" data-value="2" onclick="setRating(2)"></i>
+                    <i class="fas fa-star" data-value="3" onclick="setRating(3)"></i>
+                    <i class="fas fa-star" data-value="4" onclick="setRating(4)"></i>
+                    <i class="fas fa-star" data-value="5" onclick="setRating(5)"></i>
+                </div>
+                <div class="form-group"><label><i class="fas fa-comment"></i> <span data-i18n="lbl_comment">ملاحظة (اختياري)</span></label><textarea id="avis-comment" rows="3" data-i18n-ph="ph_comment" placeholder="شنوة عجبك؟ شنوة نجمنا نحسنو؟"></textarea></div>
+                <button class="btn" onclick="submitAvis()"><i class="fab fa-whatsapp"></i> <span data-i18n="btn_send_avis">إرسال التقييم</span></button>
+            </div>
+        </div>
+
+        <!-- Reclamation -->
+        <div id="modal-reclamation" class="modal">
+            <div class="modal-content">
+                <span class="close-btn" onclick="closeModal('modal-reclamation')">&times;</span>
+                <h2 style="text-align: center; color: var(--orange); margin-bottom: 20px;"><i class="fas fa-headset"></i> <span data-i18n="title_reclamation">شكاوى</span></h2>
+                <form onsubmit="sendWhatsApp(event, 'شكاوى')">
+                    <div class="form-group"><label><i class="fas fa-user"></i> <span data-i18n="lbl_name">الاسم</span></label><input type="text" name="name" required data-i18n-ph="ph_name" placeholder="اسمك"></div>
+                    <div class="form-group"><label><i class="fas fa-phone"></i> <span data-i18n="lbl_phone">رقم الهاتف</span></label><input type="tel" name="phone" required data-i18n-ph="ph_phone" placeholder="رقم هاتفك"></div>
+                    <div class="form-group"><label><i class="fas fa-comment"></i> <span data-i18n="lbl_reclamation">ملاحظة</span></label><textarea name="details" rows="3" required data-i18n-ph="ph_reclamation" placeholder="شنوة المشكل؟"></textarea></div>
+                    <button type="submit" class="btn"><i class="fab fa-whatsapp"></i> <span data-i18n="btn_send_reclamation">إرسال الشكوى</span></button>
+                </form>
+            </div>
+        </div>
+    </div> <!-- End Main Content -->
 
     <!-- Leaflet Scripts -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -414,6 +419,12 @@
         let mapClickMode = { taxi: 'from', moto: 'from', colis: 'from' };
 
         let settings = { rateKm: 0.800, rateOther: 15 };
+
+        // ✅ 1. Splash Screen Logic
+        setTimeout(() => {
+            document.getElementById('splash-screen').classList.add('hidden');
+            document.getElementById('main-content').classList.add('active');
+        }, 2500); // L'image tet7el 2.5 secondes
 
         function loadSettings() {
             const saved = localStorage.getItem('mosrati_settings');
