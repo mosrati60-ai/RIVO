@@ -279,7 +279,6 @@
                         </select>
                     </div>
                     
-                    <!-- L'champ elli tbadal -->
                     <div class="form-group"><label><i class="fas fa-store"></i> <span data-i18n="lbl_ma7al">Sandwich / Kaskrout</span></label><input type="text" name="ma7al" required data-i18n-ph="ph_ma7al" placeholder="اكتب تفاصيل الكسكروت (Sandwich / Kaskrout)"></div>
                     
                     <button type="submit" class="btn"><i class="fab fa-whatsapp"></i> <span data-i18n="btn_send_admin">إرسال الطلب للإدارة</span></button>
@@ -334,7 +333,7 @@
                 <span class="close-btn" onclick="closeModal('modal-tracking')">&times;</span>
                 <h2 style="text-align: center; color: var(--orange); margin-bottom: 20px;"><i class="fas fa-search"></i> <span data-i18n="title_tracking">تتبع الطلب</span></h2>
                 <p style="text-align: center; font-size: 14px; margin-bottom: 10px;" data-i18n="tracking_inst">أدخل الكود الذي أعطاك إياه الأدمن</p>
-                <div class="form-group"><input type="text" id="tracking-code" placeholder="الكود (مثال: C1)" data-i18n-ph="ph_code"></div>
+                <div class="form-group"><input type="text" id="tracking-code" placeholder="الكود (مثال: NEW-5396)" data-i18n-ph="ph_code"></div>
                 <button class="btn" onclick="getTracking()"><i class="fas fa-search"></i> <span data-i18n="btn_track">شوف الطلب</span></button>
                 <div id="tracking-result" class="tracking-box"></div>
             </div>
@@ -415,7 +414,25 @@
     <script src="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.js"></script>
     <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
 
-    <script>
+    <!-- Firebase & App Scripts -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getDatabase, ref, set, get, child } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDktgkcprfcndIW1CFRVjhvPr5bf0AHIVM",
+            authDomain: "taxi-motor-120b3.firebaseapp.com",
+            databaseURL: "https://taxi-motor-120b3-default-rtdb.europe-west1.firebasedatabase.app",
+            projectId: "taxi-motor-120b3",
+            storageBucket: "taxi-motor-120b3.firebasestorage.app",
+            messagingSenderId: "965740197595",
+            appId: "1:965740197595:web:86acdfb12f44850d1d3efe",
+            measurementId: "G-BTYHQ4CPMV"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
         const ADMIN_EMAIL_B64 = "bW9zcmF0aTYwQGdtYWlsLmNvbQ=="; // mosrati60@gmail.com
         const ADMIN_PASS_B64 = "bWFub3VyYTE1NA=="; // manoura154
         const ADMIN_WHATSAPP = "21623348531"; 
@@ -558,7 +575,7 @@
             return `${window.location.origin}${window.location.pathname}?order=${encoded}`;
         }
 
-        function handleSubmit(event, service) {
+        async function handleSubmit(event, service) {
             event.preventDefault();
             const form = event.target;
             const name = form.querySelector('[name="name"]').value;
@@ -659,69 +676,99 @@
             }
         }
 
-        function loadOrders() {
+        async function loadOrders() {
             const list = document.getElementById('admin-orders-list');
-            const orders = JSON.parse(localStorage.getItem('mosrati_orders') || '[]');
-            list.innerHTML = '';
-            if (orders.length === 0) {
-                list.innerHTML = '<p style="text-align:center;">Aucune commande pour le moment.</p>';
-                return;
-            }
-            orders.forEach((order, index) => {
-                const item = document.createElement('div');
-                item.className = 'admin-item';
-                item.innerHTML = `
-                    <h4>${order.service} - ${order.code || 'N/A'}</h4>
-                    <p><b>Client:</b> ${order.name} (${order.phone})</p>
-                    <p><b>Détails:</b> ${order.details} ${order.extra ? '('+order.extra+')' : ''}</p>
-                    <p><b>GPS/Adresse:</b> ${order.gps || order.from || 'N/A'}</p>
-                    <div class="form-group"><label>Soum (DT)</label><input type="number" step="0.01" value="${order.soum || 0}" onchange="updateOrder(${index}, 'soum', this.value)"></div>
-                    <div class="form-group"><label>Nessba (%)</label><input type="number" step="0.1" value="${order.nessba || 0}" onchange="updateOrder(${index}, 'nessba', this.value)"></div>
-                    <button class="btn btn-small" onclick="sendOrderToClient(${index})">Envoyer au Client</button>
-                `;
-                list.appendChild(item);
-            });
-        }
-
-        function updateOrder(index, field, value) {
-            const orders = JSON.parse(localStorage.getItem('mosrati_orders') || '[]');
-            if (orders[index]) {
-                orders[index][field] = parseFloat(value) || 0;
-                localStorage.setItem('mosrati_orders', JSON.stringify(orders));
-            }
-        }
-
-        function sendOrderToClient(index) {
-            const orders = JSON.parse(localStorage.getItem('mosrati_orders') || '[]');
-            const order = orders[index];
-            if (!order) return;
-            const total = order.soum + (order.soum * order.nessba / 100);
-            const msg = `مرحبا ${order.name}،%0A*طلبيتك:* ${order.code}%0A*سوم الحاجة:* ${order.soum} DT%0A*النسبة:* ${order.nessba}%0A*المجموع:* ${total.toFixed(2)} DT%0A%0A🔗 تتبع الطلب: ${window.location.origin}${window.location.pathname}?track=${order.code}`;
-            window.open(`https://wa.me/${order.phone}?text=${msg}`, '_blank');
-            showToast('تم إرسال الحساب للعميل!');
-        }
-
-        function getTracking() {
-            const code = document.getElementById('tracking-code').value.trim();
-            const data = JSON.parse(localStorage.getItem('commande_' + code));
+            list.innerHTML = '<p style="text-align:center;">Chargement...</p>';
             
-            if (data) {
-                const resultDiv = document.getElementById('tracking-result');
-                resultDiv.style.display = 'block';
-                resultDiv.innerHTML = `
-                    <h3 style="text-align:center;">الطلبية ${code}</h3>
-                    <p><b>الإسم:</b> ${data.clientName}</p>
-                    <p><b>الهاتف:</b> ${data.clientPhone}</p>
-                    <hr>
-                    <p><b>سوم الحاجة:</b> ${data.soum} DT</p>
-                    <p><b>النسبة:</b> ${data.nessba}%</p>
-                    <p style="color:var(--orange); font-size:20px; text-align:center;"><b>المجموع:</b> ${data.total.toFixed(2)} DT</p>
-                    <div class="tracking-actions">
-                        <button class="btn-confirm" onclick="confirmOrder('${code}', '${data.clientPhone}')">تأكيد</button>
-                        <button class="btn-refuse" onclick="refuseOrder('${code}')">رفض</button>
-                    </div>
-                `;
-            } else { alert('الكود غير موجود!'); }
+            try {
+                const snapshot = await get(child(ref(db), 'commandes'));
+                if (snapshot.exists()) {
+                    const orders = snapshot.val();
+                    list.innerHTML = '';
+                    
+                    // Convert object to array and reverse to show latest first
+                    const ordersArray = Object.values(orders).reverse();
+
+                    ordersArray.forEach((order) => {
+                        const item = document.createElement('div');
+                        item.className = 'admin-item';
+                        item.innerHTML = `
+                            <h4>${order.service} - ${order.code || 'N/A'}</h4>
+                            <p><b>Client:</b> ${order.clientName} (${order.clientPhone})</p>
+                            <p><b>Détails:</b> ${order.details} ${order.extra ? '('+order.extra+')' : ''}</p>
+                            <p><b>GPS/Adresse:</b> ${order.gps || order.from || 'N/A'}</p>
+                            <div class="form-group"><label>Soum (DT)</label><input type="number" step="0.01" value="${order.soum || 0}" id="soum-${order.code}"></div>
+                            <div class="form-group"><label>Nessba (%)</label><input type="number" step="0.1" value="${order.nessba || 0}" id="nessba-${order.code}"></div>
+                            <button class="btn btn-small" onclick="sendOrderToClient('${order.code}')">Envoyer au Client</button>
+                        `;
+                        list.appendChild(item);
+                    });
+                } else {
+                    list.innerHTML = '<p style="text-align:center;">Aucune commande pour le moment.</p>';
+                }
+            } catch (e) {
+                list.innerHTML = '<p style="text-align:center; color:red;">Erreur: ' + e.message + '</p>';
+            }
+        }
+
+        async function sendOrderToClient(code) {
+            const soum = parseFloat(document.getElementById('soum-' + code).value) || 0;
+            const nessba = parseFloat(document.getElementById('nessba-' + code).value) || 0;
+            const total = soum + (soum * nessba / 100);
+
+            try {
+                // Fetch current order from Firebase
+                const snapshot = await get(child(ref(db), 'commandes/' + code));
+                if (snapshot.exists()) {
+                    const order = snapshot.val();
+                    
+                    // Update Firebase with new soum and nessba
+                    await set(ref(db, 'commandes/' + code), {
+                        ...order,
+                        soum: soum,
+                        nessba: nessba,
+                        total: total.toFixed(2),
+                        status: 'priced'
+                    });
+
+                    const msg = `مرحبا ${order.clientName}،%0A*طلبيتك:* ${order.code}%0A*سوم الحاجة:* ${soum} DT%0A*النسبة:* ${nessba}%0A*المجموع:* ${total.toFixed(2)} DT%0A%0A🔗 تتبع الطلب: ${window.location.origin}${window.location.pathname}?track=${order.code}`;
+                    
+                    const waPhone = order.clientPhone.replace(/\D/g, '');
+                    window.open(`https://wa.me/216${waPhone}?text=${msg}`, '_blank');
+                    showToast('تم إرسال الحساب للعميل!');
+                }
+            } catch (e) {
+                showToast('خطأ: ' + e.message);
+            }
+        }
+
+        async function getTracking() {
+            const code = document.getElementById('tracking-code').value.trim();
+            if(!code) { alert('أدخل الكود'); return; }
+
+            try {
+                const snapshot = await get(child(ref(db), 'commandes/' + code));
+                if (snapshot.exists()) {
+                    const data = snapshot.val();
+                    const resultDiv = document.getElementById('tracking-result');
+                    resultDiv.style.display = 'block';
+                    resultDiv.innerHTML = `
+                        <h3 style="text-align:center;">الطلبية ${code}</h3>
+                        <p><b>الإسم:</b> ${data.clientName}</p>
+                        <p><b>الهاتف:</b> ${data.clientPhone}</p>
+                        <hr>
+                        <p><b>سوم الحاجة:</b> ${data.soum} DT</p>
+                        <p><b>النسبة:</b> ${data.nessba}%</p>
+                        <p style="color:var(--orange); font-size:20px; text-align:center;"><b>المجموع:</b> ${data.total} DT</p>
+                        <div class="tracking-actions">
+                            <button class="btn-confirm" onclick="confirmOrder('${code}', '${data.clientPhone}')">تأكيد</button>
+                            <button class="btn-refuse" onclick="refuseOrder('${code}')">رفض</button>
+                        </div>
+                    `;
+                } else { alert('الكود غير موجود!'); }
+            } catch(e) {
+                alert('خطأ: ' + e.message);
+            }
         }
 
         function confirmOrder(code, clientPhone) {
@@ -793,6 +840,62 @@
         loadSettings();
         checkAdminLogged();
 
+        // --- MODIFIED: Save order to Firebase instead of localStorage ---
+        // We modified the `checkOrderFromURL` to save to Firebase.
+        // When admin opens the link, the order is saved to Firebase.
+
+        async function saveOrderToFirebase(decoded) {
+            decoded.code = 'NEW-' + Math.floor(1000 + Math.random() * 9000);
+            decoded.gps = decoded.from; 
+            decoded.soum = 0;
+            decoded.nessba = 0;
+            decoded.total = 0;
+            decoded.status = 'pending';
+            
+            try {
+                await set(ref(db, 'commandes/' + decoded.code), decoded);
+                return decoded.code;
+            } catch (e) {
+                console.error("Error saving to Firebase: ", e);
+                return null;
+            }
+        }
+
+        // Override checkOrderFromURL to use Firebase
+        window.checkOrderFromURL = async function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const orderParam = urlParams.get('order');
+            if (orderParam) {
+                try {
+                    const decoded = JSON.parse(decodeURIComponent(escape(atob(orderParam))));
+                    openModal('modal-admin');
+                    
+                    // Check for duplicate in Firebase (optional)
+                    // For simplicity, we will just add it.
+                    const generatedCode = await saveOrderToFirebase(decoded);
+                    
+                    if (generatedCode) {
+                        showToast('تم استلام الطلب بنجاح! الكود: ' + generatedCode);
+                    } else {
+                        showToast('حدث خطأ أثناء حفظ الطلب');
+                    }
+
+                    if (localStorage.getItem('mosrati_admin_logged') === 'true') {
+                        document.getElementById('admin-login').classList.remove('active');
+                        document.getElementById('admin-content').classList.add('active');
+                        switchAdminTab('orders');
+                    } else {
+                        showToast('الرجاء تسجيل الدخول لرؤية الطلب');
+                    }
+                    
+                    window.history.replaceState({}, document.title, window.location.pathname);
+
+                } catch (e) {
+                    console.error("Error parsing order link", e);
+                }
+            }
+        }
+
         window.addEventListener('load', () => {
             // Check if there is an order in the URL (Admin link)
             checkOrderFromURL();
@@ -805,6 +908,7 @@
                 getTracking();
             }
         });
+
     </script>
 </body>
 </html>
