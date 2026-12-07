@@ -301,7 +301,7 @@
                     <div class="form-group">
                         <label><i class="fas fa-utensils"></i> <span data-i18n="lbl_food">شنوة تحب تاكل؟</span></label>
                         <select name="details" required>
-                            <option value="">-- <span data-i18n="select">إختار</span> --</option>
+                            <option value="">-- إختار --</option>
                             <option value="Sandwich">Sandwich</option>
                             <option value="Jus">Jus</option>
                             <option value="Pizza">Pizza</option>
@@ -309,7 +309,7 @@
                             <option value="Brik">Brik</option>
                             <option value="Chapati">Chapati</option>
                             <option value="Café">Café</option>
-                            <option value="Haja Okhra" data-i18n="other">حاجة أخرى</option>
+                            <option value="Haja Okhra">حاجة أخرى</option>
                         </select>
                     </div>
                     <div class="form-group"><label><i class="fas fa-store"></i> <span data-i18n="lbl_ma7al">منين نجيبولك؟</span></label><input type="text" name="ma7al" required data-i18n-ph="ph_ma7al" placeholder="اسم المحل / الكسكروت"></div>
@@ -330,12 +330,12 @@
                     <div class="form-group">
                         <label><i class="fas fa-file-alt"></i> <span data-i18n="lbl_bill_type">نوع الفاتورة؟</span></label>
                         <select name="details" required>
-                            <option value="">-- <span data-i18n="select">إختار</span> --</option>
+                            <option value="">-- إختار --</option>
                             <option value="STEG">STEG (ضو)</option>
                             <option value="SONEDE">SONEDE (ما)</option>
                             <option value="Internet">Internet</option>
                             <option value="Téléphone">تليفون</option>
-                            <option value="Haja Okhra" data-i18n="other">حاجة أخرى</option>
+                            <option value="Haja Okhra">حاجة أخرى</option>
                         </select>
                     </div>
                     <button type="submit" class="btn"><i class="fab fa-whatsapp"></i> <span class="btn-text" data-i18n="btn_send">إرسال الطلب</span></button>
@@ -544,7 +544,6 @@
         const installBtnModal = document.getElementById('install-btn-modal');
         const installInstructions = document.getElementById('install-instructions');
 
-        // نطلعو المودال أوتوماتيكياً كي يحل الحريف التطبيق
         setTimeout(() => {
             const isInstalled = window.matchMedia('(display-mode: standalone)').matches;
             if (!isInstalled) {
@@ -567,7 +566,6 @@
                 deferredPrompt = null;
             } else {
                 installInstructions.style.display = 'block';
-                // نعاودو نحاولو نجيبو الإذن
                 setTimeout(() => {
                     if (deferredPrompt) {
                         deferredPrompt.prompt();
@@ -736,7 +734,6 @@
             }
         };
 
-        // دالة تبديل اللغة
         window.changeLanguage = function(lang) {
             document.documentElement.lang = lang;
             document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
@@ -764,7 +761,6 @@
         document.getElementById('langSelect').value = savedLang;
         changeLanguage(savedLang);
 
-        // دالة مساعدة باش نضيفو المندوبين في الـ HTML
         window.addLivreurInput = function(name = "", phone = "") {
             const container = document.getElementById('livreurs-list');
             const div = document.createElement('div');
@@ -929,7 +925,6 @@
             if(rateColisInput) rateColisInput.value = settings.rateColis;
             if(rateOtherInput) rateOtherInput.value = settings.rateOther;
             
-            // نعبيو لائحة المندوبين
             const livreursList = document.getElementById('livreurs-list');
             livreursList.innerHTML = '';
             if (settings.livreurs.length === 0) {
@@ -945,7 +940,6 @@
             settings.rateColis = parseFloat(document.getElementById('setting-rate-colis').value) || 0.800;
             settings.rateOther = parseFloat(document.getElementById('setting-rate-other').value) || 15;
             
-            // نجمعو المندوبين
             const rows = document.querySelectorAll('.livreur-row');
             settings.livreurs = [];
             rows.forEach(row => {
@@ -1368,6 +1362,16 @@
                             refuseReason = `<p style="color:red;"><b>❌ سبب الرفض:</b> ${order.refuseReason}</p>`;
                         }
 
+                        // NEW: Bouton "توجيه للمندوب" f l'Historique w l'Assignation
+                        let historyAssignBtn = '';
+                        if (order.status === 'confirmed' || order.status === 'assigned') {
+                            if (order.livreurName) {
+                                historyAssignBtn = `<p style="color:green; font-weight:bold;">✅ Livreur: ${order.livreurName}</p>`;
+                            } else {
+                                historyAssignBtn = `<button class="btn btn-small" style="background:#28a745; margin-top:4px;" onclick="sendToLivreurFromHistory('${order.code}')">🛵 توجيه للمندوب</button>`;
+                            }
+                        }
+
                         item.innerHTML = `
                             <h4>${order.service} - ${order.code || 'N/A'} <span style="font-size:10px; color:${statusColor};">(${statusText})</span></h4>
                             <p><b>📅 Date:</b> ${timeString}</p>
@@ -1377,6 +1381,7 @@
                             ${order.livreurName ? `<p><b>🛵 Livreur:</b> ${order.livreurName}</p>` : ''}
                             ${mapBtn}
                             ${refuseReason}
+                            ${historyAssignBtn} <!-- Bouton jdid -->
                             <button class="btn btn-small" style="background:red; margin-top:4px;" onclick="deleteOrder('${order.code}')">Supprimer de l'historique</button>
                         `;
                         list.appendChild(item);
@@ -1499,6 +1504,17 @@
 
                 let note = order.adminNote || "";
                 let livreurs = settings.livreurs || [];
+                let isFawtir = order.service.includes('Fawtir');
+
+                // Lien Google Maps mte3 l'destination wala l'blasa
+                let destLink = "";
+                if (order.clientLocation && order.clientLocation.includes('http')) {
+                    destLink = order.clientLocation;
+                } else if (order.toLat && order.toLng) {
+                    destLink = `https://www.google.com/maps?q=${order.toLat},${order.toLng}`;
+                } else if (order.fromLat && order.fromLng) {
+                    destLink = `https://www.google.com/maps?q=${order.fromLat},${order.fromLng}`;
+                }
 
                 if (livreurs.length === 0) {
                     let confirmSelf = confirm("ما فماش مندوبين مسجلين في الإعدادات. تحب نفتحلك واتساب متاعك باش تبعث التفاصيل للمندوب بيدك؟");
@@ -1509,7 +1525,12 @@
                         msgAdmin += `👤 *العميل:* ${order.name}%0A`;
                         msgAdmin += `📞 *الهاتف:* ${order.phone}%0A`;
                         msgAdmin += `📍 *العنوان:* ${order.from}%0A`;
-                        msgAdmin += `💰 *السوم:* ${order.total} DT%0A`;
+                        if (destLink) msgAdmin += `🗺️ *لينك الخريطة:* ${destLink}%0A`;
+                        if (isFawtir) {
+                            msgAdmin += `💰 *المجموع:* ${order.total} DT%0A`;
+                        } else {
+                            msgAdmin += `💰 *السوم:* ${order.total} DT%0A`;
+                        }
                         if (note) {
                             msgAdmin += `📝 *ملاحظة:* ${note}%0A`;
                         }
@@ -1523,6 +1544,122 @@
                         });
                         
                         playSuccessNotification('تم فتح الواتساب متاعك مع التفاصيل!');
+                        loadActiveOrders();
+                        loadHistoryOrders();
+                    } else {
+                        return;
+                    }
+                    
+                } else {
+                    let choiceMsg = "إختار المندوب اللي باش تبعثلو الطلبية:\n";
+                    livreurs.forEach((l, index) => {
+                        choiceMsg += `\n${index + 1}. ${l.name} (${l.phone})`;
+                    });
+                    
+                    let choice = prompt(choiceMsg);
+                    if (!choice) return;
+
+                    let choiceIndex = parseInt(choice) - 1;
+                    if (isNaN(choiceIndex) || choiceIndex < 0 || choiceIndex >= livreurs.length) {
+                        alert('إختيار غالط! الرجاء إدخال رقم صحيح.');
+                        return;
+                    }
+
+                    let selectedLivreur = livreurs[choiceIndex];
+                    
+                    let msgLivreur = `🛵 *طلب جديد للتوصيل* 🛵%0A`;
+                    msgLivreur += `🆔 *الكود:* ${order.code}%0A`;
+                    msgLivreur += `👤 *العميل:* ${order.name}%0A`;
+                    msgLivreur += `📞 *الهاتف:* ${order.phone}%0A`;
+                    msgLivreur += `📍 *العنوان:* ${order.from}%0A`;
+                    if (destLink) msgLivreur += `🗺️ *لينك الخريطة:* ${destLink}%0A`;
+                    if (isFawtir) {
+                        msgLivreur += `💰 *المجموع:* ${order.total} DT%0A`;
+                    } else {
+                        msgLivreur += `💰 *السوم:* ${order.total} DT%0A`;
+                    }
+                    if (note) {
+                        msgLivreur += `📝 *ملاحظة:* ${note}%0A`;
+                    }
+                    
+                    window.open(`https://wa.me/${selectedLivreur.phone.replace(/\D/g, '')}?text=${msgLivreur}`, '_blank');
+                    
+                    await update(ref(db, 'commandes/' + code), {
+                        status: 'assigned',
+                        livreurName: selectedLivreur.name,
+                        livreurPhone: selectedLivreur.phone,
+                        assignedAt: Date.now()
+                    });
+
+                    let msgClient = `مرحبا ${order.name}،%0A🛵 *المندوب:* ${selectedLivreur.name}%0A📞 *رقمه:* ${selectedLivreur.phone}%0Aباش يجيك في أقرب وقت. مرحبا!`;
+                    
+                    setTimeout(() => {
+                        window.open(`https://wa.me/216${order.phone.replace(/\D/g, '')}?text=${msgClient}`, '_blank');
+                    }, 1000);
+
+                    playSuccessNotification('تم إرسال الطلبية للمندوب وإبلاغ العميل!');
+                    loadActiveOrders();
+                    loadHistoryOrders();
+                }
+
+            } catch(e) {
+                console.error("Send to livreur error", e);
+                showToast('خطأ: ' + e.message);
+            }
+        }
+
+        window.sendToLivreurFromHistory = async function(code) {
+            try {
+                const snapshot = await get(child(ref(db), 'commandes/' + code));
+                if (!snapshot.exists()) {
+                    showToast('الطلبية غير موجودة!');
+                    return;
+                }
+                const order = snapshot.val();
+
+                let note = order.adminNote || "";
+                let livreurs = settings.livreurs || [];
+                let isFawtir = order.service.includes('Fawtir');
+
+                // Lien Google Maps mte3 l'destination wala l'blasa
+                let destLink = "";
+                if (order.clientLocation && order.clientLocation.includes('http')) {
+                    destLink = order.clientLocation;
+                } else if (order.toLat && order.toLng) {
+                    destLink = `https://www.google.com/maps?q=${order.toLat},${order.toLng}`;
+                } else if (order.fromLat && order.fromLng) {
+                    destLink = `https://www.google.com/maps?q=${order.fromLat},${order.fromLng}`;
+                }
+
+                if (livreurs.length === 0) {
+                    let confirmSelf = confirm("ما فماش مندوبين مسجلين في الإعدادات. تحب نفتحلك واتساب متاعك باش تبعث التفاصيل للمندوب بيدك؟");
+                    
+                    if (confirmSelf) {
+                        let msgAdmin = `🛵 *طلب جديد للتوصيل (يدوي)* 🛵%0A`;
+                        msgAdmin += `🆔 *الكود:* ${order.code}%0A`;
+                        msgAdmin += `👤 *العميل:* ${order.name}%0A`;
+                        msgAdmin += `📞 *الهاتف:* ${order.phone}%0A`;
+                        msgAdmin += `📍 *العنوان:* ${order.from}%0A`;
+                        if (destLink) msgAdmin += `🗺️ *لينك الخريطة:* ${destLink}%0A`;
+                        if (isFawtir) {
+                            msgAdmin += `💰 *المجموع:* ${order.total} DT%0A`;
+                        } else {
+                            msgAdmin += `💰 *السوم:* ${order.total} DT%0A`;
+                        }
+                        if (note) {
+                            msgAdmin += `📝 *ملاحظة:* ${note}%0A`;
+                        }
+                        
+                        window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${msgAdmin}`, '_blank');
+                        
+                        await update(ref(db, 'commandes/' + code), {
+                            status: 'assigned',
+                            livreurName: 'توجيه يدوي (بدون مندوب مسجل)',
+                            assignedAt: Date.now()
+                        });
+                        
+                        playSuccessNotification('تم فتح الواتساب متاعك مع التفاصيل!');
+                        loadHistoryOrders();
                         loadActiveOrders();
                     } else {
                         return;
@@ -1550,7 +1687,12 @@
                     msgLivreur += `👤 *العميل:* ${order.name}%0A`;
                     msgLivreur += `📞 *الهاتف:* ${order.phone}%0A`;
                     msgLivreur += `📍 *العنوان:* ${order.from}%0A`;
-                    msgLivreur += `💰 *السوم:* ${order.total} DT%0A`;
+                    if (destLink) msgLivreur += `🗺️ *لينك الخريطة:* ${destLink}%0A`;
+                    if (isFawtir) {
+                        msgLivreur += `💰 *المجموع:* ${order.total} DT%0A`;
+                    } else {
+                        msgLivreur += `💰 *السوم:* ${order.total} DT%0A`;
+                    }
                     if (note) {
                         msgLivreur += `📝 *ملاحظة:* ${note}%0A`;
                     }
@@ -1571,11 +1713,12 @@
                     }, 1000);
 
                     playSuccessNotification('تم إرسال الطلبية للمندوب وإبلاغ العميل!');
+                    loadHistoryOrders();
                     loadActiveOrders();
                 }
 
             } catch(e) {
-                console.error("Send to livreur error", e);
+                console.error("Send to livreur from history error", e);
                 showToast('خطأ: ' + e.message);
             }
         }
@@ -1750,10 +1893,13 @@
                     }
 
                     const isTransport = data.service.includes('تاكسي') || data.service.includes('موتو') || data.service.includes('سيارة') || data.service.includes('كوليس');
+                    const isFawtir = data.service.includes('Fawtir');
 
                     let priceHtml = '';
                     if (isTransport) {
                         priceHtml = `<p style="color:var(--orange); font-size:16px; text-align:center;"><b>ثمن التنقل:</b> ${data.total} DT</p>`;
+                    } else if (isFawtir) {
+                        priceHtml = `<p style="color:var(--orange); font-size:16px; text-align:center;"><b>المجموع:</b> ${data.total} DT</p>`;
                     } else {
                         priceHtml = `
                             <p><b>سوم الحاجة:</b> ${data.soum} DT</p>
