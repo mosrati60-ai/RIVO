@@ -1199,103 +1199,117 @@ L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_M
             } catch(e) { showToast('خطأ: ' + e.message); }
         }
 
-        window.sendToLivreur = async function(code) {
-            try {
-                const snapshot = await get(child(ref(db), 'commandes/' + code));
-                if (!snapshot.exists()) { showToast('الطلبية غير موجودة!'); return; }
-                const order = snapshot.val();
-                let note = order.adminNote || "";
-                let livreurs = settings.livreurs || [];
-                let isFawtir = order.service.includes('Fawtir');
-                let destLink = "";
-                if (order.clientLocation && order.clientLocation.includes('http')) { destLink = order.clientLocation; }
-                else if (order.toLat && order.toLng) { destLink = `https://www.google.com/maps?q=${order.toLat},${order.toLng}`; }
-                else if (order.fromLat && order.fromLng) { destLink = `https://www.google.com/maps?q=${order.fromLat},${order.fromLng}`; }
+window.sendToLivreur = async function(code) {
+    try {
+        const snapshot = await get(child(ref(db), 'commandes/' + code));
+        if (!snapshot.exists()) { showToast('الطلبية غير موجودة!'); return; }
+        const order = snapshot.val();
+        let note = order.adminNote || "";
+        let livreurs = settings.livreurs || [];
+        let isFawtir = order.service.includes('Fawtir');
+        
+        let pickupLink = "";
+        let dropoffLink = "";
+        if (order.clientLocation && order.clientLocation.includes('http')) { pickupLink = order.clientLocation; }
+        else if (order.fromLat && order.fromLng) { pickupLink = `https://www.google.com/maps?q=${order.fromLat},${order.fromLng}`; }
+        if (order.toLat && order.toLng) { dropoffLink = `https://www.google.com/maps?q=${order.toLat},${order.toLng}`; }
 
-                if (livreurs.length === 0) {
-                    let confirmSelf = confirm("ما فماش مندوبين مسجلين في الإعدادات. تحب نفتحلك واتساب متاعك باش تبعث التفاصيل للمندوب بيدك؟");
-                    if (confirmSelf) {
-                        let msgAdmin = `🛵 *طلب جديد للتوصيل (يدوي)* 🛵%0A`;
-                        msgAdmin += `🆔 *الكود:* ${order.code}%0A👤 *العميل:* ${order.name}%0A📞 *الهاتف:* ${order.phone}%0A📍 *العنوان:* ${order.from}%0A`;
-                        if (destLink) msgAdmin += `🗺️ *لينك الخريطة:* ${destLink}%0A`;
-                        if (isFawtir) { msgAdmin += `💰 *المجموع:* ${order.total} DT%0A`; } else { msgAdmin += `💰 *السوم:* ${order.total} DT%0A`; }
-                        if (note) { msgAdmin += `📝 *ملاحظة:* ${note}%0A`; }
-                        window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${msgAdmin}`, '_blank');
-                        await update(ref(db, 'commandes/' + code), { status: 'assigned', livreurName: 'توجيه يدوي (بدون مندوب مسجل)', assignedAt: Date.now() });
-                        playSuccessNotification('تم فتح الواتساب متاعك مع التفاصيل!');
-                        loadActiveOrders(); loadHistoryOrders();
-                    } else { return; }
-                } else {
-                    let choiceMsg = "إختار المندوب اللي باش تبعثلو الطلبية:\n";
-                    livreurs.forEach((l, index) => { choiceMsg += `\n${index + 1}. ${l.name} (${l.phone})`; });
-                    let choice = prompt(choiceMsg);
-                    if (!choice) return;
-                    let choiceIndex = parseInt(choice) - 1;
-                    if (isNaN(choiceIndex) || choiceIndex < 0 || choiceIndex >= livreurs.length) { alert('إختيار غالط! الرجاء إدخال رقم صحيح.'); return; }
-                    let selectedLivreur = livreurs[choiceIndex];
-                    let msgLivreur = `🛵 *طلب جديد للتوصيل* 🛵%0A`;
-                    msgLivreur += `🆔 *الكود:* ${order.code}%0A👤 *العميل:* ${order.name}%0A📞 *الهاتف:* ${order.phone}%0A📍 *العنوان:* ${order.from}%0A`;
-                    if (destLink) msgLivreur += `🗺️ *لينك الخريطة:* ${destLink}%0A`;
-                    if (isFawtir) { msgLivreur += `💰 *المجموع:* ${order.total} DT%0A`; } else { msgLivreur += `💰 *السوم:* ${order.total} DT%0A`; }
-                    if (note) { msgLivreur += `📝 *ملاحظة:* ${note}%0A`; }
-                    window.open(`https://wa.me/${selectedLivreur.phone.replace(/\D/g, '')}?text=${msgLivreur}`, '_blank');
-                    await update(ref(db, 'commandes/' + code), { status: 'assigned', livreurName: selectedLivreur.name, livreurPhone: selectedLivreur.phone, assignedAt: Date.now() });
-                    let msgClient = `مرحبا ${order.name}،%0A🛵 *المندوب:* ${selectedLivreur.name}%0A📞 *رقمه:* ${selectedLivreur.phone}%0Aباش يجيك في أقرب وقت. مرحبا!`;
-                    setTimeout(() => { window.open(`https://wa.me/216${order.phone.replace(/\D/g, '')}?text=${msgClient}`, '_blank'); }, 1000);
-                    playSuccessNotification('تم إرسال الطلبية للمندوب وإبلاغ العميل!');
-                    loadActiveOrders(); loadHistoryOrders();
-                }
-            } catch(e) { console.error("Send to livreur error", e); showToast('خطأ: ' + e.message); }
+        if (livreurs.length === 0) {
+            let confirmSelf = confirm("ما فماش مندوبين مسجلين في الإعدادات. تحب نفتحلك واتساب متاعك باش تبعث التفاصيل للمندوب بيدك؟");
+            if (confirmSelf) {
+                let msgAdmin = `🛵 *طلب جديد للتوصيل (يدوي)* 🛵%0A`;
+                msgAdmin += `🆔 *الكود:* ${order.code}%0A👤 *العميل:* ${order.name}%0A📞 *الهاتف:* ${order.phone}%0A📍 *العنوان:* ${order.from}%0A`;
+                if (pickupLink) msgAdmin += `📌 *لينك موقع العميل:* ${pickupLink}%0A`;
+                if (dropoffLink) msgAdmin += `🏁 *لينك الوجهة:* ${dropoffLink}%0A`;
+                if (isFawtir) { msgAdmin += `💰 *المجموع:* ${order.total} DT%0A`; } else { msgAdmin += `💰 *السوم:* ${order.total} DT%0A`; }
+                if (note) { msgAdmin += `📝 *ملاحظة:* ${note}%0A`; }
+                window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${msgAdmin}`, '_blank');
+                await update(ref(db, 'commandes/' + code), { status: 'assigned', livreurName: 'توجيه يدوي (بدون مندوب مسجل)', assignedAt: Date.now() });
+                playSuccessNotification('تم فتح الواتساب متاعك مع التفاصيل!');
+                loadActiveOrders(); loadHistoryOrders();
+            } else { return; }
+        } else {
+            let choiceMsg = "إختار المندوب اللي باش تبعثلو الطلبية:\n";
+            livreurs.forEach((l, index) => { choiceMsg += `\n${index + 1}. ${l.name} (${l.phone})`; });
+            let choice = prompt(choiceMsg);
+            if (!choice) return;
+            let choiceIndex = parseInt(choice) - 1;
+            if (isNaN(choiceIndex) || choiceIndex < 0 || choiceIndex >= livreurs.length) { alert('إختيار غالط! الرجاء إدخال رقم صحيح.'); return; }
+            let selectedLivreur = livreurs[choiceIndex];
+            
+            let msgLivreur = `🛵 *طلب جديد للتوصيل* 🛵%0A`;
+            msgLivreur += `🆔 *الكود:* ${order.code}%0A👤 *العميل:* ${order.name}%0A📞 *الهاتف:* ${order.phone}%0A📍 *العنوان:* ${order.from}%0A`;
+            if (pickupLink) msgLivreur += `📌 *لينك موقع العميل:* ${pickupLink}%0A`;
+            if (dropoffLink) msgLivreur += `🏁 *لينك الوجهة:* ${dropoffLink}%0A`;
+            if (isFawtir) { msgLivreur += `💰 *المجموع:* ${order.total} DT%0A`; } else { msgLivreur += `💰 *السوم:* ${order.total} DT%0A`; }
+            if (note) { msgLivreur += `📝 *ملاحظة:* ${note}%0A`; }
+            
+            window.open(`https://wa.me/${selectedLivreur.phone.replace(/\D/g, '')}?text=${msgLivreur}`, '_blank');
+            await update(ref(db, 'commandes/' + code), { status: 'assigned', livreurName: selectedLivreur.name, livreurPhone: selectedLivreur.phone, assignedAt: Date.now() });
+            
+            let msgClient = `مرحبا ${order.name}،%0A🛵 *المندوب:* ${selectedLivreur.name}%0A📞 *رقمه:* ${selectedLivreur.phone}%0Aباش يجيك في أقرب وقت. مرحبا!`;
+            setTimeout(() => { window.open(`https://wa.me/216${order.phone.replace(/\D/g, '')}?text=${msgClient}`, '_blank'); }, 1000);
+            playSuccessNotification('تم إرسال الطلبية للمندوب وإبلاغ العميل!');
+            loadActiveOrders(); loadHistoryOrders();
         }
+    } catch(e) { console.error("Send to livreur error", e); showToast('خطأ: ' + e.message); }
+}
 
-        window.sendToLivreurFromHistory = async function(code) {
-            try {
-                const snapshot = await get(child(ref(db), 'commandes/' + code));
-                if (!snapshot.exists()) { showToast('الطلبية غير موجودة!'); return; }
-                const order = snapshot.val();
-                let note = order.adminNote || "";
-                let livreurs = settings.livreurs || [];
-                let isFawtir = order.service.includes('Fawtir');
-                let destLink = "";
-                if (order.clientLocation && order.clientLocation.includes('http')) { destLink = order.clientLocation; }
-                else if (order.toLat && order.toLng) { destLink = `https://www.google.com/maps?q=${order.toLat},${order.toLng}`; }
-                else if (order.fromLat && order.fromLng) { destLink = `https://www.google.com/maps?q=${order.fromLat},${order.fromLng}`; }
+window.sendToLivreurFromHistory = async function(code) {
+    try {
+        const snapshot = await get(child(ref(db), 'commandes/' + code));
+        if (!snapshot.exists()) { showToast('الطلبية غير موجودة!'); return; }
+        const order = snapshot.val();
+        let note = order.adminNote || "";
+        let livreurs = settings.livreurs || [];
+        let isFawtir = order.service.includes('Fawtir');
+        
+        let pickupLink = "";
+        let dropoffLink = "";
+        if (order.clientLocation && order.clientLocation.includes('http')) { pickupLink = order.clientLocation; }
+        else if (order.fromLat && order.fromLng) { pickupLink = `https://www.google.com/maps?q=${order.fromLat},${order.fromLng}`; }
+        if (order.toLat && order.toLng) { dropoffLink = `https://www.google.com/maps?q=${order.toLat},${order.toLng}`; }
 
-                if (livreurs.length === 0) {
-                    let confirmSelf = confirm("ما فماش مندوبين مسجلين في الإعدادات. تحب نفتحلك واتساب متاعك باش تبعث التفاصيل للمندوب بيدك؟");
-                    if (confirmSelf) {
-                        let msgAdmin = `🛵 *طلب جديد للتوصيل (يدوي)* 🛵%0A`;
-                        msgAdmin += `🆔 *الكود:* ${order.code}%0A👤 *العميل:* ${order.name}%0A📞 *الهاتف:* ${order.phone}%0A📍 *العنوان:* ${order.from}%0A`;
-                        if (destLink) msgAdmin += `🗺️ *لينك الخريطة:* ${destLink}%0A`;
-                        if (isFawtir) { msgAdmin += `💰 *المجموع:* ${order.total} DT%0A`; } else { msgAdmin += `💰 *السوم:* ${order.total} DT%0A`; }
-                        if (note) { msgAdmin += `📝 *ملاحظة:* ${note}%0A`; }
-                        window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${msgAdmin}`, '_blank');
-                        await update(ref(db, 'commandes/' + code), { status: 'assigned', livreurName: 'توجيه يدوي (بدون مندوب مسجل)', assignedAt: Date.now() });
-                        playSuccessNotification('تم فتح الواتساب متاعك مع التفاصيل!');
-                        loadHistoryOrders(); loadActiveOrders();
-                    } else { return; }
-                } else {
-                    let choiceMsg = "إختار المندوب اللي باش تبعثلو الطلبية:\n";
-                    livreurs.forEach((l, index) => { choiceMsg += `\n${index + 1}. ${l.name} (${l.phone})`; });
-                    let choice = prompt(choiceMsg);
-                    if (!choice) return;
-                    let choiceIndex = parseInt(choice) - 1;
-                    if (isNaN(choiceIndex) || choiceIndex < 0 || choiceIndex >= livreurs.length) { alert('إختيار غالط! الرجاء إدخال رقم صحيح.'); return; }
-                    let selectedLivreur = livreurs[choiceIndex];
-                    let msgLivreur = `🛵 *طلب جديد للتوصيل* 🛵%0A`;
-                    msgLivreur += `🆔 *الكود:* ${order.code}%0A👤 *العميل:* ${order.name}%0A📞 *الهاتف:* ${order.phone}%0A📍 *العنوان:* ${order.from}%0A`;
-                    if (destLink) msgLivreur += `🗺️ *لينك الخريطة:* ${destLink}%0A`;
-                    if (isFawtir) { msgLivreur += `💰 *المجموع:* ${order.total} DT%0A`; } else { msgLivreur += `💰 *السوم:* ${order.total} DT%0A`; }
-                    if (note) { msgLivreur += `📝 *ملاحظة:* ${note}%0A`; }
-                    window.open(`https://wa.me/${selectedLivreur.phone.replace(/\D/g, '')}?text=${msgLivreur}`, '_blank');
-                    await update(ref(db, 'commandes/' + code), { status: 'assigned', livreurName: selectedLivreur.name, livreurPhone: selectedLivreur.phone, assignedAt: Date.now() });
-                    let msgClient = `مرحبا ${order.name}،%0A🛵 *المندوب:* ${selectedLivreur.name}%0A📞 *رقمه:* ${selectedLivreur.phone}%0Aباش يجيك في أقرب وقت. مرحبا!`;
-                    setTimeout(() => { window.open(`https://wa.me/216${order.phone.replace(/\D/g, '')}?text=${msgClient}`, '_blank'); }, 1000);
-                    playSuccessNotification('تم إرسال الطلبية للمندوب وإبلاغ العميل!');
-                    loadHistoryOrders(); loadActiveOrders();
-                }
-            } catch(e) { console.error("Send to livreur from history error", e); showToast('خطأ: ' + e.message); }
+        if (livreurs.length === 0) {
+            let confirmSelf = confirm("ما فماش مندوبين مسجلين في الإعدادات. تحب نفتحلك واتساب متاعك باش تبعث التفاصيل للمندوب بيدك؟");
+            if (confirmSelf) {
+                let msgAdmin = `🛵 *طلب جديد للتوصيل (يدوي)* 🛵%0A`;
+                msgAdmin += `🆔 *الكود:* ${order.code}%0A👤 *العميل:* ${order.name}%0A📞 *الهاتف:* ${order.phone}%0A📍 *العنوان:* ${order.from}%0A`;
+                if (pickupLink) msgAdmin += `📌 *لينك موقع العميل:* ${pickupLink}%0A`;
+                if (dropoffLink) msgAdmin += `🏁 *لينك الوجهة:* ${dropoffLink}%0A`;
+                if (isFawtir) { msgAdmin += `💰 *المجموع:* ${order.total} DT%0A`; } else { msgAdmin += `💰 *السوم:* ${order.total} DT%0A`; }
+                if (note) { msgAdmin += `📝 *ملاحظة:* ${note}%0A`; }
+                window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${msgAdmin}`, '_blank');
+                await update(ref(db, 'commandes/' + code), { status: 'assigned', livreurName: 'توجيه يدوي (بدون مندوب مسجل)', assignedAt: Date.now() });
+                playSuccessNotification('تم فتح الواتساب متاعك مع التفاصيل!');
+                loadHistoryOrders(); loadActiveOrders();
+            } else { return; }
+        } else {
+            let choiceMsg = "إختار المندوب اللي باش تبعثلو الطلبية:\n";
+            livreurs.forEach((l, index) => { choiceMsg += `\n${index + 1}. ${l.name} (${l.phone})`; });
+            let choice = prompt(choiceMsg);
+            if (!choice) return;
+            let choiceIndex = parseInt(choice) - 1;
+            if (isNaN(choiceIndex) || choiceIndex < 0 || choiceIndex >= livreurs.length) { alert('إختيار غالط! الرجاء إدخال رقم صحيح.'); return; }
+            let selectedLivreur = livreurs[choiceIndex];
+            
+            let msgLivreur = `🛵 *طلب جديد للتوصيل* 🛵%0A`;
+            msgLivreur += `🆔 *الكود:* ${order.code}%0A👤 *العميل:* ${order.name}%0A📞 *الهاتف:* ${order.phone}%0A📍 *العنوان:* ${order.from}%0A`;
+            if (pickupLink) msgLivreur += `📌 *لينك موقع العميل:* ${pickupLink}%0A`;
+            if (dropoffLink) msgLivreur += `🏁 *لينك الوجهة:* ${dropoffLink}%0A`;
+            if (isFawtir) { msgLivreur += `💰 *المجموع:* ${order.total} DT%0A`; } else { msgLivreur += `💰 *السوم:* ${order.total} DT%0A`; }
+            if (note) { msgLivreur += `📝 *ملاحظة:* ${note}%0A`; }
+            
+            window.open(`https://wa.me/${selectedLivreur.phone.replace(/\D/g, '')}?text=${msgLivreur}`, '_blank');
+            await update(ref(db, 'commandes/' + code), { status: 'assigned', livreurName: selectedLivreur.name, livreurPhone: selectedLivreur.phone, assignedAt: Date.now() });
+            
+            let msgClient = `مرحبا ${order.name}،%0A🛵 *المندوب:* ${selectedLivreur.name}%0A📞 *رقمه:* ${selectedLivreur.phone}%0Aباش يجيك في أقرب وقت. مرحبا!`;
+            setTimeout(() => { window.open(`https://wa.me/216${order.phone.replace(/\D/g, '')}?text=${msgClient}`, '_blank'); }, 1000);
+            playSuccessNotification('تم إرسال الطلبية للمندوب وإبلاغ العميل!');
+            loadHistoryOrders(); loadActiveOrders();
         }
+    } catch(e) { console.error("Send to livreur from history error", e); showToast('خطأ: ' + e.message); }
+}
 
         window.deleteOrder = async function(code) {
             if(confirm('هل أنت متأكد من حذف هذا الطلب نهائياً؟')) {
@@ -1425,20 +1439,29 @@ L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_M
             } catch(e) { alert('خطأ: ' + e.message); }
         }
 
-        window.confirmOrder = function(code, clientPhone, clientName) {
-            if (!navigator.geolocation) { promptManualAddress(code, clientPhone, clientName, "متصفحك ما يدعمش الـ GPS. يرجى كتابة عنوانك بالتفصيل:"); return; }
-            showToast("جاري تحديد موقعك... الرجاء الموافقة على طلب الـ GPS");
-            navigator.geolocation.getCurrentPosition(
-                async (pos) => {
-                    const lat = pos.coords.latitude;
-                    const lon = pos.coords.longitude;
-                    const mapsLink = `https://www.google.com/maps?q=${lat},${lon}`;
-                    sendClientConfirmation(code, clientPhone, clientName, mapsLink);
-                }, 
-                (err) => { promptManualAddress(code, clientPhone, clientName, "ما قدرناش ناخذو موقعك بالـ GPS. يرجى كتابة عنوانك بالتفصيل باش يوصلك المندوب:"); },
-                { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
-            );
-        }
+window.confirmOrder = function(code, clientPhone, clientName) {
+    if (!navigator.geolocation) { promptManualAddress(code, clientPhone, clientName, "متصفحك ما يدعمش الـ GPS. يرجى كتابة عنوانك بالتفصيل:"); return; }
+    showToast("جاري تحديد موقعك... الرجاء الموافقة على طلب الـ GPS");
+    navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+            const lat = pos.coords.latitude;
+            const lon = pos.coords.longitude;
+            const mapsLink = `https://www.google.com/maps?q=${lat},${lon}`;
+            
+            // حاجة جديدة: نسقسيو العميل على تفاصيل زايدة
+            const extraDetails = prompt("📍 تم تحديد موقعك!\nزيد تفاصيل باش المندوب يلقاك بسهولة (مثلاً: عمارة 4، الطابق 2، قدام المسجد...):");
+            
+            let finalLocation = mapsLink;
+            if (extraDetails && extraDetails.trim() !== "") {
+                finalLocation = `${mapsLink}%0A📝 *تفاصيل إضافية:* ${extraDetails}`;
+            }
+            
+            sendClientConfirmation(code, clientPhone, clientName, finalLocation);
+        }, 
+        (err) => { promptManualAddress(code, clientPhone, clientName, "ما قدرناش ناخذو موقعك بالـ GPS. يرجى كتابة عنوانك بالتفصيل باش يوصلك المندوب:"); },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+    );
+}
 
         function promptManualAddress(code, clientPhone, clientName, message) {
             const manualAddr = prompt(message);
