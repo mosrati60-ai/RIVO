@@ -762,52 +762,68 @@
             signOut(auth).then(() => { document.getElementById('admin-email').value = ''; document.getElementById('admin-password').value = ''; });
         }
 
-        function initMap(type) {
-            if (maps[type]) return;
-            const container = document.getElementById('map-' + type);
-            if (!container) return;
-            container.style.display = 'block';
-            maps[type] = L.map('map-' + type).setView([36.8065, 10.1815], 13);
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' }).addTo(maps[type]);
-            L.Control.geocoder({ defaultMarkGeocode: false, placeholder: "شوف بلاصة...", errorMessage: "ما لقيش البلاصة" }).on('markgeocode', function(e) {
-                var latlng = e.geocode.center;
-                maps[type].setView(latlng, 15);
-                if (mapClickMode[type] === 'from') {
-                    if (mapFrom[type]) maps[type].removeLayer(mapFrom[type]);
-                    mapFrom[type] = L.marker(latlng).addTo(maps[type]).bindPopup('موقعك').openPopup();
-                    document.getElementById(type + '-from').value = `${e.geocode.name} (GPS: ${latlng.lat.toFixed(4)}, ${latlng.lng.toFixed(4)})`;
-                    mapClickMode[type] = 'to';
-                } else {
-                    if (mapTo[type]) maps[type].removeLayer(mapTo[type]);
-                    mapTo[type] = L.marker(latlng).addTo(maps[type]).bindPopup('الوجهة').openPopup();
-                    document.getElementById(type + '-to').value = `${e.geocode.name} (GPS: ${latlng.lat.toFixed(4)}, ${latlng.lng.toFixed(4)})`;
-                    mapClickMode[type] = 'from';
-                    calculatePrice(type);
-                }
-            }).addTo(maps[type]);
-            setTimeout(() => { maps[type].invalidateSize(); }, 200);
-            maps[type].on('click', async function(e) {
-                const lat = e.latlng.lat; const lng = e.latlng.lng; const loadingText = "جاري جلب اسم المكان...";
-                if (mapClickMode[type] === 'from') {
-                    if (mapFrom[type]) maps[type].removeLayer(mapFrom[type]);
-                    mapFrom[type] = L.marker([lat, lng]).addTo(maps[type]).bindPopup('موقعك').openPopup();
-                    document.getElementById(type + '-from').value = loadingText;
-                    const name = await getNeighborhoodName(lat, lng);
-                    const displayName = name ? name : "موقع محدد";
-                    document.getElementById(type + '-from').value = `${displayName} (GPS: ${lat.toFixed(4)}, ${lng.toFixed(4)})`;
-                    mapClickMode[type] = 'to';
-                } else {
-                    if (mapTo[type]) maps[type].removeLayer(mapTo[type]);
-                    mapTo[type] = L.marker([lat, lng]).addTo(maps[type]).bindPopup('الوجهة').openPopup();
-                    document.getElementById(type + '-to').value = loadingText;
-                    const name = await getNeighborhoodName(lat, lng);
-                    const displayName = name ? name : "وجهة محددة";
-                    document.getElementById(type + '-to').value = `${displayName} (GPS: ${lat.toFixed(4)}, ${lng.toFixed(4)})`;
-                    mapClickMode[type] = 'from';
-                    calculatePrice(type);
-                }
-            });
+  function initMap(type) {
+    if (maps[type]) return;
+    const container = document.getElementById('map-' + type);
+    if (!container) return;
+    container.style.display = 'block';
+    
+    // 1. Kharyta m3assra w wad7a (CartoDB Voyager)
+    maps[type] = L.map('map-' + type).setView([36.8065, 10.1815], 13);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { 
+        attribution: '© OpenStreetMap © CARTO' 
+    }).addTo(maps[type]);
+
+    // 2. Recherche m7soura f Tounes b7arfiya w auto-complete
+    L.Control.geocoder({ 
+        defaultMarkGeocode: false, 
+        placeholder: "ابحث عن حومة أو شارع...", 
+        errorMessage: "ما لقيش البلاصة في تونس",
+        geocoder: L.Control.Geocoder.nominatim({ 
+            geocodingQueryParams: { countrycodes: 'tn', 'accept-language': 'ar,fr' } 
+        })
+    }).on('markgeocode', function(e) {
+        var latlng = e.geocode.center;
+        maps[type].setView(latlng, 16);
+        if (mapClickMode[type] === 'from') {
+            if (mapFrom[type]) maps[type].removeLayer(mapFrom[type]);
+            mapFrom[type] = L.marker(latlng).addTo(maps[type]).bindPopup('موقعك').openPopup();
+            document.getElementById(type + '-from').value = `${e.geocode.name} (GPS: ${latlng.lat.toFixed(4)}, ${latlng.lng.toFixed(4)})`;
+            mapClickMode[type] = 'to';
+        } else {
+            if (mapTo[type]) maps[type].removeLayer(mapTo[type]);
+            mapTo[type] = L.marker(latlng).addTo(maps[type]).bindPopup('الوجهة').openPopup();
+            document.getElementById(type + '-to').value = `${e.geocode.name} (GPS: ${latlng.lat.toFixed(4)}, ${latlng.lng.toFixed(4)})`;
+            mapClickMode[type] = 'from';
+            calculatePrice(type);
         }
+    }).addTo(maps[type]);
+
+    setTimeout(() => { maps[type].invalidateSize(); }, 200);
+    
+    // 3. Ki yenzel b'sbe3ou 3al kharyta tjibli esm l7ouma w chare3 wad7a
+    maps[type].on('click', async function(e) {
+        const lat = e.latlng.lat; const lng = e.latlng.lng; const loadingText = "جاري جلب اسم المكان...";
+        if (mapClickMode[type] === 'from') {
+            if (mapFrom[type]) maps[type].removeLayer(mapFrom[type]);
+            mapFrom[type] = L.marker([lat, lng]).addTo(maps[type]).bindPopup('موقعك').openPopup();
+            document.getElementById(type + '-from').value = loadingText;
+            const name = await getNeighborhoodName(lat, lng);
+            const displayName = name ? name : "موقع محدد";
+            document.getElementById(type + '-from').value = `${displayName} (GPS: ${lat.toFixed(4)}, ${lng.toFixed(4)})`;
+            mapClickMode[type] = 'to';
+        } else {
+            if (mapTo[type]) maps[type].removeLayer(mapTo[type]);
+            mapTo[type] = L.marker([lat, lng]).addTo(maps[type]).bindPopup('الوجهة').openPopup();
+            document.getElementById(type + '-to').value = loadingText;
+            const name = await getNeighborhoodName(lat, lng);
+            const displayName = name ? name : "وجهة محددة";
+            document.getElementById(type + '-to').value = `${displayName} (GPS: ${lat.toFixed(4)}, ${lng.toFixed(4)})`;
+            mapClickMode[type] = 'from';
+            calculatePrice(type);
+        }
+    });
+}
 
         window.getLocation = async function(type) {
             if (!navigator.geolocation) { alert('GPS not supported'); return; }
@@ -1405,16 +1421,44 @@
             } else { alert("عملية التأكيد أُلغيت. ما نجمش نبعثو الطلبية بلاش عنوان."); }
         }
 
-        async function sendClientConfirmation(code, clientPhone, clientName, locationText) {
-            let adminNote = "";
-            try { const snapshot = await get(child(ref(db), 'commandes/' + code)); if (snapshot.exists()) { adminNote = snapshot.val().adminNote || ""; } } catch(e) {}
-            let msg = `✅ *تم تأكيد الطلبية* ✅%0A🆔 *الكود:* ${code}%0A👤 *اسم العميل:* ${clientName}%0A📞 *هاتف العميل:* ${clientPhone}%0A📍 *العنوان/الموقع:*%0A${locationText}`;
-            if (adminNote) { msg += `%0A📝 *ملاحظة:* ${adminNote}`; }
-            window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${msg}`, '_blank');
-            try { await update(ref(db, 'commandes/' + code), { status: 'confirmed', clientLocation: locationText, confirmedAt: Date.now() }); } catch(e) { console.log("Update error", e); }
-            playSuccessNotification('تم التأكيد وإرسال معلوماتك للإدارة!');
-            closeModal('modal-tracking');
-        }
+async function sendClientConfirmation(code, clientPhone, clientName, locationText) {
+    let adminNote = "";
+    let destText = "";
+    let destLink = "";
+    
+    try { 
+        const snapshot = await get(child(ref(db), 'commandes/' + code)); 
+        if (snapshot.exists()) { 
+            const order = snapshot.val();
+            adminNote = order.adminNote || ""; 
+            destText = order.to || "";
+            // Njibou lien goguel maps mte3 lwjha (Destination)
+            if (order.toLat && order.toLng) {
+                destLink = `https://www.google.com/maps?q=${order.toLat},${order.toLng}`;
+            }
+        } 
+    } catch(e) {}
+
+    let msg = `✅ *تم تأكيد الطلبية* ✅%0A`;
+    msg += `🆔 *الكود:* ${code}%0A👤 *اسم العميل:* ${clientName}%0A📞 *هاتف العميل:* ${clientPhone}%0A`;
+    
+    // Nzidou lien mte3 blaset lclient (Pickup)
+    msg += `📍 *موقع الانطلاق (العميل):*%0A${locationText}%0A`;
+    
+    // Nzidou lien mte3 lwjha (Destination) ki ykoun mawjoud
+    if (destText || destLink) {
+        msg += `🏁 *الوجهة:*%0A`;
+        if (destText) msg += `${destText}%0A`;
+        if (destLink) msg += `🗺️ *لينك الخريطة:* ${destLink}%0A`;
+    }
+
+    if (adminNote) { msg += `📝 *ملاحظة:* ${adminNote}`; }
+    
+    window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${msg}`, '_blank');
+    try { await update(ref(db, 'commandes/' + code), { status: 'confirmed', clientLocation: locationText, confirmedAt: Date.now() }); } catch(e) { console.log("Update error", e); }
+    playSuccessNotification('تم التأكيد وإرسال معلوماتك للإدارة!');
+    closeModal('modal-tracking');
+}
 
         window.refuseOrder = async function(code) {
             const reason = prompt("علاش تحب ترفض الطلب؟ (اختياري)");
