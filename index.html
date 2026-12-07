@@ -279,7 +279,9 @@
                         </select>
                     </div>
                     
-                    <div class="form-group"><label><i class="fas fa-store"></i> <span data-i18n="lbl_ma7al">شنوة فما / Chnowa fih</span></label><input type="text" name="ma7al" required data-i18n-ph="ph_ma7al" placeholder="شنوة فما / Chnowa fih"></div>
+                    <!-- L'champ elli tbadal -->
+                    <div class="form-group"><label><i class="fas fa-store"></i> <span data-i18n="lbl_ma7al">Sandwich / Kaskrout</span></label><input type="text" name="ma7al" required data-i18n-ph="ph_ma7al" placeholder="اكتب تفاصيل الكسكروت (Sandwich / Kaskrout)"></div>
+                    
                     <button type="submit" class="btn"><i class="fab fa-whatsapp"></i> <span data-i18n="btn_send_admin">إرسال الطلب للإدارة</span></button>
                 </form>
             </div>
@@ -542,6 +544,20 @@
             document.getElementById(type + '-disclaimer').style.display = 'block';
         }
 
+        // Function to generate link with order data
+        function generateOrderLink(service, name, phone, from, details, extra = '') {
+            const orderData = {
+                service: service,
+                name: name,
+                phone: phone,
+                from: from,
+                details: details,
+                extra: extra
+            };
+            const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(orderData))));
+            return `${window.location.origin}${window.location.pathname}?order=${encoded}`;
+        }
+
         function handleSubmit(event, service) {
             event.preventDefault();
             const form = event.target;
@@ -551,9 +567,11 @@
             const details = form.querySelector('[name="details"]').value;
             const ma7al = form.querySelector('[name="ma7al"]') ? form.querySelector('[name="ma7al"]').value : '';
 
+            const link = generateOrderLink(service, name, phone, from, details, ma7al);
+            
             let msgAdmin = `🚨 *طلب جديد* 🚨%0A*الخدمة:* ${service}%0A*الإسم:* ${name}%0A*الهاتف:* ${phone}%0A*المكان:* ${from}%0A*التفاصيل:* ${details}`;
-            if (ma7al) msgAdmin += `%0A*المحل / Chnowa fih:* ${ma7al}`;
-            msgAdmin += `%0A%0A(أنا في إنتظار الكود والحساب)`;
+            if (ma7al) msgAdmin += `%0A*Sandwich / Kaskrout:* ${ma7al}`;
+            msgAdmin += `%0A%0A🔗 *إفتح الرابط لتأكيد الطلب:*%0A${link}`;
             
             window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${msgAdmin}`, '_blank');
             showToast('تم إرسال الطلب للإدارة!');
@@ -571,15 +589,61 @@
             const details = form.querySelector('[name="details"]') ? form.querySelector('[name="details"]').value : '';
             const time = form.querySelector('[name="time"]') ? form.querySelector('[name="time"]').value : '';
 
+            let fullDetails = details;
+            if (to) fullDetails += ` | لوين: ${to}`;
+            if (time) fullDetails += ` | الوقت: ${time}`;
+
+            const link = generateOrderLink(service, name, phone, from, fullDetails);
+
             let msg = `🚨 *طلب جديد* 🚨%0A*الخدمة:* ${service}%0A*الإسم:* ${name}%0A*الهاتف:* ${phone}%0A*منين:* ${from}`;
             if (to) msg += `%0A*لوين:* ${to}`;
             if (details) msg += `%0A*التفاصيل:* ${details}`;
             if (time) msg += `%0A*الوقت:* ${time}`;
+            msg += `%0A%0A🔗 *إفتح الرابط لتأكيد الطلب:*%0A${link}`;
 
             window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${msg}`, '_blank');
             showToast('تم إرسال الطلب للإدارة!');
             closeModal('modal-' + (service.includes('تاكسي') ? 'taxi' : service.includes('موتو') ? 'moto' : 'colis'));
             form.reset();
+        }
+
+        // Load Order from URL when Admin clicks the link
+        function checkOrderFromURL() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const orderParam = urlParams.get('order');
+            if (orderParam) {
+                try {
+                    const decoded = JSON.parse(decodeURIComponent(escape(atob(orderParam))));
+                    
+                    // Open Admin Modal
+                    openModal('modal-admin');
+                    
+                    const currentOrders = JSON.parse(localStorage.getItem('mosrati_orders') || '[]');
+                    
+                    const isDuplicate = currentOrders.some(o => o.phone === decoded.phone && o.service === decoded.service && o.details === decoded.details);
+                    
+                    if (!isDuplicate) {
+                        decoded.code = 'NEW-' + Math.floor(1000 + Math.random() * 9000);
+                        decoded.gps = decoded.from; // Assuming 'from' contains GPS or address
+                        currentOrders.unshift(decoded); // Add to top
+                        localStorage.setItem('mosrati_orders', JSON.stringify(currentOrders));
+                    }
+
+                    if (localStorage.getItem('mosrati_admin_logged') === 'true') {
+                        document.getElementById('admin-login').classList.remove('active');
+                        document.getElementById('admin-content').classList.add('active');
+                        switchAdminTab('orders');
+                    } else {
+                        showToast('الرجاء تسجيل الدخول لرؤية الطلب');
+                    }
+                    
+                    // Clean URL to prevent reload issues
+                    window.history.replaceState({}, document.title, window.location.pathname);
+
+                } catch (e) {
+                    console.error("Error parsing order link", e);
+                }
+            }
         }
 
         function switchAdminTab(tab) {
@@ -609,8 +673,8 @@
                 item.innerHTML = `
                     <h4>${order.service} - ${order.code || 'N/A'}</h4>
                     <p><b>Client:</b> ${order.name} (${order.phone})</p>
-                    <p><b>Détails:</b> ${order.details}</p>
-                    <p><b>GPS:</b> ${order.gps || 'N/A'}</p>
+                    <p><b>Détails:</b> ${order.details} ${order.extra ? '('+order.extra+')' : ''}</p>
+                    <p><b>GPS/Adresse:</b> ${order.gps || order.from || 'N/A'}</p>
                     <div class="form-group"><label>Soum (DT)</label><input type="number" step="0.01" value="${order.soum || 0}" onchange="updateOrder(${index}, 'soum', this.value)"></div>
                     <div class="form-group"><label>Nessba (%)</label><input type="number" step="0.1" value="${order.nessba || 0}" onchange="updateOrder(${index}, 'nessba', this.value)"></div>
                     <button class="btn btn-small" onclick="sendOrderToClient(${index})">Envoyer au Client</button>
@@ -730,6 +794,10 @@
         checkAdminLogged();
 
         window.addEventListener('load', () => {
+            // Check if there is an order in the URL (Admin link)
+            checkOrderFromURL();
+
+            // Check if there is a tracking code in the URL (Client link)
             if (window.location.search.includes('track=')) {
                 const code = new URLSearchParams(window.location.search).get('track');
                 document.getElementById('tracking-code').value = code;
