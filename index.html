@@ -904,6 +904,8 @@ L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_M
             const from = form.querySelector('[name="from"]').value; const details = form.querySelector('[name="details"]').value;
             const ma7al = form.querySelector('[name="ma7al"]') ? form.querySelector('[name="ma7al"]').value : '';
             const orderData = { service, name, phone, from, details, extra: ma7al, gps: from };
+            localStorage.setItem('client_name', name);
+localStorage.setItem('client_phone', phone);
             const code = await saveOrderToFirebase(orderData);
             if (!code) { setBtnLoading(btn, false); return; }
             let msgAdmin = `🚨 *طلب جديد* 🚨%0A`; let emoji = '📦';
@@ -928,6 +930,8 @@ L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_M
             let fullDetails = details; if (to) fullDetails += ` | لوين: ${to}`; if (time) fullDetails += ` | الوقت: ${time}`;
             const fromMatch = from.match(/GPS: ([\d.-]+), ([\d.-]+)/); const toMatch = to ? to.match(/GPS: ([\d.-]+), ([\d.-]+)/) : null;
             const orderData = { service, name, phone, from, details: fullDetails, gps: from, fromLat: fromMatch ? parseFloat(fromMatch[1]) : null, fromLng: fromMatch ? parseFloat(fromMatch[2]) : null, toLat: toMatch ? parseFloat(toMatch[1]) : null, toLng: toMatch ? parseFloat(toMatch[2]) : null };
+            localStorage.setItem('client_name', name);
+localStorage.setItem('client_phone', phone);
             const code = await saveOrderToFirebase(orderData);
             if (!code) { setBtnLoading(btn, false); return; }
             let msg = `🚨 *طلب جديد* 🚨%0A`; let emoji = '📦';
