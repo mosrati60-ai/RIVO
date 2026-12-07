@@ -995,7 +995,10 @@ localStorage.setItem('client_phone', phone);
                         item.innerHTML = `
                             <h4>${order.service} - ${order.code || 'N/A'} <span style="font-size:10px; color:${order.status === 'pending' ? 'orange' : order.status === 'priced' ? 'blue' : 'green'};">(${order.status})</span></h4>
                             <p><b>📅 Date:</b> ${timeString}</p>
-                            <p><b>👤 Client:</b> ${order.name} (${order.phone})</p>
+                            <p style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+    <span><b>👤 Client:</b> ${order.name}</span>
+    <a href="tel:${order.phone}" style="background:#007bff; color:white; padding:4px 8px; border-radius:5px; font-size:12px; text-decoration:none;"><i class="fas fa-phone"></i> ${order.phone}</a>
+</p>
                             <p><b>📝 Détails:</b> ${order.details} ${order.extra ? '('+order.extra+')' : ''}</p>
                             <p><b>📍 Adresse:</b> ${order.from || 'N/A'}</p>
                             ${order.distance ? `<p><b style="color:green;">📏 Distance: ${order.distance} km</b></p>` : ''}
@@ -1056,7 +1059,10 @@ localStorage.setItem('client_phone', phone);
                         item.innerHTML = `
                             <h4>${order.service} - ${order.code || 'N/A'} <span style="font-size:10px; color:${statusColor};">(${statusText})</span></h4>
                             <p><b>📅 Date:</b> ${timeString}</p>
-                            <p><b>👤 Client:</b> ${order.name} (${order.phone})</p>
+<p style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+    <span><b>👤 Client:</b> ${order.name}</span>
+    <a href="tel:${order.phone}" style="background:#007bff; color:white; padding:4px 8px; border-radius:5px; font-size:12px; text-decoration:none;"><i class="fas fa-phone"></i> ${order.phone}</a>
+</p>
                             <p><b>📝 Détails:</b> ${order.details}</p>
                             <p><b>💰 Total:</b> ${order.total} DT</p>
                             ${order.livreurName ? `<p><b>🛵 Livreur:</b> ${order.livreurName}</p>` : ''}
