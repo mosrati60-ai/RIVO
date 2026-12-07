@@ -44,8 +44,8 @@
 
         header { background-color: var(--black); color: var(--white); padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.2); position: sticky; top: 0; z-index: 100; }
         .secret-trigger { display: flex; align-items: center; gap: 5px; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
-        .logo-img { height: 35px; width: 35px; object-fit: cover; border-radius: 50%; border: 2px solid var(--orange); background-color: var(--orange); }
-        .logo-text { font-size: 15px; font-weight: 900; color: var(--white); }
+        .logo-img { height: 40px; width: 40px; object-fit: cover; border-radius: 50%; border: 2px solid var(--orange); background-color: var(--orange); }
+        .logo-text { font-size: 16px; font-weight: 900; color: var(--white); }
         .logo-text span { color: var(--orange); }
         
         .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
@@ -59,7 +59,6 @@
 
         .facebook-btn { background: #1877f2; color: white; font-size: 12px; padding: 4px 8px; border-radius: 15px; cursor: pointer; display: flex; align-items: center; gap: 5px; border: none; text-decoration: none; transition: 0.3s; box-shadow: 0 1px 3px rgba(0,0,0,0.2);}
         .reclamation-btn { background: #dc3545; color: white; font-size: 12px; padding: 4px 8px; border-radius: 15px; cursor: pointer; display: flex; align-items: center; gap: 5px; border: none; transition: 0.3s; box-shadow: 0 1px 3px rgba(0,0,0,0.2);}
-        .tracking-btn-nav { background: #007bff; color: white; font-size: 12px; padding: 4px 8px; border-radius: 15px; cursor: pointer; display: flex; align-items: center; gap: 5px; border: none; transition: 0.3s; box-shadow: 0 1px 3px rgba(0,0,0,0.2);}
 
         /* Install Modal Styles */
         #install-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 200000; justify-content: center; align-items: center; }
@@ -177,13 +176,6 @@
         </div>
     </div>
 
-    <div id="install-banner">
-        <button class="close-install" onclick="closeInstallBanner()">&times;</button>
-        <h4 data-i18n="install_title">📲 ثبت تطبيق Mosrati Express!</h4>
-        <p style="margin-bottom: 8px; font-size: 12px;" data-i18n="install_desc">حلو من الشاشة الرئيسية بسرعة، بلا متصفح!</p>
-        <button id="installBtn" data-i18n="install_btn">تثبيت التطبيق</button>
-    </div>
-
     <div id="toast"><i class="fas fa-check-circle"></i><span id="toast-message">جاري إرسال الطلب...</span></div>
 
     <div id="splash-screen">
@@ -210,7 +202,6 @@
                         </select>
                     </div>
                     <a href="https://www.facebook.com/share/1Mt1LxrL7c/" target="_blank" class="facebook-btn"><i class="fab fa-facebook-f"></i></a>
-                    <button class="tracking-btn-nav" onclick="openModal('modal-tracking')" title="تتبع الطلب"><i class="fas fa-search"></i></button>
                     <button class="reclamation-btn" onclick="openModal('modal-reclamation')" data-i18n="btn_reclamation"><i class="fas fa-headset"></i> شكاوى</button>
                 </div>
             </div>
@@ -549,18 +540,21 @@
 
         // ==== PWA Installation Logic ====
         let deferredPrompt;
-        const installBanner = document.getElementById('install-banner');
-        const installBtn = document.getElementById('installBtn');
         const installModal = document.getElementById('install-modal');
         const installBtnModal = document.getElementById('install-btn-modal');
         const installInstructions = document.getElementById('install-instructions');
 
+        // نطلعو المودال أوتوماتيكياً كي يحل الحريف التطبيق
+        setTimeout(() => {
+            const isInstalled = window.matchMedia('(display-mode: standalone)').matches;
+            if (!isInstalled) {
+                installModal.style.display = 'flex';
+            }
+        }, 3000);
+
         window.addEventListener('beforeinstallprompt', (e) => {
             e.preventDefault();
             deferredPrompt = e;
-            
-            // نعرضو المودال الإجباري كي يحل الحريف التطبيق
-            installModal.style.display = 'flex';
         });
 
         installBtnModal.addEventListener('click', async () => {
@@ -572,7 +566,6 @@
                 }
                 deferredPrompt = null;
             } else {
-                // إذا فشل البرومبت التلقائي، نعرضو التعليمات
                 installInstructions.style.display = 'block';
             }
         });
