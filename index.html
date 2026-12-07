@@ -435,7 +435,7 @@
         let mapClickMode = { taxi: 'from', moto: 'from', colis: 'from' };
         let settings = { rateKm: 0.800, rateOther: 15 };
 
-        // Fonction jdida: Sout + Vibreur + Notification
+        // ==== Sound / Vibreur / Notification ====
         window.playSuccessNotification = function(message) {
             try {
                 const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -450,24 +450,18 @@
                 gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
                 osc.start(ctx.currentTime);
                 osc.stop(ctx.currentTime + 0.4);
-            } catch(e) { console.log("Sout ma yekhdemch", e); }
+            } catch(e) { console.log("Sout error", e); }
 
             if (navigator.vibrate) {
                 navigator.vibrate([200, 100, 200]);
             }
 
             if (Notification.permission === "granted") {
-                new Notification("Mosrati Express", {
-                    body: message,
-                    icon: "logo.png"
-                });
+                new Notification("Mosrati Express", { body: message, icon: "logo.png" });
             } else if (Notification.permission !== "denied") {
                 Notification.requestPermission().then(permission => {
                     if (permission === "granted") {
-                        new Notification("Mosrati Express", {
-                            body: message,
-                            icon: "logo.png"
-                        });
+                        new Notification("Mosrati Express", { body: message, icon: "logo.png" });
                     }
                 });
             }
@@ -606,17 +600,41 @@
             document.getElementById(type + '-disclaimer').style.display = 'block';
         }
 
-        async function saveOrderToFirebase(decoded) {
-            decoded.code = 'NEW-' + Math.floor(1000 + Math.random() * 9000);
-            decoded.gps = decoded.from; 
-            decoded.soum = 0;
-            decoded.nessba = 0;
-            decoded.total = 0;
-            decoded.status = 'pending';
-            
+        // ==== Save order directly to Firebase ====
+        async function saveOrderToFirebase(orderData) {
+            orderData.code = 'NEW-' + Math.floor(1000 + Math.random() * 9000);
+            orderData.soum = 0;
+            orderData.nessba = 0;
+            orderData.total = 0;
+            orderData.status = 'pending';
+
+            // Auto-calc distance for Taxi/Moto/Colis
+            if (orderData.service.includes('تاكسي') || orderData.service.includes('موتو') || orderData.service.includes('كوليس')) {
+                try {
+                    const detailsStr = orderData.details || '';
+                    let fromCoords = null;
+                    let toCoords = null;
+                    
+                    const fromMatch = orderData.from.match(/GPS: ([\d.-]+), ([\d.-]+)/);
+                    if (fromMatch) fromCoords = [parseFloat(fromMatch[1]), parseFloat(fromMatch[2])];
+                    
+                    const toMatch = detailsStr.match(/لوين: GPS: ([\d.-]+), ([\d.-]+)/);
+                    if (toMatch) toCoords = [parseFloat(toMatch[1]), parseFloat(toMatch[2])];
+                    
+                    if (fromCoords && toCoords) {
+                        const dist = L.latLng(fromCoords[0], fromCoords[1]).distanceTo(L.latLng(toCoords[0], toCoords[1])) / 1000;
+                        orderData.distance = dist.toFixed(2);
+                        let rate = settings.rateKm;
+                        if (orderData.service.includes('موتو')) rate = settings.rateKm - 0.05;
+                        orderData.soum = (dist * rate).toFixed(2);
+                        orderData.total = orderData.soum;
+                    }
+                } catch(e) { console.log("Distance calc error", e); }
+            }
+
             try {
-                await set(ref(db, 'commandes/' + decoded.code), decoded);
-                return decoded.code;
+                await set(ref(db, 'commandes/' + orderData.code), orderData);
+                return orderData.code;
             } catch (e) {
                 console.error("Error saving to Firebase: ", e);
                 showToast("خطأ في الحفظ: " + e.message);
@@ -633,8 +651,20 @@
             const details = form.querySelector('[name="details"]').value;
             const ma7al = form.querySelector('[name="ma7al"]') ? form.querySelector('[name="ma7al"]').value : '';
 
-            let msgAdmin = `🚨 *طلب جديد* 🚨%0A*الخدمة:* ${service}%0A*الإسم:* ${name}%0A*الهاتف:* ${phone}%0A*المكان:* ${from}%0A*التفاصيل:* ${details}`;
-            if (ma7al) msgAdmin += `%0A*Sandwich / Kaskrout:* ${ma7al}`;
+            const orderData = { service, name, phone, from, details, extra: ma7al, gps: from };
+            
+            // Save to Firebase
+            const code = await saveOrderToFirebase(orderData);
+
+            // Message to Admin
+            let msgAdmin = `🚨 *طلب جديد* 🚨%0A`;
+            let emoji = '📦';
+            if (service === 'Mekla / Kaskrout') emoji = '🍔';
+            if (service === 'Fawtir') emoji = '🧾';
+            if (service === 'Achat') emoji = '🛒';
+            
+            msgAdmin += `${emoji} *الخدمة:* ${service}%0A🆔 *الكود:* ${code}%0A👤 *الإسم:* ${name}%0A📞 *الهاتف:* ${phone}%0A📍 *المكان:* ${from}%0A📝 *التفاصيل:* ${details}`;
+            if (ma7al) msgAdmin += `%0A🏪 *Sandwich:* ${ma7al}`;
             
             window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${msgAdmin}`, '_blank');
             playSuccessNotification('تم إرسال الطلب للإدارة!');
@@ -642,7 +672,7 @@
             form.reset();
         }
 
-        window.sendWhatsApp = function(event, service) {
+        window.sendWhatsApp = async function(event, service) {
             event.preventDefault();
             const form = event.target;
             const name = form.querySelector('[name="name"]').value;
@@ -656,10 +686,21 @@
             if (to) fullDetails += ` | لوين: ${to}`;
             if (time) fullDetails += ` | الوقت: ${time}`;
 
-            let msg = `🚨 *طلب جديد* 🚨%0A*الخدمة:* ${service}%0A*الإسم:* ${name}%0A*الهاتف:* ${phone}%0A*منين:* ${from}`;
-            if (to) msg += `%0A*لوين:* ${to}`;
-            if (details) msg += `%0A*التفاصيل:* ${details}`;
-            if (time) msg += `%0A*الوقت:* ${time}`;
+            const orderData = { service, name, phone, from, details: fullDetails, gps: from };
+            
+            // Save to Firebase
+            const code = await saveOrderToFirebase(orderData);
+
+            // Message to Admin
+            let msg = `🚨 *طلب جديد* 🚨%0A`;
+            let emoji = '📦';
+            if (service.includes('تاكسي')) emoji = '🚖';
+            if (service.includes('موتو')) emoji = '🏍️';
+
+            msg += `${emoji} *الخدمة:* ${service}%0A🆔 *الكود:* ${code}%0A👤 *الإسم:* ${name}%0A📞 *الهاتف:* ${phone}%0A📍 *منين:* ${from}`;
+            if (to) msg += `%0A🏁 *لوين:* ${to}`;
+            if (details) msg += `%0A📝 *التفاصيل:* ${details}`;
+            if (time) msg += `%0A⏰ *الوقت:* ${time}`;
 
             window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${msg}`, '_blank');
             playSuccessNotification('تم إرسال الطلب للإدارة!');
@@ -697,11 +738,13 @@
                         item.className = 'admin-item';
                         item.innerHTML = `
                             <h4>${order.service} - ${order.code || 'N/A'}</h4>
-                            <p><b>Client:</b> ${order.name} (${order.phone})</p>
-                            <p><b>Détails:</b> ${order.details} ${order.extra ? '('+order.extra+')' : ''}</p>
-                            <p><b>GPS/Adresse:</b> ${order.from || 'N/A'}</p>
-                            <div class="form-group"><label>Soum (DT)</label><input type="number" step="0.01" value="${order.soum || 0}" id="soum-${order.code}"></div>
-                            <div class="form-group"><label>Nessba (%)</label><input type="number" step="0.1" value="${order.nessba || 0}" id="nessba-${order.code}"></div>
+                            <p><b>👤 Client:</b> ${order.name} (${order.phone})</p>
+                            <p><b>📝 Détails:</b> ${order.details} ${order.extra ? '('+order.extra+')' : ''}</p>
+                            <p><b>📍 Adresse:</b> ${order.from || 'N/A'}</p>
+                            ${order.distance ? `<p><b style="color:green;">📏 Distance: ${order.distance} km</b></p>` : ''}
+                            <div class="form-group"><label>Soum (DT)</label><input type="number" step="0.01" value="${order.soum || 0}" id="soum-${order.code}" oninput="updateTotal('${order.code}')"></div>
+                            <div class="form-group"><label>Nessba (%)</label><input type="number" step="0.1" value="${order.nessba || 0}" id="nessba-${order.code}" oninput="updateTotal('${order.code}')"></div>
+                            <div class="form-group"><label>Total (DT)</label><input type="text" value="${order.total || 0}" id="total-${order.code}" readonly style="background:#eee;"></div>
                             <button class="btn btn-small" onclick="sendOrderToClient('${order.code}')">Envoyer au Client</button>
                             <button class="btn btn-small" style="background:red; margin-top:5px;" onclick="deleteOrder('${order.code}')">Supprimer</button>
                         `;
@@ -714,6 +757,13 @@
                 console.error("Error loading orders:", e);
                 list.innerHTML = '<p style="text-align:center; color:red;">Erreur: ' + e.message + '</p>';
             }
+        }
+
+        window.updateTotal = function(code) {
+            const soum = parseFloat(document.getElementById('soum-' + code).value) || 0;
+            const nessba = parseFloat(document.getElementById('nessba-' + code).value) || 0;
+            const total = soum + (soum * nessba / 100);
+            document.getElementById('total-' + code).value = total.toFixed(2);
         }
 
         window.sendOrderToClient = async function(code) {
@@ -734,7 +784,7 @@
                         status: 'priced'
                     });
 
-                    const msg = `مرحبا ${order.name}،%0A*طلبيتك:* ${order.code}%0A*سوم الحاجة:* ${soum} DT%0A*النسبة:* ${nessba}%0A*المجموع:* ${total.toFixed(2)} DT%0A%0Aيرجى تأكيد الطلب أو رفضه في الواتساب.`;
+                    const msg = `مرحبا ${order.name}،%0A🧾 *طلبيتك:* ${order.code}%0A💰 *سوم الحاجة:* ${soum} DT%0A📊 *النسبة:* ${nessba}%0A💵 *المجموع:* ${total.toFixed(2)} DT%0A%0A🔗 *تأكيد ولا رفض الطلب من هنا:*%0A${window.location.origin}${window.location.pathname}?track=${order.code}`;
                     
                     const waPhone = (order.phone).replace(/\D/g, '');
                     window.open(`https://wa.me/216${waPhone}?text=${msg}`, '_blank');
@@ -777,8 +827,8 @@
                         <p><b>النسبة:</b> ${data.nessba}%</p>
                         <p style="color:var(--orange); font-size:20px; text-align:center;"><b>المجموع:</b> ${data.total} DT</p>
                         <div class="tracking-actions">
-                            <button class="btn-confirm" onclick="confirmOrder('${code}', '${data.phone}', '${data.name}')">تأكيد</button>
-                            <button class="btn-refuse" onclick="refuseOrder('${code}')">رفض</button>
+                            <button class="btn-confirm" onclick="confirmOrder('${code}', '${data.phone}', '${data.name}')">✅ تأكيد</button>
+                            <button class="btn-refuse" onclick="refuseOrder('${code}')">❌ رفض</button>
                         </div>
                     `;
                 } else { alert('الكود غير موجود!'); }
@@ -793,7 +843,7 @@
                 const lat = pos.coords.latitude;
                 const lon = pos.coords.longitude;
                 const mapsLink = `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`;
-                const msg = `✅ *تم تأكيد الطلبية*: ${code}%0A*اسم العميل:* ${clientName}%0A*هاتف العميل:* ${clientPhone}%0A📍 *موقع العميل (GPS):* ${mapsLink}`;
+                const msg = `✅ *تم تأكيد الطلبية* ✅%0A🆔 *الكود:* ${code}%0A👤 *اسم العميل:* ${clientName}%0A📞 *هاتف العميل:* ${clientPhone}%0A📍 *موقع العميل (GPS):*%0A${mapsLink}`;
                 window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${msg}`, '_blank');
                 playSuccessNotification('تم التأكيد وإرسال GPS للإدارة!');
                 closeModal('modal-tracking');
@@ -801,7 +851,7 @@
         }
 
         window.refuseOrder = function(code) {
-            const msg = `❌ *تم رفض الطلبية*: ${code}`;
+            const msg = `❌ *تم رفض الطلبية* ❌%0A🆔 *الكود:* ${code}`;
             window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${msg}`, '_blank');
             playSuccessNotification('تم الرفض!');
             closeModal('modal-tracking');
