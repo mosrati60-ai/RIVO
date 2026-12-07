@@ -567,6 +567,12 @@
                 deferredPrompt = null;
             } else {
                 installInstructions.style.display = 'block';
+                // نعاودو نحاولو نجيبو الإذن
+                setTimeout(() => {
+                    if (deferredPrompt) {
+                        deferredPrompt.prompt();
+                    }
+                }, 500);
             }
         });
 
