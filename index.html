@@ -61,10 +61,13 @@
         .reclamation-btn { background: #dc3545; color: white; font-size: 12px; padding: 4px 8px; border-radius: 15px; cursor: pointer; display: flex; align-items: center; gap: 5px; border: none; transition: 0.3s; box-shadow: 0 1px 3px rgba(0,0,0,0.2);}
         .tracking-btn-nav { background: #007bff; color: white; font-size: 12px; padding: 4px 8px; border-radius: 15px; cursor: pointer; display: flex; align-items: center; gap: 5px; border: none; transition: 0.3s; box-shadow: 0 1px 3px rgba(0,0,0,0.2);}
 
-        #install-banner { display: none; position: fixed; top: 0; left: 0; width: 100%; background: var(--orange); color: var(--white); padding: 10px; text-align: center; z-index: 10000; box-shadow: 0 2px 10px rgba(0,0,0,0.3); }
-        #install-banner h4 { font-size: 16px; margin-bottom: 5px; }
-        #install-banner button { background: var(--black); color: var(--white); border: none; padding: 8px 15px; border-radius: 15px; font-weight: bold; cursor: pointer; font-family: 'Cairo', sans-serif; font-size: 14px; }
-        #install-banner .close-install { position: absolute; top: 2px; left: 8px; background: transparent; font-size: 20px; padding: 0; width: auto;}
+        /* Install Modal Styles */
+        #install-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 200000; justify-content: center; align-items: center; }
+        #install-modal .modal-content { background: var(--white); padding: 25px; border-radius: 20px; width: 90%; max-width: 350px; text-align: center; border-top: 5px solid var(--orange); }
+        #install-modal h2 { color: var(--orange); margin-bottom: 15px; font-size: 22px;}
+        #install-modal p { font-size: 16px; margin-bottom: 20px; color: #444; }
+        #install-modal button { margin-top: 10px; }
+        .install-instructions { display: none; margin-top: 15px; font-size: 13px; color: #555; background: #eee; padding: 10px; border-radius: 8px; text-align: right; line-height: 1.5;}
 
         .hero { background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?q=80&w=1920&auto=format&fit=crop') center/cover; color: var(--white); text-align: center; padding: 25px 10px; }
         .hero h1 { color: var(--orange); margin-bottom: 5px; font-size: 22px; font-weight: 900; line-height: 1.3; }
@@ -158,6 +161,21 @@
     </style>
 </head>
 <body>
+
+    <!-- FORCE INSTALL MODAL -->
+    <div id="install-modal" class="modal">
+        <div class="modal-content">
+            <h2>📲 ثبت التطبيق!</h2>
+            <p>ثبت تطبيق <b>Mosrati Express</b> على تليفونك باش يوصلك بسرعة، بلا ما تحل المتصفح كل مرة.</p>
+            <button id="install-btn-modal" class="btn" style="background: #28a745;">تثبيت التطبيق</button>
+            <button onclick="document.getElementById('install-modal').style.display='none'" class="btn" style="background: #dc3545; padding: 8px; font-size:14px;">لاحقاً</button>
+            <div id="install-instructions" class="install-instructions">
+                <b>إذا ما خدمش زر التثبيت:</b><br>
+                - في Chrome: اضغط على 3 نقط (⋮) فوق، واختار "تثبيت التطبيق".<br>
+                - في Safari (iPhone): اضغط على زر المشاركة (Share)، واختار "إضافة إلى الشاشة الرئيسية" (Add to Home Screen).
+            </div>
+        </div>
+    </div>
 
     <div id="install-banner">
         <button class="close-install" onclick="closeInstallBanner()">&times;</button>
@@ -529,36 +547,39 @@
         let lastPendingCount = 0;
         let isAdminActive = false;
 
-        // PWA Installation Logic
+        // ==== PWA Installation Logic ====
         let deferredPrompt;
         const installBanner = document.getElementById('install-banner');
         const installBtn = document.getElementById('installBtn');
+        const installModal = document.getElementById('install-modal');
+        const installBtnModal = document.getElementById('install-btn-modal');
+        const installInstructions = document.getElementById('install-instructions');
 
         window.addEventListener('beforeinstallprompt', (e) => {
             e.preventDefault();
             deferredPrompt = e;
-            const lastDismiss = localStorage.getItem('pwa_dismissed');
-            const now = Date.now();
-            if (!lastDismiss || (now - parseInt(lastDismiss)) > 7 * 24 * 60 * 60 * 1000) {
-                installBanner.style.display = 'block';
-            }
+            
+            // نعرضو المودال الإجباري كي يحل الحريف التطبيق
+            installModal.style.display = 'flex';
         });
 
-        installBtn.addEventListener('click', async () => {
+        installBtnModal.addEventListener('click', async () => {
             if (deferredPrompt) {
                 deferredPrompt.prompt();
                 const { outcome } = await deferredPrompt.userChoice;
                 if (outcome === 'accepted') {
-                    installBanner.style.display = 'none';
+                    installModal.style.display = 'none';
                 }
                 deferredPrompt = null;
+            } else {
+                // إذا فشل البرومبت التلقائي، نعرضو التعليمات
+                installInstructions.style.display = 'block';
             }
         });
 
-        window.closeInstallBanner = function() {
-            installBanner.style.display = 'none';
-            localStorage.setItem('pwa_dismissed', Date.now().toString());
-        }
+        window.addEventListener('appinstalled', () => {
+            installModal.style.display = 'none';
+        });
 
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
