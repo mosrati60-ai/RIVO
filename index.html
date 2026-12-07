@@ -92,7 +92,7 @@
         .modal-map-container { height: 250px; width: 100%; border-radius: 10px; margin-bottom: 10px; border: 2px solid #ddd; display: none; z-index: 1; }
         .leaflet-routing-container { display: none !important; }
 
-        .leaflet-control-geocoder { background: #fff; border-radius: 10px; padding: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.3); width: 85% !important; max-width: 300px; margin: 10px auto !important; float: none !important; }
+        .leaflet-control-geocoder { background: #fff; border-radius: 10px; padding: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.3); width: 90% !important; max-width: 350px; margin: 10px auto !important; float: none !important; }
         .leaflet-control-geocoder-form input { font-family: 'Cairo', sans-serif; font-size: 15px; padding: 10px; border-radius: 5px; border: 1px solid #ccc; width: 100%; box-sizing: border-box; }
         .leaflet-control-geocoder-alternatives { background: #fff; border-radius: 5px; margin-top: 5px; max-height: 150px; overflow-y: auto; font-family: 'Cairo', sans-serif; font-size: 14px; }
         .leaflet-control-geocoder-alternatives li { padding: 10px; border-bottom: 1px solid #eee; cursor: pointer; }
@@ -435,7 +435,21 @@
         let mapClickMode = { taxi: 'from', moto: 'from', colis: 'from' };
         let settings = { rateKm: 0.800, rateOther: 15 };
 
-        // ==== Sound / Vibreur / Notification ====
+        // ==== Reverse Geocoding Function (Jib esm l7ouma) ====
+        async function getNeighborhoodName(lat, lng) {
+            try {
+                const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&accept-language=ar`);
+                const data = await response.json();
+                if (data && data.display_name) {
+                    const parts = data.display_name.split(', ');
+                    return parts.slice(0, 2).join(', ');
+                }
+            } catch (e) {
+                console.log("Geocode error", e);
+            }
+            return null;
+        }
+
         window.playSuccessNotification = function(message) {
             try {
                 const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -547,40 +561,79 @@
             if (!container) return;
             container.style.display = 'block';
             maps[type] = L.map('map-' + type).setView([36.8065, 10.1815], 13);
+            
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                 attribution: '© OpenStreetMap'
             }).addTo(maps[type]);
 
+            L.Control.geocoder({
+                defaultMarkGeocode: false,
+                placeholder: "شوف بلاصة...",
+                errorMessage: "ما لقيش البلاصة"
+            }).on('markgeocode', function(e) {
+                var latlng = e.geocode.center;
+                maps[type].setView(latlng, 15);
+                if (mapClickMode[type] === 'from') {
+                    if (mapFrom[type]) maps[type].removeLayer(mapFrom[type]);
+                    mapFrom[type] = L.marker(latlng).addTo(maps[type]).bindPopup('موقعك').openPopup();
+                    document.getElementById(type + '-from').value = `${e.geocode.name} (GPS: ${latlng.lat.toFixed(4)}, ${latlng.lng.toFixed(4)})`;
+                    mapClickMode[type] = 'to';
+                } else {
+                    if (mapTo[type]) maps[type].removeLayer(mapTo[type]);
+                    mapTo[type] = L.marker(latlng).addTo(maps[type]).bindPopup('الوجهة').openPopup();
+                    document.getElementById(type + '-to').value = `${e.geocode.name} (GPS: ${latlng.lat.toFixed(4)}, ${latlng.lng.toFixed(4)})`;
+                    mapClickMode[type] = 'from';
+                    calculatePrice(type);
+                }
+            }).addTo(maps[type]);
+
             setTimeout(() => { maps[type].invalidateSize(); }, 200);
 
-            maps[type].on('click', function(e) {
+            maps[type].on('click', async function(e) {
                 const lat = e.latlng.lat;
                 const lng = e.latlng.lng;
+                const loadingText = "جاري جلب اسم المكان...";
+
                 if (mapClickMode[type] === 'from') {
                     if (mapFrom[type]) maps[type].removeLayer(mapFrom[type]);
                     mapFrom[type] = L.marker([lat, lng]).addTo(maps[type]).bindPopup('موقعك').openPopup();
-                    document.getElementById(type + '-from').value = `GPS: ${lat.toFixed(4)}, ${lng.toFixed(4)}`;
+                    document.getElementById(type + '-from').value = loadingText;
+                    
+                    const name = await getNeighborhoodName(lat, lng);
+                    const displayName = name ? name : "موقع محدد";
+                    document.getElementById(type + '-from').value = `${displayName} (GPS: ${lat.toFixed(4)}, ${lng.toFixed(4)})`;
                     mapClickMode[type] = 'to';
                 } else {
                     if (mapTo[type]) maps[type].removeLayer(mapTo[type]);
                     mapTo[type] = L.marker([lat, lng]).addTo(maps[type]).bindPopup('الوجهة').openPopup();
-                    document.getElementById(type + '-to').value = `GPS: ${lat.toFixed(4)}, ${lng.toFixed(4)}`;
+                    document.getElementById(type + '-to').value = loadingText;
+                    
+                    const name = await getNeighborhoodName(lat, lng);
+                    const displayName = name ? name : "وجهة محددة";
+                    document.getElementById(type + '-to').value = `${displayName} (GPS: ${lat.toFixed(4)}, ${lng.toFixed(4)})`;
                     mapClickMode[type] = 'from';
                     calculatePrice(type);
                 }
             });
         }
 
-        window.getLocation = function(type) {
+        window.getLocation = async function(type) {
             if (!navigator.geolocation) { alert('GPS not supported'); return; }
-            navigator.geolocation.getCurrentPosition((pos) => {
+            navigator.geolocation.getCurrentPosition(async (pos) => {
                 const lat = pos.coords.latitude;
                 const lon = pos.coords.longitude;
-                document.getElementById(type + '-from').value = `GPS: ${lat.toFixed(4)}, ${lon.toFixed(4)}`;
+                
                 if (!maps[type]) initMap(type);
                 maps[type].setView([lat, lon], 15);
+                
                 if (mapFrom[type]) maps[type].removeLayer(mapFrom[type]);
                 mapFrom[type] = L.marker([lat, lon]).addTo(maps[type]).bindPopup('موقعك').openPopup();
+                
+                document.getElementById(type + '-from').value = "جاري جلب اسم المكان...";
+                const name = await getNeighborhoodName(lat, lon);
+                const displayName = name ? name : "موقعي الحالي";
+                document.getElementById(type + '-from').value = `${displayName} (GPS: ${lat.toFixed(4)}, ${lon.toFixed(4)})`;
+                
                 mapClickMode[type] = 'to';
             }, (err) => { alert('GPS Error'); });
         }
@@ -588,9 +641,15 @@
         function calculatePrice(type) {
             const from = document.getElementById(type + '-from').value;
             const to = document.getElementById(type + '-to').value;
-            if (!from.includes('GPS') || !to.includes('GPS')) return;
-            const fromCoords = from.replace('GPS: ', '').split(', ').map(Number);
-            const toCoords = to.replace('GPS: ', '').split(', ').map(Number);
+            
+            const fromMatch = from.match(/GPS: ([\d.-]+), ([\d.-]+)/);
+            const toMatch = to.match(/GPS: ([\d.-]+), ([\d.-]+)/);
+            
+            if (!fromMatch || !toMatch) return;
+            
+            const fromCoords = [parseFloat(fromMatch[1]), parseFloat(fromMatch[2])];
+            const toCoords = [parseFloat(toMatch[1]), parseFloat(toMatch[2])];
+            
             const distance = L.latLng(fromCoords[0], fromCoords[1]).distanceTo(L.latLng(toCoords[0], toCoords[1])) / 1000;
             let rate = settings.rateKm;
             if (type === 'moto') rate = settings.rateKm - 0.05;
@@ -600,7 +659,6 @@
             document.getElementById(type + '-disclaimer').style.display = 'block';
         }
 
-        // ==== Save order directly to Firebase ====
         async function saveOrderToFirebase(orderData) {
             orderData.code = 'NEW-' + Math.floor(1000 + Math.random() * 9000);
             orderData.soum = 0;
@@ -608,7 +666,6 @@
             orderData.total = 0;
             orderData.status = 'pending';
 
-            // Auto-calc distance for Taxi/Moto/Colis
             if (orderData.service.includes('تاكسي') || orderData.service.includes('موتو') || orderData.service.includes('كوليس')) {
                 try {
                     const detailsStr = orderData.details || '';
@@ -618,7 +675,7 @@
                     const fromMatch = orderData.from.match(/GPS: ([\d.-]+), ([\d.-]+)/);
                     if (fromMatch) fromCoords = [parseFloat(fromMatch[1]), parseFloat(fromMatch[2])];
                     
-                    const toMatch = detailsStr.match(/لوين: GPS: ([\d.-]+), ([\d.-]+)/);
+                    const toMatch = detailsStr.match(/لوين:.*?GPS: ([\d.-]+), ([\d.-]+)/);
                     if (toMatch) toCoords = [parseFloat(toMatch[1]), parseFloat(toMatch[2])];
                     
                     if (fromCoords && toCoords) {
@@ -653,10 +710,8 @@
 
             const orderData = { service, name, phone, from, details, extra: ma7al, gps: from };
             
-            // Save to Firebase
             const code = await saveOrderToFirebase(orderData);
 
-            // Message to Admin
             let msgAdmin = `🚨 *طلب جديد* 🚨%0A`;
             let emoji = '📦';
             if (service === 'Mekla / Kaskrout') emoji = '🍔';
@@ -688,10 +743,8 @@
 
             const orderData = { service, name, phone, from, details: fullDetails, gps: from };
             
-            // Save to Firebase
             const code = await saveOrderToFirebase(orderData);
 
-            // Message to Admin
             let msg = `🚨 *طلب جديد* 🚨%0A`;
             let emoji = '📦';
             if (service.includes('تاكسي')) emoji = '🚖';
@@ -784,7 +837,8 @@
                         status: 'priced'
                     });
 
-                    const msg = `مرحبا ${order.name}،%0A🧾 *طلبيتك:* ${order.code}%0A💰 *سوم الحاجة:* ${soum} DT%0A📊 *النسبة:* ${nessba}%0A💵 *المجموع:* ${total.toFixed(2)} DT%0A%0A🔗 *تأكيد ولا رفض الطلب من هنا:*%0A${window.location.origin}${window.location.pathname}?track=${order.code}`;
+                    // ==== N7INA ES-NESSBA MEL MESSAGE TA3 L'7ARIF ====
+                    const msg = `مرحبا ${order.name}،%0A🧾 *طلبيتك:* ${order.code}%0A💰 *سوم الحاجة:* ${soum} DT%0A💵 *المجموع:* ${total.toFixed(2)} DT%0A%0A🔗 *تأكيد ولا رفض الطلب من هنا:*%0A${window.location.origin}${window.location.pathname}?track=${order.code}`;
                     
                     const waPhone = (order.phone).replace(/\D/g, '');
                     window.open(`https://wa.me/216${waPhone}?text=${msg}`, '_blank');
@@ -818,13 +872,14 @@
                     const data = snapshot.val();
                     const resultDiv = document.getElementById('tracking-result');
                     resultDiv.style.display = 'block';
+                    
+                    // ==== N7INA ES-NESSBA MEL TRACKING PAGE TA3 L'7ARIF ====
                     resultDiv.innerHTML = `
                         <h3 style="text-align:center;">الطلبية ${code}</h3>
                         <p><b>الإسم:</b> ${data.name}</p>
                         <p><b>الهاتف:</b> ${data.phone}</p>
                         <hr>
                         <p><b>سوم الحاجة:</b> ${data.soum} DT</p>
-                        <p><b>النسبة:</b> ${data.nessba}%</p>
                         <p style="color:var(--orange); font-size:20px; text-align:center;"><b>المجموع:</b> ${data.total} DT</p>
                         <div class="tracking-actions">
                             <button class="btn-confirm" onclick="confirmOrder('${code}', '${data.phone}', '${data.name}')">✅ تأكيد</button>
