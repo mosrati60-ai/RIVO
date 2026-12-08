@@ -1,0 +1,19 @@
+{
+  "name": "Mosrati Express",
+  "short_name": "Mosrati",
+  "description": "Livraison rapide à Salé",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#ff6b00",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
