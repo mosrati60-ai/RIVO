@@ -136,7 +136,7 @@
 <body>
 
     <div id="splash-screen">
-        <img src="splash.png" id="splash-logo" alt="Mosrati Express" onerror="this.src='logo.png'">
+        <img src="splash.gif" id="splash-logo" alt="Mosrati Express" onerror="this.src='logo.png'">
         <div class="loading-dots"><span></span><span></span><span></span></div>
     </div>
 
@@ -460,8 +460,26 @@
                 </div>
             </div>
         </div>
-
+        
+      <!-- Rating Modal -->
+<div id="modal-avis" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal('modal-avis')">&times;</span>
+        <h2>🌟 كيفاش كانت التجربة؟</h2>
+        <p style="text-align:center; margin-bottom: 15px; color: #555;">قيّم خدمتنا باش نتحسنو ديما!</p>
+        <div class="rating-stars" id="rating-stars-container">
+            <i class="fas fa-star" onclick="setRating(1)"></i>
+            <i class="fas fa-star" onclick="setRating(2)"></i>
+            <i class="fas fa-star" onclick="setRating(3)"></i>
+            <i class="fas fa-star" onclick="setRating(4)"></i>
+            <i class="fas fa-star" onclick="setRating(5)"></i>
+        </div>
+        <div class="form-group">
+            <textarea id="rating-comment" rows="3" placeholder="ملاحظاتك (اختياري)"></textarea>
+        </div>
+        <button class="btn" onclick="submitRating(); playClick()">إرسال التقييم</button>
     </div>
+</div>
 
     <!-- 1. Splash Script -->
     <script>
@@ -1088,6 +1106,45 @@
         if (urlParams.get('track')) {
             setTimeout(() => { openModal('modal-tracking'); document.getElementById('tracking-code').value = urlParams.get('track'); getTracking(); }, 3000);
         }
+        
+        // --- Rating System ---
+let currentRating = 0;
+let currentAvisCode = null;
+
+window.setRating = function(stars) {
+    currentRating = stars;
+    const starsEls = document.querySelectorAll('#rating-stars-container i');
+    starsEls.forEach((el, index) => {
+        if (index < stars) el.classList.add('active');
+        else el.classList.remove('active');
+    });
+    playClick();
+};
+
+window.submitRating = async function() {
+    if (currentRating === 0) return alert('اختار عدد النجوم أولاً!');
+    const comment = document.getElementById('rating-comment').value;
+    if (!currentAvisCode) return;
+
+    try {
+        await update(ref(db, 'commandes/' + currentAvisCode), {
+            rating: currentRating,
+            ratingComment: comment,
+            ratedAt: Date.now()
+        });
+        showToast('🌟 يعيشك على التقييم!');
+        closeModal('modal-avis');
+    } catch(e) {
+        alert('خطأ: ' + e.message);
+    }
+};
+
+// فحص الرابط كي يجي العميل من الواتساب
+const urlParams = new URLSearchParams(window.location.search);
+if (urlParams.get('avis')) {
+    currentAvisCode = urlParams.get('avis');
+    setTimeout(() => { openModal('modal-avis'); }, 3000);
+}
     </script>
 </body>
 </html>
