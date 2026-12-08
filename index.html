@@ -156,7 +156,7 @@ input:checked + .slider:before { transform: translateX(26px); }
 /* Custom Dialog (Alert/Confirm) */
 #custom-dialog-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:99999; align-items:center; justify-content:center; backdrop-filter:blur(3px); }
 #custom-dialog { background:var(--card); width:90%; max-width:350px; border-radius:15px; padding:20px; text-align:center; box-shadow:0 10px 25px rgba(0,0,0,0.3); transform:scale(0.9); transition:0.2s; border-top:5px solid var(--orange); }
-#custom-dialog-msg { font-size:16px; margin-bottom:20px; color:var(--text); font-weight:bold; }
+#custom-dialog-msg { font-size:16px; margin-bottom:20px; color:var(--text); font-weight:bold; white-space: pre-wrap;}
 #custom-dialog-input-container { display:none; margin-bottom:15px; }
 #custom-dialog-input { width:100%; padding:10px; border-radius:8px; border:1px solid #ddd; background:var(--grey); color:var(--text); }
 </style>
@@ -298,11 +298,9 @@ window.showCustomDialog = (msg, type = 'alert', callback = null, options = null)
     const cancelBtn = document.getElementById('custom-dialog-cancel');
     const okBtn = document.getElementById('custom-dialog-ok');
     const inputCont = document.getElementById('custom-dialog-input-container');
-    const optionsCont = document.getElementById('custom-dialog-options');
     
     customDialogCallback = callback;
     inputCont.style.display = 'none';
-    if(optionsCont) optionsCont.style.display = 'none';
     
     if (type === 'alert') {
         cancelBtn.style.display = 'none';
@@ -580,7 +578,18 @@ window.openModal = (id) => {
   document.getElementById(id).style.display = 'flex';
   const type = id.replace('modal-', '');
   const mapType = (type === 'mat3em') ? 'mekla' : type;
-  if (['taxi','moto','colis','mekla','achat','facture'].includes(mapType)) setTimeout(() => initMap(mapType), 150);
+  if (['taxi','moto','colis','mekla','achat','facture'].includes(mapType)) {
+    setTimeout(() => {
+        initMap(mapType);
+        // Reset map state to prevent old markers from messing up calculation
+        if (mapFrom[mapType]) { maps[mapType].removeLayer(mapFrom[mapType]); mapFrom[mapType] = null; }
+        if (mapTo[mapType]) { maps[mapType].removeLayer(mapTo[mapType]); mapTo[mapType] = null; }
+        if (polylines[mapType]) { maps[mapType].removeLayer(polylines[mapType]); polylines[mapType] = null; }
+        lastDistance[mapType] = null;
+        const boxEl = document.getElementById(mapType + '-price-box');
+        if (boxEl) boxEl.style.display = 'none';
+    }, 150);
+  }
   if(savedPhone) setTimeout(injectAddressButtons, 100);
 };
 window.closeModal = (id) => {
@@ -637,10 +646,25 @@ function initMap(type) {
     const nom = await reverseGeocode(e.latlng.lat, e.latlng.lng);
     setMapPoint(type, e.latlng, nom);
   });
+  
   const fromInput = document.getElementById(type + '-from');
   const toInput = document.getElementById(type + '-to');
-  if (fromInput) fromInput.addEventListener('blur', () => handleManualAddress(type, 'from', fromInput.value));
-  if (toInput) toInput.addEventListener('blur', () => handleManualAddress(type, 'to', toInput.value));
+  if (fromInput) {
+      fromInput.addEventListener('input', () => { 
+          if (mapFrom[type]) { maps[type].removeLayer(mapFrom[type]); mapFrom[type] = null; } 
+          if (polylines[type]) { maps[type].removeLayer(polylines[type]); polylines[type] = null; }
+          document.getElementById(type + '-price-box').style.display = 'none';
+      });
+      fromInput.addEventListener('blur', () => handleManualAddress(type, 'from', fromInput.value));
+  }
+  if (toInput) {
+      toInput.addEventListener('input', () => { 
+          if (mapTo[type]) { maps[type].removeLayer(mapTo[type]); mapTo[type] = null; } 
+          if (polylines[type]) { maps[type].removeLayer(polylines[type]); polylines[type] = null; }
+          document.getElementById(type + '-price-box').style.display = 'none';
+      });
+      toInput.addEventListener('blur', () => handleManualAddress(type, 'to', toInput.value));
+  }
   setTimeout(() => maps[type].invalidateSize(), 200);
 }
 
@@ -700,13 +724,18 @@ async function calculatePrice(type, a, b) {
   } catch(e) {}
   if (!usedOSRM) { distKm = a.distanceTo(b) / 1000 * 1.4; duration = Math.round(distKm * 2); }
   if (type === 'facture') distKm *= 2;
-  let rate = settings.rateTaxi;
-  if (type === 'moto') rate = settings.rateMoto;
-  if (type === 'colis') rate = settings.rateColis;
-  if (type === 'mekla') rate = settings.rateMekla;
-  if (type === 'achat') rate = settings.rateAchat;
-  if (type === 'facture') rate = settings.rateFacture;
-  const total = settings.baseFee + (distKm * rate);
+  
+  // Anti-bug: Ensure rates are numbers and not strings/undefined
+  let rate = parseFloat(settings.rateTaxi) || 0.8;
+  if (type === 'moto') rate = parseFloat(settings.rateMoto) || 0.5;
+  if (type === 'colis') rate = parseFloat(settings.rateColis) || 0.8;
+  if (type === 'mekla') rate = parseFloat(settings.rateMekla) || 0.6;
+  if (type === 'achat') rate = parseFloat(settings.rateAchat) || 0.6;
+  if (type === 'facture') rate = parseFloat(settings.rateFacture) || 0.6;
+  
+  const baseFee = parseFloat(settings.baseFee) || 1.5;
+  const total = baseFee + (distKm * rate);
+  
   lastDistance[type] = { km: distKm.toFixed(2), min: duration, price: total.toFixed(2), from: { lat: a.lat, lng: a.lng }, to: { lat: b.lat, lng: b.lng } };
   const amountEl = document.getElementById(type + '-amount');
   const boxEl = document.getElementById(type + '-price-box');
@@ -1104,31 +1133,6 @@ window.sendOrderToClient = async (code) => {
   });
 };
 
-window.sendToLivreur = async (code) => {
-  const snap = await get(child(ref(db, 'commandes/' + code)));
-  if (!snap.exists()) return;
-  const order = snap.val();
-  const livreurs = (settings.livreurs || []).filter(l => l.active);
-  if (livreurs.length === 0) return showCustomDialog("ما فماش مندوبين نشطين.", 'alert');
-  
-  let choiceMsg = "إختار المندوب:\n"; 
-  livreurs.forEach((l, i) => { choiceMsg += `\n${i + 1}. ${l.name} (${l.phone})`; });
-  
-  const options = livreurs.map(l => ({ text: `${l.name} (${l.phone})`, value: l.phone }));
-  
-  showCustomDialog("اختر المندوب لتوجيه الطلبية:", "prompt", async (selectedPhone) => {
-      // Note: User will type the phone number. Better yet, let's use a simple prompt for now to avoid overly complex custom modal.
-      // We will use the native prompt here for the driver selection as it's an admin-only action and needs to be quick, 
-      // but wait, the user specifically said "anywhere this pops up". 
-      // Okay, let's use the custom prompt.
-  });
-  
-  // Replace prompt with custom prompt logic
-  const selected = livreurs.find(l => l.phone === prompt(`إختار المندوب (أدخل رقم الهاتف):\n\n${choiceMsg}`));
-  // Wait, the previous code used a numeric index. Let's keep it simple with the custom dialog.
-};
-
-// Retrying the driver selection with Custom Dialog properly
 window.sendToLivreur = async (code) => {
   const snap = await get(child(ref(db, 'commandes/' + code)));
   if (!snap.exists()) return;
