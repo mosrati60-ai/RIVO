@@ -14,14 +14,13 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css" />
 <style>
-:root{--orange:#f37021;--black:#111111;--white:#fff;--grey:#f8f9fa;--dark-grey:#222;--red:#dc3545;--green:#28a745;--blue:#007bff;--card:#fff;--bg:#f8f9fa;--text:#111}
+:root{--orange:#f37021;--black:#111;--white:#fff;--grey:#f8f9fa;--dark-grey:#222;--red:#dc3545;--green:#28a745;--blue:#007bff;--card:#fff;--bg:#f8f9fa;--text:#111}
 body.dark{--black:#0a0a0a;--white:#1a1a1a;--grey:#1e1e1e;--dark-grey:#e0e0e0;--card:#1a1a1a;--bg:#0f0f0f;--text:#e0e0e0}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);color:var(--text);overflow-x:hidden;padding-bottom:70px;transition:background .3s}
 #splash-screen{position:fixed;inset:0;background:var(--black);display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:99999;transition:opacity .5s;padding:20px}
 #splash-screen.hidden{opacity:0;pointer-events:none}
-#splash-logo{width:90%;max-width:400px;max-height:70vh;object-fit:contain;border-radius:15px;animation:splashPulse 2s ease-in-out infinite}
-@keyframes splashPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.85}}
+#splash-logo{width:90%;max-width:400px;max-height:70vh;object-fit:contain;border-radius:15px}
 #splash-fallback{display:none;text-align:center;color:white;padding:20px}
 #splash-fallback .brand{font-size:38px;font-weight:900;margin-bottom:10px}
 #splash-fallback .brand span{color:var(--orange)}
@@ -56,7 +55,7 @@ header{background:var(--black);color:#fff;padding:10px 15px;display:flex;justify
 .service-card:active{transform:scale(.95)}
 .service-card i{font-size:35px;color:var(--orange);margin-bottom:10px}
 .service-card h3{font-size:15px;font-weight:700;text-align:center;color:var(--dark-grey);line-height:1.4}
-footer{text-align:center;padding:15px;background:var(--black);color:#888;font-size:13px;font-weight:bold;margin-bottom:70px;cursor:pointer;user-select:none;}
+footer{text-align:center;padding:15px;background:var(--black);color:#888;font-size:13px;font-weight:bold;margin-bottom:70px;cursor:pointer;user-select:none}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9999;justify-content:center;align-items:center;backdrop-filter:blur(3px);overflow-y:auto;padding:15px 0}
 .modal-content{background:var(--card);padding:20px 15px;border-radius:20px;width:95%;max-width:420px;max-height:90vh;overflow-y:auto;position:relative;border-top:5px solid var(--orange);margin:auto;color:var(--text)}
 .close-btn{position:absolute;top:10px;left:15px;font-size:30px;cursor:pointer;color:var(--dark-grey);font-weight:bold;z-index:10}
@@ -121,9 +120,6 @@ body.dark .admin-tab{background:#333;color:#fff}
 .livreur-rank .rank-num{background:var(--orange);color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:13px}
 .livreur-rank .rank-info{flex:1;font-size:13px}
 .livreur-rank .rank-count{background:var(--green);color:#fff;padding:3px 10px;border-radius:10px;font-size:12px;font-weight:bold}
-html[dir="ltr"] .form-group{text-align:left}
-html[dir="ltr"] .close-btn{left:auto;right:15px}
-html[dir="ltr"] .header-right{align-items:flex-start}
 #offline-banner{display:none;background:#dc3545;color:#fff;text-align:center;padding:8px;font-size:13px;font-weight:bold;position:sticky;top:0;z-index:101}
 #offline-banner.show{display:block}
 .ref-box{background:linear-gradient(135deg,#28a745,#1e7e34);color:#fff;padding:15px;border-radius:12px;text-align:center;margin:15px 0}
@@ -132,7 +128,7 @@ html[dir="ltr"] .header-right{align-items:flex-start}
 .order-history-item{padding:12px;border-radius:10px;background:var(--grey);margin-bottom:8px;border-left:4px solid var(--orange);cursor:pointer}
 .order-history-item .order-code{font-weight:bold;font-size:13px}
 .order-history-item .order-status{font-size:11px;color:#888}
-#install-prompt{position:fixed;bottom:-150px;left:15px;right:15px;background:rgba(20,20,20,0.95);backdrop-filter:blur(10px);color:#fff;padding:15px 20px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,0.5);z-index:1001;border:1px solid rgba(243,112,33,0.3);display:flex;align-items:center;gap:15px;transition:bottom 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)}
+#install-prompt{position:fixed;bottom:-150px;left:15px;right:15px;background:rgba(20,20,20,0.95);backdrop-filter:blur(10px);color:#fff;padding:15px 20px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,0.5);z-index:1001;border:1px solid rgba(243,112,33,0.3);display:flex;align-items:center;gap:15px;transition:bottom .4s cubic-bezier(0.175,0.885,0.32,1.275)}
 #install-prompt.show{bottom:85px}
 #install-prompt img{width:45px;height:45px;border-radius:10px;object-fit:cover}
 #install-prompt .txt{flex:1}
@@ -141,32 +137,31 @@ html[dir="ltr"] .header-right{align-items:flex-start}
 #install-prompt .btn-install{background:var(--orange);color:#fff;border:none;padding:8px 15px;border-radius:10px;font-weight:bold;font-size:13px;cursor:pointer;box-shadow:0 4px 10px rgba(243,112,33,0.3)}
 #install-prompt .close-btn-pwa{background:transparent;color:#888;font-size:18px;border:none;cursor:pointer;padding:5px}
 .wallet-card{background:linear-gradient(135deg,#111,#333);color:#fff;padding:15px;border-radius:12px;margin-bottom:15px;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,0.3)}
-.wallet-card h3{font-size:14px;margin-bottom:5px;opacity:0.9}
+.wallet-card h3{font-size:14px;margin-bottom:5px;opacity:.9}
 .wallet-card .wallet-amount{font-size:28px;font-weight:900;color:var(--green)}
-.wallet-card .wallet-stats{display:flex;justify-content:space-around;margin-top:10px;font-size:12px;opacity:0.8}
-.address-btn-group{display:flex;gap:5px;margin-bottom:5px;flex-wrap:wrap;}
-.address-btn{background:#e9ecef;border:none;padding:5px 10px;border-radius:15px;font-size:11px;cursor:pointer;color:#333;}
-body.dark .address-btn{background:#333;color:#fff;}
-.switch {position: relative; display: inline-block; width: 50px; height: 24px; margin-left: 10px; vertical-align: middle;}
-.switch input { opacity: 0; width: 0; height: 0; }
-.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 24px;}
-.slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%;}
-input:checked + .slider { background-color: var(--green); }
-input:checked + .slider:before { transform: translateX(26px); }
-#custom-dialog-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:99999; align-items:center; justify-content:center; backdrop-filter:blur(3px); }
-#custom-dialog { background:var(--card); width:90%; max-width:350px; border-radius:15px; padding:20px; text-align:center; box-shadow:0 10px 25px rgba(0,0,0,0.3); transform:scale(0.9); transition:0.2s; border-top:5px solid var(--orange); }
-#custom-dialog-msg { font-size:16px; margin-bottom:20px; color:var(--text); font-weight:bold; white-space: pre-wrap;}
-#custom-dialog-input-container { display:none; margin-bottom:15px; }
-#custom-dialog-input { width:100%; padding:10px; border-radius:8px; border:1px solid #ddd; background:var(--grey); color:var(--text); }
-/* Menu Styles */
-.menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 15px; }
-.menu-item { background: var(--card); border: 1px solid #ddd; border-radius: 10px; overflow: hidden; text-align: center; padding-bottom: 10px; }
-.menu-item img { width: 100%; height: 100px; object-fit: cover; }
-.menu-item h4 { font-size: 13px; margin: 5px 0; color: var(--text); padding: 0 5px; height: 35px; overflow: hidden; }
-.menu-item p { color: var(--green); font-weight: bold; font-size: 14px; margin-bottom: 5px; }
-.qty-controls { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 5px; }
-.qty-controls button { background: var(--orange); color: #fff; border: none; width: 25px; height: 25px; border-radius: 50%; font-weight: bold; cursor: pointer; font-size: 16px; display: flex; justify-content: center; align-items: center; }
-.qty-controls span { font-weight: bold; font-size: 15px; width: 20px; text-align: center; }
+.wallet-card .wallet-stats{display:flex;justify-content:space-around;margin-top:10px;font-size:12px;opacity:.8}
+.address-btn-group{display:flex;gap:5px;margin-bottom:5px;flex-wrap:wrap}
+.address-btn{background:#e9ecef;border:none;padding:5px 10px;border-radius:15px;font-size:11px;cursor:pointer;color:#333}
+body.dark .address-btn{background:#333;color:#fff}
+.switch{position:relative;display:inline-block;width:50px;height:24px;margin-left:10px;vertical-align:middle}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background-color:#ccc;transition:.4s;border-radius:24px}
+.slider:before{position:absolute;content:"";height:18px;width:18px;left:3px;bottom:3px;background-color:white;transition:.4s;border-radius:50%}
+input:checked+.slider{background-color:var(--green)}
+input:checked+.slider:before{transform:translateX(26px)}
+#custom-dialog-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99999;align-items:center;justify-content:center;backdrop-filter:blur(3px)}
+#custom-dialog{background:var(--card);width:90%;max-width:350px;border-radius:15px;padding:20px;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,.3);transform:scale(.9);transition:.2s;border-top:5px solid var(--orange)}
+#custom-dialog-msg{font-size:16px;margin-bottom:20px;color:var(--text);font-weight:bold;white-space:pre-wrap}
+#custom-dialog-input-container{display:none;margin-bottom:15px}
+#custom-dialog-input{width:100%;padding:10px;border-radius:8px;border:1px solid #ddd;background:var(--grey);color:var(--text)}
+.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:15px}
+.menu-item{background:var(--card);border:1px solid #ddd;border-radius:10px;overflow:hidden;text-align:center;padding-bottom:10px}
+.menu-item img{width:100%;height:100px;object-fit:cover}
+.menu-item h4{font-size:13px;margin:5px 0;color:var(--text);padding:0 5px;height:35px;overflow:hidden}
+.menu-item p{color:var(--green);font-weight:bold;font-size:14px;margin-bottom:5px}
+.qty-controls{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:5px}
+.qty-controls button{background:var(--orange);color:#fff;border:none;width:25px;height:25px;border-radius:50%;font-weight:bold;cursor:pointer;font-size:16px;display:flex;justify-content:center;align-items:center}
+.qty-controls span{font-weight:bold;font-size:15px;width:20px;text-align:center}
 </style>
 </head>
 <body>
@@ -183,12 +178,10 @@ input:checked + .slider:before { transform: translateX(26px); }
 <div id="custom-dialog-overlay">
   <div id="custom-dialog">
     <p id="custom-dialog-msg"></p>
-    <div id="custom-dialog-input-container">
-      <input type="text" id="custom-dialog-input">
-    </div>
-    <div style="display:flex; gap:10px; justify-content:center;">
-      <button id="custom-dialog-cancel" onclick="closeCustomDialog()" style="flex:1; padding:10px; border:none; border-radius:8px; background:#dc3545; color:white; font-weight:bold; font-family:'Cairo';">إلغاء</button>
-      <button id="custom-dialog-ok" onclick="confirmCustomDialog()" style="flex:1; padding:10px; border:none; border-radius:8px; background:var(--green); color:white; font-weight:bold; font-family:'Cairo';">موافق</button>
+    <div id="custom-dialog-input-container"><input type="text" id="custom-dialog-input"></div>
+    <div style="display:flex;gap:10px;justify-content:center">
+      <button id="custom-dialog-cancel" onclick="closeCustomDialog()" style="flex:1;padding:10px;border:none;border-radius:8px;background:#dc3545;color:white;font-weight:bold;font-family:'Cairo'">إلغاء</button>
+      <button id="custom-dialog-ok" onclick="confirmCustomDialog()" style="flex:1;padding:10px;border:none;border-radius:8px;background:var(--green);color:white;font-weight:bold;font-family:'Cairo'">موافق</button>
     </div>
   </div>
 </div>
@@ -202,8 +195,8 @@ input:checked + .slider:before { transform: translateX(26px); }
     <div class="header-right">
       <a href="tel:+21623348531" class="header-phone"><i class="fas fa-phone-alt"></i> 23 348 531</a>
       <div class="header-buttons">
-        <button class="icon-btn" onclick="toggleVoice()" id="voice-btn" title="تفعيل/تعطيل الصوت" style="background:var(--green);color:#fff"><i class="fas fa-volume-up"></i></button>
-        <button class="icon-btn" onclick="toggleDark()" title="Dark mode"><i class="fas fa-moon" id="dark-icon"></i></button>
+        <button class="icon-btn" onclick="toggleVoice()" id="voice-btn" style="background:var(--green);color:#fff"><i class="fas fa-volume-up"></i></button>
+        <button class="icon-btn" onclick="toggleDark()"><i class="fas fa-moon" id="dark-icon"></i></button>
         <a href="https://www.facebook.com/share/1Mt1LxrL7c/" target="_blank" class="facebook-btn"><i class="fab fa-facebook-f"></i></a>
         <button class="reclamation-btn" onclick="openModal('modal-reclamation')"><i class="fas fa-headset"></i></button>
         <select class="lang-select" onchange="setLanguage(this.value)" id="lang-select">
@@ -269,203 +262,80 @@ input:checked + .slider:before { transform: translateX(26px); }
 
 <div id="install-prompt">
   <img src="logo.png" alt="logo" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmMzcwMjEiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB4PSIzIiB5PSIzIiB3aWR0aD0iMTgiIGhlaWdodD0iMTgiIHJ4PSIyIiByeT0iMiI+PC9yZWN0PjxwYXRoIGQ9Ik0xNiAxMmwzIDMtMyAzIj48L3BhdGg+PHBhdGggZD0iTTE5IDl2LTZoLTYiPjwvcGF0aD48L3N2Zz4='">
-  <div class="txt">
-    <b>📱 Mosrati Express</b>
-    <span data-i18n="installSub">ثبت التطبيق على هاتفك لتجربة أسرع</span>
-  </div>
+  <div class="txt"><b>📱 Mosrati Express</b><span data-i18n="installSub">ثبت التطبيق على هاتفك لتجربة أسرع</span></div>
   <button class="btn-install" data-i18n="installBtn" onclick="installPWA()">تثبيت</button>
   <button class="close-btn-pwa" onclick="document.getElementById('install-prompt').classList.remove('show')">&times;</button>
 </div>
 
-<!-- MODAL JALB MEKLA (MENU) -->
-<div id="modal-mat3em" class="modal">
-  <div class="modal-content">
-    <span class="close-btn" onclick="closeModal('modal-mat3em')">&times;</span>
-    <h2><i class="fas fa-hamburger"></i> جلب ماكلة</h2>
-    
-    <div id="resto-selection">
-      <div class="form-group">
-        <label>إختار المطعم</label>
-        <select id="resto-selector" onchange="loadRestoMenu(this.value)" style="padding:12px;">
-          <option value="">-- إختار المطعم --</option>
-        </select>
-      </div>
-    </div>
+<div id="modal-mat3em" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal-mat3em')">&times;</span><h2><i class="fas fa-hamburger"></i> جلب ماكلة</h2><div id="resto-selection"><div class="form-group"><label>إختار المطعم</label><select id="resto-selector" onchange="loadRestoMenu(this.value)" style="padding:12px"><option value="">-- إختار المطعم --</option></select></div></div><div id="resto-menu-container" style="display:none"><h3 id="selected-resto-name" style="color:var(--orange);margin-bottom:10px;text-align:center"></h3><div id="menu-grid" class="menu-grid"></div><form onsubmit="submitOrder(event,'Mekla / Kaskrout','mekla')" id="mekla-form"><div id="mekla-form-fields" style="display:none;margin-top:20px"><div class="form-group"><label>اسمك</label><input type="text" name="name" required></div><div class="form-group"><label>رقم تليفونك</label><input type="tel" name="phone" required pattern="[0-9]{8}"></div><input type="hidden" name="resto_name" id="mekla-resto-name"><input type="hidden" name="resto_phone" id="mekla-resto-phone"><input type="hidden" name="from" id="mekla-from-hidden"><div class="form-group"><label>وين توصلك؟ (العنوان)</label><input type="text" name="to" id="mekla-to-input" required placeholder="مثال: سوسة، حي الرياض..." onblur="calculateMeklaDelivery()"><div class="address-btn-group" id="addr-btns-mekla-to"></div></div><input type="hidden" name="details" id="mekla-details-hidden"><input type="hidden" name="food_price" id="mekla-food-price-hidden"><div class="modal-price-box" id="mekla-price-box" style="display:block"><h3>سوم الماكلة: <span id="mekla-food-total">0</span> دينار</h3><h3 style="margin-top:5px;font-size:13px;color:#888">سوم التوصيل: <span id="mekla-deliv-fee">0.00</span> دينار</h3><hr style="margin:8px 0;border:1px dashed #ccc"><h3 style="color:var(--orange)">المجموع: <span id="mekla-total">0.00</span> دينار</h3></div><div class="form-group"><label>ملاحظات</label><input type="text" name="notes" placeholder="بلا حرور..."></div><button type="submit" class="btn" id="mekla-submit-btn" disabled><i class="fas fa-paper-plane"></i> إرسال الطلب</button></div></form></div></div></div>
 
-    <div id="resto-menu-container" style="display:none;">
-      <h3 id="selected-resto-name" style="color:var(--orange);margin-bottom:10px;text-align:center"></h3>
-      <div id="menu-grid" class="menu-grid"></div>
-      
-      <form onsubmit="submitOrder(event,'Mekla / Kaskrout','mekla')" id="mekla-form">
-        <div id="mekla-form-fields" style="display:none;margin-top:20px;">
-          <div class="form-group"><label>اسمك</label><input type="text" name="name" required></div>
-          <div class="form-group"><label>رقم تليفونك</label><input type="tel" name="phone" required pattern="[0-9]{8}"></div>
-          
-          <input type="hidden" name="resto_name" id="mekla-resto-name">
-          <input type="hidden" name="resto_phone" id="mekla-resto-phone">
-          <input type="hidden" name="from" id="mekla-from-hidden"> 
-          
-          <div class="form-group">
-            <label>وين توصلك؟ (العنوان)</label>
-            <input type="text" name="to" id="mekla-to-input" required placeholder="مثال: سوسة، حي الرياض..." onblur="calculateMeklaDelivery()">
-            <div class="address-btn-group" id="addr-btns-mekla-to"></div>
-          </div>
-          
-          <input type="hidden" name="details" id="mekla-details-hidden">
-          <input type="hidden" name="food_price" id="mekla-food-price-hidden">
-          
-          <div class="modal-price-box" id="mekla-price-box" style="display:block;">
-            <h3>سوم الماكلة: <span id="mekla-food-total">0</span> دينار</h3>
-            <h3 style="margin-top:5px;font-size:13px;color:#888">سوم التوصيل: <span id="mekla-deliv-fee">0.00</span> دينار</h3>
-            <hr style="margin:8px 0;border:1px dashed #ccc">
-            <h3 style="color:var(--orange)">المجموع: <span id="mekla-total">0.00</span> دينار</h3>
-          </div>
-          
-          <div class="form-group"><label>ملاحظات</label><input type="text" name="notes" placeholder="بلا حرور..."></div>
-          
-          <button type="submit" class="btn" id="mekla-submit-btn" disabled><i class="fas fa-paper-plane"></i> إرسال الطلب</button>
-        </div>
-      </form>
-    </div>
-  </div>
-</div>
-
-<!-- MODALS O5RIN -->
 <div id="modal-taxi" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal-taxi')">&times;</span><h2><i class="fas fa-car"></i> تاكسي</h2><button class="btn-gps" onclick="getLocation('taxi')"><i class="fas fa-location-arrow"></i> 1. وين قاعد توة؟ (GPS)</button><div style="font-size:12px;text-align:center;margin-bottom:5px;color:#888">2. حدد وجهتك على الخريطة</div><div id="map-taxi" class="modal-map-container"></div><form onsubmit="submitOrder(event,'تاكسي سيارة','taxi')"><div class="form-group"><label>اسمك</label><input type="text" name="name" required></div><div class="form-group"><label>رقم تليفونك</label><input type="tel" name="phone" required pattern="[0-9]{8}"></div><div class="form-group"><label>منين؟</label><input type="text" name="from" id="taxi-from" required><div class="address-btn-group" id="addr-btns-taxi-from"></div></div><div class="form-group"><label>لوين؟</label><input type="text" name="to" id="taxi-to" required><div class="address-btn-group" id="addr-btns-taxi-to"></div></div><div class="modal-price-box" id="taxi-price-box"><h3>السوم: <span id="taxi-amount">0</span> دينار</h3></div><button type="submit" class="btn"><i class="fas fa-paper-plane"></i> إرسال الطلب</button></form></div></div>
+
 <div id="modal-moto" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal-moto')">&times;</span><h2><i class="fas fa-motorcycle"></i> موتو</h2><button class="btn-gps" onclick="getLocation('moto')"><i class="fas fa-location-arrow"></i> 1. وين قاعد توة؟ (GPS)</button><div style="font-size:12px;text-align:center;margin-bottom:5px;color:#888">2. حدد وجهتك على الخريطة</div><div id="map-moto" class="modal-map-container"></div><form onsubmit="submitOrder(event,'موتو','moto')"><div class="form-group"><label>اسمك</label><input type="text" name="name" required></div><div class="form-group"><label>رقم تليفونك</label><input type="tel" name="phone" required pattern="[0-9]{8}"></div><div class="form-group"><label>منين؟</label><input type="text" name="from" id="moto-from" required><div class="address-btn-group" id="addr-btns-moto-from"></div></div><div class="form-group"><label>لوين؟</label><input type="text" name="to" id="moto-to" required><div class="address-btn-group" id="addr-btns-moto-to"></div></div><div class="modal-price-box" id="moto-price-box"><h3>السوم: <span id="moto-amount">0</span> دينار</h3></div><button type="submit" class="btn"><i class="fas fa-paper-plane"></i> إرسال الطلب</button></form></div></div>
+
 <div id="modal-colis" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal-colis')">&times;</span><h2><i class="fas fa-box-open"></i> توصيل</h2><button class="btn-gps" onclick="getLocation('colis')"><i class="fas fa-location-arrow"></i> 1. وين قاعد توة؟ (GPS)</button><div style="font-size:12px;text-align:center;margin-bottom:5px;color:#888">2. حدد وجهتك على الخريطة</div><div id="map-colis" class="modal-map-container"></div><form onsubmit="submitOrder(event,'كوليس','colis')"><div class="form-group"><label>اسمك</label><input type="text" name="name" required></div><div class="form-group"><label>رقم تليفونك</label><input type="tel" name="phone" required pattern="[0-9]{8}"></div><div class="form-group"><label>منين؟</label><input type="text" name="from" id="colis-from" required><div class="address-btn-group" id="addr-btns-colis-from"></div></div><div class="form-group"><label>لوين؟</label><input type="text" name="to" id="colis-to" required><div class="address-btn-group" id="addr-btns-colis-to"></div></div><div class="form-row"><div class="form-group"><label>رقم المستقبل</label><input type="tel" name="receiver_phone" required pattern="[0-9]{8}"></div><div class="form-group"><label>الحجم</label><select name="size"><option>صغير</option><option>متوسط</option><option>كبير</option></select></div></div><div class="form-group"><label>سوم الكوليس (COD)</label><input type="number" name="cod_amount" value="0"></div><div class="modal-price-box" id="colis-price-box"><h3>السوم: <span id="colis-amount">0</span> دينار</h3></div><div class="form-group"><label>شنوة ننقلولك؟</label><input type="text" name="details" required></div><div class="form-group" style="display:flex;gap:10px;align-items:center"><input type="checkbox" name="fragile" id="fragile" style="width:auto"><label for="fragile" style="margin:0">قابل للكسر</label></div><div class="form-group"><label>ملاحظات</label><input type="text" name="notes"></div><button type="submit" class="btn"><i class="fas fa-paper-plane"></i> إرسال الطلب</button></form></div></div>
-<div id="modal-facture" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal-facture')">&times;</span><h2><i class="fas fa-file-invoice-dollar"></i> خلاص فواتير</h2><button class="btn-gps" onclick="getLocation('facture')"><i class="fas fa-location-arrow"></i> 1. وين قاعد توة؟ (GPS)</button><div style="font-size:12px;text-align:center;margin-bottom:5px;color:#888">2. حدد أقرب بوسطة/ستاغ</div><div id="map-facture" class="modal-map-container"></div><form onsubmit="submitOrder(event,'Fawtir','facture')"><div class="form-group"><label>اسمك</label><input type="text" name="name" required></div><div class="form-group"><label>رقم تليفونك</label><input type="tel" name="phone" required pattern="[0-9]{8}"></div><div class="form-group"><label>منين؟ (دارك)</label><input type="text" name="from" id="facture-from" required><div class="address-btn-group" id="addr-btns-facture-from"></div></div><div class="form-group"><label>لوين؟ (البوسطة)</label><input type="text" name="to" id="facture-to" required><div class="address-btn-group" id="addr-btns-facture-to"></div></div><div class="form-group"><label>نوع الفاتورة؟</label><select name="details" required><option value="ضو (STEG)">ضو (STEG)</option><option value="ما (SONEDE)">ما (SONEDE)</option><option value="إنترنت">إنترنت</option><option value="حاجة أخرى">حاجة أخرى</option></select></div><div class="form-row"><div class="form-group"><label>رقم الفاتورة</label><input type="text" name="bill_ref" required></div><div class="form-group"><label>مبلغ الفاتورة</label><input type="number" name="bill_amount" required></div></div><div class="modal-price-box" id="facture-price-box"><h3>سوم التوصيل (ذهاب وإياب): <span id="facture-amount">0</span> دينار</h3></div><div class="form-group"><label>ملاحظات</label><input type="text" name="notes"></div><button type="submit" class="btn"><i class="fas fa-paper-plane"></i> إرسال الطلب</button></form></div></div>
+
+<div id="modal-facture" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal-facture')">&times;</span><h2><i class="fas fa-file-invoice-dollar"></i> خلاص فواتير</h2><button class="btn-gps" onclick="getLocation('facture')"><i class="fas fa-location-arrow"></i> 1. وين قاعد توة؟ (GPS)</button><div style="font-size:12px;text-align:center;margin-bottom:5px;color:#888">2. حدد نوع الفاتورة (Ooredoo, STEG, SONEDE...)</div><div id="map-facture" class="modal-map-container"></div><form onsubmit="submitOrder(event,'Fawtir','facture')"><div class="form-group"><label>اسمك</label><input type="text" name="name" required></div><div class="form-group"><label>رقم تليفونك</label><input type="tel" name="phone" required pattern="[0-9]{8}"></div><div class="form-group"><label>منين؟ (دارك)</label><input type="text" name="from" id="facture-from" required><div class="address-btn-group" id="addr-btns-facture-from"></div></div><div class="form-group"><label>نوع الفاتورة؟</label><select name="bill_type" id="facture-bill-type" required><option value="Ooredoo">Ooredoo</option><option value="STEG">ضو (STEG)</option><option value="SONEDE">ما (SONEDE)</option><option value="Orange">Orange</option><option value="Tunisie Telecom">Tunisie Telecom</option><option value="Topnet">Topnet</option><option value="حاجة أخرى">حاجة أخرى</option></select></div><input type="hidden" name="to" id="facture-to" value=""><div class="form-row"><div class="form-group"><label>رقم الفاتورة</label><input type="text" name="bill_ref" required></div><div class="form-group"><label>مبلغ الفاتورة</label><input type="number" name="bill_amount" required></div></div><div class="modal-price-box" id="facture-price-box"><h3>سوم التوصيل: <span id="facture-amount">0</span> دينار</h3></div><div class="form-group"><label>ملاحظات</label><input type="text" name="notes"></div><button type="submit" class="btn"><i class="fas fa-paper-plane"></i> إرسال الطلب</button></form></div></div>
+
 <div id="modal-achat" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal-achat')">&times;</span><h2><i class="fas fa-shopping-cart"></i> قضاء حاجيات</h2><button class="btn-gps" onclick="getLocation('achat')"><i class="fas fa-location-arrow"></i> 1. وين قاعد توة؟ (GPS)</button><div style="font-size:12px;text-align:center;margin-bottom:5px;color:#888">2. حدد المحل على الخريطة</div><div id="map-achat" class="modal-map-container"></div><form onsubmit="submitOrder(event,'Achat','achat')"><div class="form-group"><label>اسمك</label><input type="text" name="name" required></div><div class="form-group"><label>رقم تليفونك</label><input type="tel" name="phone" required pattern="[0-9]{8}"></div><div class="form-group"><label>اسم المحل</label><input type="text" name="store_name" required></div><div class="form-group"><label>منين؟ (المحل)</label><input type="text" name="from" id="achat-from" required><div class="address-btn-group" id="addr-btns-achat-from"></div></div><div class="form-group"><label>لوين؟ (دارك)</label><input type="text" name="to" id="achat-to" required><div class="address-btn-group" id="addr-btns-achat-to"></div></div><div class="form-group"><label>شنوة تحب نشريلك؟</label><input type="text" name="details" required></div><div class="form-group"><label>سوم الحاجيات التقديري (دينار)</label><input type="number" name="goods_price" required></div><div class="modal-price-box" id="achat-price-box"><h3>سوم التوصيل: <span id="achat-amount">0</span> دينار</h3></div><div class="form-group"><label>ملاحظات</label><input type="text" name="notes"></div><span class="note-text">* فلوس الحاجيات تتخلص مع المندوب.</span><button type="submit" class="btn"><i class="fas fa-paper-plane"></i> إرسال الطلب</button></form></div></div>
+
 <div id="modal-reclamation" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal-reclamation')">&times;</span><h2><i class="fas fa-headset"></i> شكاوى</h2><form onsubmit="submitOrder(event,'شكاوى','')"><div class="form-group"><label>اسمك</label><input type="text" name="name" required></div><div class="form-group"><label>رقم تليفونك</label><input type="tel" name="phone" required pattern="[0-9]{8}"></div><div class="form-group"><label>شنوة المشكل؟</label><textarea name="details" rows="3" required></textarea></div><button type="submit" class="btn">إرسال الشكوى</button></form></div></div>
+
 <div id="modal-tracking" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal-tracking')">&times;</span><h2><i class="fas fa-search"></i> تتبع طلبك</h2><div class="form-group"><input type="text" id="tracking-code" placeholder="أدخل كود الطلبية (NEW-XXXX)"></div><button class="btn" onclick="getTracking()">شوف الطلب</button><div id="tracking-result" class="tracking-box"></div></div></div>
+
 <div id="modal-driver-login" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal-driver-login')">&times;</span><h2><i class="fas fa-motorcycle"></i> دخول المندوب</h2><div class="form-group"><label>رقم تليفونك</label><input type="tel" id="driver-login-phone" pattern="[0-9]{8}" required></div><button class="btn" onclick="loginDriver()">دخول</button></div></div>
-<div id="modal-driver-dash" class="modal"><div class="modal-content" style="max-width:500px"><span class="close-btn" onclick="closeModal('modal-driver-dash')">&times;</span><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;"><h2 style="margin:0;"><i class="fas fa-motorcycle"></i> طلبياتي</h2><label class="switch"><input type="checkbox" id="driver-online-toggle" onchange="toggleDriverOnline(this.checked)"><span class="slider"></span></label></div><div id="driver-wallet" class="wallet-card" style="display:none"></div><button class="btn" style="background:var(--red);margin-bottom:10px" onclick="logoutDriver()">تسجيل الخروج</button><div id="driver-orders-list"></div></div></div>
+
+<div id="modal-driver-dash" class="modal"><div class="modal-content" style="max-width:500px"><span class="close-btn" onclick="closeModal('modal-driver-dash')">&times;</span><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px"><h2 style="margin:0"><i class="fas fa-motorcycle"></i> طلبياتي</h2><label class="switch"><input type="checkbox" id="driver-online-toggle" onchange="toggleDriverOnline(this.checked)"><span class="slider"></span></label></div><div id="driver-wallet" class="wallet-card" style="display:none"></div><button class="btn" style="background:var(--red);margin-bottom:10px" onclick="logoutDriver()">تسجيل الخروج</button><div id="driver-orders-list"></div></div></div>
+
 <div id="modal-chat" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal-chat')">&times;</span><h2><i class="fas fa-comments"></i> محادثة</h2><div id="chat-container"><div id="chat-messages"></div><div class="chat-input-box"><input type="text" id="chat-input" placeholder="اكتب رسالة..."><button onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button></div></div></div></div>
-<div id="modal-admin" class="modal"><div class="modal-content" style="max-width:500px"><span class="close-btn" onclick="closeModal('modal-admin')">&times;</span><h2><i class="fas fa-lock"></i> Espace Admin</h2><div id="admin-login"><div class="form-group"><label>Email</label><input type="email" id="admin-email"></div><div class="form-group"><label>Mot de passe</label><input type="password" id="admin-password"></div><button class="btn" onclick="loginAdmin()">Connexion</button></div><div id="admin-content" style="display:none"><button class="btn" style="background:var(--red);margin-bottom:15px" onclick="logoutAdmin()">Déconnexion</button><div class="admin-tabs"><div class="admin-tab active" onclick="switchAdminTab('settings',this)">Paramètres</div><div class="admin-tab" onclick="switchAdminTab('active-orders',this)">Actives <span id="badge-active" class="badge-count">0</span></div><div class="admin-tab" onclick="switchAdminTab('history-orders',this)">Historique</div><div class="admin-tab" onclick="switchAdminTab('stats',this)">📊 Stats</div><div class="admin-tab" onclick="switchAdminTab('promos',this)">🎟️ Promos</div><div class="admin-tab" onclick="switchAdminTab('qrcode',this)">📱 QR</div><div class="admin-tab" onclick="switchAdminTab('restos',this)">🍔 Restos</div></div><div id="tab-settings" class="tab-content active"><div class="form-group"><label>Frais de base (DT)</label><input type="number" id="setting-base-fee" step="0.1" value="1.5"></div><div class="form-row"><div class="form-group"><label>Taxi (DT/km)</label><input type="number" id="setting-rate-taxi" step="0.01" value="0.800"></div><div class="form-group"><label>Moto (DT/km)</label><input type="number" id="setting-rate-moto" step="0.01" value="0.500"></div></div><div class="form-row"><div class="form-group"><label>Colis (DT/km)</label><input type="number" id="setting-rate-colis" step="0.01" value="0.800"></div><div class="form-group"><label>Mekla (DT/km)</label><input type="number" id="setting-rate-mekla" step="0.01" value="0.600"></div></div><div class="form-row"><div class="form-group"><label>Achat (DT/km)</label><input type="number" id="setting-rate-achat" step="0.01" value="0.600"></div><div class="form-group"><label>Facture (DT/km)</label><input type="number" id="setting-rate-facture" step="0.01" value="0.600"></div></div><div style="background:var(--grey);padding:10px;border-radius:8px;margin:10px 0"><h4 style="margin-bottom:5px;font-size:14px">Livreurs (المندوبين)</h4><div id="livreurs-list"></div><button class="btn" style="padding:8px;font-size:12px;background:var(--green)" onclick="addLivreurInput()">➕ إضافة مندوب</button></div><button class="btn" onclick="saveSettings()">Enregistrer</button></div><div id="tab-active-orders" class="tab-content"><h3 style="color:var(--orange);font-size:16px;margin-bottom:10px">Commandes Actives</h3><div id="admin-active-orders"></div></div><div id="tab-history-orders" class="tab-content"><h3 style="color:var(--orange);font-size:16px;margin-bottom:10px">Historique</h3><input type="text" id="history-search" placeholder="🔍 ابحث..." style="width:100%;padding:10px;border-radius:8px;border:1px solid #ddd;margin-bottom:15px" oninput="loadHistoryOrders(this.value)"><div id="admin-history-orders"></div></div><div id="tab-stats" class="tab-content"><div id="stats-content"><p style="text-align:center;color:#888">جاري التحميل...</p></div></div><div id="tab-promos" class="tab-content"><h3 style="color:var(--orange);font-size:16px;margin-bottom:10px">🎟️ إدارة كودات الخصم</h3><div class="form-row"><div class="form-group"><label>الكود (مثال: RENTREE20)</label><input type="text" id="promo-code-input" style="text-transform:uppercase;"></div><div class="form-group"><label>نسبة الخصم (%)</label><input type="number" id="promo-discount-input" value="10" min="1" max="100"></div></div><button class="btn" onclick="addPromoCode()" style="margin-bottom:15px;">➕ إضافة الكود</button><div id="promos-list"></div></div><div id="tab-qrcode" class="tab-content"><h3 style="color:var(--orange);font-size:16px;margin-bottom:10px">📱 توليد QR Code</h3><div class="form-group"><label>رابط التطبيق (أو رابط أي صفحة)</label><input type="text" id="qr-link" value="https://mosrati60-ai.github.io/RIVO/" style="direction:ltr;"></div><button class="btn" onclick="generateAdminQR()" style="margin-bottom:15px;">توليد الـ QR Code</button><div style="text-align:center"><img id="qr-image" src="" style="max-width:100%;display:none;border-radius:10px;border:2px solid #ddd;"></div></div>
-<div id="tab-restos" class="tab-content">
-  <h3 style="color:var(--orange);font-size:16px;margin-bottom:10px">🍔 إدارة المطاعم</h3>
-  <div style="background:var(--grey);padding:10px;border-radius:8px;margin-bottom:15px">
-    <h4 style="margin-bottom:5px;font-size:14px">➕ إضافة مطعم جديد</h4>
-    <input type="text" id="new-resto-name" placeholder="اسم المطعم" style="width:100%;padding:8px;margin-bottom:5px;border-radius:5px;border:1px solid #ccc">
-    <input type="text" id="new-resto-phone" placeholder="رقم تليفون المطعم" style="width:100%;padding:8px;margin-bottom:5px;border-radius:5px;border:1px solid #ccc">
-    <input type="text" id="new-resto-address" placeholder="عنوان المطعم (مثال: سوسة، ...)" style="width:100%;padding:8px;margin-bottom:5px;border-radius:5px;border:1px solid #ccc">
-    <button class="btn" onclick="addRestoAdmin()" style="padding:8px;font-size:13px">إضافة</button>
-  </div>
-  <div id="admin-restos-list"></div>
-</div>
-</div></div></div>
+
+<div id="modal-admin" class="modal"><div class="modal-content" style="max-width:500px"><span class="close-btn" onclick="closeModal('modal-admin')">&times;</span><h2><i class="fas fa-lock"></i> Espace Admin</h2><div id="admin-login"><div class="form-group"><label>Email</label><input type="email" id="admin-email"></div><div class="form-group"><label>Mot de passe</label><input type="password" id="admin-password"></div><button class="btn" onclick="loginAdmin()">Connexion</button></div><div id="admin-content" style="display:none"><button class="btn" style="background:var(--red);margin-bottom:15px" onclick="logoutAdmin()">Déconnexion</button><div class="admin-tabs"><div class="admin-tab active" onclick="switchAdminTab('settings',this)">Paramètres</div><div class="admin-tab" onclick="switchAdminTab('active-orders',this)">Actives <span id="badge-active" class="badge-count">0</span></div><div class="admin-tab" onclick="switchAdminTab('history-orders',this)">Historique</div><div class="admin-tab" onclick="switchAdminTab('stats',this)">📊 Stats</div><div class="admin-tab" onclick="switchAdminTab('promos',this)">🎟️ Promos</div><div class="admin-tab" onclick="switchAdminTab('qrcode',this)">📱 QR</div><div class="admin-tab" onclick="switchAdminTab('restos',this)">🍔 Restos</div></div><div id="tab-settings" class="tab-content active"><div class="form-group"><label>Frais de base (DT)</label><input type="number" id="setting-base-fee" step="0.1" value="1.5"></div><div class="form-row"><div class="form-group"><label>Taxi (DT/km)</label><input type="number" id="setting-rate-taxi" step="0.01" value="0.800"></div><div class="form-group"><label>Moto (DT/km)</label><input type="number" id="setting-rate-moto" step="0.01" value="0.500"></div></div><div class="form-row"><div class="form-group"><label>Colis (DT/km)</label><input type="number" id="setting-rate-colis" step="0.01" value="0.800"></div><div class="form-group"><label>Mekla (DT/km)</label><input type="number" id="setting-rate-mekla" step="0.01" value="0.600"></div></div><div class="form-row"><div class="form-group"><label>Achat (DT/km)</label><input type="number" id="setting-rate-achat" step="0.01" value="0.600"></div><div class="form-group"><label>Facture (DT/km)</label><input type="number" id="setting-rate-facture" step="0.01" value="0.600"></div></div><div class="form-group"><label>Nesba Admin (%)</label><input type="number" id="setting-admin-commission" step="0.5" value="10"></div><div style="background:var(--grey);padding:10px;border-radius:8px;margin:10px 0"><h4 style="margin-bottom:5px;font-size:14px">Livreurs (المندوبين)</h4><div id="livreurs-list"></div><button class="btn" style="padding:8px;font-size:12px;background:var(--green)" onclick="addLivreurInput()">➕ إضافة مندوب</button></div><button class="btn" onclick="saveSettings()">Enregistrer</button></div><div id="tab-active-orders" class="tab-content"><h3 style="color:var(--orange);font-size:16px;margin-bottom:10px">Commandes Actives</h3><div id="admin-active-orders"></div></div><div id="tab-history-orders" class="tab-content"><h3 style="color:var(--orange);font-size:16px;margin-bottom:10px">Historique</h3><input type="text" id="history-search" placeholder="🔍 ابحث..." style="width:100%;padding:10px;border-radius:8px;border:1px solid #ddd;margin-bottom:15px" oninput="loadHistoryOrders(this.value)"><div id="admin-history-orders"></div></div><div id="tab-stats" class="tab-content"><div id="stats-content"><p style="text-align:center;color:#888">جاري التحميل...</p></div></div><div id="tab-promos" class="tab-content"><h3 style="color:var(--orange);font-size:16px;margin-bottom:10px">🎟️ إدارة كودات الخصم</h3><div class="form-row"><div class="form-group"><label>الكود (مثال: RENTREE20)</label><input type="text" id="promo-code-input" style="text-transform:uppercase"></div><div class="form-group"><label>نسبة الخصم (%)</label><input type="number" id="promo-discount-input" value="10" min="1" max="100"></div></div><button class="btn" onclick="addPromoCode()" style="margin-bottom:15px">➕ إضافة الكود</button><div id="promos-list"></div></div><div id="tab-qrcode" class="tab-content"><h3 style="color:var(--orange);font-size:16px;margin-bottom:10px">📱 توليد QR Code</h3><div class="form-group"><label>رابط التطبيق (أو رابط أي صفحة)</label><input type="text" id="qr-link" value="https://mosrati60-ai.github.io/RIVO/" style="direction:ltr"></div><button class="btn" onclick="generateAdminQR()" style="margin-bottom:15px">توليد الـ QR Code</button><div style="text-align:center"><img id="qr-image" src="" style="max-width:100%;display:none;border-radius:10px;border:2px solid #ddd"></div></div><div id="tab-restos" class="tab-content"><h3 style="color:var(--orange);font-size:16px;margin-bottom:10px">🍔 إدارة المطاعم</h3><div style="background:var(--grey);padding:10px;border-radius:8px;margin-bottom:15px"><h4 style="margin-bottom:5px;font-size:14px">➕ إضافة مطعم جديد</h4><input type="text" id="new-resto-name" placeholder="اسم المطعم" style="width:100%;padding:8px;margin-bottom:5px;border-radius:5px;border:1px solid #ccc"><input type="text" id="new-resto-phone" placeholder="رقم تليفون المطعم" style="width:100%;padding:8px;margin-bottom:5px;border-radius:5px;border:1px solid #ccc"><input type="text" id="new-resto-address" placeholder="عنوان المطعم (مثال: سوسة، ...)" style="width:100%;padding:8px;margin-bottom:5px;border-radius:5px;border:1px solid #ccc"><button class="btn" onclick="addRestoAdmin()" style="padding:8px;font-size:13px">إضافة</button></div><div id="admin-restos-list"></div></div></div></div></div>
+
 <div id="modal-avis" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal-avis')">&times;</span><h2>🌟 كيفاش كانت التجربة؟</h2><p style="text-align:center;margin-bottom:15px;color:#888">قيّم خدمتنا باش نتحسنو ديما!</p><div class="rating-stars" id="rating-stars-container"><i class="fas fa-star" onclick="setRating(1)"></i><i class="fas fa-star" onclick="setRating(2)"></i><i class="fas fa-star" onclick="setRating(3)"></i><i class="fas fa-star" onclick="setRating(4)"></i><i class="fas fa-star" onclick="setRating(5)"></i></div><div class="form-group"><textarea id="rating-comment" rows="3" placeholder="ملاحظاتك (اختياري)"></textarea></div><button class="btn" onclick="submitRating()">إرسال التقييم</button></div></div>
 
 <script>
 const NTFY_TOPIC = "mosrati_orders_kbira"; 
 let voiceEnabled = localStorage.getItem('voiceEnabled') !== 'false';
-
 let customDialogCallback = null;
-window.showCustomDialog = (msg, type = 'alert', callback = null, options = null) => {
-    document.getElementById('custom-dialog-msg').innerText = msg;
-    document.getElementById('custom-dialog-overlay').style.display = 'flex';
-    setTimeout(() => document.getElementById('custom-dialog').style.transform = 'scale(1)', 10);
-    const cancelBtn = document.getElementById('custom-dialog-cancel');
-    const okBtn = document.getElementById('custom-dialog-ok');
-    const inputCont = document.getElementById('custom-dialog-input-container');
-    customDialogCallback = callback;
-    inputCont.style.display = 'none';
-    if (type === 'alert') {
-        cancelBtn.style.display = 'none';
-        okBtn.innerText = 'حسناً';
-        okBtn.style.display = 'block';
-    } else if (type === 'confirm') {
-        cancelBtn.style.display = 'block';
-        cancelBtn.innerText = 'إلغاء';
-        okBtn.innerText = 'موافق';
-        okBtn.style.display = 'block';
-    } else if (type === 'prompt') {
-        cancelBtn.style.display = 'block';
-        cancelBtn.innerText = 'إلغاء';
-        okBtn.innerText = 'موافق';
-        okBtn.style.display = 'block';
-        inputCont.style.display = 'block';
-        document.getElementById('custom-dialog-input').value = '';
-    }
+
+window.showCustomDialog = (msg, type = 'alert', callback = null) => {
+  document.getElementById('custom-dialog-msg').innerText = msg;
+  document.getElementById('custom-dialog-overlay').style.display = 'flex';
+  setTimeout(() => document.getElementById('custom-dialog').style.transform = 'scale(1)', 10);
+  const cancelBtn = document.getElementById('custom-dialog-cancel');
+  const okBtn = document.getElementById('custom-dialog-ok');
+  const inputCont = document.getElementById('custom-dialog-input-container');
+  customDialogCallback = callback;
+  inputCont.style.display = 'none';
+  if (type === 'alert') { cancelBtn.style.display = 'none'; okBtn.innerText = 'حسناً'; okBtn.style.display = 'block'; }
+  else if (type === 'confirm') { cancelBtn.style.display = 'block'; cancelBtn.innerText = 'إلغاء'; okBtn.innerText = 'موافق'; okBtn.style.display = 'block'; }
+  else if (type === 'prompt') { cancelBtn.style.display = 'block'; cancelBtn.innerText = 'إلغاء'; okBtn.innerText = 'موافق'; okBtn.style.display = 'block'; inputCont.style.display = 'block'; document.getElementById('custom-dialog-input').value = ''; }
 };
-window.closeCustomDialog = () => {
-    document.getElementById('custom-dialog').style.transform = 'scale(0.9)';
-    setTimeout(() => {
-        document.getElementById('custom-dialog-overlay').style.display = 'none';
-        customDialogCallback = null;
-    }, 200);
-};
-window.confirmCustomDialog = () => {
-    const type = document.getElementById('custom-dialog-input-container').style.display === 'block' ? 'prompt' : 'confirm';
-    let val = null;
-    if (type === 'prompt') val = document.getElementById('custom-dialog-input').value;
-    const cb = customDialogCallback;
-    closeCustomDialog();
-    if (cb) cb(type === 'prompt' ? val : true);
-};
+window.closeCustomDialog = () => { document.getElementById('custom-dialog').style.transform = 'scale(0.9)'; setTimeout(() => { document.getElementById('custom-dialog-overlay').style.display = 'none'; customDialogCallback = null; }, 200); };
+window.confirmCustomDialog = () => { const type = document.getElementById('custom-dialog-input-container').style.display === 'block' ? 'prompt' : 'confirm'; let val = null; if (type === 'prompt') val = document.getElementById('custom-dialog-input').value; const cb = customDialogCallback; closeCustomDialog(); if (cb) cb(type === 'prompt' ? val : true); };
 
 window.addEventListener('load', () => {
   setTimeout(() => {
     document.getElementById('splash-screen').classList.add('hidden');
     document.getElementById('main-content').classList.add('active');
     document.querySelectorAll('form[onsubmit^="submitOrder"]').forEach(form => {
-        if (!form.querySelector('[name="promo_code"]') && !form.querySelector('[name="phone"]').closest('.modal-content').querySelector('h2').innerText.includes('شكاوى')) {
-            const div = document.createElement('div');
-            div.className = 'form-group';
-            div.innerHTML = '<label>كود خصم (اختياري)</label><input type="text" name="promo_code" placeholder="مثال: MOSRATI10" style="text-transform:uppercase;">';
-            const submitBtn = form.querySelector('button[type="submit"]');
-            form.insertBefore(div, submitBtn);
-        }
+      if (!form.querySelector('[name="promo_code"]') && !form.querySelector('[name="phone"]').closest('.modal-content').querySelector('h2').innerText.includes('شكاوى')) {
+        const div = document.createElement('div');
+        div.className = 'form-group';
+        div.innerHTML = '<label>كود خصم (اختياري)</label><input type="text" name="promo_code" placeholder="مثال: MOSRATI10" style="text-transform:uppercase">';
+        const submitBtn = form.querySelector('button[type="submit"]');
+        form.insertBefore(div, submitBtn);
+      }
     });
     updateVoiceBtn();
-    if (Notification.permission !== 'granted' && Notification.permission !== 'denied') {
-      Notification.requestPermission();
-    }
-  }, 2000);
+    if (Notification.permission !== 'granted' && Notification.permission !== 'denied') Notification.requestPermission();
+  }, 1500);
 });
 
-function playClick() {
-  if (navigator.vibrate) navigator.vibrate(50);
-  try {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(600, ctx.currentTime);
-    gain.gain.setValueAtTime(0.1, ctx.currentTime);
-    osc.connect(gain); gain.connect(ctx.destination);
-    osc.start(); osc.stop(ctx.currentTime + 0.05);
-  } catch(e) {}
-}
-
-function speak(text) {
-  if (!voiceEnabled || !('speechSynthesis' in window)) return;
-  try {
-    window.speechSynthesis.cancel();
-    const msg = new SpeechSynthesisUtterance(text);
-    msg.lang = 'ar-SA';
-    msg.rate = 1.0;
-    window.speechSynthesis.speak(msg);
-  } catch(e) {}
-}
-
-window.toggleVoice = () => {
-  voiceEnabled = !voiceEnabled;
-  localStorage.setItem('voiceEnabled', voiceEnabled);
-  updateVoiceBtn();
-  if(voiceEnabled) speak("تم تفعيل الصوت");
-};
-
-function updateVoiceBtn() {
-  const btn = document.getElementById('voice-btn');
-  if(voiceEnabled) {
-    btn.style.background = 'var(--green)';
-    btn.innerHTML = '<i class="fas fa-volume-up"></i>';
-  } else {
-    btn.style.background = 'var(--dark-grey)';
-    btn.innerHTML = '<i class="fas fa-volume-mute"></i>';
-  }
-}
+function playClick() { if (navigator.vibrate) navigator.vibrate(50); try { const ctx = new (window.AudioContext || window.webkitAudioContext)(); const osc = ctx.createOscillator(); const gain = ctx.createGain(); osc.type = 'sine'; osc.frequency.setValueAtTime(600, ctx.currentTime); gain.gain.setValueAtTime(0.1, ctx.currentTime); osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.05); } catch(e) {} }
+function speak(text) { if (!voiceEnabled || !('speechSynthesis' in window)) return; try { window.speechSynthesis.cancel(); const msg = new SpeechSynthesisUtterance(text); msg.lang = 'ar-SA'; msg.rate = 1.0; window.speechSynthesis.speak(msg); } catch(e) {} }
+window.toggleVoice = () => { voiceEnabled = !voiceEnabled; localStorage.setItem('voiceEnabled', voiceEnabled); updateVoiceBtn(); if(voiceEnabled) speak("تم تفعيل الصوت"); };
+function updateVoiceBtn() { const btn = document.getElementById('voice-btn'); if(voiceEnabled) { btn.style.background = 'var(--green)'; btn.innerHTML = '<i class="fas fa-volume-up"></i>'; } else { btn.style.background = 'var(--dark-grey)'; btn.innerHTML = '<i class="fas fa-volume-mute"></i>'; } }
 
 function switchPage(page, el) {
   document.querySelectorAll('[id^="page-"]').forEach(p => p.style.display = 'none');
@@ -480,19 +350,9 @@ window.addEventListener('online', () => document.getElementById('offline-banner'
 window.addEventListener('offline', () => document.getElementById('offline-banner').classList.add('show'));
 if (!navigator.onLine) document.getElementById('offline-banner').classList.add('show');
 
-function generateRefCode() {
-  let code = localStorage.getItem('refCode');
-  if (!code) {
-    code = 'MOS' + Math.random().toString(36).substring(2, 6).toUpperCase();
-    localStorage.setItem('refCode', code);
-  }
-  return code;
-}
+function generateRefCode() { let code = localStorage.getItem('refCode'); if (!code) { code = 'MOS' + Math.random().toString(36).substring(2, 6).toUpperCase(); localStorage.setItem('refCode', code); } return code; }
 document.getElementById('my-ref-code').textContent = generateRefCode();
-function copyRefCode() {
-  const code = document.getElementById('my-ref-code').textContent;
-  navigator.clipboard.writeText(code).then(() => showCustomDialog('✅ تم النسخ: ' + code, 'alert'));
-}
+function copyRefCode() { const code = document.getElementById('my-ref-code').textContent; navigator.clipboard.writeText(code).then(() => showCustomDialog('✅ تم النسخ: ' + code, 'alert')); }
 
 function saveAccount() {
   const phone = document.getElementById('account-phone').value.trim();
@@ -505,61 +365,27 @@ function saveAccount() {
 }
 const savedPhone = localStorage.getItem('clientPhone');
 if (savedPhone) {
-    document.getElementById('account-phone').value = savedPhone;
-    const addrs = JSON.parse(localStorage.getItem('addr_' + savedPhone) || '{}');
-    if(addrs.home) document.getElementById('addr-home').value = addrs.home;
-    if(addrs.work) document.getElementById('addr-work').value = addrs.work;
+  document.getElementById('account-phone').value = savedPhone;
+  const addrs = JSON.parse(localStorage.getItem('addr_' + savedPhone) || '{}');
+  if(addrs.home) document.getElementById('addr-home').value = addrs.home;
+  if(addrs.work) document.getElementById('addr-work').value = addrs.work;
 }
 
 function injectAddressButtons() {
-    if(!savedPhone) return;
-    const addrs = JSON.parse(localStorage.getItem('addr_' + savedPhone) || '{}');
-    if(!addrs.home && !addrs.work) return;
-    document.querySelectorAll('.address-btn-group').forEach(group => {
-        group.innerHTML = '';
-        if(addrs.home) {
-            const btn = document.createElement('button');
-            btn.type = 'button'; btn.className = 'address-btn'; btn.textContent = '🏠 الدار';
-            btn.onclick = () => { 
-                const input = group.previousElementSibling;
-                if(input) { input.value = addrs.home; input.dispatchEvent(new Event('input', {bubbles:true})); input.dispatchEvent(new Event('blur', {bubbles:true})); }
-            };
-            group.appendChild(btn);
-        }
-        if(addrs.work) {
-            const btn = document.createElement('button');
-            btn.type = 'button'; btn.className = 'address-btn'; btn.textContent = '💼 الخدمة';
-            btn.onclick = () => { 
-                const input = group.previousElementSibling;
-                if(input) { input.value = addrs.work; input.dispatchEvent(new Event('input', {bubbles:true})); input.dispatchEvent(new Event('blur', {bubbles:true})); }
-            };
-            group.appendChild(btn);
-        }
-    });
+  if(!savedPhone) return;
+  const addrs = JSON.parse(localStorage.getItem('addr_' + savedPhone) || '{}');
+  if(!addrs.home && !addrs.work) return;
+  document.querySelectorAll('.address-btn-group').forEach(group => {
+    group.innerHTML = '';
+    if(addrs.home) { const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'address-btn'; btn.textContent = '🏠 الدار'; btn.onclick = () => { const input = group.previousElementSibling; if(input) { input.value = addrs.home; input.dispatchEvent(new Event('input', {bubbles:true})); input.dispatchEvent(new Event('blur', {bubbles:true})); } }; group.appendChild(btn); }
+    if(addrs.work) { const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'address-btn'; btn.textContent = '💼 الخدمة'; btn.onclick = () => { const input = group.previousElementSibling; if(input) { input.value = addrs.work; input.dispatchEvent(new Event('input', {bubbles:true})); input.dispatchEvent(new Event('blur', {bubbles:true})); } }; group.appendChild(btn); }
+  });
 }
 
 let deferredPrompt = null;
-window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  deferredPrompt = e;
-  setTimeout(() => {
-    document.getElementById('install-prompt')?.classList.add('show');
-  }, 3000);
-});
-function installPWA() {
-  if (deferredPrompt) {
-    deferredPrompt.prompt();
-    deferredPrompt.userChoice.then((choice) => {
-      if (choice.outcome === 'accepted') document.getElementById('install-prompt').classList.remove('show');
-      deferredPrompt = null;
-    });
-  } else {
-    document.getElementById('install-prompt').classList.remove('show');
-  }
-}
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js').catch(() => {});
-}
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; setTimeout(() => { document.getElementById('install-prompt')?.classList.add('show'); }, 3000); });
+function installPWA() { if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt.userChoice.then((choice) => { if (choice.outcome === 'accepted') document.getElementById('install-prompt').classList.remove('show'); deferredPrompt = null; }); } else { document.getElementById('install-prompt').classList.remove('show'); } }
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -584,26 +410,20 @@ const db = getDatabase(app);
 const auth = getAuth(app);
 const GEOAPIFY_KEY = "256e91923b134c20bd9b6d6547450f00";
 
-let settings = { baseFee: 1.5, rateTaxi: 0.800, rateMoto: 0.500, rateColis: 0.800, rateMekla: 0.600, rateAchat: 0.600, rateFacture: 0.600, livreurs: [] };
+let settings = { baseFee: 1.5, rateTaxi: 0.800, rateMoto: 0.500, rateColis: 0.800, rateMekla: 0.600, rateAchat: 0.600, rateFacture: 0.600, adminCommission: 10, livreurs: [] };
 let maps = {}, mapFrom = {}, mapTo = {}, polylines = {}, lastDistance = {};
 let currentDriverPhone = localStorage.getItem('driverPhone') || null;
 let chatListener = null, trackingListener = null, driverListener = null, trackingMap = null, trackingPolyline = null;
 let currentChatCode = null, currentChatRole = null;
 let watchId = null;
 let suppressInputEvent = false;
-
 let lastAdminOrder = localStorage.getItem('lastAdminOrder') || '';
 let lastDriverOrder = localStorage.getItem('lastDriverOrder') || '';
 
 async function sendNotification(message) {
   try {
-    await fetch(`https://ntfy.sh/${NTFY_TOPIC}`, {
-      method: 'POST', body: message,
-      headers: { 'Title': '🔔 Mosrati Express', 'Priority': '5', 'Tags': 'bell,package' }
-    });
-    if (Notification.permission === 'granted') {
-        new Notification("Mosrati Express 🔔", { body: message, icon: "logo.png" });
-    }
+    await fetch(`https://ntfy.sh/${NTFY_TOPIC}`, { method: 'POST', body: message, headers: { 'Title': '🔔 Mosrati Express', 'Priority': '5', 'Tags': 'bell,package' } });
+    if (Notification.permission === 'granted') new Notification("Mosrati Express 🔔", { body: message, icon: "logo.png" });
   } catch(e) {}
 }
 
@@ -619,20 +439,17 @@ window.showToast = (msg, icon='check-circle') => {
 };
 
 const T = {
-  ar: { splashTagline:"توصيل سريع وآمن", reclamation:"شكاوى", heroTitle:"إنت ما تتحركش... Mosrati Express تتحرك عليك!", heroSubtitle:"شريكك الموثوق", promo:"عرض خاص: خصم 10% على أول طلبية جديدة!", servicesTitle:"شنوة تحب نعملك؟", srvTaxi:"تاكسي<br>سيارة", srvMoto:"موتو<br>سريع", srvColis:"توصيل<br>طلبات", srvFood:"جلب<br>ماكلة", srvAchat:"قضاء<br>حاجيات", srvFacture:"خلاص<br>فواتير", trackBtn:"🔍 تتبع طلبك", footer:"جميع الحقوق محفوظة.", navHome:"الرئيسية", navOrders:"طلبياتي", navTrack:"تتبع", navAccount:"حسابي", installSub:"ثبت التطبيق على هاتفك لتجربة أسرع", installBtn:"تثبيت" },
-  fr: { splashTagline:"Livraison rapide", reclamation:"Réclamations", heroTitle:"Ne bougez pas... Mosrati Express bouge!", heroSubtitle:"Votre partenaire", promo:"Offre: -10% sur 1ère commande!", servicesTitle:"Que voulez-vous ?", srvTaxi:"Taxi<br>Voiture", srvMoto:"Moto<br>Rapide", srvColis:"Livraison<br>Colis", srvFood:"Livraison<br>Repas", srvAchat:"Courses", srvFacture:"Paiement<br>Factures", trackBtn:"🔍 Suivre", footer:"Tous droits réservés.", navHome:"Accueil", navOrders:"Commandes", navTrack:"Suivi", navAccount:"Compte", installSub:"Installez l'app pour une expérience plus rapide", installBtn:"Installer" },
-  it: { splashTagline:"Consegna veloce", reclamation:"Reclami", heroTitle:"Non muoverti! Mosrati Express si muove!", heroSubtitle:"Partner fidato", promo:"Offerta: -10% primo ordine!", servicesTitle:"Cosa vuoi?", srvTaxi:"Taxi", srvMoto:"Moto", srvColis:"Pacco", srvFood:"Cibo", srvAchat:"Spesa", srvFacture:"Bollette", trackBtn:"🔍 Traccia", footer:"Tutti i diritti riservati.", navHome:"Home", navOrders:"Ordini", navTrack:"Traccia", navAccount:"Profilo", installSub:"Installa l'app per un'esperienza più veloce", installBtn:"Installa" },
-  en: { splashTagline:"Fast & Secure", reclamation:"Complaints", heroTitle:"Don't move... Mosrati Express moves!", heroSubtitle:"Your partner", promo:"Special: 10% off 1st order!", servicesTitle:"What do you need?", srvTaxi:"Taxi", srvMoto:"Moto", srvColis:"Package", srvFood:"Food", srvAchat:"Shopping", srvFacture:"Bills", trackBtn:"🔍 Track", footer:"All rights reserved.", navHome:"Home", navOrders:"Orders", navTrack:"Track", navAccount:"Account", installSub:"Install the app for a faster experience", installBtn:"Install" }
+  ar: { splashTagline:"توصيل سريع وآمن", reclamation:"شكاوى", heroTitle:"إنت ما تتحركش... Mosrati Express تتحرك عليك!", heroSubtitle:"شريكك الموثوق", promo:"عرض خاص: خصم 10% على أول طلبية جديدة!", servicesTitle:"شنوة تحب نعملك؟", srvTaxi:"تاكسي<br>سيارة", srvMoto:"موتو<br>سريع", srvColis:"توصيل<br>طلبات", srvFood:"جلب<br>ماكلة", srvAchat:"قضاء<br>حاجيات", srvFacture:"خلاص<br>فواتير", footer:"جميع الحقوق محفوظة.", navHome:"الرئيسية", navOrders:"طلبياتي", navTrack:"تتبع", navAccount:"حسابي", installSub:"ثبت التطبيق على هاتفك لتجربة أسرع", installBtn:"تثبيت" },
+  fr: { splashTagline:"Livraison rapide", reclamation:"Réclamations", heroTitle:"Ne bougez pas... Mosrati Express bouge!", heroSubtitle:"Votre partenaire", promo:"Offre: -10% sur 1ère commande!", servicesTitle:"Que voulez-vous ?", srvTaxi:"Taxi<br>Voiture", srvMoto:"Moto<br>Rapide", srvColis:"Livraison<br>Colis", srvFood:"Livraison<br>Repas", srvAchat:"Courses", srvFacture:"Paiement<br>Factures", footer:"Tous droits réservés.", navHome:"Accueil", navOrders:"Commandes", navTrack:"Suivi", navAccount:"Compte", installSub:"Installez l'app pour une expérience plus rapide", installBtn:"Installer" },
+  it: { splashTagline:"Consegna veloce", reclamation:"Reclami", heroTitle:"Non muoverti! Mosrati Express si muove!", heroSubtitle:"Partner fidato", promo:"Offerta: -10% primo ordine!", servicesTitle:"Cosa vuoi?", srvTaxi:"Taxi", srvMoto:"Moto", srvColis:"Pacco", srvFood:"Cibo", srvAchat:"Spesa", srvFacture:"Bollette", footer:"Tutti i diritti riservati.", navHome:"Home", navOrders:"Ordini", navTrack:"Traccia", navAccount:"Profilo", installSub:"Installa l'app per un'esperienza più veloce", installBtn:"Installa" },
+  en: { splashTagline:"Fast & Secure", reclamation:"Complaints", heroTitle:"Don't move... Mosrati Express moves!", heroSubtitle:"Your partner", promo:"Special: 10% off 1st order!", servicesTitle:"What do you need?", srvTaxi:"Taxi", srvMoto:"Moto", srvColis:"Package", srvFood:"Food", srvAchat:"Shopping", srvFacture:"Bills", footer:"All rights reserved.", navHome:"Home", navOrders:"Orders", navTrack:"Track", navAccount:"Account", installSub:"Install the app for a faster experience", installBtn:"Install" }
 };
 window.setLanguage = (lang) => {
   document.documentElement.lang = lang;
   document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
   localStorage.setItem('lang', lang);
   const t = T[lang] || T.ar;
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const k = el.getAttribute('data-i18n');
-    if (t[k]) el.innerHTML = t[k];
-  });
+  document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (t[k]) el.innerHTML = t[k]; });
 };
 const savedLang = localStorage.getItem('lang') || 'ar';
 setTimeout(() => { setLanguage(savedLang); const ls = document.getElementById('lang-select'); if(ls) ls.value = savedLang; }, 100);
@@ -655,98 +472,53 @@ async function loadRestoList() {
   try {
     const snap = await get(ref(db, 'restaurants'));
     selector.innerHTML = '<option value="">-- إختار المطعم --</option>';
-    if (snap.exists()) {
-      snap.forEach(child => {
-        const resto = child.val();
-        selector.innerHTML += `<option value="${child.key}">${resto.name}</option>`;
-      });
-    } else {
-      selector.innerHTML = '<option value="">ما فماش مطاعم مسجلة</option>';
-    }
-  } catch(e) {
-    selector.innerHTML = '<option value="">خطأ في التحميل</option>';
-  }
+    if (snap.exists()) { snap.forEach(child => { const resto = child.val(); selector.innerHTML += `<option value="${child.key}">${resto.name}</option>`; }); } else selector.innerHTML = '<option value="">ما فماش مطاعم مسجلة</option>';
+  } catch(e) { selector.innerHTML = '<option value="">خطأ في التحميل</option>'; }
 }
 
 async function loadRestoMenu(restoId) {
-  if (!restoId) {
-    document.getElementById('resto-menu-container').style.display = 'none';
-    return;
-  }
+  if (!restoId) { document.getElementById('resto-menu-container').style.display = 'none'; return; }
   document.getElementById('resto-menu-container').style.display = 'block';
   document.getElementById('mekla-form-fields').style.display = 'block';
   document.getElementById('mekla-submit-btn').disabled = true;
   currentCart = {};
-
   const snap = await get(ref(db, 'restaurants/' + restoId));
   if (!snap.exists()) return;
-  
   const resto = snap.val();
   currentResto = resto;
-  
   document.getElementById('selected-resto-name').innerText = resto.name;
   document.getElementById('mekla-resto-name').value = resto.name;
   document.getElementById('mekla-resto-phone').value = resto.phone || '';
   document.getElementById('mekla-from-hidden').value = resto.address || resto.name;
-  
   const grid = document.getElementById('menu-grid');
   grid.innerHTML = '';
-  
   if (resto.plats) {
     Object.keys(resto.plats).forEach(platId => {
       const plat = resto.plats[platId];
-      grid.innerHTML += `
-        <div class="menu-item">
-          <img src="${plat.image || 'https://via.placeholder.com/150?text=Plat'}" alt="${plat.name}">
-          <h4>${plat.name}</h4>
-          <p>${plat.price} DT</p>
-          <div class="qty-controls">
-            <button type="button" onclick="updateCart('${platId}', -1)">-</button>
-            <span id="qty-${platId}">0</span>
-            <button type="button" onclick="updateCart('${platId}', 1)">+</button>
-          </div>
-        </div>
-      `;
+      grid.innerHTML += `<div class="menu-item"><img src="${plat.image || 'https://via.placeholder.com/150?text=Plat'}" alt="${plat.name}"><h4>${plat.name}</h4><p>${plat.price} DT</p><div class="qty-controls"><button type="button" onclick="updateCart('${platId}', -1)">-</button><span id="qty-${platId}">0</span><button type="button" onclick="updateCart('${platId}', 1)">+</button></div></div>`;
     });
-  } else {
-    grid.innerHTML = '<p style="grid-column:span 2;text-align:center;color:#888">ما فماش أكل مسجل</p>';
-  }
+  } else grid.innerHTML = '<p style="grid-column:span 2;text-align:center;color:#888">ما فماش أكل مسجل</p>';
   calculateMeklaDelivery();
 }
 
 window.updateCart = (platId, change) => {
   if (!currentResto || !currentResto.plats[platId]) return;
   const plat = currentResto.plats[platId];
-  
   if (!currentCart[platId]) currentCart[platId] = { qty: 0, name: plat.name, price: parseFloat(plat.price) };
-  
   currentCart[platId].qty += change;
-  
-  if (currentCart[platId].qty <= 0) {
-    delete currentCart[platId];
-  }
-  
+  if (currentCart[platId].qty <= 0) delete currentCart[platId];
   const qtyEl = document.getElementById('qty-' + platId);
   if (qtyEl) qtyEl.innerText = currentCart[platId] ? currentCart[platId].qty : 0;
-  
   updateMeklaTotal();
 };
 
 function updateMeklaTotal() {
-  let totalFood = 0;
-  let detailsText = [];
-  
-  Object.values(currentCart).forEach(item => {
-    totalFood += (item.price * item.qty);
-    detailsText.push(`${item.qty}x ${item.name}`);
-  });
-  
+  let totalFood = 0, detailsText = [];
+  Object.values(currentCart).forEach(item => { totalFood += (item.price * item.qty); detailsText.push(`${item.qty}x ${item.name}`); });
   document.getElementById('mekla-food-total').innerText = totalFood.toFixed(2);
   document.getElementById('mekla-details-hidden').value = detailsText.join(' + ') || 'ما فماش أكل مختار';
   document.getElementById('mekla-food-price-hidden').value = totalFood;
-  
-  const submitBtn = document.getElementById('mekla-submit-btn');
-  submitBtn.disabled = Object.keys(currentCart).length === 0;
+  document.getElementById('mekla-submit-btn').disabled = Object.keys(currentCart).length === 0;
 }
 
 window.calculateMeklaDelivery = async () => {
@@ -756,11 +528,9 @@ window.calculateMeklaDelivery = async () => {
     document.getElementById('mekla-total').innerText = document.getElementById('mekla-food-total').innerText;
     return;
   }
-
   const restoAddress = document.getElementById('mekla-from-hidden').value;
   const fromGeo = await geocodeAddress(restoAddress);
   const toGeo = await geocodeAddress(address);
-
   if (fromGeo && toGeo) {
     const a = L.latLng(fromGeo.lat, fromGeo.lng);
     const b = L.latLng(toGeo.lat, toGeo.lng);
@@ -768,21 +538,16 @@ window.calculateMeklaDelivery = async () => {
     const rate = parseFloat(settings.rateMekla) || 0.6;
     const baseFee = parseFloat(settings.baseFee) || 1.5;
     const fee = baseFee + (dist * rate);
-    
     document.getElementById('mekla-deliv-fee').innerText = fee.toFixed(2);
-    
     const foodTotal = parseFloat(document.getElementById('mekla-food-total').innerText) || 0;
     document.getElementById('mekla-total').innerText = (foodTotal + fee).toFixed(2);
-    
     lastDistance['mekla'] = { km: dist.toFixed(2), price: fee.toFixed(2), from: { lat: a.lat, lng: a.lng }, to: { lat: b.lat, lng: b.lng } };
   }
 };
 
-// --- OPEN MODAL ---
 window.openModal = (id) => {
   document.getElementById(id).style.display = 'flex';
   const type = id.replace('modal-', '');
-  
   if (type === 'mat3em') {
     loadRestoList();
     document.getElementById('resto-selection').style.display = 'block';
@@ -790,21 +555,21 @@ window.openModal = (id) => {
     document.getElementById('mekla-form-fields').style.display = 'none';
     currentCart = {};
   }
-
   const mapType = (type === 'mat3em') ? 'mekla' : type;
-  if (['taxi','moto','colis','achat','facture'].includes(mapType)) { 
+  if (['taxi','moto','colis','achat','facture'].includes(mapType)) {
     setTimeout(() => {
-        initMap(mapType);
-        if (mapFrom[mapType]) { maps[mapType].removeLayer(mapFrom[mapType]); mapFrom[mapType] = null; }
-        if (mapTo[mapType]) { maps[mapType].removeLayer(mapTo[mapType]); mapTo[mapType] = null; }
-        if (polylines[mapType]) { maps[mapType].removeLayer(polylines[mapType]); polylines[mapType] = null; }
-        lastDistance[mapType] = null;
-        const boxEl = document.getElementById(mapType + '-price-box');
-        if (boxEl) boxEl.style.display = 'none';
+      initMap(mapType);
+      if (mapFrom[mapType]) { maps[mapType].removeLayer(mapFrom[mapType]); mapFrom[mapType] = null; }
+      if (mapTo[mapType]) { maps[mapType].removeLayer(mapTo[mapType]); mapTo[mapType] = null; }
+      if (polylines[mapType]) { maps[mapType].removeLayer(polylines[mapType]); polylines[mapType] = null; }
+      lastDistance[mapType] = null;
+      const boxEl = document.getElementById(mapType + '-price-box');
+      if (boxEl) boxEl.style.display = 'none';
     }, 150);
   }
   if(savedPhone) setTimeout(injectAddressButtons, 100);
 };
+
 window.closeModal = (id) => {
   document.getElementById(id).style.display = 'none';
   if (id === 'modal-chat' && chatListener) { chatListener(); chatListener = null; }
@@ -816,21 +581,11 @@ window.triggerAdmin = () => { adminClicks++; setTimeout(() => adminClicks = 0, 1
 window.triggerDriver = () => { driverClicks++; setTimeout(() => driverClicks = 0, 1000); if (driverClicks >= 5) { driverClicks = 0; if (currentDriverPhone) { openModal('modal-driver-dash'); loadDriverOrders(currentDriverPhone); } else openModal('modal-driver-login'); playClick(); } };
 
 async function reverseGeocode(lat, lng) {
-  try {
-    const r = await fetch(`https://api.geoapify.com/v1/geocode/reverse?lat=${lat}&lon=${lng}&apiKey=${GEOAPIFY_KEY}&lang=ar`);
-    const d = await r.json();
-    if (d.features?.length) return d.features[0].properties.formatted;
-  } catch(e) {}
-  return null;
+  try { const r = await fetch(`https://api.geoapify.com/v1/geocode/reverse?lat=${lat}&lon=${lng}&apiKey=${GEOAPIFY_KEY}&lang=ar`); const d = await r.json(); if (d.features?.length) return d.features[0].properties.formatted; } catch(e) {} return null;
 }
 async function geocodeAddress(text) {
   if (!text || text.length < 3) return null;
-  try {
-    const r = await fetch(`https://api.geoapify.com/v1/geocode/search?text=${encodeURIComponent(text)}&apiKey=${GEOAPIFY_KEY}&lang=ar&filter=countrycode:tn&limit=1`);
-    const d = await r.json();
-    if (d.features?.length) return { lat: d.features[0].properties.lat, lng: d.features[0].properties.lon, name: d.features[0].properties.formatted };
-  } catch(e) {}
-  return null;
+  try { const r = await fetch(`https://api.geoapify.com/v1/geocode/search?text=${encodeURIComponent(text)}&apiKey=${GEOAPIFY_KEY}&lang=ar&filter=countrycode:tn&limit=1`); const d = await r.json(); if (d.features?.length) return { lat: d.features[0].properties.lat, lng: d.features[0].properties.lon, name: d.features[0].properties.formatted }; } catch(e) {} return null;
 }
 
 const iconFrom = L.divIcon({ html:`<div style="background:#dc3545;width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;display:flex;align-items:center;justify-content:center"><span style="transform:rotate(45deg);color:#fff">📍</span></div>`, iconSize:[30,30], iconAnchor:[15,30] });
@@ -842,15 +597,12 @@ function initMap(type) {
   const el = document.getElementById('map-' + type);
   if (!el) return;
   el.style.display = 'block';
-  
   maps[type] = L.map('map-' + type, { zoomControl: false }).setView([36.8065, 10.1815], 13);
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}').addTo(maps[type]);
-  
   maps[type].on('click', async function(e) {
-    suppressInputEvent = true; 
+    suppressInputEvent = true;
     try {
       const nom = await reverseGeocode(e.latlng.lat, e.latlng.lng);
-      
       if (!mapFrom[type]) {
         mapFrom[type] = L.marker(e.latlng, { icon: iconFrom }).addTo(maps[type]);
         const fromInput = document.getElementById(type + '-from');
@@ -860,43 +612,20 @@ function initMap(type) {
         mapTo[type] = L.marker(e.latlng, { icon: iconTo }).addTo(maps[type]);
         const toInput = document.getElementById(type + '-to');
         if (toInput) toInput.value = (nom || "وجهة") + ` (GPS: ${e.latlng.lat.toFixed(4)}, ${e.latlng.lng.toFixed(4)})`;
-        
         drawRoute(type);
       }
-    } catch(err) {
-      console.log("Erreur map click:", err);
-    } finally {
-      setTimeout(() => { suppressInputEvent = false; }, 150);
-    }
+    } catch(err) {} finally { setTimeout(() => { suppressInputEvent = false; }, 150); }
   });
-
   const fromInput = document.getElementById(type + '-from');
   const toInput = document.getElementById(type + '-to');
-  
   if (fromInput) {
-    fromInput.addEventListener('input', () => { 
-        if (suppressInputEvent) return;
-        if (mapFrom[type]) { maps[type].removeLayer(mapFrom[type]); mapFrom[type] = null; } 
-        if (polylines[type]) { maps[type].removeLayer(polylines[type]); polylines[type] = null; }
-        const pb = document.getElementById(type + '-price-box'); if(pb) pb.style.display = 'none';
-    });
-    fromInput.addEventListener('blur', () => { 
-        if (!suppressInputEvent) handleManualAddress(type, 'from', fromInput.value); 
-    });
+    fromInput.addEventListener('input', () => { if (suppressInputEvent) return; if (mapFrom[type]) { maps[type].removeLayer(mapFrom[type]); mapFrom[type] = null; } if (polylines[type]) { maps[type].removeLayer(polylines[type]); polylines[type] = null; } const pb = document.getElementById(type + '-price-box'); if(pb) pb.style.display = 'none'; });
+    fromInput.addEventListener('blur', () => { if (!suppressInputEvent) handleManualAddress(type, 'from', fromInput.value); });
   }
-  
   if (toInput) {
-    toInput.addEventListener('input', () => { 
-        if (suppressInputEvent) return;
-        if (mapTo[type]) { maps[type].removeLayer(mapTo[type]); mapTo[type] = null; } 
-        if (polylines[type]) { maps[type].removeLayer(polylines[type]); polylines[type] = null; }
-        const pb = document.getElementById(type + '-price-box'); if(pb) pb.style.display = 'none';
-    });
-    toInput.addEventListener('blur', () => { 
-        if (!suppressInputEvent) handleManualAddress(type, 'to', toInput.value); 
-    });
+    toInput.addEventListener('input', () => { if (suppressInputEvent) return; if (mapTo[type]) { maps[type].removeLayer(mapTo[type]); mapTo[type] = null; } if (polylines[type]) { maps[type].removeLayer(polylines[type]); polylines[type] = null; } const pb = document.getElementById(type + '-price-box'); if(pb) pb.style.display = 'none'; });
+    toInput.addEventListener('blur', () => { if (!suppressInputEvent) handleManualAddress(type, 'to', toInput.value); });
   }
-  
   setTimeout(() => maps[type].invalidateSize(), 300);
 }
 
@@ -907,42 +636,20 @@ async function handleManualAddress(type, which, text) {
     const latlng = L.latLng(geo.lat, geo.lng);
     suppressInputEvent = true;
     try {
-      if (which === 'from') {
-        if (mapFrom[type]) maps[type].removeLayer(mapFrom[type]);
-        mapFrom[type] = L.marker(latlng, { icon: iconFrom }).addTo(maps[type]);
-        document.getElementById(type + '-from').value = (geo.name || text) + ` (GPS: ${geo.lat.toFixed(4)}, ${geo.lng.toFixed(4)})`;
-      } else {
-        if (mapTo[type]) maps[type].removeLayer(mapTo[type]);
-        mapTo[type] = L.marker(latlng, { icon: iconTo }).addTo(maps[type]);
-        document.getElementById(type + '-to').value = (geo.name || text) + ` (GPS: ${geo.lat.toFixed(4)}, ${geo.lng.toFixed(4)})`;
-      }
+      if (which === 'from') { if (mapFrom[type]) maps[type].removeLayer(mapFrom[type]); mapFrom[type] = L.marker(latlng, { icon: iconFrom }).addTo(maps[type]); document.getElementById(type + '-from').value = (geo.name || text) + ` (GPS: ${geo.lat.toFixed(4)}, ${geo.lng.toFixed(4)})`; }
+      else { if (mapTo[type]) maps[type].removeLayer(mapTo[type]); mapTo[type] = L.marker(latlng, { icon: iconTo }).addTo(maps[type]); document.getElementById(type + '-to').value = (geo.name || text) + ` (GPS: ${geo.lat.toFixed(4)}, ${geo.lng.toFixed(4)})`; }
       if (mapFrom[type] && mapTo[type]) drawRoute(type);
-    } finally {
-      setTimeout(() => { suppressInputEvent = false; }, 150);
-    }
+    } finally { setTimeout(() => { suppressInputEvent = false; }, 150); }
   }
 }
 
 async function setMapPoint(type, latlng, name) {
   if (!maps[type]) return;
-  
   suppressInputEvent = true;
   try {
-    if (!mapFrom[type]) {
-      mapFrom[type] = L.marker(latlng, { icon: iconFrom }).addTo(maps[type]);
-      const inp = document.getElementById(type + '-from');
-      if (inp) inp.value = (name || "موقع") + ` (GPS: ${latlng.lat.toFixed(4)}, ${latlng.lng.toFixed(4)})`;
-    } else {
-      if (mapTo[type]) maps[type].removeLayer(mapTo[type]);
-      mapTo[type] = L.marker(latlng, { icon: iconTo }).addTo(maps[type]);
-      const inp = document.getElementById(type + '-to');
-      if (inp) inp.value = (name || "وجهة") + ` (GPS: ${latlng.lat.toFixed(4)}, ${latlng.lng.toFixed(4)})`;
-      
-      drawRoute(type);
-    }
-  } finally {
-    setTimeout(() => { suppressInputEvent = false; }, 150);
-  }
+    if (!mapFrom[type]) { mapFrom[type] = L.marker(latlng, { icon: iconFrom }).addTo(maps[type]); const inp = document.getElementById(type + '-from'); if (inp) inp.value = (name || "موقع") + ` (GPS: ${latlng.lat.toFixed(4)}, ${latlng.lng.toFixed(4)})`; }
+    else { if (mapTo[type]) maps[type].removeLayer(mapTo[type]); mapTo[type] = L.marker(latlng, { icon: iconTo }).addTo(maps[type]); const inp = document.getElementById(type + '-to'); if (inp) inp.value = (name || "وجهة") + ` (GPS: ${latlng.lat.toFixed(4)}, ${latlng.lng.toFixed(4)})`; drawRoute(type); }
+  } finally { setTimeout(() => { suppressInputEvent = false; }, 150); }
 }
 
 function drawRoute(type) {
@@ -955,38 +662,10 @@ function drawRoute(type) {
 }
 
 async function calculatePrice(type, a, b) {
-  if (!a || !b) {
-    if (mapFrom[type] && mapTo[type]) { 
-      a = mapFrom[type].getLatLng(); 
-      b = mapTo[type].getLatLng(); 
-    } else {
-      return; 
-    }
-  }
-  
-  let distKm = 0, duration = 0, usedOSRM = false;
-  
-  try {
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 4000);
-    const url = `https://router.project-osrm.org/route/v1/driving/${a.lng},${a.lat};${b.lng},${b.lat}?overview=false`;
-    const r = await fetch(url, { signal: controller.signal });
-    clearTimeout(timeoutId);
-    const d = await r.json();
-    if (d.routes && d.routes.length > 0) { 
-      distKm = d.routes[0].distance / 1000; 
-      duration = Math.round(d.routes[0].duration / 60); 
-      usedOSRM = true; 
-    }
-  } catch(e) { console.log("OSRM Fallback"); }
-  
-  if (!usedOSRM) { 
-    distKm = a.distanceTo(b) / 1000 * 1.4; 
-    duration = Math.round(distKm * 2); 
-  }
-  
+  if (!a || !b) { if (mapFrom[type] && mapTo[type]) { a = mapFrom[type].getLatLng(); b = mapTo[type].getLatLng(); } else return; }
+  let distKm = a.distanceTo(b) / 1000 * 1.4;
+  let duration = Math.round(distKm * 2);
   if (type === 'facture') distKm *= 2;
-  
   let rate = 0.8, baseFee = 1.5;
   try {
     const setSnap = await get(ref(db, 'config/settings'));
@@ -1009,30 +688,15 @@ async function calculatePrice(type, a, b) {
       if (type === 'facture') rate = parseFloat(settings.rateFacture) || 0.6;
     }
   } catch(e) {}
-  
   const total = baseFee + (distKm * rate);
-  
-  lastDistance[type] = { 
-    km: distKm.toFixed(2), 
-    min: duration, 
-    price: total.toFixed(2), 
-    from: { lat: a.lat, lng: a.lng }, 
-    to: { lat: b.lat, lng: b.lng } 
-  };
-  
+  lastDistance[type] = { km: distKm.toFixed(2), min: duration, price: total.toFixed(2), from: { lat: a.lat, lng: a.lng }, to: { lat: b.lat, lng: b.lng } };
   const amountEl = document.getElementById(type + '-amount');
   const boxEl = document.getElementById(type + '-price-box');
   if (amountEl) amountEl.textContent = total.toFixed(2);
   if (boxEl) boxEl.style.display = 'block';
-  
   let infoEl = document.getElementById(type + '-dist-info');
-  if (!infoEl && boxEl) { 
-    infoEl = document.createElement('div'); 
-    infoEl.id = type + '-dist-info'; 
-    infoEl.style.cssText = 'font-size:11px;color:#666;margin-top:5px;text-align:center'; 
-    boxEl.appendChild(infoEl); 
-  }
-  if (infoEl) infoEl.innerHTML = `📍 ${distKm.toFixed(2)} كم · ⏱️ ~${duration} دقيقة${usedOSRM ? '' : ' (تقديري)'}`;
+  if (!infoEl && boxEl) { infoEl = document.createElement('div'); infoEl.id = type + '-dist-info'; infoEl.style.cssText = 'font-size:11px;color:#666;margin-top:5px;text-align:center'; boxEl.appendChild(infoEl); }
+  if (infoEl) infoEl.innerHTML = `📍 ${distKm.toFixed(2)} كم · ⏱️ ~${duration} دقيقة (تقديري)`;
 }
 
 window.getLocation = async function(type) {
@@ -1051,9 +715,21 @@ window.getLocation = async function(type) {
         document.getElementById(type + '-from').value = (nom || 'موقعي') + ` (GPS: ${lat.toFixed(4)}, ${lng.toFixed(4)})`;
         showToast('✅ تحدد موقعك. حدد الوجهة على الخريطة', 'check-circle');
         if (mapTo[type]) drawRoute(type);
-      } finally {
-        setTimeout(() => { suppressInputEvent = false; }, 150);
-      }
+        if (type === 'facture') {
+          const billType = document.getElementById('facture-bill-type').value;
+          const places = { 'Ooredoo': 'Ooredoo Tunisie', 'STEG': 'STEG Tunisie', 'SONEDE': 'SONEDE Tunisie', 'Orange': 'Orange Tunisie', 'Tunisie Telecom': 'Tunisie Telecom', 'Topnet': 'Topnet Tunisie' };
+          const searchQ = places[billType] || billType + ' Tunisie';
+          const geo = await geocodeAddress(searchQ);
+          if (geo) {
+            const toLatLng = L.latLng(geo.lat, geo.lng);
+            if (mapTo[type]) maps[type].removeLayer(mapTo[type]);
+            mapTo[type] = L.marker(toLatLng, { icon: iconTo }).addTo(maps[type]);
+            document.getElementById(type + '-to').value = geo.name + ` (GPS: ${geo.lat.toFixed(4)}, ${geo.lng.toFixed(4)})`;
+            showToast(`✅ لقينا أقرب ${billType}`, 'check-circle');
+            drawRoute(type);
+          }
+        }
+      } finally { setTimeout(() => { suppressInputEvent = false; }, 150); }
     }, 200);
   }, () => showToast('ما قدرناش ناخذو موقعك', 'exclamation-triangle'));
 };
@@ -1061,11 +737,31 @@ window.getLocation = async function(type) {
 async function checkActiveOrder(phone) {
   const q = query(ref(db, 'commandes'), orderByChild('phone'), equalTo(phone));
   const snap = await get(q);
-  if (snap.exists()) {
-    const orders = snap.val();
-    for (let k in orders) if (['pending','priced','assigned','confirmed'].includes(orders[k].status)) return true;
-  }
+  if (snap.exists()) { const orders = snap.val(); for (let k in orders) if (['pending','priced','assigned','confirmed'].includes(orders[k].status)) return true; }
   return false;
+}
+
+async function findNextDriver() {
+  const allLivreurs = (settings.livreurs || []).filter(l => l.active);
+  if (allLivreurs.length === 0) return null;
+  const onlineDrivers = [];
+  for (const l of allLivreurs) {
+    try {
+      const statusSnap = await get(ref(db, 'drivers_status/' + l.phone));
+      const online = statusSnap.exists() ? (statusSnap.val().online !== false) : true;
+      const blocked = statusSnap.exists() ? (statusSnap.val().blocked === true) : false;
+      if (online && !blocked) onlineDrivers.push(l);
+    } catch(e) { onlineDrivers.push(l); }
+  }
+  if (onlineDrivers.length === 0) return null;
+  const busyPhones = new Set();
+  const ordersSnap = await get(ref(db, 'commandes'));
+  if (ordersSnap.exists()) {
+    Object.values(ordersSnap.val()).forEach(o => { if (o.status === 'assigned' && o.livreurPhone) busyPhones.add(o.livreurPhone); });
+  }
+  let freeDrivers = onlineDrivers.filter(l => !busyPhones.has(l.phone));
+  if (freeDrivers.length === 0) return null;
+  return freeDrivers[0];
 }
 
 window.submitOrder = async function(ev, service, type) {
@@ -1074,77 +770,69 @@ window.submitOrder = async function(ev, service, type) {
   const btn = form.querySelector('button[type="submit"]');
   const phone = form.querySelector('[name="phone"]').value;
   btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري...';
-  
   const lastOrderTime = localStorage.getItem('lastOrderTime');
   if (lastOrderTime && Date.now() - parseInt(lastOrderTime) < 30000) {
     showCustomDialog('⏱️ استنى 30 ثانية قبل ما تعاود', 'alert');
     btn.disabled = false; btn.innerHTML = '<i class="fas fa-paper-plane"></i> إرسال الطلب';
     return;
   }
-
   if (await checkActiveOrder(phone)) {
     showCustomDialog('⚠️ عندك طلبية جارية توة!', 'alert');
     btn.disabled = false; btn.innerHTML = '<i class="fas fa-paper-plane"></i> إرسال الطلب';
     return;
   }
-  
   const data = { service, status: 'pending', createdAt: Date.now(), code: 'NEW-' + Date.now().toString().slice(-4) + Math.floor(10 + Math.random() * 90) };
   new FormData(form).forEach((v, k) => data[k] = v);
   if (type === 'colis') data.fragile = form.querySelector('[name="fragile"]')?.checked || false;
-  
   if (type === 'mekla') {
     data.food_price = parseFloat(document.getElementById('mekla-food-price-hidden').value) || 0;
     data.details = document.getElementById('mekla-details-hidden').value;
-    if (!lastDistance['mekla']) await calculateMeklaDelivery(); 
+    if (!lastDistance['mekla']) await calculateMeklaDelivery();
   }
-
   if (type) {
     if (!lastDistance[type] || !lastDistance[type].price || lastDistance[type].price == "0.00") {
       const fromGeo = await geocodeAddress(data.from ? data.from.replace(/\(GPS:.*\)/, '').trim() : "");
       const toGeo = await geocodeAddress(data.to ? data.to.replace(/\(GPS:.*\)/, '').trim() : "");
-      if (fromGeo && toGeo) {
-        const a = L.latLng(fromGeo.lat, fromGeo.lng);
-        const b = L.latLng(toGeo.lat, toGeo.lng);
-        await calculatePrice(type, a, b);
-      }
+      if (fromGeo && toGeo) { const a = L.latLng(fromGeo.lat, fromGeo.lng); const b = L.latLng(toGeo.lat, toGeo.lng); await calculatePrice(type, a, b); }
     }
-    
     if (lastDistance[type]) {
-      data.fromLat = lastDistance[type].from.lat;
-      data.fromLng = lastDistance[type].from.lng;
-      data.toLat = lastDistance[type].to.lat;
-      data.toLng = lastDistance[type].to.lng;
-      data.distanceKm = lastDistance[type].km;
-      data.durationMin = lastDistance[type].min;
+      data.fromLat = lastDistance[type].from.lat; data.fromLng = lastDistance[type].from.lng;
+      data.toLat = lastDistance[type].to.lat; data.toLng = lastDistance[type].to.lng;
+      data.distanceKm = lastDistance[type].km; data.durationMin = lastDistance[type].min;
       data.estimatedPrice = parseFloat(lastDistance[type].price);
-      
       const promo = (data.promo_code || '').trim().toUpperCase();
       if (promo) {
-          const pSnap = await get(ref(db, 'config/promos/' + promo));
-          if (pSnap.exists()) {
-              data.promoCode = promo;
-              const discount = data.estimatedPrice * (pSnap.val().discount / 100);
-              data.promoDiscount = discount.toFixed(2);
-              data.estimatedPrice = (data.estimatedPrice - discount).toFixed(2);
-          } else {
-              showCustomDialog('كود الخصم غير صالح', 'alert');
-              btn.disabled = false; btn.innerHTML = '<i class="fas fa-paper-plane"></i> إرسال الطلب';
-              return;
-          }
+        const pSnap = await get(ref(db, 'config/promos/' + promo));
+        if (pSnap.exists()) { data.promoCode = promo; const discount = data.estimatedPrice * (pSnap.val().discount / 100); data.promoDiscount = discount.toFixed(2); data.estimatedPrice = (data.estimatedPrice - discount).toFixed(2); }
+        else { showCustomDialog('كود الخصم غير صالح', 'alert'); btn.disabled = false; btn.innerHTML = '<i class="fas fa-paper-plane"></i> إرسال الطلب'; return; }
       }
-    } else {
-      data.estimatedPrice = 0;
-      data.needsPricing = true;
-    }
+    } else { data.estimatedPrice = 0; data.needsPricing = true; }
   }
-  
   try {
     await set(ref(db, 'commandes/' + data.code), data);
     localStorage.setItem('lastOrder', data.code);
     localStorage.setItem('lastOrderTime', Date.now());
-    
     const notifyMsg = `🔔 طلبية جديدة!\n🆔 ${data.code}\n📦 ${service}\n👤 ${data.name}\n📞 ${data.phone}\n📍 ${data.from}\n🏁 ${data.to || '-'}\n💰 ${data.total || data.estimatedPrice} DT\n${data.promoCode ? '🎁 خصم: '+data.promoCode : ''}`;
     sendNotification(notifyMsg);
+
+    if (type && type !== 'mekla' && type !== 'facture' && type !== '') {
+      setTimeout(async () => {
+        try {
+          const selected = await findNextDriver();
+          if (selected) {
+            const trackLink = window.location.href.split('?')[0] + '?track=' + data.code;
+            let msg = `🛵 *طلبية جديدة* 🆔 ${data.code}\n👤 ${data.name}\n📞 ${data.phone}\n📍 ${data.from}\n`;
+            if (data.fromLat) msg += `📌 موقع العميل: https://www.google.com/maps?q=${data.fromLat},${data.fromLng}\n`;
+            if (data.toLat) msg += `🏁 الوجهة: https://www.google.com/maps?q=${data.toLat},${data.toLng}\n`;
+            msg += `💰 ${data.total || data.estimatedPrice} DT`;
+            if (data.details) msg += `\n\n🍽️ *الأكل:*\n${data.details}`;
+            window.open(`https://wa.me/${selected.phone.replace(/\D/g, '')}?text=${encodeURIComponent(msg)}`, '_blank');
+            await update(ref(db, 'commandes/' + data.code), { status: 'assigned', livreurName: selected.name, livreurPhone: selected.phone });
+            showToast(`✅ تم التوجيه للمندوب: ${selected.name}`, 'check-circle');
+          } else { showToast('⚠️ ما فماش مندوبين متاحين - الطلبية محفوظة', 'exclamation-triangle'); }
+        } catch(e) { console.error(e); }
+      }, 800);
+    }
 
     closeModal('modal-' + (type === 'mekla' ? 'mat3em' : type));
     form.reset();
@@ -1162,8 +850,7 @@ window.getTracking = async function() {
   if (trackingListener) { trackingListener(); trackingListener = null; }
   if (trackingMap) { trackingMap.remove(); trackingMap = null; }
   window.trackingDriverMarker = null;
-  if(trackingPolyline) { trackingPolyline = null; }
-  
+  if(trackingPolyline) trackingPolyline = null;
   const snap = await get(child(ref(db, 'commandes/' + code)));
   if (!snap.exists()) { showCustomDialog('الكود غير موجود!', 'alert'); return; }
   renderTracking(snap.val(), code);
@@ -1179,30 +866,14 @@ function renderTracking(data, code) {
   if (data.status === 'assigned') st = '<span style="color:green">🛵 المندوب في الطريق</span>';
   if (data.status === 'confirmed') st = '<span style="color:green">✅ مؤكدة</span>';
   if (data.status === 'delivered') st = '<span style="color:green">🎉 تم التسليم</span>';
-  
-  if (data.livreurName) {
-    driver = `<hr><p><b>🛵 المندوب:</b> ${data.livreurName}</p><p><b>📞 هاتفه:</b> <a href="tel:${data.livreurPhone}" style="color:var(--blue)">${data.livreurPhone}</a></p>
-    <div style="display:flex;gap:5px;margin-top:10px">
-        <button class="btn" style="background:var(--blue);flex:1;" onclick="openChat('${code}','client')"><i class="fas fa-comments"></i> محادثة</button>
-        <button class="btn" style="background:var(--green);flex:1;" onclick="shareTrackingLink('${code}')"><i class="fas fa-share-alt"></i> شارك</button>
-    </div>`;
-  }
-  
+  if (data.livreurName) driver = `<hr><p><b>🛵 المندوب:</b> ${data.livreurName}</p><p><b>📞 هاتفه:</b> <a href="tel:${data.livreurPhone}" style="color:var(--blue)">${data.livreurPhone}</a></p><div style="display:flex;gap:5px;margin-top:10px"><button class="btn" style="background:var(--blue);flex:1" onclick="openChat('${code}','client')"><i class="fas fa-comments"></i> محادثة</button><button class="btn" style="background:var(--green);flex:1" onclick="shareTrackingLink('${code}')"><i class="fas fa-share-alt"></i> شارك</button></div>`;
   let etaText = '';
-  if (data.distanceKm && data.status === 'assigned') {
-      etaText = `<p style="color:var(--green);font-weight:bold;margin-top:5px"><i class="fas fa-motorcycle"></i> يوصلك في حدود: ${data.durationMin} دقيقة (ETA)</p>`;
-  }
-
+  if (data.distanceKm && data.status === 'assigned') etaText = `<p style="color:var(--green);font-weight:bold;margin-top:5px"><i class="fas fa-motorcycle"></i> يوصلك في حدود: ${data.durationMin} دقيقة (ETA)</p>`;
   div.innerHTML = `<h3 style="text-align:center">الطلبية ${code}</h3><p><b>الحالة:</b> ${st}</p><hr><p><b>المجموع:</b> ${data.total || data.estimatedPrice || 0} DT ${data.promoCode ? `<span style="color:var(--green);font-size:12px">(خصم مطبق)</span>` : ''}</p>${etaText}${driver}${actions}${data.status === 'assigned' && data.fromLat ? '<div id="tracking-map"></div>' : ''}`;
-  
   if (data.status === 'assigned' && data.fromLat) setTimeout(() => initTrackingMap(data), 200);
 }
 
-window.shareTrackingLink = (code) => {
-    const link = window.location.href.split('?')[0] + '?track=' + code;
-    const msg = `🚚 تتبع طلبيك مباشرة على الخريطة من هنا:\n${link}`;
-    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
-};
+window.shareTrackingLink = (code) => { const link = window.location.href.split('?')[0] + '?track=' + code; const msg = `🚚 تتبع طلبيك مباشرة:\n${link}`; window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank'); };
 
 function initTrackingMap(data) {
   const mapDiv = document.getElementById('tracking-map');
@@ -1213,23 +884,13 @@ function initTrackingMap(data) {
     L.marker([data.fromLat, data.fromLng], { icon: iconFrom }).addTo(trackingMap).bindPopup('موقعك');
     if (data.toLat) L.marker([data.toLat, data.toLng], { icon: iconTo }).addTo(trackingMap).bindPopup('الوجهة');
   }
-  
   if (data.driverLocation) {
     if (window.trackingDriverMarker) window.trackingDriverMarker.setLatLng([data.driverLocation.lat, data.driverLocation.lng]);
     else window.trackingDriverMarker = L.marker([data.driverLocation.lat, data.driverLocation.lng], { icon: iconDriver }).addTo(trackingMap).bindPopup('المندوب');
-
-    const destLat = data.toLat || data.fromLat;
-    const destLng = data.toLng || data.fromLng;
-    
-    fetch(`https://router.project-osrm.org/route/v1/driving/${data.driverLocation.lng},${data.driverLocation.lat};${destLng},${destLat}?overview=full&geometries=geojson`)
-      .then(r => r.json())
-      .then(d => {
-        if (d.routes && d.routes.length > 0) {
-            const coords = d.routes[0].geometry.coordinates.map(c => [c[1], c[0]]);
-            if (trackingPolyline) trackingMap.removeLayer(trackingPolyline);
-            trackingPolyline = L.polyline(coords, {color: '#007bff', weight: 4}).addTo(trackingMap);
-        }
-      }).catch(e => {});
+    const destLat = data.toLat || data.fromLat, destLng = data.toLng || data.fromLng;
+    fetch(`https://router.project-osrm.org/route/v1/driving/${data.driverLocation.lng},${data.driverLocation.lat};${destLng},${destLat}?overview=full&geometries=geojson`).then(r => r.json()).then(d => {
+      if (d.routes && d.routes.length > 0) { const coords = d.routes[0].geometry.coordinates.map(c => [c[1], c[0]]); if (trackingPolyline) trackingMap.removeLayer(trackingPolyline); trackingPolyline = L.polyline(coords, {color: '#007bff', weight: 4}).addTo(trackingMap); }
+    }).catch(e => {});
   }
   setTimeout(() => trackingMap.invalidateSize(), 200);
 }
@@ -1244,19 +905,11 @@ window.openChat = (code, role) => {
   if (chatListener) chatListener();
   chatListener = onValue(query(ref(db, 'chats/' + code)), (snap) => {
     box.innerHTML = '';
-    if (snap.exists()) {
-      snap.forEach(c => { const m = c.val(); box.innerHTML += `<div class="msg ${m.sender === role ? 'msg-client' : 'msg-driver'}">${m.text}</div>`; });
-      box.scrollTop = box.scrollHeight;
-    } else box.innerHTML = '<p style="text-align:center;color:#888">ابدا المحادثة...</p>';
+    if (snap.exists()) { snap.forEach(c => { const m = c.val(); box.innerHTML += `<div class="msg ${m.sender === role ? 'msg-client' : 'msg-driver'}">${m.text}</div>`; }); box.scrollTop = box.scrollHeight; } else box.innerHTML = '<p style="text-align:center;color:#888">ابدا المحادثة...</p>';
   });
   currentChatCode = code; currentChatRole = role;
 };
-window.sendChatMessage = async () => {
-  const text = document.getElementById('chat-input').value.trim();
-  if (!text || !currentChatCode) return;
-  await push(ref(db, 'chats/' + currentChatCode), { sender: currentChatRole, text, time: Date.now() });
-  document.getElementById('chat-input').value = '';
-};
+window.sendChatMessage = async () => { const text = document.getElementById('chat-input').value.trim(); if (!text || !currentChatCode) return; await push(ref(db, 'chats/' + currentChatCode), { sender: currentChatRole, text, time: Date.now() }); document.getElementById('chat-input').value = ''; };
 
 onAuthStateChanged(auth, (user) => {
   document.getElementById('admin-login').style.display = user ? 'none' : 'block';
@@ -1278,34 +931,24 @@ window.switchAdminTab = (tab, el) => {
 
 window.loadAdminRestos = async () => {
   const list = document.getElementById('admin-restos-list');
-  list.innerHTML = 'جاري التحميل...';
-  const snap = await get(ref(db, 'restaurants'));
-  list.innerHTML = '';
-  if (snap.exists()) {
-    snap.forEach(child => {
-      const resto = child.val();
-      let platsHtml = '';
-      if (resto.plats) {
-        Object.keys(resto.plats).forEach(platId => {
-          const p = resto.plats[platId];
-          platsHtml += `<div style="display:flex;justify-content:space-between;font-size:12px;border-bottom:1px solid #eee;padding:5px 0">
-            <span>${p.name} - ${p.price} DT</span>
-            <button onclick="deletePlat('${child.key}','${platId}')" style="background:red;color:white;border:none;border-radius:3px;cursor:pointer">حذف</button>
-          </div>`;
-        });
-      }
-      
-      list.innerHTML += `<div class="admin-item">
-        <h4>${resto.name} (${resto.phone})</h4>
-        <p style="font-size:12px;color:gray">📍 ${resto.address || ''}</p>
-        <div style="margin:10px 0">${platsHtml || '<p style="font-size:12px;color:#888">ما فماش أكل</p>'}</div>
-        <button class="btn" style="padding:5px;font-size:12px;background:var(--blue)" onclick="openAddPlatPrompt('${child.key}')">➕ إضافة طبق</button>
-        <button class="btn" style="padding:5px;font-size:12px;background:var(--red)" onclick="deleteResto('${child.key}')">🗑️ حذف المطعم</button>
-      </div>`;
-    });
-  } else {
-    list.innerHTML = '<p style="text-align:center;color:#888">ما فماش مطاعم</p>';
-  }
+  list.innerHTML = '<p style="text-align:center;color:#888">جاري التحميل...</p>';
+  try {
+    const snap = await get(ref(db, 'restaurants'));
+    list.innerHTML = '';
+    if (snap.exists()) {
+      snap.forEach(child => {
+        const resto = child.val();
+        let platsHtml = '';
+        if (resto.plats) {
+          Object.keys(resto.plats).forEach(platId => {
+            const p = resto.plats[platId];
+            platsHtml += `<div style="display:flex;justify-content:space-between;font-size:12px;border-bottom:1px solid #eee;padding:5px 0;align-items:center"><span>${p.name} - ${p.price} DT</span><button onclick="deletePlat('${child.key}','${platId}')" style="background:red;color:white;border:none;border-radius:3px;cursor:pointer;padding:3px 8px">حذف</button></div>`;
+          });
+        }
+        list.innerHTML += `<div class="admin-item"><h4>${resto.name} (${resto.phone})</h4><p style="font-size:12px;color:gray">📍 ${resto.address || ''}</p><div style="margin:10px 0">${platsHtml || '<p style="font-size:12px;color:#888">ما فماش أكل</p>'}</div><button class="btn" style="padding:5px;font-size:12px;background:var(--blue);margin-bottom:5px" onclick="openAddPlatPrompt('${child.key}')">➕ إضافة طبق (Menu & Photo)</button><button class="btn" style="padding:5px;font-size:12px;background:var(--red)" onclick="deleteResto('${child.key}')">🗑️ حذف المطعم</button></div>`;
+      });
+    } else list.innerHTML = '<p style="text-align:center;color:#888">ما فماش مطاعم. أضف مطعم جديد من فوق.</p>';
+  } catch(e) { list.innerHTML = '<p style="text-align:center;color:red">خطأ في التحميل - حاول مرة أخرى</p>'; }
 };
 
 window.addRestoAdmin = async () => {
@@ -1313,20 +956,17 @@ window.addRestoAdmin = async () => {
   const phone = document.getElementById('new-resto-phone').value.trim();
   const address = document.getElementById('new-resto-address').value.trim();
   if (!name) return showCustomDialog('أدخل اسم المطعم', 'alert');
-  await push(ref(db, 'restaurants'), { name, phone, address });
-  document.getElementById('new-resto-name').value = '';
-  document.getElementById('new-resto-phone').value = '';
-  document.getElementById('new-resto-address').value = '';
-  loadAdminRestos();
-  showToast('✅ تم إضافة المطعم');
+  try {
+    await push(ref(db, 'restaurants'), { name, phone, address });
+    document.getElementById('new-resto-name').value = '';
+    document.getElementById('new-resto-phone').value = '';
+    document.getElementById('new-resto-address').value = '';
+    showToast('✅ تم إضافة المطعم');
+    loadAdminRestos();
+  } catch(e) { showCustomDialog('خطأ: ' + e.message, 'alert'); }
 };
 
-window.deleteResto = async (id) => {
-  showCustomDialog('حذف المطعم وكل الأكل متاعو؟', 'confirm', async () => {
-    await remove(ref(db, 'restaurants/' + id));
-    loadAdminRestos();
-  });
-};
+window.deleteResto = async (id) => { showCustomDialog('حذف المطعم وكل الأكل متاعو؟', 'confirm', async () => { await remove(ref(db, 'restaurants/' + id)); loadAdminRestos(); }); };
 
 window.openAddPlatPrompt = async (restoId) => {
   showCustomDialog('اسم الطبق؟', 'prompt', async (name) => {
@@ -1336,19 +976,14 @@ window.openAddPlatPrompt = async (restoId) => {
       showCustomDialog('رابط الصورة (URL)؟', 'prompt', async (image) => {
         if (!image) return;
         await push(ref(db, 'restaurants/' + restoId + '/plats'), { name, price: parseFloat(price), image });
-        loadAdminRestos();
         showToast('✅ تم إضافة الطبق');
+        loadAdminRestos();
       });
     });
   });
 };
 
-window.deletePlat = async (restoId, platId) => {
-  showCustomDialog('حذف الطبق؟', 'confirm', async () => {
-    await remove(ref(db, 'restaurants/' + restoId + '/plats/' + platId));
-    loadAdminRestos();
-  });
-};
+window.deletePlat = async (restoId, platId) => { showCustomDialog('حذف الطبق؟', 'confirm', async () => { await remove(ref(db, 'restaurants/' + restoId + '/plats/' + platId)); loadAdminRestos(); }); };
 
 function loadSettingsUI() {
   document.getElementById('setting-base-fee').value = settings.baseFee || 1.5;
@@ -1358,6 +993,7 @@ function loadSettingsUI() {
   document.getElementById('setting-rate-mekla').value = settings.rateMekla || 0.600;
   document.getElementById('setting-rate-achat').value = settings.rateAchat || 0.600;
   document.getElementById('setting-rate-facture').value = settings.rateFacture || 0.600;
+  document.getElementById('setting-admin-commission').value = settings.adminCommission || 10;
   const list = document.getElementById('livreurs-list'); list.innerHTML = '';
   (settings.livreurs || []).forEach(l => addLivreurInput(l.name, l.phone, l.active));
 }
@@ -1378,6 +1014,7 @@ window.saveSettings = async () => {
   settings.rateMekla = parseFloat(document.getElementById('setting-rate-mekla').value);
   settings.rateAchat = parseFloat(document.getElementById('setting-rate-achat').value);
   settings.rateFacture = parseFloat(document.getElementById('setting-rate-facture').value);
+  settings.adminCommission = parseFloat(document.getElementById('setting-admin-commission').value) || 10;
   settings.livreurs = [];
   document.querySelectorAll('.livreur-row').forEach(row => {
     const name = row.querySelector('.livreur-name').value.trim();
@@ -1396,15 +1033,11 @@ window.loadActiveOrders = async () => {
   let activeCount = 0;
   if (snap.exists()) {
     const ordersArr = Object.values(snap.val()).filter(o => !['delivered','refused'].includes(o.status)).reverse();
-    
     if (ordersArr.length > 0 && ordersArr[0].code !== lastAdminOrder) {
-        lastAdminOrder = ordersArr[0].code;
-        localStorage.setItem('lastAdminOrder', lastAdminOrder);
-        if(ordersArr[0].status === 'pending') {
-            speak(`طلباية جديدة من ${ordersArr[0].name || 'عميل'}`);
-        }
+      lastAdminOrder = ordersArr[0].code;
+      localStorage.setItem('lastAdminOrder', lastAdminOrder);
+      if(ordersArr[0].status === 'pending') speak(`طلباية جديدة من ${ordersArr[0].name || 'عميل'}`);
     }
-
     ordersArr.forEach(o => {
       activeCount++;
       let timeStr = new Date(o.createdAt).toLocaleTimeString('ar-TN', {hour:'2-digit',minute:'2-digit'});
@@ -1416,7 +1049,6 @@ window.loadActiveOrders = async () => {
       if (o.notes) details += `<p>📝 ${o.notes}</p>`;
       if (o.promoCode) details += `<p style="color:var(--green)">🎁 خصم: ${o.promoCode} (-${o.promoDiscount} DT)</p>`;
       if (o.needsPricing) details += `<p style="color:red">⚠️ يحتاج تسعير يدوي</p>`;
-
       list.innerHTML += `<div class="admin-item"><h4>${o.service} - ${o.code} <span style="color:orange">(${o.status})</span></h4><p style="font-size:11px;color:gray">⏰ ${timeStr}</p><p>👤 ${o.name} - <a href="tel:${o.phone}" style="color:blue;font-weight:bold">📞 ${o.phone}</a></p><p>📍 ${o.from}</p>${details}<div class="form-row"><div class="form-group"><label>السوم (DT)</label><input type="number" id="soum-${o.code}" value="${o.soum||0}" oninput="document.getElementById('total-${o.code}').value=this.value"></div><div class="form-group"><label>المجموع (DT)</label><input type="number" id="total-${o.code}" value="${o.total||o.soum||o.estimatedPrice||0}"></div></div><div class="form-group"><label>ملاحظة</label><input type="text" id="note-${o.code}" value="${o.adminNote||''}"></div><div style="display:flex;gap:5px;margin-top:10px"><button class="btn btn-small" style="background:#007bff" onclick="sendOrderToClient('${o.code}')">💰 إرسال السعر</button><button class="btn btn-small" style="background:#28a745" onclick="sendToLivreur('${o.code}')">🛵 توجيه للمندوب</button><button class="btn btn-small" style="background:#25D366" onclick="waClient('${o.code}','assigned')">💬 واتساب</button></div><div style="display:flex;gap:5px;margin-top:5px"><button class="btn btn-small" style="background:var(--orange)" onclick="manualConfirm('${o.code}')">✅ تأكيد يدوي</button><button class="btn btn-small" style="background:#dc3545" onclick="deleteOrder('${o.code}')">🗑️ حذف</button></div>${o.status === 'assigned' ? `<button class="btn btn-small" style="background:#28a745;margin-top:5px" onclick="markAsDelivered('${o.code}')">🎉 تم التسليم</button>` : ''}</div>`;
     });
   }
@@ -1450,48 +1082,30 @@ window.loadStats = async () => {
   const ratedOrders = orders.filter(o => o.rating);
   const avgRating = ratedOrders.length > 0 ? (ratedOrders.reduce((s, o) => s + o.rating, 0) / ratedOrders.length).toFixed(1) : '0';
   const livreurStats = {};
-  deliveredOrders.forEach(o => { if (o.livreurName) { livreurStats[o.livreurName] = (livreurStats[o.livreurName] || 0) + 1; } });
+  deliveredOrders.forEach(o => { if (o.livreurName) livreurStats[o.livreurName] = (livreurStats[o.livreurName] || 0) + 1; });
   const topLivreurs = Object.entries(livreurStats).sort((a,b) => b[1] - a[1]).slice(0, 5);
-  content.innerHTML = `<div class="stats-grid">
-    <div class="stat-card"><div class="value">${todayOrders.length}</div><div class="label">📦 طلبيات اليوم</div></div>
-    <div class="stat-card blue"><div class="value">${orders.length}</div><div class="label">📊 كل الطلبيات</div></div>
-    <div class="stat-card green"><div class="value">${todayRevenue.toFixed(1)}</div><div class="label">💰 مداخيل اليوم (DT)</div></div>
-    <div class="stat-card purple"><div class="value">${totalRevenue.toFixed(1)}</div><div class="label">💵 مجموع المداخيل</div></div>
-    <div class="stat-card"><div class="value">${avgRating} ⭐</div><div class="label">متوسط التقييم</div></div>
-    <div class="stat-card blue"><div class="value">${ratedOrders.length}</div><div class="label">تقييمات</div></div>
-  </div>
-  <h4 style="margin:20px 0 10px;color:var(--orange)">🏆 ترتيب المندوبين</h4>
-  ${topLivreurs.length > 0 ? topLivreurs.map((l, i) => `<div class="livreur-rank"><div class="rank-num">${i+1}</div><div class="rank-info">${l[0]}</div><div class="rank-count">${l[1]} طلبية</div></div>`).join('') : '<p style="text-align:center;color:#888">ما فماش بيانات</p>'}`;
+  content.innerHTML = `<div class="stats-grid"><div class="stat-card"><div class="value">${todayOrders.length}</div><div class="label">📦 طلبيات اليوم</div></div><div class="stat-card blue"><div class="value">${orders.length}</div><div class="label">📊 كل الطلبيات</div></div><div class="stat-card green"><div class="value">${todayRevenue.toFixed(1)}</div><div class="label">💰 مداخيل اليوم (DT)</div></div><div class="stat-card purple"><div class="value">${totalRevenue.toFixed(1)}</div><div class="label">💵 مجموع المداخيل</div></div><div class="stat-card"><div class="value">${avgRating} ⭐</div><div class="label">متوسط التقييم</div></div><div class="stat-card blue"><div class="value">${ratedOrders.length}</div><div class="label">تقييمات</div></div></div><h4 style="margin:20px 0 10px;color:var(--orange)">🏆 ترتيب المندوبين</h4>${topLivreurs.length > 0 ? topLivreurs.map((l, i) => `<div class="livreur-rank"><div class="rank-num">${i+1}</div><div class="rank-info">${l[0]}</div><div class="rank-count">${l[1]} طلبية</div></div>`).join('') : '<p style="text-align:center;color:#888">ما فماش بيانات</p>'}`;
 };
 
 window.loadPromosAdmin = () => {
-    onValue(ref(db, 'config/promos'), (snap) => {
-        const list = document.getElementById('promos-list');
-        list.innerHTML = '';
-        if(snap.exists()) {
-            Object.entries(snap.val()).forEach(([code, data]) => {
-                list.innerHTML += `<div class="admin-item" style="display:flex;justify-content:space-between;align-items:center"><div><b>${code}</b> - خصم ${data.discount}%</div><button class="btn btn-small" style="background:var(--red);width:auto;margin:0;" onclick="removePromo('${code}')">حذف</button></div>`;
-            });
-        } else {
-            list.innerHTML = '<p style="text-align:center;color:#888">ما فماش أكواد خصم</p>';
-        }
-    });
+  onValue(ref(db, 'config/promos'), (snap) => {
+    const list = document.getElementById('promos-list');
+    list.innerHTML = '';
+    if(snap.exists()) { Object.entries(snap.val()).forEach(([code, data]) => { list.innerHTML += `<div class="admin-item" style="display:flex;justify-content:space-between;align-items:center"><div><b>${code}</b> - خصم ${data.discount}%</div><button class="btn btn-small" style="background:var(--red);width:auto;margin:0" onclick="removePromo('${code}')">حذف</button></div>`; }); }
+    else list.innerHTML = '<p style="text-align:center;color:#888">ما فماش أكواد خصم</p>';
+  });
 };
 
 window.addPromoCode = async () => {
-    const code = document.getElementById('promo-code-input').value.trim().toUpperCase();
-    const discount = parseFloat(document.getElementById('promo-discount-input').value);
-    if(!code || isNaN(discount) || discount <= 0 || discount > 100) return showCustomDialog('بيانات غير صحيحة', 'alert');
-    await set(ref(db, 'config/promos/' + code), { discount });
-    document.getElementById('promo-code-input').value = '';
-    showToast('✅ تم إضافة الكود');
+  const code = document.getElementById('promo-code-input').value.trim().toUpperCase();
+  const discount = parseFloat(document.getElementById('promo-discount-input').value);
+  if(!code || isNaN(discount) || discount <= 0 || discount > 100) return showCustomDialog('بيانات غير صحيحة', 'alert');
+  await set(ref(db, 'config/promos/' + code), { discount });
+  document.getElementById('promo-code-input').value = '';
+  showToast('✅ تم إضافة الكود');
 };
 
-window.removePromo = async (code) => {
-    showCustomDialog('حذف الكود؟', 'confirm', async () => {
-        await remove(ref(db, 'config/promos/' + code));
-    });
-};
+window.removePromo = async (code) => { showCustomDialog('حذف الكود؟', 'confirm', async () => { await remove(ref(db, 'config/promos/' + code)); }); };
 
 window.generateAdminQR = () => {
   const link = document.getElementById('qr-link').value.trim() || window.location.href.split('?')[0];
@@ -1501,13 +1115,13 @@ window.generateAdminQR = () => {
 };
 
 window.waClient = async (code, context) => {
-    const snap = await get(child(ref(db, 'commandes/' + code)));
-    if(!snap.exists()) return;
-    const o = snap.val();
-    let msg = '';
-    if(context === 'assigned') msg = `مرحبا ${o.name}، طلبيتك (${code}) في الطريق إليك! 🛵\nلتتبع المندوب مباشرة اضغط هنا:\n${window.location.href.split('?')[0]}?track=${code}`;
-    if(context === 'delivered') msg = `مرحبا ${o.name}، تم تسليم طلبيتك (${code}) بنجاح! 🎉\nيعيشك على الثقة.`;
-    window.open(`https://wa.me/216${o.phone.replace(/\D/g, '')}?text=${encodeURIComponent(msg)}`, '_blank');
+  const snap = await get(child(ref(db, 'commandes/' + code)));
+  if(!snap.exists()) return;
+  const o = snap.val();
+  let msg = '';
+  if(context === 'assigned') msg = `مرحبا ${o.name}، طلبيتك (${code}) في الطريق إليك! 🛵\nلتتبع المندوب مباشرة:\n${window.location.href.split('?')[0]}?track=${code}`;
+  if(context === 'delivered') msg = `مرحبا ${o.name}، تم تسليم طلبيتك (${code}) بنجاح! 🎉\nيعيشك على الثقة.`;
+  window.open(`https://wa.me/216${o.phone.replace(/\D/g, '')}?text=${encodeURIComponent(msg)}`, '_blank');
 };
 
 window.sendOrderToClient = async (code) => {
@@ -1517,12 +1131,12 @@ window.sendOrderToClient = async (code) => {
   showCustomDialog(`إرسال السوم ${total} DT للعميل؟`, 'confirm', async () => {
     const snap = await get(child(ref(db, 'commandes/' + code)));
     if (snap.exists()) {
-        const order = snap.val();
-        await update(ref(db, 'commandes/' + code), { soum, total: parseFloat(total).toFixed(2), adminNote, status: 'priced' });
-        const trackLink = `${window.location.href.split('?')[0]}?track=${code}`;
-        const msg = `مرحبا ${order.name}،\n🧾 طلبيتك: ${code}\n💵 المجموع: ${total} DT\n${adminNote ? '📝 '+adminNote+'\n' : ''}\n🔗 تأكيد ولا رفض:\n${trackLink}`;
-        window.open(`https://wa.me/216${order.phone.replace(/\D/g, '')}?text=${encodeURIComponent(msg)}`, '_blank');
-        loadActiveOrders();
+      const order = snap.val();
+      await update(ref(db, 'commandes/' + code), { soum, total: parseFloat(total).toFixed(2), adminNote, status: 'priced' });
+      const trackLink = `${window.location.href.split('?')[0]}?track=${code}`;
+      const msg = `مرحبا ${order.name}،\n🧾 طلبيتك: ${code}\n💵 المجموع: ${total} DT\n${adminNote ? '📝 '+adminNote+'\n' : ''}\n🔗 تأكيد ولا رفض:\n${trackLink}`;
+      window.open(`https://wa.me/216${order.phone.replace(/\D/g, '')}?text=${encodeURIComponent(msg)}`, '_blank');
+      loadActiveOrders();
     }
   });
 };
@@ -1534,52 +1148,34 @@ window.sendToLivreur = async (code) => {
   const allLivreurs = (settings.livreurs || []).filter(l => l.active);
   const livreurs = [];
   for (const l of allLivreurs) {
-      try {
-          const statusSnap = await get(ref(db, 'drivers_status/' + l.phone));
-          const online = statusSnap.exists() ? (statusSnap.val().online !== false) : true;
-          if (online) livreurs.push(l);
-      } catch(e) { livreurs.push(l); }
+    try { const statusSnap = await get(ref(db, 'drivers_status/' + l.phone)); const online = statusSnap.exists() ? (statusSnap.val().online !== false) : true; if (online) livreurs.push(l); }
+    catch(e) { livreurs.push(l); }
   }
   if (livreurs.length === 0) return showCustomDialog("ما فماش مندوبين Online توة!", 'alert');
-  
-  let choiceMsg = "إختار المندوب (أدخل الرقم من القائمة):\n"; 
+  let choiceMsg = "إختار المندوب (أدخل الرقم من القائمة):\n";
   livreurs.forEach((l, i) => { choiceMsg += `\n${i + 1}. ${l.name} (${l.phone})`; });
-  
   showCustomDialog(choiceMsg, 'prompt', async (choice) => {
-      if (!choice) return;
-      let selected = livreurs[parseInt(choice) - 1];
-      if (!selected) return showCustomDialog('إختيار غالط!', 'alert');
-      
-      const baseUrl = window.location.href.split('?')[0];
-      const trackLink = `${baseUrl}?track=${code}`;
-      let msg = `🛵 *طلبية جديدة* 🆔 ${code}\n👤 ${order.name}\n📞 ${order.phone}\n📍 ${order.from}\n`;
-      if (order.fromLat) msg += `📌 موقع العميل: https://www.google.com/maps?q=${order.fromLat},${order.fromLng}\n`;
-      if (order.toLat) msg += `🏁 الوجهة: https://www.google.com/maps?q=${order.toLat},${order.toLng}\n`;
-      msg += `💰 ${order.total} DT`;
-      
-      if (order.details) msg += `\n\n🍽️ *الأكل:*\n${order.details}`;
-      
-      window.open(`https://wa.me/${selected.phone.replace(/\D/g, '')}?text=${encodeURIComponent(msg)}`, '_blank');
-      await update(ref(db, 'commandes/' + code), { status: 'assigned', livreurName: selected.name, livreurPhone: selected.phone });
-      let msgClient = `🎉 مرحبا ${order.name}!\nالمندوب: *${selected.name}*\n📞 ${selected.phone}\n🗺️ تتبع: ${trackLink}`;
-      setTimeout(() => { window.open(`https://wa.me/216${order.phone.replace(/\D/g, '')}?text=${encodeURIComponent(msgClient)}`, '_blank'); }, 1500);
-      loadActiveOrders();
+    if (!choice) return;
+    let selected = livreurs[parseInt(choice) - 1];
+    if (!selected) return showCustomDialog('إختيار غالط!', 'alert');
+    const baseUrl = window.location.href.split('?')[0];
+    const trackLink = `${baseUrl}?track=${code}`;
+    let msg = `🛵 *طلبية جديدة* 🆔 ${code}\n👤 ${order.name}\n📞 ${order.phone}\n📍 ${order.from}\n`;
+    if (order.fromLat) msg += `📌 موقع العميل: https://www.google.com/maps?q=${order.fromLat},${order.fromLng}\n`;
+    if (order.toLat) msg += `🏁 الوجهة: https://www.google.com/maps?q=${order.toLat},${order.toLng}\n`;
+    msg += `💰 ${order.total} DT`;
+    if (order.details) msg += `\n\n🍽️ *الأكل:*\n${order.details}`;
+    window.open(`https://wa.me/${selected.phone.replace(/\D/g, '')}?text=${encodeURIComponent(msg)}`, '_blank');
+    await update(ref(db, 'commandes/' + code), { status: 'assigned', livreurName: selected.name, livreurPhone: selected.phone });
+    let msgClient = `🎉 مرحبا ${order.name}!\nالمندوب: *${selected.name}*\n📞 ${selected.phone}\n🗺️ تتبع: ${trackLink}`;
+    setTimeout(() => { window.open(`https://wa.me/216${order.phone.replace(/\D/g, '')}?text=${encodeURIComponent(msgClient)}`, '_blank'); }, 1500);
+    loadActiveOrders();
   });
 };
 
 window.manualConfirm = async (code) => { await update(ref(db, 'commandes/' + code), { status: 'confirmed' }); showToast('تم التأكيد اليدوي!', 'check-circle'); };
-window.markAsDelivered = async (code) => {
-  showCustomDialog('تأكيد التسليم؟', 'confirm', async () => {
-      await update(ref(db, 'commandes/' + code), { status: 'delivered', deliveredAt: Date.now() });
-      loadActiveOrders(); loadHistoryOrders();
-  });
-};
-window.deleteOrder = async (code) => { 
-    showCustomDialog('حذف الطلبية؟', 'confirm', async () => {
-        await remove(ref(db, 'commandes/' + code)); 
-        loadActiveOrders(); loadHistoryOrders(); 
-    });
-};
+window.markAsDelivered = async (code) => { showCustomDialog('تأكيد التسليم؟', 'confirm', async () => { await update(ref(db, 'commandes/' + code), { status: 'delivered', deliveredAt: Date.now() }); loadActiveOrders(); loadHistoryOrders(); }); };
+window.deleteOrder = async (code) => { showCustomDialog('حذف الطلبية؟', 'confirm', async () => { await remove(ref(db, 'commandes/' + code)); loadActiveOrders(); loadHistoryOrders(); }); };
 
 window.loginDriver = async () => {
   const phone = document.getElementById('driver-login-phone').value.trim();
@@ -1587,6 +1183,8 @@ window.loginDriver = async () => {
   const livreurs = settings.livreurs || [];
   const isDriver = livreurs.find(l => l.phone === phone && l.active);
   if (!isDriver) return showCustomDialog('رقمك غير مسجل عند الإدارة أو غير نشط!', 'alert');
+  const statusSnap = await get(ref(db, 'drivers_status/' + phone));
+  if (statusSnap.exists() && statusSnap.val().blocked === true) return showCustomDialog('🚫 حسابك مسكر! تواصل مع الإدارة باش تخلص الفلوس.', 'alert');
   currentDriverPhone = phone;
   localStorage.setItem('driverPhone', phone);
   closeModal('modal-driver-login');
@@ -1595,130 +1193,70 @@ window.loginDriver = async () => {
   startDriverTracking(phone);
 };
 
-window.logoutDriver = () => { 
-  currentDriverPhone = null; 
-  localStorage.removeItem('driverPhone'); 
-  if(driverListener) { driverListener(); driverListener = null; }
-  if (watchId) { navigator.geolocation.clearWatch(watchId); watchId = null; }
-  closeModal('modal-driver-dash'); 
-};
+window.logoutDriver = () => { currentDriverPhone = null; localStorage.removeItem('driverPhone'); if(driverListener) { driverListener(); driverListener = null; } if (watchId) { navigator.geolocation.clearWatch(watchId); watchId = null; } closeModal('modal-driver-dash'); };
 
 function startDriverTracking(phone) {
-    if (!navigator.geolocation || watchId) return;
-    watchId = navigator.geolocation.watchPosition(async (pos) => {
-        await update(ref(db, 'drivers_status/' + phone), { 
-            lat: pos.coords.latitude, 
-            lng: pos.coords.longitude, 
-            updatedAt: Date.now(),
-            online: true 
-        });
-        if(driverListener) {
-             const snap = await get(query(ref(db, 'commandes'), orderByChild('livreurPhone'), equalTo(phone)));
-             if(snap.exists()){
-                 Object.values(snap.val()).forEach(o => {
-                     if(o.status === 'assigned'){
-                         update(ref(db, 'commandes/' + o.code), { driverLocation: { lat: pos.coords.latitude, lng: pos.coords.longitude, updatedAt: Date.now() } });
-                     }
-                 });
-             }
-        }
-    }, null, { enableHighAccuracy: true, maximumAge: 10000, timeout: 5000 });
+  if (!navigator.geolocation || watchId) return;
+  watchId = navigator.geolocation.watchPosition(async (pos) => {
+    await update(ref(db, 'drivers_status/' + phone), { lat: pos.coords.latitude, lng: pos.coords.longitude, updatedAt: Date.now(), online: true });
+    if(driverListener) {
+      const snap = await get(query(ref(db, 'commandes'), orderByChild('livreurPhone'), equalTo(phone)));
+      if(snap.exists()) { Object.values(snap.val()).forEach(o => { if(o.status === 'assigned') update(ref(db, 'commandes/' + o.code), { driverLocation: { lat: pos.coords.latitude, lng: pos.coords.longitude, updatedAt: Date.now() } }); }); }
+    }
+  }, null, { enableHighAccuracy: true, maximumAge: 10000, timeout: 5000 });
 }
 
 window.toggleDriverOnline = async (status) => {
-    if(!currentDriverPhone) return;
-    await update(ref(db, 'drivers_status/' + currentDriverPhone), { online: status });
-    if(status) {
-        startDriverTracking(currentDriverPhone);
-        showToast('🟢 إنت توة Online');
-    } else {
-        if(watchId) { navigator.geolocation.clearWatch(watchId); watchId = null; }
-        showToast('🔴 إنت توة Offline');
-    }
+  if(!currentDriverPhone) return;
+  await update(ref(db, 'drivers_status/' + currentDriverPhone), { online: status });
+  if(status) { startDriverTracking(currentDriverPhone); showToast('🟢 إنت توة Online'); }
+  else { if(watchId) { navigator.geolocation.clearWatch(watchId); watchId = null; } showToast('🔴 إنت توة Offline'); }
 };
 
 function loadDriverOrders(phone) {
   const list = document.getElementById('driver-orders-list');
   const walletBox = document.getElementById('driver-wallet');
-  
   if (driverListener) driverListener();
   const q = query(ref(db, 'commandes'), orderByChild('livreurPhone'), equalTo(phone));
-  
   driverListener = onValue(q, (snap) => {
     list.innerHTML = '';
     walletBox.style.display = 'block';
-    
     if (snap.exists()) {
-      let found = false;
-      let todayEarnings = 0;
-      let todayCount = 0;
-      let pendingVoiceOrder = '';
-      
+      let found = false, todayEarnings = 0, todayCount = 0, pendingVoiceOrder = '';
       snap.forEach(c => {
         const o = c.val();
-        
-        if (o.status === 'delivered') {
-            const deliveryDate = new Date(o.deliveredAt);
-            const today = new Date();
-            if (deliveryDate.toDateString() === today.toDateString()) {
-                todayEarnings += parseFloat(o.total || 0);
-                todayCount++;
-            }
-        } else if (o.status === 'assigned') {
+        if (o.status === 'delivered') { const deliveryDate = new Date(o.deliveredAt); const today = new Date(); if (deliveryDate.toDateString() === today.toDateString()) { todayEarnings += parseFloat(o.total || 0); todayCount++; } }
+        else if (o.status === 'assigned') {
           found = true;
-          if (o.code !== lastDriverOrder) { pendingVoiceOrder = o.code; }
-          
+          if (o.code !== lastDriverOrder) pendingVoiceOrder = o.code;
           list.innerHTML += `<div class="driver-card"><h4>${o.service} - ${o.code}</h4><p>👤 ${o.name} - <a href="tel:${o.phone}">📞 اتصل</a></p><p>📍 منين: ${o.from}</p>${o.to ? `<p>🏁 لوين: ${o.to}</p>` : ''}<p style="color:var(--green);font-weight:bold">💰 السوم: ${o.total || o.estimatedPrice} DT</p>${o.details ? `<p style="font-size:13px;background:#eee;padding:5px;border-radius:5px;margin-top:5px;color:#000"><b>🍽️ التفاصيل:</b> ${o.details}</p>` : ''}<div style="display:flex;gap:5px;margin-top:10px"><button class="btn btn-small" style="background:#007bff" onclick="openChat('${o.code}','driver')"><i class="fas fa-comments"></i> شات</button><button class="btn btn-small" style="background:#25D366" onclick="waClient('${o.code}','assigned')"><i class="fab fa-whatsapp"></i> واتساب</button><button class="btn btn-small" style="background:#28a745" onclick="driverDeliver('${o.code}')"><i class="fas fa-check"></i> تم التسليم</button></div></div>`;
         }
       });
-      
-      if (pendingVoiceOrder) {
-          lastDriverOrder = pendingVoiceOrder;
-          localStorage.setItem('lastDriverOrder', lastDriverOrder);
-          speak("عندك طلبية جديدة!");
-      }
-      
+      if (pendingVoiceOrder) { lastDriverOrder = pendingVoiceOrder; localStorage.setItem('lastDriverOrder', lastDriverOrder); speak("عندك طلبية جديدة!"); }
       walletBox.innerHTML = `<h3>محفظة اليوم 💰</h3><div class="wallet-amount">${todayEarnings.toFixed(2)} DT</div><div class="wallet-stats"><span>🛵 ${todayCount} طلبية</span></div>`;
       if (!found) list.innerHTML = '<p style="text-align:center">لا توجد طلبيات جديدة.</p>';
     } else {
-        walletBox.innerHTML = `<h3>محفظة اليوم 💰</h3><div class="wallet-amount">0.00 DT</div><div class="wallet-stats"><span>🛵 0 طلبية</span></div>`;
-        list.innerHTML = '<p style="text-align:center">لا توجد طلبيات جديدة.</p>';
+      walletBox.innerHTML = `<h3>محفظة اليوم 💰</h3><div class="wallet-amount">0.00 DT</div><div class="wallet-stats"><span>🛵 0 طلبية</span></div>`;
+      list.innerHTML = '<p style="text-align:center">لا توجد طلبيات جديدة.</p>';
     }
   });
 }
 
-window.driverDeliver = async (code) => {
-  showCustomDialog('وصلت للعميل وسلمتو؟', 'confirm', async () => {
-      await update(ref(db, 'commandes/' + code), { status: 'delivered', deliveredAt: Date.now() });
-      showToast('✅ يعيشك!', 'check-circle');
-  });
-};
+window.driverDeliver = async (code) => { showCustomDialog('وصلت للعميل وسلمتو؟', 'confirm', async () => { await update(ref(db, 'commandes/' + code), { status: 'delivered', deliveredAt: Date.now() }); showToast('✅ يعيشك!', 'check-circle'); }); };
 
 let currentRating = 0, currentAvisCode = null;
-window.setRating = function(stars) {
-  currentRating = stars;
-  document.querySelectorAll('#rating-stars-container i').forEach((el, i) => el.classList.toggle('active', i < stars));
-  playClick();
-};
+window.setRating = function(stars) { currentRating = stars; document.querySelectorAll('#rating-stars-container i').forEach((el, i) => el.classList.toggle('active', i < stars)); playClick(); };
 window.submitRating = async function() {
   if (currentRating === 0) return showCustomDialog('اختار عدد النجوم أولاً!', 'alert');
   const comment = document.getElementById('rating-comment').value;
   if (!currentAvisCode) return;
-  try {
-    await update(ref(db, 'commandes/' + currentAvisCode), { rating: currentRating, ratingComment: comment, ratedAt: Date.now() });
-    showToast('🌟 يعيشك على التقييم!', 'star');
-    closeModal('modal-avis');
-  } catch(e) { showCustomDialog('خطأ: ' + e.message, 'alert'); }
+  try { await update(ref(db, 'commandes/' + currentAvisCode), { rating: currentRating, ratingComment: comment, ratedAt: Date.now() }); showToast('🌟 يعيشك على التقييم!', 'star'); closeModal('modal-avis'); }
+  catch(e) { showCustomDialog('خطأ: ' + e.message, 'alert'); }
 };
 
 const urlParams = new URLSearchParams(window.location.search);
-if (urlParams.get('track')) {
-  setTimeout(() => { openModal('modal-tracking'); document.getElementById('tracking-code').value = urlParams.get('track'); getTracking(); }, 2500);
-}
-if (urlParams.get('avis')) {
-  currentAvisCode = urlParams.get('avis');
-  setTimeout(() => { openModal('modal-avis'); }, 2500);
-}
+if (urlParams.get('track')) { setTimeout(() => { openModal('modal-tracking'); document.getElementById('tracking-code').value = urlParams.get('track'); getTracking(); }, 2500); }
+if (urlParams.get('avis')) { currentAvisCode = urlParams.get('avis'); setTimeout(() => { openModal('modal-avis'); }, 2500); }
 
 window.loadMyOrders = async function() {
   const phone = document.getElementById('myorders-phone').value.trim();
