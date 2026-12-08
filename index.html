@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#ff6b00">
+<meta name="description" content="Livraison à Salé — Mosrati Express">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
 <title>Mosrati Express 🛵</title>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -14,14 +16,14 @@
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Outfit',sans-serif;user-select:none}
-:root{--orange:#ff6b00;--dark:#0f172a;--gray:#64748b;--gray-l:#f1f5f9;--bg:#f8fafc;--green:#10b981;--red:#ef4444;--blue:#3b82f6;--shadow:0 4px 20px rgba(0,0,0,0.05);--radius:20px;--card:#ffffff;--text:#0f172a;--border:rgba(0,0,0,0.05)}
-body.dark{--bg:#0f172a;--card:#1e293b;--text:#f8fafc;--gray:#94a3b8;--gray-l:#334155;--border:rgba(255,255,255,0.1);--shadow:0 4px 20px rgba(0,0,0,0.3)}
+:root{--orange:#ff6b00;--orange-l:#fff4e6;--dark:#0f172a;--gray:#64748b;--gray-l:#f1f5f9;--bg:#f8fafc;--green:#10b981;--red:#ef4444;--blue:#3b82f6;--shadow:0 4px 20px rgba(0,0,0,0.05);--radius:20px;--card:#ffffff;--text:#0f172a;--border:rgba(0,0,0,0.05)}
+body.dark{--bg:#0f172a;--card:#1e293b;--text:#f8fafc;--gray:#94a3b8;--gray-l:#334155;--border:rgba(255,255,255,0.1);--shadow:0 4px 20px rgba(0,0,0,0.3);--orange-l:#422006}
 body{background:var(--bg);color:var(--text);-webkit-tap-highlight-color:transparent;padding-bottom:80px;overflow-x:hidden;transition:background 0.3s}
-button{font-family:inherit;cursor:pointer;border:none;background:none;transition:0.2s;outline:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;transition:0.2s;outline:none;color:inherit}
 input,select,textarea{font-family:inherit;font-size:15px;user-select:text;background:var(--gray-l);color:var(--text)}
 .topbar{position:sticky;top:0;z-index:100;background:var(--card);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:12px 20px}
 .brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:900}
-.brand .logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--orange),#ff9d4d);color:#fff;display:grid;place-items:center;box-shadow:0 4px 15px rgba(255,107,0,0.3)}
+.brand .logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--orange),#ff9d4d);color:#fff;display:grid;place-items:center;box-shadow:0 4px 15px rgba(255,107,0,0.3);font-weight:900}
 .brand b{color:var(--orange)}
 .header-actions{display:flex;gap:10px;align-items:center}
 .icon-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:var(--gray-l)}
@@ -37,18 +39,21 @@ input,select,textarea{font-family:inherit;font-size:15px;user-select:text;backgr
 .rcard:hover{transform:translateY(-5px)}
 .rcard .thumb{height:140px;display:grid;place-items:center;font-size:60px;position:relative}
 .rcard .time{position:absolute;top:12px;right:12px;background:rgba(15,23,42,0.7);color:#fff;font-size:12px;font-weight:700;padding:6px 12px;border-radius:20px}
+.rcard .fav{position:absolute;top:12px;left:12px;background:rgba(255,255,255,0.9);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:16px}
 .rcard .body{padding:16px 18px 20px}.rcard h3{font-size:17px;font-weight:800;margin-bottom:6px}
-.btn{background:var(--orange);color:#fff;font-weight:800;font-size:15px;padding:16px;border-radius:16px;display:flex;align-items:center;justify-content:center;width:100%;text-decoration:none;gap:8px;position:relative}
+.btn{background:var(--orange);color:#fff;font-weight:800;font-size:15px;padding:16px;border-radius:16px;display:flex;align-items:center;justify-content:center;width:100%;text-decoration:none;gap:8px;position:relative;border:none}
 .btn:active{transform:scale(0.98)}.btn.green{background:var(--green)}.btn.red{background:var(--red)}.btn.blue{background:var(--blue)}.btn.gray{background:var(--gray)}
 .btn.outline{background:var(--card);border:2px solid var(--border);color:var(--text)}
 .btn.sm{padding:10px 16px;font-size:13px;border-radius:12px;width:auto}
+.btn.loading{pointer-events:none;opacity:0.7}
+.btn.loading::after{content:' ⏳';margin-left:8px}
 .field{margin-bottom:16px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:8px;color:var(--gray)}
-.field input,.field select,.field textarea{width:100%;padding:16px;border:2px solid var(--border);border-radius:14px;outline:none;font-weight:600;transition:0.2s}
-.field input:focus{border-color:var(--orange)}
-#auth-screen{position:fixed;inset:0;background:var(--bg);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px}
+.field input,.field select,.field textarea{width:100%;padding:16px;border:2px solid var(--border);border-radius:14px;outline:none;font-weight:600;transition:0.2s;resize:vertical}
+.field input:focus,.field textarea:focus{border-color:var(--orange)}
+#auth-screen{position:fixed;inset:0;background:var(--bg);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
 .auth-box{background:var(--card);border-radius:24px;padding:40px 30px;width:100%;max-width:420px;box-shadow:var(--shadow)}
 .auth-tabs{display:flex;gap:8px;margin-bottom:24px;background:var(--gray-l);padding:6px;border-radius:14px}
-.auth-tab{flex:1;text-align:center;padding:12px;border-radius:10px;font-weight:800;font-size:14px;color:var(--gray)}
+.auth-tab{flex:1;text-align:center;padding:12px;border-radius:10px;font-weight:800;font-size:14px;color:var(--gray);cursor:pointer}
 .auth-tab.on{background:var(--card);color:var(--orange);box-shadow:0 2px 10px rgba(0,0,0,0.05)}
 .panel{background:var(--card);border-radius:var(--radius);padding:20px;margin-bottom:15px;box-shadow:var(--shadow);border:1px solid var(--border)}
 .ordercard{background:var(--card);border-radius:18px;padding:20px;margin-bottom:14px;box-shadow:var(--shadow);border-left:4px solid var(--orange);border-top:1px solid var(--border);border-right:1px solid var(--border);border-bottom:1px solid var(--border)}
@@ -56,17 +61,17 @@ input,select,textarea{font-family:inherit;font-size:15px;user-select:text;backgr
 .stat{background:var(--card);border-radius:var(--radius);padding:20px;text-align:center;box-shadow:var(--shadow);border:1px solid var(--border)}
 .stat .v{font-size:28px;font-weight:900;color:var(--orange)}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:10px 0 15px;z-index:100}
-.b-nav-item{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--gray);font-size:12px;font-weight:700;transition:0.2s}
+.b-nav-item{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--gray);font-size:12px;font-weight:700;transition:0.2s;cursor:pointer}
 .b-nav-item.active{color:var(--orange)}.b-nav-item i{font-size:20px;font-style:normal}
-.modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,0.7);backdrop-filter:blur(4px);z-index:9999;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:0.3s}
+.modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,0.7);backdrop-filter:blur(4px);z-index:9999;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:0.3s;padding:20px}
 .modal-overlay.on{opacity:1;pointer-events:all}
-.modal-box{background:var(--card);border-radius:24px;padding:24px;width:90%;max-width:400px;transform:scale(0.9);transition:0.3s;max-height:90vh;overflow-y:auto}
+.modal-box{background:var(--card);border-radius:24px;padding:24px;width:100%;max-width:400px;transform:scale(0.9);transition:0.3s;max-height:90vh;overflow-y:auto}
 .modal-overlay.on .modal-box{transform:scale(1)}
 .modal-btns{display:flex;gap:10px;margin-top:20px}
-.toast{position:fixed;top:20px;left:50%;transform:translate(-50%,-100px);background:var(--dark);color:#fff;padding:14px 24px;border-radius:16px;font-size:14px;font-weight:700;opacity:0;transition:.4s;z-index:9999;display:flex;align-items:center;gap:10px}
+.toast{position:fixed;top:20px;left:50%;transform:translate(-50%,-100px);background:var(--dark);color:#fff;padding:14px 24px;border-radius:16px;font-size:14px;font-weight:700;opacity:0;transition:.4s;z-index:99999;display:flex;align-items:center;gap:10px;max-width:calc(100% - 40px)}
 .toast.on{opacity:1;transform:translate(-50%,0)}.toast.success{background:var(--green)}.toast.error{background:var(--red)}
 #splash-screen{position:fixed;inset:0;background:#0f172a;z-index:99999;transition:opacity .8s;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff}
-#splash-screen.hidden{opacity:0;visibility:hidden}
+#splash-screen.hidden{opacity:0;visibility:hidden;pointer-events:none}
 #splash-screen .emoji{font-size:120px;animation:bounce 1.2s infinite}
 @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
 .empty-state{text-align:center;padding:60px 20px;color:var(--gray)}
@@ -79,86 +84,164 @@ input,select,textarea{font-family:inherit;font-size:15px;user-select:text;backgr
 .tl-step.done .tl-icon{background:var(--green);box-shadow:0 0 0 2px var(--green)}
 .tl-step.active .tl-icon{background:var(--orange);box-shadow:0 0 0 2px var(--orange);animation:pulse 1.5s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,107,0,0.4)}70%{box-shadow:0 0 0 10px rgba(255,107,0,0)}100%{box-shadow:0 0 0 0 rgba(255,107,0,0)}}
-#client-map { height: 250px; border-radius: 16px; margin-top: 20px; z-index: 0; }
-.driver-icon { font-size: 24px; background: white; border-radius: 50%; padding: 5px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center; }
-.opt-checkbox { display:flex; justify-content:space-between; padding:12px; background:var(--gray-l); border-radius:12px; margin-bottom:10px; cursor:pointer; }
-.filter-bar { display:flex; gap:10px; overflow-x:auto; margin-bottom:15px; padding-bottom:5px; scrollbar-width:none; }
-.filter-chip { flex-shrink:0; padding:8px 16px; border-radius:20px; background:var(--card); border:1px solid var(--border); font-size:13px; font-weight:700; color:var(--gray); cursor:pointer; }
-.filter-chip.active { background:var(--orange); color:#fff; border-color:var(--orange); }
+#client-map{height:250px;border-radius:16px;margin-top:20px;z-index:0}
+.driver-icon{font-size:24px;background:white;border-radius:50%;padding:5px;box-shadow:0 4px 10px rgba(0,0,0,0.2);display:flex;align-items:center;justify-content:center}
+.opt-checkbox{display:flex;justify-content:space-between;padding:12px;background:var(--gray-l);border-radius:12px;margin-bottom:10px;cursor:pointer;align-items:center}
+.opt-checkbox input{width:auto}
+.filter-bar{display:flex;gap:10px;overflow-x:auto;margin-bottom:15px;padding-bottom:5px;scrollbar-width:none}
+.filter-bar::-webkit-scrollbar{display:none}
+.filter-chip{flex-shrink:0;padding:8px 16px;border-radius:20px;background:var(--card);border:1px solid var(--border);font-size:13px;font-weight:700;color:var(--gray);cursor:pointer}
+.filter-chip.active{background:var(--orange);color:#fff;border-color:var(--orange)}
+.stars{display:inline-flex;gap:2px;font-size:20px;cursor:pointer}
+.stars span{color:#cbd5e1;transition:0.2s}
+.stars span.on{color:#f59e0b}
+.qty-btn{width:32px;height:32px;border-radius:50%;background:var(--gray-l);display:grid;place-items:center;font-weight:800;font-size:16px;cursor:pointer}
+.offline-badge{position:fixed;top:0;left:0;right:0;background:var(--red);color:#fff;text-align:center;padding:6px;font-size:12px;font-weight:700;z-index:99999;display:none}
+.offline-badge.on{display:block}
+.search-suggestions{position:absolute;top:100%;left:0;right:0;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.15);margin-top:8px;max-height:280px;overflow-y:auto;z-index:1000;display:none;color:#0f172a}
+.search-suggestions.on{display:block}
+.search-suggestion{padding:12px 16px;border-bottom:1px solid #f1f5f9;cursor:pointer;display:flex;align-items:center;gap:10px}
+.search-suggestion:hover{background:#f8fafc}
+.promo-tag{display:inline-block;background:var(--green);color:#fff;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:800;margin-left:8px}
+.stars-input span{cursor:pointer;font-size:32px;color:#cbd5e1;transition:0.2s}
+.stars-input span.on{color:#f59e0b}
 </style>
 </head>
 <body>
+<div class="offline-badge" id="offline-badge">📡 Hors ligne — Reconnexion en cours...</div>
 <div id="splash-screen"><div class="emoji">🛵</div><h1 style="margin-top:20px;font-weight:900">Mosrati <span style="color:#ff6b00">Express</span></h1></div>
 
-<!-- PWA Install Banner -->
-<div id="pwa-banner" style="display:none; position:fixed; bottom:80px; left:20px; right:20px; background:var(--orange); color:#fff; padding:15px; border-radius:16px; z-index:999; box-shadow:0 10px 30px rgba(255,107,0,0.4); justify-content:space-between; align-items:center;">
-  <span style="font-weight:800; font-size:14px;">📲 Installer l'application</span>
-  <button onclick="installPWA()" style="background:#fff; color:var(--orange); padding:8px 16px; border-radius:10px; font-weight:800; font-size:13px;">Installer</button>
+<div id="pwa-banner" style="display:none;position:fixed;bottom:80px;left:20px;right:20px;background:var(--orange);color:#fff;padding:15px;border-radius:16px;z-index:999;box-shadow:0 10px 30px rgba(255,107,0,0.4);justify-content:space-between;align-items:center">
+  <span style="font-weight:800;font-size:14px">📲 Installer l'application</span>
+  <button onclick="installPWA()" type="button" style="background:#fff;color:var(--orange);padding:8px 16px;border-radius:10px;font-weight:800;font-size:13px">Installer</button>
 </div>
 
-<div id="auth-screen" style="display:none;">
+<div id="auth-screen" style="display:none">
   <div class="auth-box">
-    <h1 style="text-align:center;margin-bottom:24px;font-size:28px;font-weight:900;">🛵 Mosrati <span style="color:var(--orange)">Express</span></h1>
+    <h1 style="text-align:center;margin-bottom:24px;font-size:28px;font-weight:900">🛵 Mosrati <span style="color:var(--orange)">Express</span></h1>
     <div class="auth-tabs">
       <div class="auth-tab on" id="tab-login" onclick="switchAuth('login')">Connexion</div>
       <div class="auth-tab" id="tab-register" onclick="switchAuth('register')">Inscription</div>
     </div>
-    <div class="field" id="reg-name" style="display:none"><label>Nom complet</label><input type="text" id="in-name"></div>
-    <div class="field" id="reg-phone" style="display:none"><label>Téléphone</label><input type="tel" id="in-phone"></div>
+    <div class="field" id="reg-name" style="display:none"><label>Nom complet</label><input type="text" id="in-name" autocomplete="name"></div>
+    <div class="field" id="reg-phone" style="display:none"><label>Téléphone</label><input type="tel" id="in-phone" inputmode="tel" autocomplete="tel"></div>
     <div class="field" id="reg-role" style="display:none"><label>Je suis</label><select id="in-role"><option value="client">Client</option><option value="restaurant">Restaurant</option><option value="livreur">Livreur</option></select></div>
-    <div class="field"><label>Email</label><input type="email" id="in-email"></div>
-    <div class="field"><label>Mot de passe</label><input type="password" id="in-pass"></div>
-    <button class="btn" id="btn-submit" onclick="submitAuth()">Se connecter</button>
-    <div id="auth-error" style="color:var(--red);font-size:13px;text-align:center;margin-top:15px;font-weight:700;"></div>
+    <div class="field"><label>Email</label><input type="email" id="in-email" autocomplete="email" inputmode="email"></div>
+    <div class="field"><label>Mot de passe</label><input type="password" id="in-pass" autocomplete="current-password"></div>
+    <button type="button" class="btn" id="btn-submit" onclick="submitAuth()">Se connecter</button>
+    <div id="auth-error" style="color:var(--red);font-size:13px;text-align:center;margin-top:15px;font-weight:700;min-height:20px"></div>
   </div>
 </div>
 
-<div id="app-container" style="display:none;">
+<div id="app-container" style="display:none">
   <header class="topbar">
     <div class="brand"><span class="logo">M</span> Mosrati <b>Express</b></div>
     <div class="header-actions">
-      <button class="icon-btn" onclick="toggleDarkMode()" id="dark-btn">🌙</button>
-      <button class="logout-btn" onclick="logout()">Déconnexion</button>
+      <button type="button" class="icon-btn" onclick="toggleDarkMode()" id="dark-btn" aria-label="Mode sombre">🌙</button>
+      <button type="button" class="logout-btn" onclick="logout()">Déconnexion</button>
     </div>
   </header>
   <main id="app"></main><div id="bottom-nav"></div>
 </div>
 
-<div class="toast" id="toast"><span class="t-icon"></span><span class="t-text"></span></div>
-<div class="modal-overlay" id="modal"><div class="modal-box"><h3 id="modal-title">Titre</h3><div id="modal-desc" style="margin:10px 0 20px;color:var(--gray)">Desc</div><div class="modal-btns"><button class="btn outline" onclick="closeModal()">Annuler</button><button class="btn red" id="modal-confirm">Confirmer</button></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><span class="t-icon"></span><span class="t-text"></span></div>
+<div class="modal-overlay" id="modal" role="dialog" aria-modal="true"><div class="modal-box"><h3 id="modal-title">Titre</h3><div id="modal-desc" style="margin:10px 0 20px;color:var(--gray)">Desc</div><div class="modal-btns"><button type="button" class="btn outline" onclick="closeModal()">Annuler</button><button type="button" class="btn red" id="modal-confirm">Confirmer</button></div></div></div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getDatabase, ref, onValue, set, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+import { getDatabase, ref, onValue, set, runTransaction, update } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
-const firebaseConfig = { apiKey:"AIzaSyDktgkcprfcndIW1CFRVjhvPr5bf0AHIVM", authDomain:"taxi-motor-120b3.firebaseapp.com", databaseURL:"https://taxi-motor-120b3-default-rtdb.europe-west1.firebasedatabase.app", projectId:"taxi-motor-120b3", storageBucket:"taxi-motor-120b3.firebasestorage.app", messagingSenderId:"965740197595", appId:"1:965740197595:web:86acdfb12f44850d1d3efe" };
-const app = initializeApp(firebaseConfig), db = getDatabase(app), auth = getAuth(app), dbPath = 'mosrati_express_data';
+/* ========== FIREBASE INIT ========== */
+const firebaseConfig = {
+  apiKey:"AIzaSyDktgkcprfcndIW1CFRVjhvPr5bf0AHIVM",
+  authDomain:"taxi-motor-120b3.firebaseapp.com",
+  databaseURL:"https://taxi-motor-120b3-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId:"taxi-motor-120b3",
+  storageBucket:"taxi-motor-120b3.firebasestorage.app",
+  messagingSenderId:"965740197595",
+  appId:"1:965740197595:web:86acdfb12f44850d1d3efe"
+};
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+const auth = getAuth(app);
+const dbPath = 'mosrati_express_data';
 
-let currentUser=null, userProfile=null, dbData=null, myChart=null, map=null, mapListener=null, watchId=null, lastMyOrdersCount=0;
-let ui={view:'home',activeRestoId:null,activeOrderId:null,cart:null,search:'',category:'all',sortBy:'default',dashTab:'orders',adminTab:'overview'};
-let searchState={focused:false,cursor:0};
+/* ========== STATE ========== */
+let currentUser = null, userProfile = null, dbData = null;
+let myChart = null, map = null, mapListener = null;
+let lastMyOrdersCount = 0;
+let ui = { view:'home', activeRestoId:null, activeOrderId:null, cart:null, search:'', sortBy:'default', dashTab:'orders', adminTab:'overview' };
+let searchState = { focused:false, cursor:0 };
 let tempItemForOptions = null, deferredPrompt = null;
+let ordersCache = null, ordersCacheVersion = -1, dbVersion = 0;
+let tempRating = 0;
 
-const $=s=>document.querySelector(s), fmt=n=>Math.round(n)+' DH';
-const getRestos=()=>Object.values(dbData?.restaurants||{});
-const getOrders=()=>Object.values(dbData?.orders||{}).sort((a,b)=>(b.id||0)-(a.id||0));
-const getUsers=()=>Object.values(dbData?.users||{});
-const restoById=id=>dbData?.restaurants[id]||null;
-const orderById=id=>dbData?.orders[id]||null;
-const userById=id=>dbData?.users[id]||null;
-const LABEL={pending:'En attente',preparing:'En préparation',ready:'Prête',delivering:'En livraison',delivered:'Livrée',cancelled:'Annulée'};
+/* ========== HELPERS ========== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => Math.round(n) + ' DH';
+const now = () => Date.now();
+const debounce = (fn, ms=300) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
 
-function toast(msg, type='success') { const el=$('#toast'); el.className='toast on '+type; $('.t-icon').textContent=type==='success'?'✅':'❌'; $('.t-text').textContent=msg; setTimeout(()=>el.classList.remove('on'), 3000); }
-function showModal(title, desc, confirmText, onConfirm) { $('#modal-title').textContent=title; $('#modal-desc').innerHTML=desc; const btn=$('#modal-confirm'); btn.textContent=confirmText; btn.onclick=()=>{ closeModal(); onConfirm(); }; $('#modal').classList.add('on'); }
-window.closeModal=()=>{ $('#modal').classList.remove('on'); tempItemForOptions=null; };
-function showError(msg){ $('#auth-error').textContent = msg; }
-let audioCtx=null; 
-function playBeep(){try{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.frequency.value=880;g.gain.setValueAtTime(0.3,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(0.01,audioCtx.currentTime+0.4);o.start();o.stop(audioCtx.currentTime+0.4)}catch(e){}}
-async function saveOrder(o){ try{ await set(ref(db,dbPath+'/orders/'+o.id),o); }catch(e){ toast('Erreur réseau','error'); } }
+const getRestos = () => Object.values(dbData?.restaurants || {});
+const getOrders = () => {
+  if (ordersCache && ordersCacheVersion === dbVersion) return ordersCache;
+  ordersCache = Object.values(dbData?.orders || {}).sort((a,b) => (b.id||0) - (a.id||0));
+  ordersCacheVersion = dbVersion;
+  return ordersCache;
+};
+const getUsers = () => Object.values(dbData?.users || {});
+const restoById = id => dbData?.restaurants?.[id] || null;
+const orderById = id => dbData?.orders?.[id] || null;
+const userById = id => dbData?.users?.[id] || null;
 
-// Dark Mode Logic
-if(localStorage.getItem('darkMode')==='true'){ document.body.classList.add('dark'); $('#dark-btn').textContent='☀️'; }
+const LABEL = {
+  pending:'En attente', preparing:'En préparation', ready:'Prête',
+  delivering:'En livraison', delivered:'Livrée', cancelled:'Annulée', refused:'Refusée'
+};
+
+/* ========== UI UTILS ========== */
+function toast(msg, type='success') {
+  const el = $('#toast');
+  el.className = 'toast on ' + type;
+  $('.t-icon').textContent = type === 'success' ? '✅' : '❌';
+  $('.t-text').textContent = msg;
+  clearTimeout(window._toastT);
+  window._toastT = setTimeout(() => el.classList.remove('on'), 3000);
+}
+
+function showModal(title, desc, confirmText, onConfirm) {
+  $('#modal-title').textContent = title;
+  $('#modal-desc').innerHTML = desc;
+  const btn = $('#modal-confirm');
+  btn.textContent = confirmText;
+  btn.onclick = () => { closeModal(); onConfirm(); };
+  $('#modal').classList.add('on');
+}
+window.closeModal = () => { $('#modal').classList.remove('on'); tempItemForOptions = null; };
+
+function showError(msg) { $('#auth-error').textContent = msg; }
+
+/* ========== BEEP ========== */
+let audioCtx = null;
+function playBeep() {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.connect(g); g.connect(audioCtx.destination);
+    o.frequency.value = 880;
+    g.gain.setValueAtTime(0.3, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+    o.start(); o.stop(audioCtx.currentTime + 0.4);
+  } catch(e) {}
+}
+
+/* ========== DARK MODE ========== */
+if (localStorage.getItem('darkMode') === 'true') {
+  document.body.classList.add('dark');
+  $('#dark-btn').textContent = '☀️';
+}
 window.toggleDarkMode = () => {
   document.body.classList.toggle('dark');
   const isDark = document.body.classList.contains('dark');
@@ -166,153 +249,242 @@ window.toggleDarkMode = () => {
   $('#dark-btn').textContent = isDark ? '☀️' : '🌙';
 };
 
-// PWA Install Logic
-window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault(); deferredPrompt = e;
-  if(window.innerWidth < 768) $('#pwa-banner').style.display = 'flex';
+/* ========== ONLINE/OFFLINE ========== */
+function updateOnlineStatus() {
+  const badge = $('#offline-badge');
+  if (navigator.onLine) badge.classList.remove('on');
+  else badge.classList.add('on');
+}
+window.addEventListener('online', () => { updateOnlineStatus(); toast('Connexion rétablie ✅'); });
+window.addEventListener('offline', () => { updateOnlineStatus(); toast('Tu es hors ligne ⚠️', 'error'); });
+updateOnlineStatus();
+
+/* ========== PWA ========== */
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  if (window.innerWidth < 768) $('#pwa-banner').style.display = 'flex';
 });
 window.installPWA = async () => {
-  if(deferredPrompt) {
-    deferredPrompt.prompt();
-    const { outcome } = await deferredPrompt.userChoice;
-    if(outcome === 'accepted') $('#pwa-banner').style.display = 'none';
-    deferredPrompt = null;
-  }
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  if (outcome === 'accepted') $('#pwa-banner').style.display = 'none';
+  deferredPrompt = null;
 };
 
-let authMode='login';
-window.switchAuth=m=>{authMode=m;$('#tab-login').classList.toggle('on',m==='login');$('#tab-register').classList.toggle('on',m==='register');$('#reg-name').style.display=m==='register'?'block':'none';$('#reg-phone').style.display=m==='register'?'block':'none';$('#reg-role').style.display=m==='register'?'block':'none';$('#btn-submit').textContent=m==='login'?'Se connecter':"S'inscrire";showError('')};
+/* ========== SERVICE WORKER ========== */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(err => console.warn('SW fail:', err));
+  });
+}
+
+/* ========== AUTH ========== */
+let authMode = 'login';
+window.switchAuth = m => {
+  authMode = m;
+  $('#tab-login').classList.toggle('on', m === 'login');
+  $('#tab-register').classList.toggle('on', m === 'register');
+  $('#reg-name').style.display = m === 'register' ? 'block' : 'none';
+  $('#reg-phone').style.display = m === 'register' ? 'block' : 'none';
+  $('#reg-role').style.display = m === 'register' ? 'block' : 'none';
+  $('#btn-submit').textContent = m === 'login' ? 'Se connecter' : "S'inscrire";
+  showError('');
+};
 
 window.submitAuth = async () => {
-  const email=$('#in-email').value.trim(), pass=$('#in-pass').value.trim(), name=$('#in-name').value.trim(), phone=$('#in-phone').value.trim();
-  let role=$('#in-role').value; showError('');
-  if(!email||!pass) return showError('Remplissez les champs');
-  if(email==='mosrati60@gmail.com') role='admin';
+  const email = $('#in-email').value.trim();
+  const pass = $('#in-pass').value.trim();
+  const name = $('#in-name').value.trim();
+  const phone = $('#in-phone').value.trim();
+  let role = $('#in-role').value;
+  showError('');
+  if (!email || !pass) return showError('Remplissez les champs');
+  const btn = $('#btn-submit');
   try {
-    $('#btn-submit').classList.add('loading');
-    if(authMode==='login') await signInWithEmailAndPassword(auth,email,pass);
-    else {
-      if(!name) throw new Error('Nom requis');
-      const cred=await createUserWithEmailAndPassword(auth,email,pass), uid=cred.user.uid;
-      let restaurant_id=null;
-      if(role==='restaurant'){
-        restaurant_id='r'+Date.now();
-        await set(ref(db,dbPath+'/restaurants/'+restaurant_id),{id:restaurant_id,name,emoji:'🍽',rating:5,ratingCount:1,phone:phone,fee:10,delivery_time:'20-30 min',grad:'linear-gradient(135deg,#f97316,#dc2626)',isOpen:true,menu:[]});
+    btn.classList.add('loading');
+    if (authMode === 'login') {
+      await signInWithEmailAndPassword(auth, email, pass);
+    } else {
+      if (!name) throw new Error('Nom requis');
+      if (!phone) throw new Error('Téléphone requis');
+      const cred = await createUserWithEmailAndPassword(auth, email, pass);
+      const uid = cred.user.uid;
+      let restaurant_id = null;
+      if (role === 'restaurant') {
+        restaurant_id = 'r' + Date.now();
+        await set(ref(db, `${dbPath}/restaurants/${restaurant_id}`), {
+          id: restaurant_id, name, emoji: '🍽', rating: 5, ratingCount: 1,
+          phone, fee: 10, delivery_time: '20-30 min',
+          grad: 'linear-gradient(135deg,#f97316,#dc2626)',
+          isOpen: true, tags: [], menu: []
+        });
       }
-      await set(ref(db,dbPath+'/users/'+uid),{id:uid,name,email,phone,role,restaurant_id});
+      await set(ref(db, `${dbPath}/users/${uid}`), {
+        id: uid, name, email, phone, role, restaurant_id, favorites: []
+      });
       toast('Compte créé !');
     }
-  } catch(e){ showError(e.message); $('#btn-submit').classList.remove('loading'); }
+  } catch (e) {
+    showError(e.message || 'Erreur');
+  } finally {
+    btn.classList.remove('loading');
+  }
 };
-window.logout=()=>signOut(auth);
+window.logout = () => signOut(auth);
 
+/* ========== AUTH OBSERVER ========== */
 onAuthStateChanged(auth, user => {
-  if(user){
-    currentUser=user;
-    onValue(ref(db,dbPath), snap => {
-      dbData=snap.val();
-      if(!dbData){ set(ref(db,dbPath),getSeedData()); return; }
-      
-      const freshProfile = getUsers().find(u => u.id === user.uid);
-      if(!userProfile && freshProfile) userProfile = freshProfile;
-      else if (freshProfile && userProfile && freshProfile.role !== userProfile.role) {
-          userProfile = freshProfile; toast('Rôle mis à jour par l\'admin'); render();
-      }
-      if(!userProfile){ userProfile={id:user.uid,name:user.email.split('@')[0],email:user.email,role:'client'}; set(ref(db,dbPath+'/users/'+user.uid),userProfile); }
-      
-      if(user.email==='mosrati60@gmail.com') userProfile.role='admin';
-      $('#auth-screen').style.display='none'; $('#app-container').style.display='block';
-      setTimeout(()=>$('#splash-screen').classList.add('hidden'),1000);
+  if (user) {
+    currentUser = user;
+    onValue(ref(db, dbPath), snap => {
+      dbVersion++;
+      dbData = snap.val();
+      if (!dbData) { set(ref(db, dbPath), getSeedData()); return; }
+      if (!dbData.seq) set(ref(db, `${dbPath}/seq`), 1000);
 
-      if(userProfile.role==='restaurant'){
-        const count=getOrders().filter(o=>o.restaurant_id===userProfile.restaurant_id).length;
-        if(count>lastMyOrdersCount && lastMyOrdersCount!==0){ playBeep(); toast('🔔 Commande jdida !'); }
-        lastMyOrdersCount=count;
+      const fresh = getUsers().find(u => u.id === user.uid);
+      if (fresh && (!userProfile || fresh.role !== userProfile.role)) userProfile = fresh;
+      if (!userProfile) {
+        userProfile = { id: user.uid, name: user.email.split('@')[0], email: user.email, role: 'client', favorites: [] };
+        set(ref(db, `${dbPath}/users/${user.uid}`), userProfile);
+      }
+
+      $('#auth-screen').style.display = 'none';
+      $('#app-container').style.display = 'block';
+      setTimeout(() => $('#splash-screen').classList.add('hidden'), 800);
+
+      if (userProfile.role === 'restaurant') {
+        const count = getOrders().filter(o => o.restaurant_id === userProfile.restaurant_id).length;
+        if (count > lastMyOrdersCount && lastMyOrdersCount !== 0) { playBeep(); toast('🔔 Nouvelle commande !'); }
+        lastMyOrdersCount = count;
+      }
+      if (userProfile.role === 'livreur') {
+        const readyCount = getOrders().filter(o => o.status === 'ready' && !o.livreur_id).length;
+        if (readyCount > 0 && window._lastReady !== readyCount) { playBeep(); }
+        window._lastReady = readyCount;
       }
       render();
     });
   } else {
-    currentUser=null; userProfile=null; dbData=null;
-    $('#auth-screen').style.display='flex'; $('#app-container').style.display='none';
-    setTimeout(()=>$('#splash-screen').classList.add('hidden'),1000);
+    currentUser = null; userProfile = null; dbData = null;
+    ordersCache = null; ordersCacheVersion = -1;
+    $('#auth-screen').style.display = 'flex';
+    $('#app-container').style.display = 'none';
+    setTimeout(() => $('#splash-screen').classList.add('hidden'), 800);
   }
 });
 
-function getSeedData(){
-  const r=(id,name,emoji,rating,time,fee,grad,tag,m1,p1,opts)=>({id,name,emoji,rating,ratingCount:10,phone:'212600000000',delivery_time:time,fee,grad,isOpen:true,tags:[tag],menu:[{id:id+'_a',name:m1,price:p1,options:opts,available:true},{id:id+'_b',name:'Boisson',price:10,options:[],available:true}]});
-  const res={};[
+/* ========== SEED DATA ========== */
+function getSeedData() {
+  const r = (id,name,emoji,rating,time,fee,grad,tag,m1,p1,opts) => ({
+    id,name,emoji,rating,ratingCount:10,phone:'212600000000',
+    delivery_time:time,fee,grad,isOpen:true,tags:[tag],
+    menu:[
+      {id:id+'_a',name:m1,price:p1,options:opts,available:true},
+      {id:id+'_b',name:'Boisson',price:10,options:[],available:true}
+    ]
+  });
+  const res = {};
+  [
     r('r1','Dar Tajine','🍲',4.7,'25-35 min',10,'linear-gradient(135deg,#f97316,#dc2626)','Marocain','Tajine Poulet',65,[{name:'Pain',price:2},{name:'Olives',price:5}]),
     r('r2','Pizza Napoli','🍕',4.5,'20-30 min',8,'linear-gradient(135deg,#ef4444,#f59e0b)','Pizza','Margherita',50,[{name:'Fromage Extra',price:8},{name:'Pepperoni',price:12}]),
     r('r3','Burger House','🍔',4.6,'15-25 min',7,'linear-gradient(135deg,#f59e0b,#b45309)','Burger','Double Cheese',55,[{name:'Frites',price:15},{name:'Coca',price:10}])
-  ].forEach(x=>res[x.id]=x);
-  return {users:{},restaurants:res,orders:{},seq:1000};
+  ].forEach(x => res[x.id] = x);
+  return {
+    users:{}, restaurants:res, orders:{}, seq:1000,
+    promos:{
+      'WELCOME10':{code:'WELCOME10',type:'percent',value:10,min:30,active:true},
+      'SALE20':{code:'SALE20',type:'fixed',value:20,min:80,active:true}
+    }
+  };
 }
 
+/* ========== RENDER ========== */
 function render() {
-  if(!userProfile || !dbData) return;
-  const searchEl=document.getElementById('search');
-  if(searchEl){ searchState.focused=document.activeElement===searchEl; searchState.cursor=searchEl.selectionStart; }
-  if(myChart){ myChart.destroy(); myChart=null; }
-  if(map){ map.remove(); map=null; }
-  if(mapListener){ mapListener(); mapListener=null; }
+  if (!userProfile || !dbData) return;
+  const searchEl = document.getElementById('search');
+  if (searchEl) { searchState.focused = document.activeElement === searchEl; searchState.cursor = searchEl.selectionStart; }
+  if (myChart) { myChart.destroy(); myChart = null; }
+  if (map) { map.remove(); map = null; }
+  if (mapListener) { mapListener(); mapListener = null; }
 
-  let html='';
-  if(userProfile.role==='client'){
-    if(ui.view==='restaurant') html=renderRestoPage();
-    else if(ui.view==='cart') html=renderCartPage();
-    else if(ui.view==='checkout') html=renderCheckoutPage();
-    else if(ui.view==='track') html=renderTrackPage();
-    else if(ui.view==='history') html=renderHistory();
-    else if(ui.view==='profile') html=renderProfile();
-    else html=renderHome();
+  const y = window.scrollY;
+  let html = '';
+  if (userProfile.role === 'client') {
+    if (ui.view === 'restaurant') html = renderRestoPage();
+    else if (ui.view === 'cart') html = renderCartPage();
+    else if (ui.view === 'checkout') html = renderCheckoutPage();
+    else if (ui.view === 'track') html = renderTrackPage();
+    else if (ui.view === 'history') html = renderHistory();
+    else if (ui.view === 'profile') html = renderProfile();
+    else html = renderHome();
     renderBottomNav();
-  } else { 
-    $('#bottom-nav').innerHTML='';
-    if(userProfile.role==='restaurant') html=renderRestoDash();
-    else if(userProfile.role==='livreur') html=renderLivreurDash();
-    else if(userProfile.role==='admin') html=renderAdmin();
+  } else {
+    $('#bottom-nav').innerHTML = '';
+    if (userProfile.role === 'restaurant') html = renderRestoDash();
+    else if (userProfile.role === 'livreur') html = renderLivreurDash();
+    else if (userProfile.role === 'admin') html = renderAdmin();
   }
-  
-  $('#app').innerHTML=html;
-  if(searchState.focused){ const el=document.getElementById('search'); if(el){ el.focus(); el.setSelectionRange(searchState.cursor,searchState.cursor); } }
-  if(userProfile.role==='admin' && !myChart) setTimeout(initChart,50);
-  if(ui.view==='track') setTimeout(initMap, 100);
+
+  $('#app').innerHTML = html;
+  if (searchState.focused) { const el = document.getElementById('search'); if (el) { el.focus(); el.setSelectionRange(searchState.cursor, searchState.cursor); } }
+  if (userProfile.role === 'admin' && !myChart) setTimeout(initChart, 50);
+  if (ui.view === 'track') setTimeout(initMap, 100);
+  window.scrollTo(0, y);
 }
 
-function renderBottomNav(){
+function renderBottomNav() {
   $('#bottom-nav').innerHTML = `<div class="bottom-nav">
-    <div class="b-nav-item ${ui.view==='home'?'active':''}" onclick="window.goHome()"><i>🏠</i>Accueil</div>
-    <div class="b-nav-item ${ui.view==='history'?'active':''}" onclick="window.goHistory()"><i>📜</i>Commandes</div>
-    <div class="b-nav-item ${ui.view==='profile'?'active':''}" onclick="window.goProfile()"><i>👤</i>Profil</div>
+    <div class="b-nav-item ${ui.view==='home'?'active':''}" onclick="goHome()"><i>🏠</i>Accueil</div>
+    <div class="b-nav-item ${ui.view==='history'?'active':''}" onclick="goHistory()"><i>📜</i>Commandes</div>
+    <div class="b-nav-item ${ui.view==='profile'?'active':''}" onclick="goProfile()"><i>👤</i>Profil</div>
   </div>`;
 }
 
-function renderHome(){
-  const q=ui.search.toLowerCase().trim();
-  let filtered=getRestos().filter(r=>r.name.toLowerCase().includes(q)||(r.menu||[]).some(m=>m.name.toLowerCase().includes(q)));
-  
-  if(ui.sortBy==='rating') filtered.sort((a,b)=>b.rating-a.rating);
-  else if(ui.sortBy==='fee') filtered.sort((a,b)=>a.fee-b.fee);
-  else if(ui.sortBy==='time') filtered.sort((a,b)=>parseInt(a.delivery_time)-parseInt(b.delivery_time));
+/* ========== HOME ========== */
+function renderHome() {
+  const q = ui.search.toLowerCase().trim();
+  const favs = userProfile.favorites || [];
+  let filtered = getRestos().filter(r =>
+    !q || r.name.toLowerCase().includes(q) || (r.menu||[]).some(m => m.name.toLowerCase().includes(q))
+  );
 
-  const act=getOrders().find(o=>o.client_id===currentUser.uid && !['delivered','refused','cancelled'].includes(o.status));
-  
+  if (ui.sortBy === 'rating') filtered.sort((a,b) => b.rating - a.rating);
+  else if (ui.sortBy === 'fee') filtered.sort((a,b) => a.fee - b.fee);
+  else if (ui.sortBy === 'time') filtered.sort((a,b) => parseInt(a.delivery_time) - parseInt(b.delivery_time));
+  else if (ui.sortBy === 'fav') filtered = filtered.filter(r => favs.includes(r.id));
+
+  const act = getOrders().find(o => o.client_id === currentUser.uid && !['delivered','refused','cancelled'].includes(o.status));
+
   return `<div class="wrap">
-    <div class="hero"><h1>Livraison à <span>Salé</span></h1><div class="search"><span>🔍</span><input id="search" placeholder="Resto ou plat..." value="${ui.search}"></div></div>
-    ${act?`<div class="panel" onclick="window.goTrack('${act.id}')" style="cursor:pointer;border-left:4px solid var(--orange);background:var(--orange-l)"><b style="color:var(--orange)">Suivi #${act.id}</b> <br><span>${LABEL[act.status]}</span></div>`:''}
-    
-    <div class="filter-bar">
-      <div class="filter-chip ${ui.sortBy==='default'?'active':''}" onclick="window.setSort('default')">Tout</div>
-      <div class="filter-chip ${ui.sortBy==='rating'?'active':''}" onclick="window.setSort('rating')">⭐ Mieux notés</div>
-      <div class="filter-chip ${ui.sortBy==='time'?'active':''}" onclick="window.setSort('time')">⚡ Plus rapide</div>
-      <div class="filter-chip ${ui.sortBy==='fee'?'active':''}" onclick="window.setSort('fee')">💸 Moins cher</div>
+    <div class="hero">
+      <h1>Livraison à <span>Salé</span></h1>
+      <div class="search" style="position:relative">
+        <span>🔍</span>
+        <input id="search" placeholder="Resto ou plat..." value="${esc(ui.search)}" autocomplete="off" enterkeyhint="search">
+        <div class="search-suggestions" id="suggestions"></div>
+      </div>
     </div>
-
+    ${act?`<div class="panel" onclick="goTrack('${act.id}')" style="cursor:pointer;border-left:4px solid var(--orange);background:var(--orange-l)"><b style="color:var(--orange)">Suivi #${act.id}</b> <br><span>${LABEL[act.status]}</span></div>`:''}
+    <div class="filter-bar">
+      <div class="filter-chip ${ui.sortBy==='default'?'active':''}" onclick="setSort('default')">Tout</div>
+      <div class="filter-chip ${ui.sortBy==='rating'?'active':''}" onclick="setSort('rating')">⭐ Mieux notés</div>
+      <div class="filter-chip ${ui.sortBy==='time'?'active':''}" onclick="setSort('time')">⚡ Plus rapide</div>
+      <div class="filter-chip ${ui.sortBy==='fee'?'active':''}" onclick="setSort('fee')">💸 Moins cher</div>
+      <div class="filter-chip ${ui.sortBy==='fav'?'active':''}" onclick="setSort('fav')">❤️ Favoris</div>
+    </div>
     <div class="grid">
-      ${filtered.map(r=>`<div class="rcard" onclick="window.openResto('${r.id}')">
-        <div class="thumb" style="background:${r.grad}">${r.emoji}${!r.isOpen?'<div style="position:absolute;inset:0;background:rgba(0,0,0,0.6);display:grid;place-items:center;color:#fff;font-weight:bold">Fermé</div>':''}</div>
+      ${filtered.length === 0 ? `<div class="empty-state" style="grid-column:1/-1"><div class="icon">🔍</div><h3>Aucun résultat</h3></div>` : ''}
+      ${filtered.map(r=>`<div class="rcard" onclick="openResto('${r.id}')">
+        <div class="thumb" style="background:${r.grad}">
+          ${r.emoji}
+          <div class="fav" onclick="event.stopPropagation();toggleFav('${r.id}')">${favs.includes(r.id)?'❤️':'🤍'}</div>
+          ${!r.isOpen?'<div style="position:absolute;inset:0;background:rgba(0,0,0,0.6);display:grid;place-items:center;color:#fff;font-weight:bold">Fermé</div>':''}
+        </div>
         <div class="body">
-          <h3>${r.name}</h3>
+          <h3>${esc(r.name)}</h3>
           <div style="font-size:13px;color:var(--gray);display:flex;justify-content:space-between">
             <span>⭐ ${r.rating} (${r.ratingCount})</span>
             <span>🛵 ${fmt(r.fee)}</span>
@@ -323,46 +495,596 @@ function renderHome(){
   </div>`;
 }
 
-function renderRestoPage(){
-  const r=restoById(ui.activeRestoId); if(!r) return renderHome();
-  const qty=ui.cart&&ui.cart.rid===r.id?Object.values(ui.cart.items).reduce((a,b)=>a+b.qty,0):0;
-  const total=qty>0?Object.values(ui.cart.items).reduce((s,i)=>s+i.price*i.qty,0):0;
-  
-  // Get Reviews
-  const reviews = getOrders().filter(o=>o.restaurant_id===r.id && o.rating && o.review).slice(0,3);
+/* search handler attached after render */
+const searchHandler = debounce(e => {
+  ui.search = e.target.value;
+  render();
+}, 300);
+
+const _origRender = render;
+render = function() {
+  _origRender();
+  const s = document.getElementById('search');
+  if (s) {
+    s.addEventListener('input', searchHandler);
+  }
+};
+
+/* ========== RESTO PAGE ========== */
+function renderRestoPage() {
+  const r = restoById(ui.activeRestoId);
+  if (!r) return renderHome();
+  const qty = ui.cart && ui.cart.rid === r.id ? Object.values(ui.cart.items).reduce((a,b) => a+b.qty, 0) : 0;
+  const total = qty > 0 ? Object.values(ui.cart.items).reduce((s,i) => s+i.price*i.qty, 0) : 0;
+  const reviews = getOrders().filter(o => o.restaurant_id === r.id && o.rating && o.review).slice(0,3);
+  const favs = userProfile.favorites || [];
 
   return `<div class="wrap">
-    <button onclick="window.goHome()" class="btn outline sm" style="margin-bottom:15px">← Retour</button>
+    <div style="display:flex;gap:10px;margin-bottom:15px">
+      <button type="button" onclick="goHome()" class="btn outline sm">← Retour</button>
+      <button type="button" onclick="toggleFav('${r.id}')" class="btn outline sm">${favs.includes(r.id)?'❤️ Favori':'🤍 Favori'}</button>
+    </div>
     <div class="hero" style="background:${r.grad};padding:40px">
-      <h1>${r.emoji} ${r.name}</h1>
+      <h1>${r.emoji} ${esc(r.name)}</h1>
       <p>⭐ ${r.rating} (${r.ratingCount} avis) • 🛵 ${fmt(r.fee)}</p>
     </div>
-    
     ${reviews.length > 0 ? `<div class="panel"><h3 style="margin-bottom:10px">💬 Avis Clients</h3>
-       ${reviews.map(o=>`<div style="padding:10px 0;border-bottom:1px solid var(--border)"><b>${o.customer_name}</b> - ⭐${o.rating}<br><span style="color:var(--gray);font-size:13px">"${o.review}"</span></div>`).join('')}
+      ${reviews.map(o => `<div style="padding:10px 0;border-bottom:1px solid var(--border)"><b>${esc(o.customer_name||'Client')}</b> — ⭐${o.rating}<br><span style="color:var(--gray);font-size:13px">"${esc(o.review)}"</span></div>`).join('')}
     </div>` : ''}
-
-    ${!r.isOpen?`<div class="panel" style="text-align:center;background:#fee2e2;color:#b91c1c;font-weight:bold">Ce restaurant est actuellement fermé.</div>`:''}
-    <a href="https://wa.me/${r.phone}?text=Bonjour" target="_blank" class="btn" style="background:#25D366;margin-bottom:20px">💬 WhatsApp</a>
-    
-    ${r.menu.map(m=>`<div class="panel" style="display:flex;justify-content:space-between;align-items:center;padding:15px">
+    ${!r.isOpen ? `<div class="panel" style="text-align:center;background:#fee2e2;color:#b91c1c;font-weight:bold">Ce restaurant est actuellement fermé.</div>` : ''}
+    <a href="https://wa.me/${esc(r.phone)}?text=Bonjour" target="_blank" class="btn" style="background:#25D366;margin-bottom:20px">💬 WhatsApp</a>
+    ${r.menu.map(m => `<div class="panel" style="display:flex;justify-content:space-between;align-items:center;padding:15px">
       <div style="display:flex;gap:15px;align-items:center">
-        ${m.img?`<img src="${m.img}" style="width:60px;height:60px;border-radius:12px;object-fit:cover">`:`<div style="width:60px;height:60px;background:var(--gray-l);border-radius:12px;display:grid;place-items:center;font-size:24px">🍽</div>`}
-        <div><b>${m.name}</b><br><span style="color:var(--orange);font-weight:900">${fmt(m.price)}</span></div>
+        ${m.img ? `<img src="${esc(m.img)}" alt="" loading="lazy" style="width:60px;height:60px;border-radius:12px;object-fit:cover">` : `<div style="width:60px;height:60px;background:var(--gray-l);border-radius:12px;display:grid;place-items:center;font-size:24px">🍽</div>`}
+        <div><b>${esc(m.name)}</b><br><span style="color:var(--orange);font-weight:900">${fmt(m.price)}</span></div>
       </div>
-      ${m.available!==false && r.isOpen?`<button class="btn sm" onclick="window.selectItem('${r.id}','${m.id}')">+</button>`:'<span style="color:red;font-weight:bold">Indispo</span>'}
+      ${m.available !== false && r.isOpen ? `<button type="button" class="btn sm" onclick="selectItem('${r.id}','${m.id}')">+</button>` : '<span style="color:red;font-weight:bold">Indispo</span>'}
     </div>`).join('')}
   </div>
-  ${qty>0?`<div style="position:fixed;bottom:20px;left:20px;right:20px;z-index:99"><button class="btn" onclick="window.goCart()">Voir Panier (${qty}) • ${fmt(total)}</button></div>`:''}`;
+  ${qty > 0 ? `<div style="position:fixed;bottom:20px;left:20px;right:20px;z-index:99"><button type="button" class="btn" onclick="goCart()">Voir Panier (${qty}) • ${fmt(total)}</button></div>` : ''}`;
 }
 
-function renderCartPage(){
-  if(!ui.cart) return renderHome();
-  const r=restoById(ui.cart.rid);
-  const items = Object.entries(ui.cart.items).map(([key, item]) => ({...item, key}));
-  const total=items.reduce((s,m)=>s+m.price*m.qty,0)+r.fee;
+/* ========== CART ========== */
+function renderCartPage() {
+  if (!ui.cart) return renderHome();
+  const r = restoById(ui.cart.rid);
+  if (!r) return renderHome();
+  const items = Object.entries(ui.cart.items).map(([key, item]) => ({ ...item, key }));
+  const subtotal = items.reduce((s,m) => s + m.price*m.qty, 0);
+  const total = subtotal + r.fee;
+
   return `<div class="wrap">
-    <button onclick="window.goHome()" class="btn outline sm" style="margin-bottom:15px">← Retour</button>
-    <div class="panel"><h3>🛒 Panier</h3>
-      ${items.map(m=>`<div style="display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid var(--border)">
-        <div><b>${m.name}</b> ${m.opts.length?`<br><small style="color:var(--gray)">+ ${m.opts.map(o=>o.name).join(', ')}</small
+    <button type="button" onclick="openResto('${r.id}')" class="btn outline sm" style="margin-bottom:15px">← Retour au menu</button>
+    <div class="panel"><h3 style="margin-bottom:15px">🛒 Panier — ${esc(r.name)}</h3>
+      ${items.length === 0 ? '<div class="empty-state"><div class="icon">🛒</div><p>Panier vide</p></div>' : items.map(m => `
+        <div style="display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid var(--border);align-items:center">
+          <div style="flex:1">
+            <b>${esc(m.name)}</b>
+            ${m.opts && m.opts.length ? `<br><small style="color:var(--gray)">+ ${m.opts.map(o => esc(o.name)).join(', ')}</small>` : ''}
+            <br><span style="color:var(--orange);font-weight:800">${fmt(m.price)}</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <button type="button" class="qty-btn" onclick="changeQty('${m.key}',-1)">−</button>
+            <b>${m.qty}</b>
+            <button type="button" class="qty-btn" onclick="changeQty('${m.key}',1)">+</button>
+          </div>
+        </div>`).join('')}
+      <div style="margin-top:20px;font-size:14px">
+        <div style="display:flex;justify-content:space-between;padding:6px 0"><span>Sous-total</span><b>${fmt(subtotal)}</b></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0"><span>Livraison</span><b>${fmt(r.fee)}</b></div>
+        <div style="display:flex;justify-content:space-between;padding:14px 0;border-top:2px solid var(--border);margin-top:8px;font-size:18px"><b>Total</b><b style="color:var(--orange)">${fmt(total)}</b></div>
+      </div>
+    </div>
+    ${items.length > 0 ? `<button type="button" class="btn" onclick="goCheckout()">Commander • ${fmt(total)}</button>` : ''}
+  </div>`;
+}
+
+/* ========== CHECKOUT ========== */
+function renderCheckoutPage() {
+  if (!ui.cart) return renderHome();
+  const r = restoById(ui.cart.rid);
+  const items = Object.values(ui.cart.items);
+  const subtotal = items.reduce((s,m) => s + m.price*m.qty, 0);
+  const lastAddr = localStorage.getItem('lastAddr') || '';
+  return `<div class="wrap">
+    <button type="button" onclick="goCart()" class="btn outline sm" style="margin-bottom:15px">← Retour</button>
+    <h2 style="margin-bottom:15px">📝 Finaliser la commande</h2>
+    <div class="panel">
+      <div class="field"><label>Adresse de livraison *</label>
+        <textarea id="co-address" rows="2" placeholder="Rue, immeuble, appartement...">${esc(lastAddr)}</textarea>
+      </div>
+      <div class="field"><label>Téléphone *</label>
+        <input type="tel" id="co-phone" inputmode="tel" value="${esc(userProfile.phone||'')}">
+      </div>
+      <div class="field"><label>Instructions (optionnel)</label>
+        <textarea id="co-notes" rows="2" placeholder="Sans oignons, sonner 2x..."></textarea>
+      </div>
+      <div class="field"><label>Paiement</label>
+        <select id="co-payment"><option value="cash">💵 Espèces à la livraison</option><option value="card">💳 Carte bancaire</option></select>
+      </div>
+      <div class="field"><label>Code promo (optionnel)</label>
+        <div style="display:flex;gap:8px">
+          <input type="text" id="co-promo" placeholder="ex: WELCOME10" style="flex:1;text-transform:uppercase">
+          <button type="button" class="btn sm" onclick="applyPromo()">Appliquer</button>
+        </div>
+        <div id="promo-msg" style="font-size:13px;margin-top:8px;font-weight:700"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;padding:6px 0"><span>Sous-total</span><b>${fmt(subtotal)}</b></div>
+      <div style="display:flex;justify-content:space-between;padding:6px 0"><span>Livraison</span><b>${fmt(r.fee)}</b></div>
+      <div id="discount-row" style="display:none;justify-content:space-between;padding:6px 0;color:var(--green)"><span>Réduction</span><b id="discount-val">-0 DH</b></div>
+      <div style="display:flex;justify-content:space-between;padding:14px 0;border-top:2px solid var(--border);margin-top:8px;font-size:18px"><b>Total</b><b id="final-total" style="color:var(--orange)">${fmt(subtotal + r.fee)}</b></div>
+    </div>
+    <button type="button" class="btn green" id="btn-place-order" onclick="placeOrder()">✅ Confirmer la commande</button>
+  </div>`;
+}
+
+/* ========== TRACK ========== */
+function renderTrackPage() {
+  const o = orderById(ui.activeOrderId);
+  if (!o) return renderHome();
+  const steps = [
+    { key:'pending', label:'Commande reçue', icon:'📥' },
+    { key:'preparing', label:'En préparation', icon:'👨‍🍳' },
+    { key:'ready', label:'Prête', icon:'🍽' },
+    { key:'delivering', label:'En livraison', icon:'🛵' },
+    { key:'delivered', label:'Livrée', icon:'✅' }
+  ];
+  const statusIdx = steps.findIndex(s => s.key === o.status);
+  return `<div class="wrap">
+    <button type="button" onclick="goHome()" class="btn outline sm" style="margin-bottom:15px">← Retour</button>
+    <div class="panel">
+      <h2>Commande #${o.id}</h2>
+      <p style="color:var(--gray);margin-top:5px">${esc(o.restaurant_name||'')}</p>
+      <div class="timeline">
+        ${steps.map((s,i) => `<div class="tl-step ${i<statusIdx?'done':''} ${i===statusIdx?'active':''}">
+          <div class="tl-icon">${i<=statusIdx?s.icon:''}</div>
+          <div><b>${s.label}</b></div>
+        </div>`).join('')}
+        ${o.status==='cancelled'?`<div class="tl-step active" style="opacity:1"><div class="tl-icon" style="background:var(--red);box-shadow:0 0 0 2px var(--red)">✕</div><div><b style="color:var(--red)">Annulée</b></div></div>`:''}
+      </div>
+      ${o.livreur_name?`<p style="margin-top:10px">🛵 Livreur: <b>${esc(o.livreur_name)}</b></p>`:''}
+      <div id="client-map"></div>
+    </div>
+    <div class="panel">
+      <b>Récapitulatif</b>
+      ${(o.items||[]).map(it => `<div style="display:flex;justify-content:space-between;padding:6px 0;font-size:14px"><span>${it.qty}× ${esc(it.name)}</span><span>${fmt(it.price*it.qty)}</span></div>`).join('')}
+      <div style="display:flex;justify-content:space-between;padding:14px 0;border-top:2px solid var(--border);margin-top:8px;font-size:18px"><b>Total</b><b style="color:var(--orange)">${fmt(o.total)}</b></div>
+    </div>
+    ${['pending','preparing'].includes(o.status) ? `<button type="button" class="btn red" onclick="cancelOrder('${o.id}')">Annuler la commande</button>` : ''}
+    ${o.status === 'delivered' && !o.rating ? `<button type="button" class="btn" style="margin-top:15px" onclick="openRateModal('${o.id}')">⭐ Noter la commande</button>` : ''}
+  </div>`;
+}
+
+/* ========== HISTORY ========== */
+function renderHistory() {
+  const orders = getOrders().filter(o => o.client_id === currentUser.uid);
+  if (orders.length === 0) return `<div class="wrap"><div class="empty-state"><div class="icon">📜</div><h3>Aucune commande</h3><p>Passe ta première commande !</p></div></div>`;
+  return `<div class="wrap"><h2 style="margin-bottom:15px">📜 Mes commandes</h2>
+    ${orders.map(o => `<div class="ordercard">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <b>#${o.id} — ${esc(o.restaurant_name||'')}</b>
+        <span style="background:${o.status==='delivered'?'#d1fae5':o.status==='cancelled'?'#fee2e2':'#fef3c7'};padding:4px 10px;border-radius:12px;font-size:12px;font-weight:800">${LABEL[o.status]||o.status}</span>
+      </div>
+      <p style="font-size:13px;color:var(--gray)">${new Date(o.created_at).toLocaleString('fr-FR')} • ${fmt(o.total)}</p>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <button type="button" class="btn outline sm" onclick="goTrack('${o.id}')">Détails</button>
+        ${o.status==='delivered' && !o.rating ? `<button type="button" class="btn sm" onclick="openRateModal('${o.id}')">⭐ Noter</button>` : ''}
+        ${o.status==='delivered' ? `<button type="button" class="btn green sm" onclick="reorder('${o.id}')">🔄 Commander</button>` : ''}
+      </div>
+    </div>`).join('')}
+  </div>`;
+}
+
+/* ========== PROFILE ========== */
+function renderProfile() {
+  return `<div class="wrap">
+    <h2 style="margin-bottom:15px">👤 Mon profil</h2>
+    <div class="panel">
+      <div class="field"><label>Nom</label><input type="text" id="pf-name" value="${esc(userProfile.name||'')}"></div>
+      <div class="field"><label>Téléphone</label><input type="tel" id="pf-phone" inputmode="tel" value="${esc(userProfile.phone||'')}"></div>
+      <div class="field"><label>Email</label><input type="email" value="${esc(userProfile.email||'')}" disabled></div>
+      <button type="button" class="btn" onclick="saveProfile()">💾 Enregistrer</button>
+    </div>
+    <div class="panel">
+      <b>📊 Statistiques</b>
+      <div class="stats" style="margin-top:15px">
+        <div class="stat"><div class="v">${getOrders().filter(o=>o.client_id===currentUser.uid).length}</div><div style="font-size:12px;color:var(--gray)">Commandes</div></div>
+        <div class="stat"><div class="v">${(userProfile.favorites||[]).length}</div><div style="font-size:12px;color:var(--gray)">Favoris</div></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ========== RESTO DASH ========== */
+function renderRestoDash() {
+  const rid = userProfile.restaurant_id;
+  const r = restoById(rid);
+  if (!r) return `<div class="wrap"><div class="empty-state"><div class="icon">🍽</div><p>Restaurant introuvable</p></div></div>`;
+  const orders = getOrders().filter(o => o.restaurant_id === rid);
+  const active = orders.filter(o => !['delivered','cancelled','refused'].includes(o.status));
+  const today = orders.filter(o => o.status==='delivered' && new Date(o.delivered_at||o.created_at).toDateString()===new Date().toDateString());
+  const todayRev = today.reduce((s,o) => s+o.total, 0);
+
+  return `<div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px">
+      <h2>${r.emoji} ${esc(r.name)}</h2>
+      <button type="button" class="btn sm ${r.isOpen?'green':'red'}" onclick="toggleRestoOpen('${rid}')">${r.isOpen?'🟢 Ouvert':'🔴 Fermé'}</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="v">${active.length}</div><div style="font-size:12px;color:var(--gray)">En cours</div></div>
+      <div class="stat"><div class="v">${today.length}</div><div style="font-size:12px;color:var(--gray)">Livrées aujourd'hui</div></div>
+      <div class="stat"><div class="v">${fmt(todayRev)}</div><div style="font-size:12px;color:var(--gray)">CA aujourd'hui</div></div>
+    </div>
+    <h3 style="margin-bottom:15px">Commandes actives</h3>
+    ${active.length===0?'<div class="empty-state"><div class="icon">😴</div><p>Aucune commande active</p></div>':''}
+    ${active.map(o => `<div class="ordercard">
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px"><b>#${o.id}</b><span class="promo-tag">${LABEL[o.status]}</span></div>
+      <p><b>${esc(o.customer_name||'Client')}</b> • ${esc(o.client_phone||'')}</p>
+      <p style="font-size:13px;color:var(--gray)">📍 ${esc(o.address||'')}</p>
+      ${o.notes?`<p style="font-size:13px;background:var(--orange-l);padding:8px;border-radius:8px;margin-top:8px">📝 ${esc(o.notes)}</p>`:''}
+      <div style="margin-top:10px;font-size:14px">
+        ${(o.items||[]).map(it=>`<div>${it.qty}× ${esc(it.name)}</div>`).join('')}
+      </div>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        ${o.status==='pending'?`<button type="button" class="btn green sm" onclick="restoAction('${o.id}','preparing')">✅ Accepter</button><button type="button" class="btn red sm" onclick="restoAction('${o.id}','refused')">❌ Refuser</button>`:''}
+        ${o.status==='preparing'?`<button type="button" class="btn sm" onclick="restoAction('${o.id}','ready')">🍽 Prête</button>`:''}
+      </div>
+    </div>`).join('')}
+    <h3 style="margin:25px 0 15px">📋 Gérer le menu</h3>
+    <div class="panel">
+      ${(r.menu||[]).map(m => `<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);align-items:center">
+        <div><b>${esc(m.name)}</b> — ${fmt(m.price)} ${m.available===false?'<span style="color:red">(Indispo)</span>':''}</div>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="btn sm outline" onclick="toggleMenuItem('${rid}','${m.id}')">${m.available===false?'✅':'🚫'}</button>
+          <button type="button" class="btn sm red" onclick="deleteMenuItem('${rid}','${m.id}')">🗑</button>
+        </div>
+      </div>`).join('')}
+      <button type="button" class="btn outline" style="margin-top:12px" onclick="addMenuItem('${rid}')">+ Ajouter un plat</button>
+    </div>
+  </div>`;
+}
+
+/* ========== LIVREUR DASH ========== */
+function renderLivreurDash() {
+  const available = getOrders().filter(o => o.status === 'ready' && !o.livreur_id);
+  const mine = getOrders().filter(o => o.livreur_id === currentUser.uid && o.status === 'delivering');
+  const delivered = getOrders().filter(o => o.livreur_id === currentUser.uid && o.status === 'delivered');
+  const todayEarnings = delivered.filter(o => new Date(o.delivered_at||0).toDateString()===new Date().toDateString())
+    .reduce((s,o) => s + (restoById(o.restaurant_id)?.fee || 0), 0);
+
+  return `<div class="wrap">
+    <h2 style="margin-bottom:15px">🛵 Livreur</h2>
+    <div class="stats">
+      <div class="stat"><div class="v">${mine.length}</div><div style="font-size:12px;color:var(--gray)">En cours</div></div>
+      <div class="stat"><div class="v">${delivered.length}</div><div style="font-size:12px;color:var(--gray)">Total livrées</div></div>
+      <div class="stat"><div class="v">${fmt(todayEarnings)}</div><div style="font-size:12px;color:var(--gray)">Gains aujourd'hui</div></div>
+    </div>
+    <h3 style="margin-bottom:15px">Commandes à prendre</h3>
+    ${available.length===0?'<div class="empty-state"><div class="icon">😴</div><p>Aucune commande disponible</p></div>':''}
+    ${available.map(o=>`<div class="ordercard">
+      <b>#${o.id} — ${esc(o.restaurant_name||'')}</b>
+      <p style="font-size:13px;color:var(--gray);margin-top:6px">📍 ${esc(o.address||'')}</p>
+      <p style="font-size:13px;color:var(--gray)">👤 ${esc(o.customer_name||'')} • ${esc(o.client_phone||'')}</p>
+      <button type="button" class="btn green sm" style="margin-top:10px" onclick="acceptDelivery('${o.id}')">🛵 Prendre</button>
+    </div>`).join('')}
+    <h3 style="margin:25px 0 15px">Mes livraisons en cours</h3>
+    ${mine.length===0?'<div class="empty-state"><p>Aucune livraison en cours</p></div>':''}
+    ${mine.map(o=>`<div class="ordercard">
+      <b>#${o.id} — ${esc(o.restaurant_name||'')}</b>
+      <p style="font-size:13px;color:var(--gray);margin-top:6px">📍 ${esc(o.address||'')}</p>
+      <button type="button" class="btn sm" style="margin-top:10px" onclick="completeDelivery('${o.id}')">✅ Livrée</button>
+    </div>`).join('')}
+  </div>`;
+}
+
+/* ========== ADMIN ========== */
+function renderAdmin() {
+  const orders = getOrders();
+  const totalRev = orders.filter(o=>o.status==='delivered').reduce((s,o)=>s+o.total, 0);
+  const users = getUsers();
+  return `<div class="wrap">
+    <h2 style="margin-bottom:15px">👑 Admin</h2>
+    <div class="stats">
+      <div class="stat"><div class="v">${orders.length}</div><div style="font-size:12px;color:var(--gray)">Commandes</div></div>
+      <div class="stat"><div class="v">${fmt(totalRev)}</div><div style="font-size:12px;color:var(--gray)">Revenu total</div></div>
+      <div class="stat"><div class="v">${users.length}</div><div style="font-size:12px;color:var(--gray)">Utilisateurs</div></div>
+      <div class="stat"><div class="v">${getRestos().length}</div><div style="font-size:12px;color:var(--gray)">Restaurants</div></div>
+    </div>
+    <div class="panel"><canvas id="admin-chart" height="200"></canvas></div>
+    <h3 style="margin:20px 0 15px">Utilisateurs</h3>
+    ${users.map(u=>`<div class="panel" style="padding:12px;display:flex;justify-content:space-between;align-items:center">
+      <div><b>${esc(u.name)}</b><br><small style="color:var(--gray)">${esc(u.email)}</small></div>
+      <select onchange="changeUserRole('${u.id}',this.value)" style="padding:6px;border-radius:8px;border:1px solid var(--border);background:var(--gray-l);color:var(--text)">
+        <option value="client" ${u.role==='client'?'selected':''}>Client</option>
+        <option value="restaurant" ${u.role==='restaurant'?'selected':''}>Resto</option>
+        <option value="livreur" ${u.role==='livreur'?'selected':''}>Livreur</option>
+        <option value="admin" ${u.role==='admin'?'selected':''}>Admin</option>
+      </select>
+    </div>`).join('')}
+    <h3 style="margin:20px 0 15px">Toutes les commandes</h3>
+    ${orders.slice(0,20).map(o=>`<div class="ordercard" style="padding:12px">
+      <div style="display:flex;justify-content:space-between"><b>#${o.id}</b><span>${LABEL[o.status]}</span></div>
+      <p style="font-size:13px;color:var(--gray)">${esc(o.customer_name||'')} → ${esc(o.restaurant_name||'')} • ${fmt(o.total)}</p>
+    </div>`).join('')}
+  </div>`;
+}
+
+/* ========== ACTIONS ========== */
+window.goHome = () => { ui.view='home'; ui.activeRestoId=null; render(); };
+window.goHistory = () => { ui.view='history'; render(); };
+window.goProfile = () => { ui.view='profile'; render(); };
+window.goCart = () => { ui.view='cart'; render(); };
+window.goCheckout = () => { ui.view='checkout'; render(); };
+window.goTrack = id => { ui.view='track'; ui.activeOrderId=id; render(); };
+window.openResto = id => { ui.view='restaurant'; ui.activeRestoId=id; render(); };
+window.setSort = by => { ui.sortBy=by; render(); };
+
+window.toggleFav = async rid => {
+  const favs = new Set(userProfile.favorites || []);
+  if (favs.has(rid)) favs.delete(rid); else favs.add(rid);
+  userProfile.favorites = [...favs];
+  try { await update(ref(db, `${dbPath}/users/${currentUser.uid}`), { favorites: userProfile.favorites }); render(); }
+  catch(e){ toast('Erreur', 'error'); }
+};
+
+window.selectItem = (rid, mid) => {
+  const r = restoById(rid); if (!r) return;
+  const item = r.menu.find(m => m.id === mid); if (!item) return;
+  if (item.options && item.options.length > 0) {
+    tempItemForOptions = { rid, item };
+    const html = item.options.map(o => `<label class="opt-checkbox"><span>${esc(o.name)}</span><span><b>+${fmt(o.price)}</b> <input type="checkbox" data-name="${esc(o.name)}" data-price="${o.price}"></span></label>`).join('');
+    showModal(`Options — ${esc(item.name)}`, html, 'Ajouter', () => {
+      const opts = [...document.querySelectorAll('.opt-checkbox input:checked')].map(el => ({ name: el.dataset.name, price: +el.dataset.price }));
+      addToCart(rid, item, opts);
+    });
+  } else {
+    addToCart(rid, item, []);
+  }
+};
+
+function addToCart(rid, item, opts) {
+  if (!ui.cart || ui.cart.rid !== rid) ui.cart = { rid, items:{} };
+  const optsKey = opts.map(o=>o.name).sort().join('|');
+  const key = item.id + (optsKey?'_'+optsKey:'');
+  const optTotal = opts.reduce((s,o)=>s+o.price, 0);
+  const price = item.price + optTotal;
+  if (ui.cart.items[key]) ui.cart.items[key].qty++;
+  else ui.cart.items[key] = { name:item.name, price, qty:1, opts };
+  toast(`${item.name} ajouté ✅`);
+  render();
+}
+
+window.changeQty = (key, delta) => {
+  if (!ui.cart || !ui.cart.items[key]) return;
+  ui.cart.items[key].qty += delta;
+  if (ui.cart.items[key].qty <= 0) delete ui.cart.items[key];
+  if (Object.keys(ui.cart.items).length === 0) { ui.cart = null; ui.view = 'home'; }
+  render();
+};
+
+window.applyPromo = () => {
+  const code = $('#co-promo').value.trim().toUpperCase();
+  const msg = $('#promo-msg');
+  if (!code) return;
+  const promo = dbData.promos?.[code];
+  if (!promo || !promo.active) { msg.style.color='var(--red)'; msg.textContent='❌ Code invalide'; return; }
+  const r = restoById(ui.cart.rid);
+  const subtotal = Object.values(ui.cart.items).reduce((s,i)=>s+i.price*i.qty, 0);
+  if (subtotal < promo.min) { msg.style.color='var(--red)'; msg.textContent=`❌ Minimum ${fmt(promo.min)}`; return; }
+  const discount = promo.type === 'percent' ? subtotal * (promo.value/100) : promo.value;
+  window._appliedPromo = { code, discount };
+  msg.style.color='var(--green)'; msg.textContent=`✅ -${fmt(discount)}`;
+  $('#discount-row').style.display = 'flex';
+  $('#discount-val').textContent = '-' + fmt(discount);
+  $('#final-total').textContent = fmt(subtotal + r.fee - discount);
+};
+
+window.placeOrder = async () => {
+  if (!ui.cart) return;
+  const addr = $('#co-address').value.trim();
+  const phone = $('#co-phone').value.trim();
+  const notes = $('#co-notes').value.trim();
+  const payment = $('#co-payment').value;
+  if (!addr) return toast('Adresse requise', 'error');
+  if (!phone) return toast('Téléphone requis', 'error');
+  const btn = $('#btn-place-order'); btn.classList.add('loading');
+  try {
+    const r = restoById(ui.cart.rid);
+    const items = Object.values(ui.cart.items);
+    const subtotal = items.reduce((s,i)=>s+i.price*i.qty, 0);
+    const discount = window._appliedPromo?.discount || 0;
+    const total = subtotal + r.fee - discount;
+    const tx = await runTransaction(ref(db, `${dbPath}/seq`), s => (s || 1000) + 1);
+    const oid = tx.snapshot.val();
+    const order = {
+      id: oid, client_id: currentUser.uid, customer_name: userProfile.name,
+      client_phone: phone, restaurant_id: r.id, restaurant_name: r.name,
+      items: items.map(i => ({ name:i.name, price:i.price, qty:i.qty, opts:i.opts })),
+      subtotal, fee: r.fee, discount, total, address: addr, notes, payment,
+      status: 'pending', created_at: now(), promo: window._appliedPromo?.code || null
+    };
+    await set(ref(db, `${dbPath}/orders/${oid}`), order);
+    localStorage.setItem('lastAddr', addr);
+    ui.cart = null; window._appliedPromo = null;
+    ui.view = 'track'; ui.activeOrderId = oid;
+    toast('Commande envoyée 🎉');
+    confetti({ particleCount: 120, spread: 70, origin: { y: 0.6 } });
+    render();
+  } catch(e) {
+    console.error(e); toast('Erreur: '+e.message, 'error');
+  } finally { btn.classList.remove('loading'); }
+};
+
+window.cancelOrder = id => {
+  showModal('Annuler la commande ?', 'Cette action est irréversible.', 'Annuler la commande', async () => {
+    try {
+      const o = orderById(id);
+      if (!o || !['pending','preparing'].includes(o.status)) return toast('Impossible', 'error');
+      await update(ref(db, `${dbPath}/orders/${id}`), { status:'cancelled', cancelled_at:now() });
+      toast('Commande annulée');
+    } catch(e){ toast('Erreur', 'error'); }
+  });
+};
+
+window.reorder = id => {
+  const o = orderById(id); if (!o) return;
+  const r = restoById(o.restaurant_id); if (!r) return;
+  ui.cart = { rid: r.id, items:{} };
+  o.items.forEach((it,i) => {
+    const key = 'reorder_'+i;
+    ui.cart.items[key] = { name:it.name, price:it.price, qty:it.qty, opts:it.opts||[] };
+  });
+  ui.view = 'cart';
+  render();
+};
+
+window.openRateModal = id => {
+  tempRating = 0;
+  const html = `<div class="stars-input" id="stars-input">${[1,2,3,4,5].map(n=>`<span data-n="${n}" onclick="setRating(${n})">★</span>`).join('')}</div>
+    <div class="field" style="margin-top:15px"><label>Commentaire (optionnel)</label><textarea id="rate-review" rows="3" placeholder="Comment était la commande ?"></textarea></div>`;
+  showModal('Noter la commande', html, 'Envoyer', async () => {
+    if (!tempRating) return toast('Choisis une note', 'error');
+    const review = document.getElementById('rate-review').value.trim();
+    const o = orderById(id);
+    try {
+      await update(ref(db, `${dbPath}/orders/${id}`), { rating: tempRating, review, rated_at: now() });
+      if (o && o.restaurant_id) {
+        const r = restoById(o.restaurant_id);
+        if (r) {
+          const newCount = (r.ratingCount||0)+1;
+          const newRating = ((r.rating*(r.ratingCount||0)) + tempRating) / newCount;
+          await update(ref(db, `${dbPath}/restaurants/${o.restaurant_id}`), { rating: Math.round(newRating*10)/10, ratingCount: newCount });
+        }
+      }
+      toast('Merci pour ton avis !');
+      render();
+    } catch(e){ toast('Erreur', 'error'); }
+  });
+};
+window.setRating = n => {
+  tempRating = n;
+  document.querySelectorAll('#stars-input span').forEach((s,i) => s.classList.toggle('on', i < n));
+};
+
+window.saveProfile = async () => {
+  const name = $('#pf-name').value.trim(), phone = $('#pf-phone').value.trim();
+  try {
+    await update(ref(db, `${dbPath}/users/${currentUser.uid}`), { name, phone });
+    userProfile.name = name; userProfile.phone = phone;
+    toast('Profil sauvegardé');
+  } catch(e){ toast('Erreur', 'error'); }
+};
+
+window.toggleRestoOpen = async rid => {
+  const r = restoById(rid); if (!r) return;
+  try { await update(ref(db, `${dbPath}/restaurants/${rid}`), { isOpen: !r.isOpen }); }
+  catch(e){ toast('Erreur', 'error'); }
+};
+
+window.restoAction = async (oid, status) => {
+  try {
+    const patch = { status };
+    if (status === 'preparing') patch.accepted_at = now();
+    if (status === 'ready') patch.ready_at = now();
+    await update(ref(db, `${dbPath}/orders/${oid}`), patch);
+    toast('OK');
+  } catch(e){ toast('Erreur', 'error'); }
+};
+
+window.acceptDelivery = async oid => {
+  try {
+    await update(ref(db, `${dbPath}/orders/${oid}`), {
+      status: 'delivering', livreur_id: currentUser.uid, livreur_name: userProfile.name, picked_at: now()
+    });
+    toast('Livraison acceptée');
+  } catch(e){ toast('Erreur', 'error'); }
+};
+
+window.completeDelivery = async oid => {
+  try {
+    await update(ref(db, `${dbPath}/orders/${oid}`), { status: 'delivered', delivered_at: now() });
+    toast('Livrée ✅');
+  } catch(e){ toast('Erreur', 'error'); }
+};
+
+window.changeUserRole = async (uid, role) => {
+  try { await update(ref(db, `${dbPath}/users/${uid}`), { role }); toast('Rôle mis à jour'); }
+  catch(e){ toast('Erreur', 'error'); }
+};
+
+window.toggleMenuItem = async (rid, mid) => {
+  const r = restoById(rid); const item = r?.menu?.find(m=>m.id===mid);
+  if (!item) return;
+  const menu = r.menu.map(m => m.id===mid ? {...m, available: m.available===false?true:false} : m);
+  try { await update(ref(db, `${dbPath}/restaurants/${rid}`), { menu }); }
+  catch(e){ toast('Erreur', 'error'); }
+};
+
+window.deleteMenuItem = async (rid, mid) => {
+  const r = restoById(rid); if (!r) return;
+  showModal('Supprimer ce plat ?', '', 'Supprimer', async () => {
+    const menu = r.menu.filter(m => m.id !== mid);
+    try { await update(ref(db, `${dbPath}/restaurants/${rid}`), { menu }); toast('Supprimé'); }
+    catch(e){ toast('Erreur', 'error'); }
+  });
+};
+
+window.addMenuItem = rid => {
+  const html = `<div class="field"><label>Nom</label><input id="nm-name"></div>
+    <div class="field"><label>Prix (DH)</label><input id="nm-price" type="number" inputmode="decimal"></div>`;
+  showModal('Nouveau plat', html, 'Ajouter', async () => {
+    const name = document.getElementById('nm-name').value.trim();
+    const price = parseFloat(document.getElementById('nm-price').value);
+    if (!name || !price) return toast('Champs requis', 'error');
+    const r = restoById(rid); if (!r) return;
+    const menu = [...(r.menu||[]), { id: 'm'+Date.now(), name, price, options:[], available:true }];
+    try { await update(ref(db, `${dbPath}/restaurants/${rid}`), { menu }); toast('Ajouté'); }
+    catch(e){ toast('Erreur', 'error'); }
+  });
+};
+
+/* ========== CHART ========== */
+function initChart() {
+  const canvas = document.getElementById('admin-chart');
+  if (!canvas) return;
+  const orders = getOrders().filter(o=>o.status==='delivered');
+  const days = {};
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(); d.setDate(d.getDate()-i);
+    days[d.toLocaleDateString('fr-FR',{weekday:'short'})] = 0;
+  }
+  orders.forEach(o => {
+    const d = new Date(o.delivered_at || o.created_at);
+    const key = d.toLocaleDateString('fr-FR',{weekday:'short'});
+    if (days[key] !== undefined) days[key] += o.total;
+  });
+  myChart = new Chart(canvas, {
+    type: 'bar',
+    data: { labels: Object.keys(days), datasets: [{ label:'Revenu (DH)', data:Object.values(days), backgroundColor:'#ff6b00', borderRadius:8 }] },
+    options: { responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{ y:{beginAtZero:true} } }
+  });
+}
+
+/* ========== MAP ========== */
+function initMap() {
+  const el = document.getElementById('client-map');
+  if (!el) return;
+  const o = orderById(ui.activeOrderId); if (!o) return;
+  map = L.map('client-map').setView([34.05, -6.8], 13);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom:19 }).addTo(map);
+  L.marker([34.05, -6.8]).addTo(map).bindPopup(esc(o.restaurant_name||'Resto'));
+  if (o.lat && o.lng) L.marker([o.lat, o.lng]).addTo(map).bindPopup('Adresse');
+  setTimeout(() => map && map.invalidateSize(), 200);
+}
+
+/* ========== EXPOSE AUTH TO WINDOW ========== */
+window.switchAuth = window.switchAuth;
+window.submitAuth = window.submitAuth;
+window.logout = window.logout;
+window.toggleDarkMode = window.toggleDarkMode;
+window.installPWA = window.installPWA;
+</script>
+</body>
+</html>
