@@ -56,7 +56,7 @@ header{background:var(--black);color:#fff;padding:10px 15px;display:flex;justify
 .service-card:active{transform:scale(.95)}
 .service-card i{font-size:35px;color:var(--orange);margin-bottom:10px}
 .service-card h3{font-size:15px;font-weight:700;text-align:center;color:var(--dark-grey);line-height:1.4}
-footer{text-align:center;padding:15px;background:var(--black);color:#888;font-size:13px;font-weight:bold;margin-bottom:70px}
+footer{text-align:center;padding:15px;background:var(--black);color:#888;font-size:13px;font-weight:bold;margin-bottom:70px;cursor:pointer;user-select:none;}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9999;justify-content:center;align-items:center;backdrop-filter:blur(3px);overflow-y:auto;padding:15px 0}
 .modal-content{background:var(--card);padding:20px 15px;border-radius:20px;width:95%;max-width:420px;max-height:90vh;overflow-y:auto;position:relative;border-top:5px solid var(--orange);margin:auto;color:var(--text)}
 .close-btn{position:absolute;top:10px;left:15px;font-size:30px;cursor:pointer;color:var(--dark-grey);font-weight:bold;z-index:10}
@@ -132,10 +132,19 @@ html[dir="ltr"] .header-right{align-items:flex-start}
 .order-history-item{padding:12px;border-radius:10px;background:var(--grey);margin-bottom:8px;border-left:4px solid var(--orange);cursor:pointer}
 .order-history-item .order-code{font-weight:bold;font-size:13px}
 .order-history-item .order-status{font-size:11px;color:#888}
-#install-prompt{display:none;position:fixed;bottom:80px;left:15px;right:15px;background:var(--black);color:#fff;padding:15px;border-radius:15px;box-shadow:0 4px 20px rgba(0,0,0,.4);z-index:998;border:2px solid var(--orange);align-items:center;gap:10px}
-#install-prompt.show{display:flex}
-#install-prompt button{background:var(--orange);color:#fff;border:none;padding:8px 15px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:13px}
-#install-prompt .close-install{background:transparent;color:#888;padding:5px;font-size:18px}
+/* PWA Install Prompt Max Pro */
+#install-prompt{position:fixed;bottom:-150px;left:15px;right:15px;background:rgba(20,20,20,0.95);backdrop-filter:blur(10px);color:#fff;padding:15px 20px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,0.5);z-index:1001;border:1px solid rgba(243,112,33,0.3);display:flex;align-items:center;gap:15px;transition:bottom 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)}
+#install-prompt.show{bottom:85px}
+#install-prompt img{width:45px;height:45px;border-radius:10px;object-fit:cover}
+#install-prompt .txt{flex:1}
+#install-prompt .txt b{font-size:14px;display:block;margin-bottom:2px;color:#fff}
+#install-prompt .txt span{font-size:11px;color:#aaa}
+#install-prompt .btn-install{background:var(--orange);color:#fff;border:none;padding:8px 15px;border-radius:10px;font-weight:bold;font-size:13px;cursor:pointer;box-shadow:0 4px 10px rgba(243,112,33,0.3)}
+#install-prompt .close-btn-pwa{background:transparent;color:#888;font-size:18px;border:none;cursor:pointer;padding:5px}
+.wallet-card{background:linear-gradient(135deg,#111,#333);color:#fff;padding:15px;border-radius:12px;margin-bottom:15px;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,0.3)}
+.wallet-card h3{font-size:14px;margin-bottom:5px;opacity:0.9}
+.wallet-card .wallet-amount{font-size:28px;font-weight:900;color:var(--green)}
+.wallet-card .wallet-stats{display:flex;justify-content:space-around;margin-top:10px;font-size:12px;opacity:0.8}
 </style>
 </head>
 <body>
@@ -158,9 +167,10 @@ html[dir="ltr"] .header-right{align-items:flex-start}
     <div class="header-right">
       <a href="tel:+21623348531" class="header-phone"><i class="fas fa-phone-alt"></i> 23 348 531</a>
       <div class="header-buttons">
+        <button class="icon-btn" onclick="toggleVoice()" id="voice-btn" title="تفعيل/تعطيل الصوت" style="background:var(--green);color:#fff"><i class="fas fa-volume-up"></i></button>
         <button class="icon-btn" onclick="toggleDark()" title="Dark mode"><i class="fas fa-moon" id="dark-icon"></i></button>
         <a href="https://www.facebook.com/share/1Mt1LxrL7c/" target="_blank" class="facebook-btn"><i class="fab fa-facebook-f"></i></a>
-        <button class="reclamation-btn" onclick="openModal('modal-reclamation')"><i class="fas fa-headset"></i> <span data-i18n="reclamation">شكاوى</span></button>
+        <button class="reclamation-btn" onclick="openModal('modal-reclamation')"><i class="fas fa-headset"></i></button>
         <select class="lang-select" onchange="setLanguage(this.value)" id="lang-select">
           <option value="ar">🇹🇳 AR</option><option value="fr">🇫🇷 FR</option><option value="it">🇮🇹 IT</option><option value="en">🇬🇧 EN</option>
         </select>
@@ -168,18 +178,13 @@ html[dir="ltr"] .header-right{align-items:flex-start}
     </div>
   </header>
 
-  <!-- Secret Trigger for Driver -->
-  <div style="text-align:center;background:var(--black);padding-bottom:5px">
-    <span class="secret-trigger-driver" style="color:#888;font-size:10px;cursor:pointer" onclick="triggerDriver()">Espace Livreur (Click Here)</span>
-  </div>
-
   <div id="page-home">
     <section class="hero">
       <h1 data-i18n="heroTitle">إنت ما تتحركش... Mosrati Express تتحرك عليك!</h1>
       <p data-i18n="heroSubtitle">شريكك الموثوق</p>
     </section>
     <section style="background:var(--orange);color:#fff;text-align:center;padding:5px;font-size:12px;font-weight:bold">
-      📢 <span data-i18n="promo">عرض خاص: خصم 10% على أول طلبية جديدة!</span>
+      📢 <span data-i18n="promo">عرض خاص: خصم 10% على أول طلبية جديدة! (كود: MOSRATI10)</span>
     </section>
     <section class="services">
       <h2 data-i18n="servicesTitle">شنوة تحب نعملك؟</h2>
@@ -214,22 +219,28 @@ html[dir="ltr"] .header-right{align-items:flex-start}
     <button class="btn" onclick="saveAccount()"><i class="fas fa-save"></i> حفظ</button>
   </div>
 
-  <footer><p>&copy; 2024 Mosrati Express. <span data-i18n="footer">جميع الحقوق محفوظة.</span></p></footer>
+  <!-- SECRET DRIVER TRIGGER IN FOOTER -->
+  <footer onclick="triggerDriver()"><p>&copy; 2024 Mosrati Express. <span data-i18n="footer">جميع الحقوق محفوظة.</span></p></footer>
 
   <a href="https://wa.me/21623348531" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
 
   <nav class="bottom-nav">
-    <div class="nav-item active" onclick="switchPage('home',this)"><i class="fas fa-home"></i><span>الرئيسية</span></div>
-    <div class="nav-item" onclick="switchPage('myorders',this)"><i class="fas fa-box"></i><span>طلبياتي</span></div>
-    <div class="nav-item" onclick="openModal('modal-tracking')"><i class="fas fa-map-marker-alt"></i><span>تتبع</span></div>
-    <div class="nav-item" onclick="switchPage('account',this)"><i class="fas fa-user"></i><span>حسابي</span></div>
+    <div class="nav-item active" onclick="switchPage('home',this)"><i class="fas fa-home"></i><span data-i18n="navHome">الرئيسية</span></div>
+    <div class="nav-item" onclick="switchPage('myorders',this)"><i class="fas fa-box"></i><span data-i18n="navOrders">طلبياتي</span></div>
+    <div class="nav-item" onclick="openModal('modal-tracking')"><i class="fas fa-map-marker-alt"></i><span data-i18n="navTrack">تتبع</span></div>
+    <div class="nav-item" onclick="switchPage('account',this)"><i class="fas fa-user"></i><span data-i18n="navAccount">حسابي</span></div>
   </nav>
 </div>
 
+<!-- PWA INSTALL PROMPT MAX PRO -->
 <div id="install-prompt">
-  <div style="flex:1;font-size:13px"><b>📱 ثبت التطبيق</b><br>خدم Mosrati Express كتطبيق حقيقي</div>
-  <button onclick="installPWA()">تثبيت</button>
-  <button class="close-install" onclick="document.getElementById('install-prompt').classList.remove('show')">&times;</button>
+  <img src="logo.png" alt="logo" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmMzcwMjEiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB4PSIzIiB5PSIzIiB3aWR0aD0iMTgiIGhlaWdodD0iMTgiIHJ4PSIyIiByeT0iMiI+PC9yZWN0PjxwYXRoIGQ9Ik0xNiAxMmwzIDMtMyAzIj48L3BhdGg+PHBhdGggZD0iTTE5IDl2LTZoLTYiPjwvcGF0aD48L3N2Zz4='">
+  <div class="txt">
+    <b>📱 Mosrati Express</b>
+    <span>ثبت التطبيق على هاتفك لتجربة أسرع</span>
+  </div>
+  <button class="btn-install" onclick="installPWA()">تثبيت</button>
+  <button class="close-btn-pwa" onclick="document.getElementById('install-prompt').classList.remove('show')">&times;</button>
 </div>
 
 <div id="modal-taxi" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal-taxi')">&times;</span><h2><i class="fas fa-car"></i> تاكسي</h2><button class="btn-gps" onclick="getLocation('taxi')"><i class="fas fa-location-arrow"></i> 1. وين قاعد توة؟ (GPS)</button><div style="font-size:12px;text-align:center;margin-bottom:5px;color:#888">2. حدد وجهتك على الخريطة</div><div id="map-taxi" class="modal-map-container"></div><form onsubmit="submitOrder(event,'تاكسي سيارة','taxi')"><div class="form-group"><label>اسمك</label><input type="text" name="name" required></div><div class="form-group"><label>رقم تليفونك</label><input type="tel" name="phone" required pattern="[0-9]{8}"></div><div class="form-group"><label>منين؟</label><input type="text" name="from" id="taxi-from" required></div><div class="form-group"><label>لوين؟</label><input type="text" name="to" id="taxi-to" required></div><div class="modal-price-box" id="taxi-price-box"><h3>السوم: <span id="taxi-amount">0</span> دينار</h3></div><button type="submit" class="btn"><i class="fas fa-paper-plane"></i> إرسال الطلب</button></form></div></div>
@@ -241,19 +252,30 @@ html[dir="ltr"] .header-right{align-items:flex-start}
 <div id="modal-reclamation" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal-reclamation')">&times;</span><h2><i class="fas fa-headset"></i> شكاوى</h2><form onsubmit="submitOrder(event,'شكاوى','')"><div class="form-group"><label>اسمك</label><input type="text" name="name" required></div><div class="form-group"><label>رقم تليفونك</label><input type="tel" name="phone" required pattern="[0-9]{8}"></div><div class="form-group"><label>شنوة المشكل؟</label><textarea name="details" rows="3" required></textarea></div><button type="submit" class="btn">إرسال الشكوى</button></form></div></div>
 <div id="modal-tracking" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal-tracking')">&times;</span><h2><i class="fas fa-search"></i> تتبع طلبك</h2><div class="form-group"><input type="text" id="tracking-code" placeholder="أدخل كود الطلبية (NEW-XXXX)"></div><button class="btn" onclick="getTracking()">شوف الطلب</button><div id="tracking-result" class="tracking-box"></div></div></div>
 <div id="modal-driver-login" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal-driver-login')">&times;</span><h2><i class="fas fa-motorcycle"></i> دخول المندوب</h2><div class="form-group"><label>رقم تليفونك</label><input type="tel" id="driver-login-phone" pattern="[0-9]{8}" required></div><button class="btn" onclick="loginDriver()">دخول</button></div></div>
-<div id="modal-driver-dash" class="modal"><div class="modal-content" style="max-width:500px"><span class="close-btn" onclick="closeModal('modal-driver-dash')">&times;</span><h2><i class="fas fa-motorcycle"></i> طلبياتي</h2><button class="btn" style="background:var(--red);margin-bottom:10px" onclick="logoutDriver()">تسجيل الخروج</button><div id="driver-orders-list"></div></div></div>
+<div id="modal-driver-dash" class="modal"><div class="modal-content" style="max-width:500px"><span class="close-btn" onclick="closeModal('modal-driver-dash')">&times;</span><h2><i class="fas fa-motorcycle"></i> طلبياتي</h2><div id="driver-wallet" class="wallet-card" style="display:none"></div><button class="btn" style="background:var(--red);margin-bottom:10px" onclick="logoutDriver()">تسجيل الخروج</button><div id="driver-orders-list"></div></div></div>
 <div id="modal-chat" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal-chat')">&times;</span><h2><i class="fas fa-comments"></i> محادثة</h2><div id="chat-container"><div id="chat-messages"></div><div class="chat-input-box"><input type="text" id="chat-input" placeholder="اكتب رسالة..."><button onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button></div></div></div></div>
 <div id="modal-admin" class="modal"><div class="modal-content" style="max-width:500px"><span class="close-btn" onclick="closeModal('modal-admin')">&times;</span><h2><i class="fas fa-lock"></i> Espace Admin</h2><div id="admin-login"><div class="form-group"><label>Email</label><input type="email" id="admin-email"></div><div class="form-group"><label>Mot de passe</label><input type="password" id="admin-password"></div><button class="btn" onclick="loginAdmin()">Connexion</button></div><div id="admin-content" style="display:none"><button class="btn" style="background:var(--red);margin-bottom:15px" onclick="logoutAdmin()">Déconnexion</button><div class="admin-tabs"><div class="admin-tab active" onclick="switchAdminTab('settings',this)">Paramètres</div><div class="admin-tab" onclick="switchAdminTab('active-orders',this)">Actives <span id="badge-active" class="badge-count">0</span></div><div class="admin-tab" onclick="switchAdminTab('history-orders',this)">Historique</div><div class="admin-tab" onclick="switchAdminTab('stats',this)">📊 Stats</div></div><div id="tab-settings" class="tab-content active"><div class="form-group"><label>Frais de base (DT)</label><input type="number" id="setting-base-fee" step="0.1" value="1.5"></div><div class="form-row"><div class="form-group"><label>Taxi (DT/km)</label><input type="number" id="setting-rate-taxi" step="0.01" value="0.800"></div><div class="form-group"><label>Moto (DT/km)</label><input type="number" id="setting-rate-moto" step="0.01" value="0.500"></div></div><div class="form-row"><div class="form-group"><label>Colis (DT/km)</label><input type="number" id="setting-rate-colis" step="0.01" value="0.800"></div><div class="form-group"><label>Mekla (DT/km)</label><input type="number" id="setting-rate-mekla" step="0.01" value="0.600"></div></div><div class="form-row"><div class="form-group"><label>Achat (DT/km)</label><input type="number" id="setting-rate-achat" step="0.01" value="0.600"></div><div class="form-group"><label>Facture (DT/km)</label><input type="number" id="setting-rate-facture" step="0.01" value="0.600"></div></div><div style="background:var(--grey);padding:10px;border-radius:8px;margin:10px 0"><h4 style="margin-bottom:5px;font-size:14px">Livreurs (المندوبين)</h4><div id="livreurs-list"></div><button class="btn" style="padding:8px;font-size:12px;background:var(--green)" onclick="addLivreurInput()">➕ إضافة مندوب</button></div><button class="btn" onclick="saveSettings()">Enregistrer</button></div><div id="tab-active-orders" class="tab-content"><h3 style="color:var(--orange);font-size:16px;margin-bottom:10px">Commandes Actives</h3><div id="admin-active-orders"></div></div><div id="tab-history-orders" class="tab-content"><h3 style="color:var(--orange);font-size:16px;margin-bottom:10px">Historique</h3><input type="text" id="history-search" placeholder="🔍 ابحث..." style="width:100%;padding:10px;border-radius:8px;border:1px solid #ddd;margin-bottom:15px" oninput="loadHistoryOrders(this.value)"><div id="admin-history-orders"></div></div><div id="tab-stats" class="tab-content"><div id="stats-content"><p style="text-align:center;color:#888">جاري التحميل...</p></div></div></div></div></div>
 <div id="modal-avis" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal-avis')">&times;</span><h2>🌟 كيفاش كانت التجربة؟</h2><p style="text-align:center;margin-bottom:15px;color:#888">قيّم خدمتنا باش نتحسنو ديما!</p><div class="rating-stars" id="rating-stars-container"><i class="fas fa-star" onclick="setRating(1)"></i><i class="fas fa-star" onclick="setRating(2)"></i><i class="fas fa-star" onclick="setRating(3)"></i><i class="fas fa-star" onclick="setRating(4)"></i><i class="fas fa-star" onclick="setRating(5)"></i></div><div class="form-group"><textarea id="rating-comment" rows="3" placeholder="ملاحظاتك (اختياري)"></textarea></div><button class="btn" onclick="submitRating()">إرسال التقييم</button></div></div>
 
 <script>
-// ✅ إعدادات ntfy.sh للإشعارات
-const NTFY_TOPIC = "mosrati_orders_kbira"; // ← اسم الموضوع اللي حطيتو في تطبيق ntfy
+const NTFY_TOPIC = "mosrati_orders_kbira"; 
+let voiceEnabled = localStorage.getItem('voiceEnabled') !== 'false';
 
 window.addEventListener('load', () => {
   setTimeout(() => {
     document.getElementById('splash-screen').classList.add('hidden');
     document.getElementById('main-content').classList.add('active');
+    // Add Promo Code fields dynamically to all forms
+    document.querySelectorAll('form[onsubmit^="submitOrder"]').forEach(form => {
+        if (!form.querySelector('[name="promo_code"]') && !form.querySelector('[name="phone"]').closest('.modal-content').querySelector('h2').innerText.includes('شكاوى')) {
+            const div = document.createElement('div');
+            div.className = 'form-group';
+            div.innerHTML = '<label>كود خصم (اختياري)</label><input type="text" name="promo_code" placeholder="مثال: MOSRATI10" style="text-transform:uppercase;">';
+            const submitBtn = form.querySelector('button[type="submit"]');
+            form.insertBefore(div, submitBtn);
+        }
+    });
+    updateVoiceBtn();
   }, 2000);
 });
 
@@ -269,6 +291,35 @@ function playClick() {
     osc.connect(gain); gain.connect(ctx.destination);
     osc.start(); osc.stop(ctx.currentTime + 0.05);
   } catch(e) {}
+}
+
+function speak(text) {
+  if (!voiceEnabled || !('speechSynthesis' in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const msg = new SpeechSynthesisUtterance(text);
+    msg.lang = 'ar-SA';
+    msg.rate = 1.0;
+    window.speechSynthesis.speak(msg);
+  } catch(e) {}
+}
+
+window.toggleVoice = () => {
+  voiceEnabled = !voiceEnabled;
+  localStorage.setItem('voiceEnabled', voiceEnabled);
+  updateVoiceBtn();
+  if(voiceEnabled) speak("تم تفعيل الصوت");
+};
+
+function updateVoiceBtn() {
+  const btn = document.getElementById('voice-btn');
+  if(voiceEnabled) {
+    btn.style.background = 'var(--green)';
+    btn.innerHTML = '<i class="fas fa-volume-up"></i>';
+  } else {
+    btn.style.background = 'var(--dark-grey)';
+    btn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+  }
 }
 
 function switchPage(page, el) {
@@ -310,7 +361,10 @@ let deferredPrompt = null;
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
   deferredPrompt = e;
-  document.getElementById('install-prompt')?.classList.add('show');
+  // Show PWA prompt after 3 seconds for a smoother experience
+  setTimeout(() => {
+    document.getElementById('install-prompt')?.classList.add('show');
+  }, 3000);
 });
 function installPWA() {
   if (deferredPrompt) {
@@ -319,6 +373,8 @@ function installPWA() {
       if (choice.outcome === 'accepted') document.getElementById('install-prompt').classList.remove('show');
       deferredPrompt = null;
     });
+  } else {
+    document.getElementById('install-prompt').classList.remove('show');
   }
 }
 if ('serviceWorker' in navigator) {
@@ -351,23 +407,19 @@ const GEOAPIFY_KEY = "256e91923b134c20bd9b6d6547450f00";
 let settings = { baseFee: 1.5, rateTaxi: 0.800, rateMoto: 0.500, rateColis: 0.800, rateMekla: 0.600, rateAchat: 0.600, rateFacture: 0.600, livreurs: [] };
 let maps = {}, mapFrom = {}, mapTo = {}, polylines = {}, lastDistance = {};
 let currentDriverPhone = localStorage.getItem('driverPhone') || null;
-let chatListener = null, trackingListener = null, driverListener = null, trackingMap = null;
+let chatListener = null, trackingListener = null, driverListener = null, trackingMap = null, trackingPolyline = null;
 let currentChatCode = null, currentChatRole = null;
 
-// ✅ دالة إرسال الإشعارات عبر ntfy.sh
+let lastAdminOrder = localStorage.getItem('lastAdminOrder') || '';
+let lastDriverOrder = localStorage.getItem('lastDriverOrder') || '';
+
 async function sendNotification(message) {
   try {
     await fetch(`https://ntfy.sh/${NTFY_TOPIC}`, {
-      method: 'POST',
-      body: message,
-      headers: {
-        'Title': '🔔 Mosrati Express - طلبية جديدة',
-        'Priority': '5', 
-        'Tags': 'bell,package,rotating_light'
-      }
+      method: 'POST', body: message,
+      headers: { 'Title': '🔔 Mosrati Express', 'Priority': '5', 'Tags': 'bell,package' }
     });
-    console.log('Notification sent via ntfy');
-  } catch(e) { console.log('Notify error:', e); }
+  } catch(e) {}
 }
 
 onValue(ref(db, 'config/settings'), (snap) => { if (snap.exists()) settings = snap.val(); });
@@ -382,10 +434,10 @@ window.showToast = (msg, icon='check-circle') => {
 };
 
 const T = {
-  ar: { splashTagline:"توصيل سريع وآمن", reclamation:"شكاوى", heroTitle:"إنت ما تتحركش... Mosrati Express تتحرك عليك!", heroSubtitle:"شريكك الموثوق", promo:"عرض خاص: خصم 10% على أول طلبية جديدة!", servicesTitle:"شنوة تحب نعملك؟", srvTaxi:"تاكسي<br>سيارة", srvMoto:"موتو<br>سريع", srvColis:"توصيل<br>طلبات", srvFood:"جلب<br>ماكلة", srvAchat:"قضاء<br>حاجيات", srvFacture:"خلاص<br>فواتير", trackBtn:"🔍 تتبع طلبك", footer:"جميع الحقوق محفوظة." },
-  fr: { splashTagline:"Livraison rapide", reclamation:"Réclamations", heroTitle:"Ne bougez pas... Mosrati Express bouge!", heroSubtitle:"Votre partenaire", promo:"Offre: -10% sur 1ère commande!", servicesTitle:"Que voulez-vous ?", srvTaxi:"Taxi<br>Voiture", srvMoto:"Moto<br>Rapide", srvColis:"Livraison<br>Colis", srvFood:"Livraison<br>Repas", srvAchat:"Courses", srvFacture:"Paiement<br>Factures", trackBtn:"🔍 Suivre", footer:"Tous droits réservés." },
-  it: { splashTagline:"Consegna veloce", reclamation:"Reclami", heroTitle:"Non muoverti! Mosrati Express si muove!", heroSubtitle:"Partner fidato", promo:"Offerta: -10% primo ordine!", servicesTitle:"Cosa vuoi?", srvTaxi:"Taxi", srvMoto:"Moto", srvColis:"Pacco", srvFood:"Cibo", srvAchat:"Spesa", srvFacture:"Bollette", trackBtn:"🔍 Traccia", footer:"Tutti i diritti riservati." },
-  en: { splashTagline:"Fast & Secure", reclamation:"Complaints", heroTitle:"Don't move... Mosrati Express moves!", heroSubtitle:"Your partner", promo:"Special: 10% off 1st order!", servicesTitle:"What do you need?", srvTaxi:"Taxi", srvMoto:"Moto", srvColis:"Package", srvFood:"Food", srvAchat:"Shopping", srvFacture:"Bills", trackBtn:"🔍 Track", footer:"All rights reserved." }
+  ar: { splashTagline:"توصيل سريع وآمن", reclamation:"شكاوى", heroTitle:"إنت ما تتحركش... Mosrati Express تتحرك عليك!", heroSubtitle:"شريكك الموثوق", promo:"عرض خاص: خصم 10% على أول طلبية جديدة!", servicesTitle:"شنوة تحب نعملك؟", srvTaxi:"تاكسي<br>سيارة", srvMoto:"موتو<br>سريع", srvColis:"توصيل<br>طلبات", srvFood:"جلب<br>ماكلة", srvAchat:"قضاء<br>حاجيات", srvFacture:"خلاص<br>فواتير", trackBtn:"🔍 تتبع طلبك", footer:"جميع الحقوق محفوظة.", navHome:"الرئيسية", navOrders:"طلبياتي", navTrack:"تتبع", navAccount:"حسابي" },
+  fr: { splashTagline:"Livraison rapide", reclamation:"Réclamations", heroTitle:"Ne bougez pas... Mosrati Express bouge!", heroSubtitle:"Votre partenaire", promo:"Offre: -10% sur 1ère commande!", servicesTitle:"Que voulez-vous ?", srvTaxi:"Taxi<br>Voiture", srvMoto:"Moto<br>Rapide", srvColis:"Livraison<br>Colis", srvFood:"Livraison<br>Repas", srvAchat:"Courses", srvFacture:"Paiement<br>Factures", trackBtn:"🔍 Suivre", footer:"Tous droits réservés.", navHome:"Accueil", navOrders:"Commandes", navTrack:"Suivi", navAccount:"Compte" },
+  it: { splashTagline:"Consegna veloce", reclamation:"Reclami", heroTitle:"Non muoverti! Mosrati Express si muove!", heroSubtitle:"Partner fidato", promo:"Offerta: -10% primo ordine!", servicesTitle:"Cosa vuoi?", srvTaxi:"Taxi", srvMoto:"Moto", srvColis:"Pacco", srvFood:"Cibo", srvAchat:"Spesa", srvFacture:"Bollette", trackBtn:"🔍 Traccia", footer:"Tutti i diritti riservati.", navHome:"Home", navOrders:"Ordini", navTrack:"Traccia", navAccount:"Profilo" },
+  en: { splashTagline:"Fast & Secure", reclamation:"Complaints", heroTitle:"Don't move... Mosrati Express moves!", heroSubtitle:"Your partner", promo:"Special: 10% off 1st order!", servicesTitle:"What do you need?", srvTaxi:"Taxi", srvMoto:"Moto", srvColis:"Package", srvFood:"Food", srvAchat:"Shopping", srvFacture:"Bills", trackBtn:"🔍 Track", footer:"All rights reserved.", navHome:"Home", navOrders:"Orders", navTrack:"Track", navAccount:"Account" }
 };
 window.setLanguage = (lang) => {
   document.documentElement.lang = lang;
@@ -605,15 +657,23 @@ window.submitOrder = async function(ev, service, type) {
     data.toLng = lastDistance[type].to.lng;
     data.distanceKm = lastDistance[type].km;
     data.durationMin = lastDistance[type].min;
-    data.estimatedPrice = lastDistance[type].price;
+    data.estimatedPrice = parseFloat(lastDistance[type].price);
+    
+    // Promo Code Logic
+    const promo = (data.promo_code || '').trim().toUpperCase();
+    if (promo === 'MOSRATI10') {
+        data.promoCode = promo;
+        const discount = data.estimatedPrice * 0.10;
+        data.promoDiscount = discount.toFixed(2);
+        data.estimatedPrice = (data.estimatedPrice - discount).toFixed(2);
+    }
   }
   try {
     await set(ref(db, 'commandes/' + data.code), data);
     localStorage.setItem('lastOrder', data.code);
     localStorage.setItem('lastOrderTime', Date.now());
     
-    // ✅ بعث الإشعار لـ ntfy
-    const notifyMsg = `🔔 طلبية جديدة!\n🆔 ${data.code}\n📦 ${service}\n👤 ${data.name}\n📞 ${data.phone}\n📍 ${data.from}\n🏁 ${data.to || '-'}\n💰 ${data.estimatedPrice || 0} DT`;
+    const notifyMsg = `🔔 طلبية جديدة!\n🆔 ${data.code}\n📦 ${service}\n👤 ${data.name}\n📞 ${data.phone}\n📍 ${data.from}\n🏁 ${data.to || '-'}\n💰 ${data.estimatedPrice} DT\n${data.promoCode ? '🎁 خصم: '+data.promoCode : ''}`;
     sendNotification(notifyMsg);
 
     closeModal('modal-' + (type === 'mekla' ? 'mat3em' : type));
@@ -632,6 +692,8 @@ window.getTracking = async function() {
   if (trackingListener) trackingListener();
   if (trackingMap) { trackingMap.remove(); trackingMap = null; }
   window.trackingDriverMarker = null;
+  if(trackingPolyline) { trackingPolyline = null; }
+  
   const snap = await get(child(ref(db, 'commandes/' + code)));
   if (!snap.exists()) { alert('الكود غير موجود!'); return; }
   renderTracking(snap.val(), code);
@@ -647,12 +709,30 @@ function renderTracking(data, code) {
   if (data.status === 'assigned') st = '<span style="color:green">🛵 المندوب في الطريق</span>';
   if (data.status === 'confirmed') st = '<span style="color:green">✅ مؤكدة</span>';
   if (data.status === 'delivered') st = '<span style="color:green">🎉 تم التسليم</span>';
+  
   if (data.livreurName) {
-    driver = `<hr><p><b>🛵 المندوب:</b> ${data.livreurName}</p><p><b>📞 هاتفه:</b> <a href="tel:${data.livreurPhone}" style="color:var(--blue)">${data.livreurPhone}</a></p><button class="btn" style="background:var(--blue);margin-top:10px" onclick="openChat('${code}','client')"><i class="fas fa-comments"></i> محادثة المندوب</button>`;
+    driver = `<hr><p><b>🛵 المندوب:</b> ${data.livreurName}</p><p><b>📞 هاتفه:</b> <a href="tel:${data.livreurPhone}" style="color:var(--blue)">${data.livreurPhone}</a></p>
+    <div style="display:flex;gap:5px;margin-top:10px">
+        <button class="btn" style="background:var(--blue);flex:1;" onclick="openChat('${code}','client')"><i class="fas fa-comments"></i> محادثة</button>
+        <button class="btn" style="background:var(--green);flex:1;" onclick="shareTrackingLink('${code}')"><i class="fas fa-share-alt"></i> شارك</button>
+    </div>`;
   }
-  div.innerHTML = `<h3 style="text-align:center">الطلبية ${code}</h3><p><b>الحالة:</b> ${st}</p><hr><p><b>المجموع:</b> ${data.total || 0} DT</p>${data.distanceKm ? `<p><b>المسافة:</b> ${data.distanceKm} كم (~${data.durationMin} دقيقة)</p>` : ''}${driver}${actions}${(data.status === 'assigned' || data.status === 'confirmed') && data.fromLat ? '<div id="tracking-map"></div>' : ''}`;
+  
+  let etaText = '';
+  if (data.distanceKm && data.status === 'assigned') {
+      etaText = `<p style="color:var(--green);font-weight:bold;margin-top:5px"><i class="fas fa-motorcycle"></i> يوصلك في حدود: ${data.durationMin} دقيقة (ETA)</p>`;
+  }
+
+  div.innerHTML = `<h3 style="text-align:center">الطلبية ${code}</h3><p><b>الحالة:</b> ${st}</p><hr><p><b>المجموع:</b> ${data.total || data.estimatedPrice || 0} DT ${data.promoCode ? `<span style="color:var(--green);font-size:12px">(خصم مطبق)</span>` : ''}</p>${etaText}${driver}${actions}${(data.status === 'assigned' || data.status === 'confirmed') && data.fromLat ? '<div id="tracking-map"></div>' : ''}`;
+  
   if ((data.status === 'assigned' || data.status === 'confirmed') && data.fromLat) setTimeout(() => initTrackingMap(data), 200);
 }
+
+window.shareTrackingLink = (code) => {
+    const link = window.location.href.split('?')[0] + '?track=' + code;
+    const msg = `🚚 تتبع طلبيتك مباشرة على الخريطة من هنا:\n${link}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+};
 
 function initTrackingMap(data) {
   const mapDiv = document.getElementById('tracking-map');
@@ -663,9 +743,24 @@ function initTrackingMap(data) {
     L.marker([data.fromLat, data.fromLng], { icon: iconFrom }).addTo(trackingMap).bindPopup('موقعك');
     if (data.toLat) L.marker([data.toLat, data.toLng], { icon: iconTo }).addTo(trackingMap).bindPopup('الوجهة');
   }
+  
   if (data.driverLocation) {
     if (window.trackingDriverMarker) window.trackingDriverMarker.setLatLng([data.driverLocation.lat, data.driverLocation.lng]);
     else window.trackingDriverMarker = L.marker([data.driverLocation.lat, data.driverLocation.lng], { icon: iconDriver }).addTo(trackingMap).bindPopup('المندوب');
+
+    // Draw Polyline route for driver to destination
+    const destLat = data.toLat || data.fromLat;
+    const destLng = data.toLng || data.fromLng;
+    
+    fetch(`https://router.project-osrm.org/route/v1/driving/${data.driverLocation.lng},${data.driverLocation.lat};${destLng},${destLat}?overview=full&geometries=geojson`)
+      .then(r => r.json())
+      .then(d => {
+        if (d.routes && d.routes.length > 0) {
+            const coords = d.routes[0].geometry.coordinates.map(c => [c[1], c[0]]);
+            if (trackingPolyline) trackingMap.removeLayer(trackingPolyline);
+            trackingPolyline = L.polyline(coords, {color: 'var(--blue)', weight: 4}).addTo(trackingMap);
+        }
+      }).catch(e => {});
   }
   setTimeout(() => trackingMap.invalidateSize(), 200);
 }
@@ -756,7 +851,18 @@ window.loadActiveOrders = async () => {
   list.innerHTML = '';
   let activeCount = 0;
   if (snap.exists()) {
-    Object.values(snap.val()).filter(o => !['delivered','refused'].includes(o.status)).reverse().forEach(o => {
+    const ordersArr = Object.values(snap.val()).filter(o => !['delivered','refused'].includes(o.status)).reverse();
+    
+    // Voice notification for admin
+    if (ordersArr.length > 0 && ordersArr[0].code !== lastAdminOrder) {
+        lastAdminOrder = ordersArr[0].code;
+        localStorage.setItem('lastAdminOrder', lastAdminOrder);
+        if(ordersArr[0].status === 'pending') {
+            speak(`طلباية جديدة من ${ordersArr[0].name || 'عميل'}`);
+        }
+    }
+
+    ordersArr.forEach(o => {
       activeCount++;
       let timeStr = new Date(o.createdAt).toLocaleTimeString('ar-TN', {hour:'2-digit',minute:'2-digit'});
       let details = '';
@@ -765,6 +871,8 @@ window.loadActiveOrders = async () => {
       if (o.service.includes('Fawtir')) details = `<p>🧾 ${o.bill_ref} - ${o.bill_amount} DT</p>`;
       if (o.service.includes('كوليس')) details = `<p>📦 ${o.receiver_phone} | ${o.size} | ${o.cod_amount} DT</p>`;
       if (o.notes) details += `<p>📝 ${o.notes}</p>`;
+      if (o.promoCode) details += `<p style="color:var(--green)">🎁 خصم: ${o.promoCode} (-${o.promoDiscount} DT)</p>`;
+
       list.innerHTML += `<div class="admin-item"><h4>${o.service} - ${o.code} <span style="color:orange">(${o.status})</span></h4><p style="font-size:11px;color:gray">⏰ ${timeStr}</p><p>👤 ${o.name} - <a href="tel:${o.phone}" style="color:blue;font-weight:bold">📞 ${o.phone}</a></p><p>📍 ${o.from}</p>${details}<div class="form-row"><div class="form-group"><label>السوم (DT)</label><input type="number" id="soum-${o.code}" value="${o.soum||0}" oninput="document.getElementById('total-${o.code}').value=this.value"></div><div class="form-group"><label>المجموع (DT)</label><input type="number" id="total-${o.code}" value="${o.total||o.soum||0}"></div></div><div class="form-group"><label>ملاحظة</label><input type="text" id="note-${o.code}" value="${o.adminNote||''}"></div><div style="display:flex;gap:5px;margin-top:10px"><button class="btn btn-small" style="background:#007bff" onclick="sendOrderToClient('${o.code}')">💰 إرسال السعر</button><button class="btn btn-small" style="background:#28a745" onclick="sendToLivreur('${o.code}')">🛵 توجيه للمندوب</button></div><div style="display:flex;gap:5px;margin-top:5px"><button class="btn btn-small" style="background:var(--orange)" onclick="manualConfirm('${o.code}')">✅ تأكيد يدوي</button><button class="btn btn-small" style="background:#dc3545" onclick="deleteOrder('${o.code}')">🗑️ حذف</button></div>${o.status === 'assigned' ? `<button class="btn btn-small" style="background:#28a745;margin-top:5px" onclick="markAsDelivered('${o.code}')">🎉 تم التسليم</button>` : ''}</div>`;
     });
   }
@@ -884,21 +992,51 @@ window.logoutDriver = () => {
 
 function loadDriverOrders(phone) {
   const list = document.getElementById('driver-orders-list');
+  const walletBox = document.getElementById('driver-wallet');
+  
   if (driverListener) driverListener();
   const q = query(ref(db, 'commandes'), orderByChild('livreurPhone'), equalTo(phone));
+  
   driverListener = onValue(q, (snap) => {
     list.innerHTML = '';
+    walletBox.style.display = 'block';
+    
     if (snap.exists()) {
       let found = false;
+      let todayEarnings = 0;
+      let todayCount = 0;
+      let pendingVoiceOrder = '';
+      
       snap.forEach(c => {
         const o = c.val();
-        if (o.status === 'assigned') {
+        
+        if (o.status === 'delivered') {
+            const deliveryDate = new Date(o.deliveredAt);
+            const today = new Date();
+            if (deliveryDate.toDateString() === today.toDateString()) {
+                todayEarnings += parseFloat(o.total || 0);
+                todayCount++;
+            }
+        } else if (o.status === 'assigned') {
           found = true;
-          list.innerHTML += `<div class="driver-card"><h4>${o.service} - ${o.code}</h4><p>👤 ${o.name} - <a href="tel:${o.phone}">📞 اتصل</a></p><p>📍 منين: ${o.from}</p>${o.to ? `<p>🏁 لوين: ${o.to}</p>` : ''}<div style="display:flex;gap:5px;margin-top:10px"><button class="btn btn-small" style="background:#007bff" onclick="openChat('${o.code}','driver')"><i class="fas fa-comments"></i> شات</button><button class="btn btn-small" style="background:var(--orange)" onclick="shareDriverLocation('${o.code}')"><i class="fas fa-map-marker-alt"></i> شارك موقعي</button><button class="btn btn-small" style="background:#28a745" onclick="driverDeliver('${o.code}')"><i class="fas fa-check"></i> تم التسليم</button></div></div>`;
+          if (o.code !== lastDriverOrder) { pendingVoiceOrder = o.code; }
+          
+          list.innerHTML += `<div class="driver-card"><h4>${o.service} - ${o.code}</h4><p>👤 ${o.name} - <a href="tel:${o.phone}">📞 اتصل</a></p><p>📍 منين: ${o.from}</p>${o.to ? `<p>🏁 لوين: ${o.to}</p>` : ''}<p style="color:var(--green);font-weight:bold">💰 السوم: ${o.total || o.estimatedPrice} DT</p><div style="display:flex;gap:5px;margin-top:10px"><button class="btn btn-small" style="background:#007bff" onclick="openChat('${o.code}','driver')"><i class="fas fa-comments"></i> شات</button><button class="btn btn-small" style="background:var(--orange)" onclick="shareDriverLocation('${o.code}')"><i class="fas fa-map-marker-alt"></i> شارك موقعي</button><button class="btn btn-small" style="background:#28a745" onclick="driverDeliver('${o.code}')"><i class="fas fa-check"></i> تم التسليم</button></div></div>`;
         }
       });
+      
+      if (pendingVoiceOrder) {
+          lastDriverOrder = pendingVoiceOrder;
+          localStorage.setItem('lastDriverOrder', lastDriverOrder);
+          speak("عندك طلبية جديدة!");
+      }
+      
+      walletBox.innerHTML = `<h3>محفظة اليوم 💰</h3><div class="wallet-amount">${todayEarnings.toFixed(2)} DT</div><div class="wallet-stats"><span>🛵 ${todayCount} طلبية</span></div>`;
       if (!found) list.innerHTML = '<p style="text-align:center">لا توجد طلبيات جديدة.</p>';
-    } else list.innerHTML = '<p style="text-align:center">لا توجد طلبيات جديدة.</p>';
+    } else {
+        walletBox.innerHTML = `<h3>محفظة اليوم 💰</h3><div class="wallet-amount">0.00 DT</div><div class="wallet-stats"><span>🛵 0 طلبية</span></div>`;
+        list.innerHTML = '<p style="text-align:center">لا توجد طلبيات جديدة.</p>';
+    }
   });
 }
 
@@ -960,7 +1098,7 @@ window.loadMyOrders = async function() {
       if (st === 'confirmed') st = '✅ مؤكدة';
       if (st === 'delivered') st = '🎉 مسلمة';
       if (st === 'refused') st = '❌ مرفوضة';
-      list.innerHTML += `<div class="order-history-item" onclick="openModal('modal-tracking'); document.getElementById('tracking-code').value='${o.code}'; getTracking();"><div class="order-code">${o.service} - ${o.code}</div><div class="order-status">${st} • ${o.total || 0} DT</div></div>`;
+      list.innerHTML += `<div class="order-history-item" onclick="openModal('modal-tracking'); document.getElementById('tracking-code').value='${o.code}'; getTracking();"><div class="order-code">${o.service} - ${o.code}</div><div class="order-status">${st} • ${o.total || o.estimatedPrice || 0} DT</div></div>`;
     });
   } else list.innerHTML = '<p style="text-align:center;color:#888">ما فماش طلبيات</p>';
 };
