@@ -1,472 +1,441 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Mosrati Express | توصيل سريع وآمن</title>
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#f37021">
-    <link rel="apple-touch-icon" href="logo.png">
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Mosrati Express | Livraison Rapide</title>
+<meta name="theme-color" content="#f37021">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css" />
+<style>
+:root{--orange:#f37021;--black:#111;--white:#fff;--grey:#f8f9fa;--dark-grey:#222;--red:#dc3545;--green:#28a745;--blue:#007bff}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:var(--black);color:var(--black);overflow-x:hidden}
 
-    <style>
-        :root { --orange: #f37021; --black: #111111; --white: #ffffff; --grey: #f8f9fa; --dark-grey: #222; --red: #dc3545; --green: #28a745; --blue: #007bff; }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
-        body { background-color: var(--black); color: var(--black); overflow-x: hidden; }
-        
-        /* Splash Screen */
-        #splash-screen { position: fixed; inset: 0; background-color: var(--black); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 99999; transition: opacity 0.5s ease-out; }
-        #splash-screen.hidden { opacity: 0; pointer-events: none; }
-        #splash-logo { width: 90%; max-width: 400px; max-height: 80vh; object-fit: contain; border-radius: 15px; }
-        .loading-dots { display: flex; gap: 8px; margin-top: 20px; }
-        .loading-dots span { width: 10px; height: 10px; background-color: var(--orange); border-radius: 50%; animation: bounce 1.4s infinite ease-in-out both; }
-        .loading-dots span:nth-child(1) { animation-delay: -0.32s; } .loading-dots span:nth-child(2) { animation-delay: -0.16s; }
-        @keyframes bounce { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
+#splash-screen{position:fixed;inset:0;background:var(--black);display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:99999;transition:opacity .6s}
+#splash-screen.hidden{opacity:0;pointer-events:none}
+#splash-gif{width:85%;max-width:360px;max-height:65vh;object-fit:contain;border-radius:15px;display:block}
+#splash-logo{width:85%;max-width:360px;max-height:65vh;object-fit:contain;border-radius:15px;display:none}
+#splash-fallback{display:none;color:var(--orange);font-size:34px;font-weight:900;text-align:center;padding:20px;line-height:1.3}
+#splash-fallback small{display:block;color:#888;font-size:14px;margin-top:10px;font-weight:600}
+.loading-dots{display:flex;gap:8px;margin-top:25px}
+.loading-dots span{width:10px;height:10px;background:var(--orange);border-radius:50%;animation:bounce 1.4s infinite ease-in-out both}
+.loading-dots span:nth-child(1){animation-delay:-.32s}
+.loading-dots span:nth-child(2){animation-delay:-.16s}
+@keyframes bounce{0%,80%,100%{transform:scale(0)}40%{transform:scale(1)}}
 
-        #main-content { display: none; background-color: var(--grey); min-height: 100vh; }
-        #main-content.active { display: block; }
+#main-content{display:none;background:var(--grey);min-height:100vh}
+#main-content.active{display:block}
 
-        /* Toast */
-        #toast { visibility: hidden; min-width: 250px; background-color: var(--black); color: var(--white); text-align: center; border-radius: 20px; padding: 12px; position: fixed; z-index: 100000; left: 50%; bottom: 20px; transform: translateX(-50%); font-size: 14px; font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.3); border: 2px solid var(--orange); display: flex; align-items: center; justify-content: center; gap: 8px; opacity: 0; transition: opacity 0.3s, bottom 0.3s; }
-        #toast.show { visibility: visible; opacity: 1; bottom: 30px; }
-        #toast i { color: var(--orange); font-size: 18px; }
+#toast{visibility:hidden;min-width:250px;background:var(--black);color:var(--white);text-align:center;border-radius:20px;padding:12px 16px;position:fixed;z-index:100000;left:50%;bottom:20px;transform:translateX(-50%);font-size:14px;font-weight:bold;box-shadow:0 4px 15px rgba(0,0,0,.3);border:2px solid var(--orange);display:flex;align-items:center;justify-content:center;gap:8px;opacity:0;transition:opacity .3s,bottom .3s}
+#toast.show{visibility:visible;opacity:1;bottom:30px}
+#toast i{color:var(--orange);font-size:18px}
 
-        /* Header */
-        header { background-color: var(--black); color: var(--white); padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.2); position: sticky; top: 0; z-index: 100; }
-        .secret-trigger-admin, .secret-trigger-driver { display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; }
-        .logo-img { height: 45px; width: auto; max-width: 120px; object-fit: contain; border-radius: 8px; }
-        .logo-text { font-size: 18px; font-weight: 900; color: var(--white); }
-        .logo-text span { color: var(--orange); }
-        
-        .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
-        .header-phone { font-weight: 700; font-size: 14px; color: var(--orange); text-decoration: none; display: flex; align-items: center; gap: 5px; direction: ltr; }
-        .header-buttons { display: flex; gap: 6px; align-items: center; }
-        .facebook-btn, .reclamation-btn { background: var(--red); color: white; font-size: 12px; padding: 5px 10px; border-radius: 15px; cursor: pointer; display: flex; align-items: center; gap: 5px; border: none; font-weight: bold; }
-        .facebook-btn { background: #1877f2; }
+header{background:var(--black);color:var(--white);padding:10px 12px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.2);position:sticky;top:0;z-index:100;flex-wrap:wrap;gap:6px}
+.logo-text{font-size:17px;font-weight:900;color:var(--white);user-select:none;display:flex;align-items:center;gap:6px;cursor:pointer;padding:4px;border-radius:8px}
+.logo-img{height:40px;width:auto;max-width:110px;object-fit:contain;border-radius:6px}
+.logo-text .express-word{color:var(--orange);display:inline-block;padding:2px 6px;border-radius:5px;transition:background .2s;cursor:pointer}
+.logo-text .express-word:active{background:rgba(243,112,33,.4)}
 
-        /* Hero */
-        .hero { background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?q=80&w=1920&auto=format&fit=crop') center/cover; color: var(--white); text-align: center; padding: 30px 15px; }
-        .hero h1 { color: var(--orange); margin-bottom: 8px; font-size: 24px; font-weight: 900; }
-        .hero p { font-size: 16px; font-weight: 600; }
+.header-right{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.header-phone{font-weight:700;font-size:13px;color:var(--orange);text-decoration:none;display:flex;align-items:center;gap:5px;direction:ltr}
+.header-buttons{display:flex;gap:6px;align-items:center}
+.facebook-btn,.reclamation-btn{background:var(--red);color:#fff;font-size:11px;padding:5px 9px;border-radius:15px;cursor:pointer;display:flex;align-items:center;gap:4px;border:none;font-weight:bold;font-family:'Cairo'}
+.facebook-btn{background:#1877f2}
 
-        /* Services */
-        .services { padding: 20px 10px; text-align: center; background: var(--white); }
-        .services h2 { font-size: 22px; margin-bottom: 20px; color: var(--dark-grey);}
-        .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 600px; margin: 0 auto; }
-        .service-card { background: var(--grey); padding: 20px 10px; border-radius: 15px; border: 1px solid #eee; border-bottom: 4px solid var(--orange); transition: 0.2s; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 3px 8px rgba(0,0,0,0.06);}
-        .service-card:active { transform: scale(0.95); }
-        .service-card i { font-size: 35px; color: var(--orange); margin-bottom: 10px; }
-        .service-card h3 { font-size: 15px; font-weight: 700; text-align: center; color: var(--dark-grey); line-height: 1.4;}
-        footer { text-align: center; padding: 15px; background: var(--black); color: #888; font-size: 13px; font-weight: bold; }
+/* 🌍 Language selector avec drapeaux */
+.lang-selector{display:flex;gap:4px;margin-top:6px;background:#1a1a1a;padding:4px;border-radius:22px;border:1px solid #333;align-items:center}
+.lang-btn{background:transparent;border:none;font-size:18px;padding:4px 8px;border-radius:16px;cursor:pointer;transition:.2s;line-height:1;display:flex;align-items:center;justify-content:center;min-width:34px}
+.lang-btn:hover{background:rgba(255,255,255,.08)}
+.lang-btn.active{background:var(--orange);box-shadow:0 2px 6px rgba(243,112,33,.5);transform:scale(1.08)}
+.lang-btn:active{transform:scale(.9)}
 
-        /* Modals */
-        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 9999; justify-content: center; align-items: center; backdrop-filter: blur(3px); overflow-y: auto;}
-        .modal-content { background: var(--white); padding: 20px 15px; border-radius: 20px; width: 95%; max-width: 420px; max-height: 90vh; overflow-y: auto; position: relative; border-top: 5px solid var(--orange); margin: 20px auto;}
-        .close-btn { position: absolute; top: 10px; left: 15px; font-size: 30px; cursor: pointer; color: var(--dark-grey); font-weight: bold; z-index: 10;}
-        .modal-content h2 { font-size: 20px; margin-bottom: 15px; text-align: center; color: var(--orange); }
-        
-        /* Forms */
-        .form-group { margin-bottom: 12px; text-align: right; }
-        .form-group label { display: block; margin-bottom: 5px; font-weight: 700; font-size: 14px; color: var(--dark-grey); }
-        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 10px; font-size: 15px; font-family: 'Cairo', sans-serif; background: #fafafa; transition: 0.3s; outline: none;}
-        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--orange); background: #fff; }
-        .form-row { display: flex; gap: 10px; }
-        .form-row .form-group { flex: 1; }
-        
-        .btn { background-color: var(--orange); color: var(--white); padding: 12px; font-size: 16px; font-weight: 700; border-radius: 10px; border: none; width: 100%; cursor: pointer; transition: 0.3s; display: flex; justify-content: center; align-items: center; gap: 8px; font-family: 'Cairo', sans-serif; margin-top: 10px; box-shadow: 0 4px 10px rgba(243, 112, 33, 0.3);}
-        .btn:active { transform: scale(0.98); }
-        .btn-small { padding: 8px; font-size: 13px; margin-top: 5px; }
-        .btn-gps { background-color: var(--black); color: var(--white); padding: 12px; font-size: 14px; font-weight: 700; border-radius: 10px; border: none; width: 100%; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; margin-bottom: 10px; }
-        
-        .modal-price-box { background: #fff3e0; border: 2px dashed var(--orange); padding: 12px; text-align: center; border-radius: 10px; margin: 15px 0; display: none; }
-        .modal-price-box h3 { font-size: 15px; }
-        .modal-price-box span { color: var(--orange); font-size: 22px; font-weight: 900; }
-        .note-text { font-size: 11px; color: #d9534f; margin-top: 5px; display: block; text-align: center; font-weight: bold;}
-        
-        .modal-map-container { height: 220px; width: 100%; border-radius: 10px; margin-bottom: 12px; border: 1px solid #ddd; display: none; z-index: 1; }
-        .leaflet-control-geocoder { border-radius: 10px !important; margin: 10px auto !important; float: none !important; width: 90% !important; max-width: 300px; }
-        .leaflet-control-geocoder-form input { padding: 10px !important; font-size: 14px !important; font-family: 'Cairo', sans-serif !important; }
+.hero{background:linear-gradient(rgba(0,0,0,.8),rgba(0,0,0,.6)),url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?q=80&w=1920&auto=format&fit=crop') center/cover;color:var(--white);text-align:center;padding:30px 15px}
+.hero h1{color:var(--orange);margin-bottom:8px;font-size:22px;font-weight:900}
+.hero p{font-size:15px;font-weight:600}
 
-        /* Tracking & Chat */
-        .waiting-screen { text-align: center; padding: 20px 10px; }
-        .waiting-screen i.spinner { font-size: 45px; color: var(--orange); animation: spin 1s linear infinite; margin-bottom: 15px; display: inline-block; }
-        @keyframes spin { 100% { transform: rotate(360deg); } }
-        .waiting-screen h3 { font-size: 20px; color: var(--orange); margin-bottom: 10px; }
-        .waiting-screen p { font-size: 15px; color: #555; line-height: 1.6; }
-        .waiting-screen .code-badge { background: var(--black); color: var(--orange); padding: 10px 20px; border-radius: 25px; font-size: 18px; font-weight: 900; display: inline-block; margin: 15px 0; letter-spacing: 1px; }
-        .tracking-box { background: #f9f9f9; border-radius: 12px; padding: 15px; margin-top: 15px; display: none; border: 2px solid var(--orange); font-size: 15px;}
-        .tracking-box p { margin-bottom: 8px;}
-        .tracking-actions { display: flex; gap: 10px; margin-top: 15px; }
-        .tracking-actions button { flex: 1; padding: 12px; font-size: 15px; border-radius: 10px; border: none; cursor: pointer; font-weight: bold; color: white; }
-        #tracking-map { height: 250px; border-radius: 10px; margin: 15px 0; border: 1px solid #ccc; z-index: 1; }
-        
-        /* Chat System */
-        #chat-container { display: none; flex-direction: column; height: 300px; border: 1px solid #ddd; border-radius: 10px; margin-top: 15px; background: #fff; }
-        #chat-messages { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
-        .msg { max-width: 80%; padding: 8px 12px; border-radius: 10px; font-size: 14px; }
-        .msg-client { background: var(--orange); color: white; align-self: flex-start; border-bottom-right-radius: 0; }
-        .msg-driver { background: #eee; color: black; align-self: flex-end; border-bottom-left-radius: 0; }
-        .chat-input-box { display: flex; border-top: 1px solid #ddd; padding: 5px; }
-        .chat-input-box input { flex: 1; border: none; padding: 10px; outline: none; font-family: 'Cairo'; }
-        .chat-input-box button { background: var(--orange); color: white; border: none; padding: 0 15px; border-radius: 5px; cursor: pointer; }
+.promo-bar{background:var(--orange);color:#fff;text-align:center;padding:6px;font-size:12px;font-weight:bold}
 
-        /* Admin & Driver Dashboard */
-        .admin-tabs { display: flex; gap: 5px; margin-bottom: 15px; position: relative;}
-        .admin-tab { flex: 1; padding: 10px 5px; text-align: center; background: #eee; cursor: pointer; border-radius: 8px; font-weight: bold; font-size: 13px;}
-        .admin-tab.active { background: var(--orange); color: white; }
-        .tab-content { display: none; }
-        .tab-content.active { display: block; }
-        .admin-item { background: #fff; border: 1px solid #ddd; padding: 12px; margin-bottom: 10px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);}
-        .admin-item h4 { color: var(--orange); margin-bottom: 8px; font-size: 15px; border-bottom: 1px dashed #eee; padding-bottom: 5px;}
-        .admin-item p { font-size: 13px; margin-bottom: 5px; color: #333; line-height: 1.5;}
-        .admin-item input { width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px;}
-        .badge-count { position: absolute; top: -6px; right: -6px; background: red; color: white; font-size: 11px; padding: 2px 6px; border-radius: 50%; font-weight: bold; display: none; }
-        .driver-card { background: #fff; border-right: 5px solid var(--blue); padding: 15px; margin-bottom: 15px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-        
-        /* Floating WhatsApp */
-        .whatsapp-float { position: fixed; bottom: 20px; right: 20px; background: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); z-index: 1000; text-decoration: none; }
-    </style>
+.services{padding:20px 10px;text-align:center;background:var(--white)}
+.services h2{font-size:22px;margin-bottom:20px;color:var(--dark-grey)}
+.services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:600px;margin:0 auto}
+.service-card{background:var(--grey);padding:20px 10px;border-radius:15px;border:1px solid #eee;border-bottom:4px solid var(--orange);transition:.2s;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.06)}
+.service-card:active{transform:scale(.95)}
+.service-card i{font-size:35px;color:var(--orange);margin-bottom:10px}
+.service-card h3{font-size:15px;font-weight:700;text-align:center;color:var(--dark-grey);line-height:1.4}
+footer{text-align:center;padding:15px;background:var(--black);color:#888;font-size:13px;font-weight:bold}
+
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9999;justify-content:center;align-items:flex-start;backdrop-filter:blur(3px);overflow-y:auto;padding:15px 10px}
+.modal.show{display:flex}
+.modal-content{background:var(--white);padding:20px 15px;border-radius:20px;width:100%;max-width:420px;max-height:90vh;overflow-y:auto;position:relative;border-top:5px solid var(--orange);margin:auto}
+.close-btn{position:absolute;top:10px;left:15px;font-size:28px;cursor:pointer;color:var(--dark-grey);font-weight:bold;z-index:10;line-height:1;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#f0f0f0}
+.modal-content h2{font-size:20px;margin-bottom:15px;text-align:center;color:var(--orange)}
+
+.form-group{margin-bottom:12px;text-align:right}
+.form-group label{display:block;margin-bottom:5px;font-weight:700;font-size:14px;color:var(--dark-grey)}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:15px;font-family:'Cairo',sans-serif;background:#fafafa;outline:none}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--orange);background:#fff}
+.form-row{display:flex;gap:10px}
+.form-row .form-group{flex:1}
+
+.btn{background:var(--orange);color:var(--white);padding:12px;font-size:16px;font-weight:700;border-radius:10px;border:none;width:100%;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:8px;font-family:'Cairo';margin-top:10px;box-shadow:0 4px 10px rgba(243,112,33,.3)}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.6}
+.btn-small{padding:8px;font-size:13px;margin-top:5px}
+.btn-gps{background:var(--black);color:var(--white);padding:12px;font-size:14px;font-weight:700;border-radius:10px;border:none;width:100%;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:10px;font-family:'Cairo'}
+
+.modal-price-box{background:#fff3e0;border:2px dashed var(--orange);padding:12px;text-align:center;border-radius:10px;margin:15px 0;display:none}
+.modal-price-box h3{font-size:15px}
+.modal-price-box span{color:var(--orange);font-size:22px;font-weight:900}
+.note-text{font-size:11px;color:#d9534f;margin-top:5px;display:block;text-align:center;font-weight:bold}
+
+.modal-map-container{height:220px;width:100%;border-radius:10px;margin-bottom:12px;border:1px solid #ddd;display:none;z-index:1}
+.leaflet-control-geocoder{border-radius:10px!important;margin:10px auto!important;float:none!important;width:90%!important;max-width:300px}
+.leaflet-control-geocoder-form input{padding:10px!important;font-size:14px!important;font-family:'Cairo',sans-serif!important}
+
+.tracking-box{background:#f9f9f9;border-radius:12px;padding:15px;margin-top:15px;display:none;border:2px solid var(--orange);font-size:15px}
+.tracking-box p{margin-bottom:8px}
+.tracking-actions{display:flex;gap:10px;margin-top:15px}
+.tracking-actions button{flex:1;padding:12px;font-size:15px;border-radius:10px;border:none;cursor:pointer;font-weight:bold;color:#fff}
+.btn-confirm{background:var(--green)}
+.btn-refuse{background:var(--red)}
+#tracking-map{height:250px;border-radius:10px;margin:15px 0;border:1px solid #ccc;z-index:1}
+
+#chat-container{display:flex;flex-direction:column;height:300px;border:1px solid #ddd;border-radius:10px;margin-top:15px;background:#fff}
+#chat-messages{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:80%;padding:8px 12px;border-radius:10px;font-size:14px;word-wrap:break-word}
+.msg-client{background:var(--orange);color:#fff;align-self:flex-start;border-bottom-right-radius:0}
+.msg-driver{background:#eee;color:#000;align-self:flex-end;border-bottom-left-radius:0}
+.chat-input-box{display:flex;border-top:1px solid #ddd;padding:5px}
+.chat-input-box input{flex:1;border:none;padding:10px;outline:none;font-family:'Cairo';background:transparent}
+.chat-input-box button{background:var(--orange);color:#fff;border:none;padding:0 15px;border-radius:5px;cursor:pointer}
+
+.admin-tabs{display:flex;gap:5px;margin-bottom:15px;position:relative}
+.admin-tab{flex:1;padding:10px 5px;text-align:center;background:#eee;cursor:pointer;border-radius:8px;font-weight:bold;font-size:12px}
+.admin-tab.active{background:var(--orange);color:#fff}
+.tab-content{display:none}
+.tab-content.active{display:block}
+.admin-item{background:#fff;border:1px solid #ddd;padding:12px;margin-bottom:10px;border-radius:10px}
+.admin-item h4{color:var(--orange);margin-bottom:8px;font-size:14px;border-bottom:1px dashed #eee;padding-bottom:5px}
+.admin-item p{font-size:13px;margin-bottom:5px;color:#333;line-height:1.5}
+.admin-item input{width:100%;padding:8px;margin-top:5px;border:1px solid #ccc;border-radius:6px;font-size:14px}
+.badge-count{position:absolute;top:-6px;right:-6px;background:red;color:#fff;font-size:11px;padding:2px 6px;border-radius:50%;font-weight:bold;display:none}
+.driver-card{background:#fff;border-right:5px solid var(--blue);padding:15px;margin-bottom:15px;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,.1)}
+
+.rating-stars{display:flex;justify-content:center;gap:10px;margin:20px 0;font-size:40px;color:#ddd}
+.rating-stars i{cursor:pointer;transition:.2s}
+.rating-stars i.active{color:#ffc107}
+
+.whatsapp-float{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;width:55px;height:55px;border-radius:50%;display:flex;justify-content:center;align-items:center;font-size:28px;box-shadow:0 4px 15px rgba(0,0,0,.3);z-index:1000;text-decoration:none}
+</style>
 </head>
 <body>
 
-    <div id="splash-screen">
-        <img src="splash.gif" id="splash-logo" alt="Mosrati Express" onerror="this.src='logo.png'">
-        <div class="loading-dots"><span></span><span></span><span></span></div>
-    </div>
+<!-- SPLASH: GIF أولاً → logo.png → نص -->
+<div id="splash-screen">
+    <img src="splash.gif" id="splash-gif" alt="Mosrati Express"
+         onerror="this.style.display='none';var lg=document.getElementById('splash-logo');lg.style.display='block';lg.onerror=function(){this.style.display='none';document.getElementById('splash-fallback').style.display='block';};">
+    <img src="logo.png" id="splash-logo" alt="Mosrati Express">
+    <div id="splash-fallback">Mosrati <span style="color:#fff;">Express</span><small>Livraison Rapide &amp; Sécurisée</small></div>
+    <div class="loading-dots"><span></span><span></span><span></span></div>
+</div>
 
-    <div id="toast"><i class="fas fa-check-circle"></i><span id="toast-message">جاري...</span></div>
+<div id="toast"><i class="fas fa-check-circle"></i><span id="toast-message">...</span></div>
 
-    <div id="main-content">
-        <header>
-            <!-- Admin Trigger: 5 clicks on Logo -->
-            <div class="secret-trigger-admin" onclick="triggerAdmin()">
-                <img src="logo.png" class="logo-img" alt="Logo" onerror="this.style.display='none'">
-                <div class="logo-text">Mosrati <span>Express</span></div>
+<div id="main-content">
+    <header>
+        <!-- 5 كليكات على اللوگو = Admin | 5 كليكات على "Express" = Livreur -->
+        <div class="logo-text" onclick="triggerAdmin()">
+            <img src="logo.png" class="logo-img" alt="Logo" onerror="this.style.display='none'" onclick="event.stopPropagation();">
+            Mosrati <span class="express-word" onclick="event.stopPropagation();triggerDriver();">Express</span>
+        </div>
+        <div class="header-right">
+            <a href="tel:+21623348531" class="header-phone" onclick="playClick()"><i class="fas fa-phone-alt"></i> 23 348 531</a>
+            <div class="header-buttons">
+                <a href="https://www.facebook.com/share/1Mt1LxrL7c/" target="_blank" class="facebook-btn" onclick="playClick()"><i class="fab fa-facebook-f"></i></a>
+                <button class="reclamation-btn" onclick="openModal('modal-reclamation');playClick()"><i class="fas fa-headset"></i> <span data-i18n="recl">شكاوى</span></button>
             </div>
-            <div class="header-right">
-                <a href="tel:+21623348531" class="header-phone" onclick="playClick()"><i class="fas fa-phone-alt"></i> 23 348 531</a>
-                <div class="header-buttons">
-                    <a href="https://www.facebook.com/share/1Mt1LxrL7c/" target="_blank" class="facebook-btn" onclick="playClick()"><i class="fab fa-facebook-f"></i></a>
-                    <button class="reclamation-btn" onclick="openModal('modal-reclamation'); playClick()"><i class="fas fa-headset"></i> شكاوى</button>
+            <!-- 🌍 4 درابو -->
+            <div class="lang-selector">
+                <button class="lang-btn active" data-lang="ar" onclick="setLang('ar')" title="العربية">🇹🇳</button>
+                <button class="lang-btn" data-lang="fr" onclick="setLang('fr')" title="Français">🇫🇷</button>
+                <button class="lang-btn" data-lang="it" onclick="setLang('it')" title="Italiano">🇮🇹</button>
+                <button class="lang-btn" data-lang="en" onclick="setLang('en')" title="English">🇬🇧</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1 data-i18n="hero_title">إنت ما تتحركش... Mosrati Express تتحرك عليك!</h1>
+        <p data-i18n="hero_sub">شريكك الموثوق</p>
+    </section>
+
+    <div class="promo-bar">📢 <span data-i18n="promo">عرض خاص: خصم 10% على أول طلبية جديدة!</span></div>
+
+    <section class="services">
+        <h2 data-i18n="services_title">شنوة تحب نعملك؟</h2>
+        <div class="services-grid">
+            <div class="service-card" onclick="openModal('modal-taxi');playClick()"><i class="fas fa-car"></i><h3><span data-i18n="s_taxi">تاكسي</span><br><span data-i18n="s_taxi2">سيارة</span></h3></div>
+            <div class="service-card" onclick="openModal('modal-moto');playClick()"><i class="fas fa-motorcycle"></i><h3><span data-i18n="s_moto">موتو</span><br><span data-i18n="s_moto2">سريع</span></h3></div>
+            <div class="service-card" onclick="openModal('modal-colis');playClick()"><i class="fas fa-box-open"></i><h3><span data-i18n="s_colis">توصيل</span><br><span data-i18n="s_colis2">طلبات</span></h3></div>
+            <div class="service-card" onclick="openModal('modal-mat3em');playClick()"><i class="fas fa-hamburger"></i><h3><span data-i18n="s_mekla">جلب</span><br><span data-i18n="s_mekla2">ماكلة</span></h3></div>
+            <div class="service-card" onclick="openModal('modal-achat');playClick()"><i class="fas fa-shopping-cart"></i><h3><span data-i18n="s_achat">قضاء</span><br><span data-i18n="s_achat2">حاجيات</span></h3></div>
+            <div class="service-card" onclick="openModal('modal-facture');playClick()"><i class="fas fa-file-invoice-dollar"></i><h3><span data-i18n="s_fact">خلاص</span><br><span data-i18n="s_fact2">فواتير</span></h3></div>
+        </div>
+        <button class="btn" style="margin-top:20px;background:var(--black);" onclick="openModal('modal-tracking');playClick()"><i class="fas fa-search"></i> <span data-i18n="track_btn">تتبع طلبك</span></button>
+    </section>
+
+    <footer><p>&copy; 2024 Mosrati Express. <span data-i18n="rights">جميع الحقوق محفوظة.</span></p></footer>
+
+    <a href="https://wa.me/21623348531" class="whatsapp-float" target="_blank" onclick="playClick()"><i class="fab fa-whatsapp"></i></a>
+
+    <!-- ================= MODALS ================= -->
+
+    <!-- TAXI -->
+    <div id="modal-taxi" class="modal"><div class="modal-content">
+        <span class="close-btn" onclick="closeModal('modal-taxi')">&times;</span>
+        <h2><i class="fas fa-car"></i> <span data-i18n="s_taxi">تاكسي</span></h2>
+        <button class="btn-gps" onclick="getLocation('taxi');playClick()"><i class="fas fa-location-arrow"></i> <span data-i18n="gps_btn">وين قاعد توة؟ (GPS)</span></button>
+        <div style="font-size:12px;text-align:center;margin-bottom:5px;color:#555;"><span data-i18n="click_map">كليكي على الخريطة لتحديد الوجهة</span></div>
+        <div id="map-taxi" class="modal-map-container"></div>
+        <form onsubmit="submitOrder(event,'تاكسي سيارة','taxi')">
+            <div class="form-group"><label><i class="fas fa-user"></i> <span data-i18n="f_name">اسمك</span></label><input type="text" name="name" required></div>
+            <div class="form-group"><label><i class="fas fa-phone"></i> <span data-i18n="f_phone">رقم تليفونك</span></label><input type="tel" name="phone" required pattern="[0-9]{8}"></div>
+            <div class="form-group"><label><i class="fas fa-home"></i> <span data-i18n="f_from">منين؟</span></label><input type="text" name="from" id="taxi-from" required></div>
+            <div class="form-group"><label><i class="fas fa-flag-checkered"></i> <span data-i18n="f_to">لوين؟</span></label><input type="text" name="to" id="taxi-to" required></div>
+            <div class="modal-price-box" id="taxi-price-box"><h3><span data-i18n="price">السوم</span>: <span id="taxi-amount">0</span> DT</h3></div>
+            <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> <span data-i18n="send">إرسال الطلب</span></button>
+        </form>
+    </div></div>
+
+    <!-- MOTO -->
+    <div id="modal-moto" class="modal"><div class="modal-content">
+        <span class="close-btn" onclick="closeModal('modal-moto')">&times;</span>
+        <h2><i class="fas fa-motorcycle"></i> <span data-i18n="s_moto">موتو</span></h2>
+        <button class="btn-gps" onclick="getLocation('moto');playClick()"><i class="fas fa-location-arrow"></i> <span data-i18n="gps_btn">وين قاعد توة؟ (GPS)</span></button>
+        <div style="font-size:12px;text-align:center;margin-bottom:5px;color:#555;"><span data-i18n="click_map">كليكي على الخريطة لتحديد الوجهة</span></div>
+        <div id="map-moto" class="modal-map-container"></div>
+        <form onsubmit="submitOrder(event,'موتو','moto')">
+            <div class="form-group"><label><i class="fas fa-user"></i> <span data-i18n="f_name">اسمك</span></label><input type="text" name="name" required></div>
+            <div class="form-group"><label><i class="fas fa-phone"></i> <span data-i18n="f_phone">رقم تليفونك</span></label><input type="tel" name="phone" required pattern="[0-9]{8}"></div>
+            <div class="form-group"><label><i class="fas fa-home"></i> <span data-i18n="f_from">منين؟</span></label><input type="text" name="from" id="moto-from" required></div>
+            <div class="form-group"><label><i class="fas fa-flag-checkered"></i> <span data-i18n="f_to">لوين؟</span></label><input type="text" name="to" id="moto-to" required></div>
+            <div class="modal-price-box" id="moto-price-box"><h3><span data-i18n="price">السوم</span>: <span id="moto-amount">0</span> DT</h3></div>
+            <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> <span data-i18n="send">إرسال الطلب</span></button>
+        </form>
+    </div></div>
+
+    <!-- COLIS -->
+    <div id="modal-colis" class="modal"><div class="modal-content">
+        <span class="close-btn" onclick="closeModal('modal-colis')">&times;</span>
+        <h2><i class="fas fa-box-open"></i> <span data-i18n="s_colis">توصيل</span></h2>
+        <button class="btn-gps" onclick="getLocation('colis');playClick()"><i class="fas fa-location-arrow"></i> <span data-i18n="gps_btn">وين قاعد توة؟ (GPS)</span></button>
+        <div style="font-size:12px;text-align:center;margin-bottom:5px;color:#555;"><span data-i18n="click_map">كليكي على الخريطة لتحديد الوجهة</span></div>
+        <div id="map-colis" class="modal-map-container"></div>
+        <form onsubmit="submitOrder(event,'كوليس','colis')">
+            <div class="form-group"><label><i class="fas fa-user"></i> <span data-i18n="f_name">اسمك</span></label><input type="text" name="name" required></div>
+            <div class="form-group"><label><i class="fas fa-phone"></i> <span data-i18n="f_phone">رقم تليفونك</span></label><input type="tel" name="phone" required pattern="[0-9]{8}"></div>
+            <div class="form-group"><label><i class="fas fa-home"></i> <span data-i18n="f_from">منين؟</span></label><input type="text" name="from" id="colis-from" required></div>
+            <div class="form-group"><label><i class="fas fa-flag-checkered"></i> <span data-i18n="f_to">لوين؟</span></label><input type="text" name="to" id="colis-to" required></div>
+            <div class="form-row">
+                <div class="form-group"><label><i class="fas fa-phone"></i> <span data-i18n="f_recv">رقم المستقبل</span></label><input type="tel" name="receiver_phone" required pattern="[0-9]{8}"></div>
+                <div class="form-group"><label><i class="fas fa-box"></i> <span data-i18n="f_size">الحجم</span></label><select name="size"><option data-i18n="sz_s">صغير</option><option data-i18n="sz_m">متوسط</option><option data-i18n="sz_l">كبير</option></select></div>
+            </div>
+            <div class="form-group"><label><i class="fas fa-money-bill"></i> COD (DT)</label><input type="number" name="cod_amount" placeholder="0" value="0"></div>
+            <div class="modal-price-box" id="colis-price-box"><h3><span data-i18n="price">السوم</span>: <span id="colis-amount">0</span> DT</h3></div>
+            <div class="form-group"><label><i class="fas fa-list"></i> <span data-i18n="f_details">التفاصيل</span></label><input type="text" name="details" required></div>
+            <div class="form-group" style="display:flex;gap:10px;align-items:center;"><input type="checkbox" name="fragile" id="fragile" style="width:auto;"><label for="fragile" style="margin:0;"><span data-i18n="f_fragile">قابل للكسر</span></label></div>
+            <div class="form-group"><label><i class="fas fa-pen"></i> <span data-i18n="f_notes">ملاحظات</span></label><input type="text" name="notes"></div>
+            <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> <span data-i18n="send">إرسال الطلب</span></button>
+        </form>
+    </div></div>
+
+    <!-- MAT3EM -->
+    <div id="modal-mat3em" class="modal"><div class="modal-content">
+        <span class="close-btn" onclick="closeModal('modal-mat3em')">&times;</span>
+        <h2><i class="fas fa-hamburger"></i> <span data-i18n="s_mekla">جلب ماكلة</span></h2>
+        <button class="btn-gps" onclick="getLocation('mekla');playClick()"><i class="fas fa-location-arrow"></i> <span data-i18n="gps_btn">وين قاعد توة؟ (GPS)</span></button>
+        <div style="font-size:12px;text-align:center;margin-bottom:5px;color:#555;"><span data-i18n="click_map">كليكي على الخريطة لتحديد المطعم</span></div>
+        <div id="map-mekla" class="modal-map-container"></div>
+        <form onsubmit="submitOrder(event,'Mekla / Kaskrout','mekla')">
+            <div class="form-group"><label><span data-i18n="f_name">اسمك</span></label><input type="text" name="name" required></div>
+            <div class="form-group"><label><span data-i18n="f_phone">رقم تليفونك</span></label><input type="tel" name="phone" required pattern="[0-9]{8}"></div>
+            <div class="form-row">
+                <div class="form-group"><label><span data-i18n="f_resto">اسم المطعم</span></label><input type="text" name="resto_name" required></div>
+                <div class="form-group"><label><span data-i18n="f_resto_ph">تليفون المطعم</span></label><input type="tel" name="resto_phone"></div>
+            </div>
+            <div class="form-group"><label><span data-i18n="f_from_resto">منين؟ (المطعم)</span></label><input type="text" name="from" id="mekla-from" required></div>
+            <div class="form-group"><label><span data-i18n="f_to_home">لوين؟ (دارك)</span></label><input type="text" name="to" id="mekla-to" required></div>
+            <div class="form-group"><label><span data-i18n="f_food">شنوة تحب تاكل؟</span></label><input type="text" name="details" required placeholder="2 ساندويتش، 1 جوس..."></div>
+            <div class="form-group"><label><span data-i18n="f_food_price">سوم الماكلة التقديري (دينار)</span></label><input type="number" name="food_price" required></div>
+            <div class="modal-price-box" id="mekla-price-box"><h3><span data-i18n="delivery_price">سوم التوصيل</span>: <span id="mekla-amount">0</span> DT</h3></div>
+            <div class="form-group"><label><span data-i18n="f_notes">ملاحظات</span></label><input type="text" name="notes"></div>
+            <span class="note-text">* <span data-i18n="note_food">الفاتورة الحقيقية للماكلة تتخلص مع المندوب.</span></span>
+            <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> <span data-i18n="send">إرسال الطلب</span></button>
+        </form>
+    </div></div>
+
+    <!-- FACTURE -->
+    <div id="modal-facture" class="modal"><div class="modal-content">
+        <span class="close-btn" onclick="closeModal('modal-facture')">&times;</span>
+        <h2><i class="fas fa-file-invoice-dollar"></i> <span data-i18n="s_fact">خلاص فواتير</span></h2>
+        <button class="btn-gps" onclick="getLocation('facture');playClick()"><i class="fas fa-location-arrow"></i> <span data-i18n="gps_btn">وين قاعد توة؟ (GPS)</span></button>
+        <div style="font-size:12px;text-align:center;margin-bottom:5px;color:#555;"><span data-i18n="click_map">كليكي على الخريطة لتحديد أقرب بوسطة</span></div>
+        <div id="map-facture" class="modal-map-container"></div>
+        <form onsubmit="submitOrder(event,'Fawtir','facture')">
+            <div class="form-group"><label><span data-i18n="f_name">اسمك</span></label><input type="text" name="name" required></div>
+            <div class="form-group"><label><span data-i18n="f_phone">رقم تليفونك</span></label><input type="tel" name="phone" required pattern="[0-9]{8}"></div>
+            <div class="form-group"><label><span data-i18n="f_from_home">منين؟ (دارك)</span></label><input type="text" name="from" id="facture-from" required></div>
+            <div class="form-group"><label><span data-i18n="f_to_post">لوين؟ (البوسطة)</span></label><input type="text" name="to" id="facture-to" required></div>
+            <div class="form-group"><label><span data-i18n="f_bill_type">نوع الفاتورة؟</span></label>
+                <select name="details" required>
+                    <option value="ضو (STEG)" data-i18n="bill_steg">ضو (STEG)</option>
+                    <option value="ما (SONEDE)" data-i18n="bill_sonede">ما (SONEDE)</option>
+                    <option value="إنترنت (Topnet/Ooredoo)" data-i18n="bill_net">إنترنت</option>
+                    <option value="حاجة أخرى" data-i18n="bill_other">حاجة أخرى</option>
+                </select>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label><span data-i18n="f_bill_ref">رقم الفاتورة</span></label><input type="text" name="bill_ref" required></div>
+                <div class="form-group"><label><span data-i18n="f_bill_amt">مبلغ الفاتورة</span></label><input type="number" name="bill_amount" required></div>
+            </div>
+            <div class="modal-price-box" id="facture-price-box"><h3><span data-i18n="delivery_round">سوم التوصيل (ذهاب وإياب)</span>: <span id="facture-amount">0</span> DT</h3></div>
+            <div class="form-group"><label><span data-i18n="f_notes">ملاحظات</span></label><input type="text" name="notes"></div>
+            <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> <span data-i18n="send">إرسال الطلب</span></button>
+        </form>
+    </div></div>
+
+    <!-- ACHAT -->
+    <div id="modal-achat" class="modal"><div class="modal-content">
+        <span class="close-btn" onclick="closeModal('modal-achat')">&times;</span>
+        <h2><i class="fas fa-shopping-cart"></i> <span data-i18n="s_achat">قضاء حاجيات</span></h2>
+        <button class="btn-gps" onclick="getLocation('achat');playClick()"><i class="fas fa-location-arrow"></i> <span data-i18n="gps_btn">وين قاعد توة؟ (GPS)</span></button>
+        <div style="font-size:12px;text-align:center;margin-bottom:5px;color:#555;"><span data-i18n="click_map">كليكي على الخريطة لتحديد المحل</span></div>
+        <div id="map-achat" class="modal-map-container"></div>
+        <form onsubmit="submitOrder(event,'Achat','achat')">
+            <div class="form-group"><label><span data-i18n="f_name">اسمك</span></label><input type="text" name="name" required></div>
+            <div class="form-group"><label><span data-i18n="f_phone">رقم تليفونك</span></label><input type="tel" name="phone" required pattern="[0-9]{8}"></div>
+            <div class="form-group"><label><span data-i18n="f_store">اسم المحل</span></label><input type="text" name="store_name" required></div>
+            <div class="form-group"><label><span data-i18n="f_from_store">منين؟ (المحل)</span></label><input type="text" name="from" id="achat-from" required></div>
+            <div class="form-group"><label><span data-i18n="f_to_home">لوين؟ (دارك)</span></label><input type="text" name="to" id="achat-to" required></div>
+            <div class="form-group"><label><span data-i18n="f_buy">شنوة تحب نشريلك؟</span></label><input type="text" name="details" required></div>
+            <div class="form-group"><label><span data-i18n="f_goods_price">سوم الحاجيات التقديري (دينار)</span></label><input type="number" name="goods_price" required></div>
+            <div class="modal-price-box" id="achat-price-box"><h3><span data-i18n="delivery_price">سوم التوصيل</span>: <span id="achat-amount">0</span> DT</h3></div>
+            <div class="form-group"><label><span data-i18n="f_notes">ملاحظات</span></label><input type="text" name="notes"></div>
+            <span class="note-text">* <span data-i18n="note_goods">فلوس الحاجيات تتخلص مع المندوب.</span></span>
+            <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> <span data-i18n="send">إرسال الطلب</span></button>
+        </form>
+    </div></div>
+
+    <!-- RECLAMATION -->
+    <div id="modal-reclamation" class="modal"><div class="modal-content">
+        <span class="close-btn" onclick="closeModal('modal-reclamation')">&times;</span>
+        <h2><i class="fas fa-headset"></i> <span data-i18n="recl">شكاوى</span></h2>
+        <form onsubmit="submitOrder(event,'شكاوى','')">
+            <div class="form-group"><label><span data-i18n="f_name">اسمك</span></label><input type="text" name="name" required></div>
+            <div class="form-group"><label><span data-i18n="f_phone">رقم تليفونك</span></label><input type="tel" name="phone" required pattern="[0-9]{8}"></div>
+            <div class="form-group"><label><span data-i18n="f_problem">شنوة المشكل؟</span></label><textarea name="details" rows="3" required></textarea></div>
+            <button type="submit" class="btn"><span data-i18n="send_recl">إرسال الشكوى</span></button>
+        </form>
+    </div></div>
+
+    <!-- TRACKING -->
+    <div id="modal-tracking" class="modal"><div class="modal-content">
+        <span class="close-btn" onclick="closeModal('modal-tracking')">&times;</span>
+        <h2><i class="fas fa-search"></i> <span data-i18n="track_btn">تتبع طلبك</span></h2>
+        <div class="form-group"><input type="text" id="tracking-code" placeholder="NEW-XXXX"></div>
+        <button class="btn" onclick="getTracking();playClick()"><span data-i18n="view_order">شوف الطلب</span></button>
+        <div id="tracking-result" class="tracking-box"></div>
+    </div></div>
+
+    <!-- DRIVER LOGIN -->
+    <div id="modal-driver-login" class="modal"><div class="modal-content">
+        <span class="close-btn" onclick="closeModal('modal-driver-login')">&times;</span>
+        <h2><i class="fas fa-motorcycle"></i> <span data-i18n="driver_login">دخول المندوب</span></h2>
+        <div class="form-group"><label><span data-i18n="f_phone">رقم تليفونك</span></label><input type="tel" id="driver-login-phone" pattern="[0-9]{8}" required></div>
+        <button class="btn" onclick="loginDriver();playClick()"><span data-i18n="login">دخول</span></button>
+    </div></div>
+
+    <!-- DRIVER DASHBOARD -->
+    <div id="modal-driver-dash" class="modal"><div class="modal-content" style="max-width:500px;">
+        <span class="close-btn" onclick="closeModal('modal-driver-dash')">&times;</span>
+        <h2><i class="fas fa-motorcycle"></i> <span data-i18n="my_orders">طلبياتي</span></h2>
+        <button class="btn" style="background:var(--red);margin-bottom:10px;" onclick="logoutDriver();playClick()"><span data-i18n="logout">تسجيل الخروج</span></button>
+        <div id="driver-orders-list"></div>
+    </div></div>
+
+    <!-- CHAT -->
+    <div id="modal-chat" class="modal"><div class="modal-content">
+        <span class="close-btn" onclick="closeModal('modal-chat')">&times;</span>
+        <h2><i class="fas fa-comments"></i> <span data-i18n="chat">محادثة</span></h2>
+        <div id="chat-container">
+            <div id="chat-messages"></div>
+            <div class="chat-input-box">
+                <input type="text" id="chat-input" placeholder="...">
+                <button onclick="sendChatMessage();playClick()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div></div>
+
+    <!-- ADMIN -->
+    <div id="modal-admin" class="modal"><div class="modal-content" style="max-width:500px;">
+        <span class="close-btn" onclick="closeModal('modal-admin')">&times;</span>
+        <h2><i class="fas fa-lock"></i> Espace Admin</h2>
+        <div id="admin-login">
+            <div class="form-group"><label>Email</label><input type="email" id="admin-email"></div>
+            <div class="form-group"><label>Mot de passe</label><input type="password" id="admin-password"></div>
+            <button class="btn" onclick="loginAdmin();playClick()">Connexion</button>
+        </div>
+        <div id="admin-content" style="display:none;">
+            <button class="btn" style="background:var(--red);margin-bottom:15px;" onclick="logoutAdmin();playClick()">Déconnexion</button>
+            <div class="admin-tabs">
+                <div class="admin-tab active" onclick="switchAdminTab('settings',this)"><span data-i18n="tab_settings">Paramètres</span></div>
+                <div class="admin-tab" onclick="switchAdminTab('active-orders',this)"><span data-i18n="tab_active">Actives</span> <span id="badge-active" class="badge-count">0</span></div>
+                <div class="admin-tab" onclick="switchAdminTab('history-orders',this)"><span data-i18n="tab_history">Historique</span></div>
+            </div>
+            <div id="tab-settings" class="tab-content active">
+                <div class="form-row"><div class="form-group"><label>Frais de base (DT)</label><input type="number" id="setting-base-fee" step="0.1" value="1.5"></div></div>
+                <div class="form-row">
+                    <div class="form-group"><label>Taxi (DT/km)</label><input type="number" id="setting-rate-taxi" step="0.01" value="0.800"></div>
+                    <div class="form-group"><label>Moto (DT/km)</label><input type="number" id="setting-rate-moto" step="0.01" value="0.500"></div>
                 </div>
-            </div>
-        </header>
-
-        <!-- Driver Secret Trigger: Click on "Express" 5 times -->
-        <div style="text-align: center; background: var(--black); padding-bottom: 5px;">
-            <span class="secret-trigger-driver" style="color: #888; font-size: 10px;" onclick="triggerDriver()">Espace Livreur (Click Here)</span>
-        </div>
-
-        <section class="hero">
-            <h1>إنت ما تتحركش... Mosrati Express تتحرك عليك!</h1>
-            <p>شريكك الموثوق</p>
-        </section>
-
-        <section style="background: var(--orange); color: white; text-align: center; padding: 5px; font-size: 12px; font-weight: bold;">
-            📢 عرض خاص: خصم 10% على أول طلبية جديدة!
-        </section>
-
-        <section class="services">
-            <h2>شنوة تحب نعملك؟</h2>
-            <div class="services-grid">
-                <div class="service-card" onclick="openModal('modal-taxi'); playClick()"><i class="fas fa-car"></i><h3>تاكسي<br>سيارة</h3></div>
-                <div class="service-card" onclick="openModal('modal-moto'); playClick()"><i class="fas fa-motorcycle"></i><h3>موتو<br>سريع</h3></div>
-                <div class="service-card" onclick="openModal('modal-colis'); playClick()"><i class="fas fa-box-open"></i><h3>توصيل<br>طلبات</h3></div>
-                <div class="service-card" onclick="openModal('modal-mat3em'); playClick()"><i class="fas fa-hamburger"></i><h3>جلب<br>ماكلة</h3></div>
-                <div class="service-card" onclick="openModal('modal-achat'); playClick()"><i class="fas fa-shopping-cart"></i><h3>قضاء<br>حاجيات</h3></div>
-                <div class="service-card" onclick="openModal('modal-facture'); playClick()"><i class="fas fa-file-invoice-dollar"></i><h3>خلاص<br>فواتير</h3></div>
-            </div>
-            <button class="btn" style="margin-top:20px; background:var(--black);" onclick="openModal('modal-tracking'); playClick()"><i class="fas fa-search"></i> 🔍 تتبع طلبك</button>
-        </section>
-
-        <footer><p>&copy; 2024 Mosrati Express. جميع الحقوق محفوظة.</p></footer>
-
-        <a href="https://wa.me/21623348531" class="whatsapp-float" target="_blank" onclick="playClick()"><i class="fab fa-whatsapp"></i></a>
-
-        <!-- ================= MODALS ================= -->
-
-        <!-- Taxi -->
-        <div id="modal-taxi" class="modal">
-            <div class="modal-content">
-                <span class="close-btn" onclick="closeModal('modal-taxi')">&times;</span>
-                <h2><i class="fas fa-car"></i> تاكسي</h2>
-                <button class="btn-gps" onclick="getLocation('taxi'); playClick()"><i class="fas fa-location-arrow"></i> 1. وين قاعد توة؟ (GPS)</button>
-                <div style="font-size: 12px; text-align: center; margin-bottom: 5px; color: #555;">2. حدد وجهتك (كليكي على الخريطة)</div>
-                <div id="map-taxi" class="modal-map-container"></div>
-                <form onsubmit="submitOrder(event, 'تاكسي سيارة', 'taxi')">
-                    <div class="form-group"><label><i class="fas fa-user"></i> اسمك</label><input type="text" name="name" required></div>
-                    <div class="form-group"><label><i class="fas fa-phone"></i> رقم تليفونك</label><input type="tel" name="phone" required pattern="[0-9]{8}"></div>
-                    <div class="form-group"><label><i class="fas fa-home"></i> منين؟</label><input type="text" name="from" id="taxi-from" required></div>
-                    <div class="form-group"><label><i class="fas fa-flag-checkered"></i> لوين؟</label><input type="text" name="to" id="taxi-to" required></div>
-                    <div class="modal-price-box" id="taxi-price-box"><h3>السوم: <span id="taxi-amount">0</span> دينار</h3></div>
-                    <button type="submit" class="btn" onclick="playClick()"><i class="fas fa-paper-plane"></i> إرسال الطلب</button>
-                </form>
-            </div>
-        </div>
-
-        <!-- Moto -->
-        <div id="modal-moto" class="modal">
-            <div class="modal-content">
-                <span class="close-btn" onclick="closeModal('modal-moto')">&times;</span>
-                <h2><i class="fas fa-motorcycle"></i> موتو</h2>
-                <button class="btn-gps" onclick="getLocation('moto'); playClick()"><i class="fas fa-location-arrow"></i> 1. وين قاعد توة؟ (GPS)</button>
-                <div style="font-size: 12px; text-align: center; margin-bottom: 5px; color: #555;">2. حدد وجهتك (كليكي على الخريطة)</div>
-                <div id="map-moto" class="modal-map-container"></div>
-                <form onsubmit="submitOrder(event, 'موتو', 'moto')">
-                    <div class="form-group"><label><i class="fas fa-user"></i> اسمك</label><input type="text" name="name" required></div>
-                    <div class="form-group"><label><i class="fas fa-phone"></i> رقم تليفونك</label><input type="tel" name="phone" required pattern="[0-9]{8}"></div>
-                    <div class="form-group"><label><i class="fas fa-home"></i> منين؟</label><input type="text" name="from" id="moto-from" required></div>
-                    <div class="form-group"><label><i class="fas fa-flag-checkered"></i> لوين؟</label><input type="text" name="to" id="moto-to" required></div>
-                    <div class="modal-price-box" id="moto-price-box"><h3>السوم: <span id="moto-amount">0</span> دينار</h3></div>
-                    <button type="submit" class="btn" onclick="playClick()"><i class="fas fa-paper-plane"></i> إرسال الطلب</button>
-                </form>
-            </div>
-        </div>
-
-        <!-- Colis -->
-        <div id="modal-colis" class="modal">
-            <div class="modal-content">
-                <span class="close-btn" onclick="closeModal('modal-colis')">&times;</span>
-                <h2><i class="fas fa-box-open"></i> توصيل</h2>
-                <button class="btn-gps" onclick="getLocation('colis'); playClick()"><i class="fas fa-location-arrow"></i> 1. وين قاعد توة؟ (GPS)</button>
-                <div style="font-size: 12px; text-align: center; margin-bottom: 5px; color: #555;">2. حدد وجهتك (كليكي على الخريطة)</div>
-                <div id="map-colis" class="modal-map-container"></div>
-                <form onsubmit="submitOrder(event, 'كوليس', 'colis')">
-                    <div class="form-group"><label><i class="fas fa-user"></i> اسمك</label><input type="text" name="name" required></div>
-                    <div class="form-group"><label><i class="fas fa-phone"></i> رقم تليفونك</label><input type="tel" name="phone" required pattern="[0-9]{8}"></div>
-                    <div class="form-group"><label><i class="fas fa-home"></i> منين؟</label><input type="text" name="from" id="colis-from" required></div>
-                    <div class="form-group"><label><i class="fas fa-flag-checkered"></i> لوين؟</label><input type="text" name="to" id="colis-to" required></div>
-                    <div class="form-row">
-                        <div class="form-group"><label><i class="fas fa-phone"></i> رقم المستقبل</label><input type="tel" name="receiver_phone" required pattern="[0-9]{8}"></div>
-                        <div class="form-group"><label><i class="fas fa-box"></i> الحجم</label><select name="size"><option>صغير</option><option>متوسط</option><option>كبير</option></select></div>
-                    </div>
-                    <div class="form-group"><label><i class="fas fa-money-bill"></i> سوم الكوليس (كان فما فلوس)</label><input type="number" name="cod_amount" placeholder="0" value="0"></div>
-                    <div class="modal-price-box" id="colis-price-box"><h3>السوم: <span id="colis-amount">0</span> دينار</h3></div>
-                    <div class="form-group"><label><i class="fas fa-list"></i> شنوة ننقلولك؟</label><input type="text" name="details" required placeholder="وصف الطلب"></div>
-                    <div class="form-group" style="display:flex; gap:10px; align-items:center;"><input type="checkbox" name="fragile" id="fragile" style="width:auto;"><label for="fragile" style="margin:0;">قابل للكسر (Fragile)</label></div>
-                    <div class="form-group"><label><i class="fas fa-pen"></i> ملاحظات</label><input type="text" name="notes"></div>
-                    <button type="submit" class="btn" onclick="playClick()"><i class="fas fa-paper-plane"></i> إرسال الطلب</button>
-                </form>
-            </div>
-        </div>
-
-        <!-- Mat3em -->
-        <div id="modal-mat3em" class="modal">
-            <div class="modal-content">
-                <span class="close-btn" onclick="closeModal('modal-mat3em')">&times;</span>
-                <h2><i class="fas fa-hamburger"></i> جلب ماكلة</h2>
-                <button class="btn-gps" onclick="getLocation('mekla'); playClick()"><i class="fas fa-location-arrow"></i> 1. وين قاعد توة؟ (GPS)</button>
-                <div style="font-size: 12px; text-align: center; margin-bottom: 5px; color: #555;">2. حدد المطعم على الخريطة (ولا كتب اسمو)</div>
-                <div id="map-mekla" class="modal-map-container"></div>
-                <form onsubmit="submitOrder(event, 'Mekla / Kaskrout', 'mekla')">
-                    <div class="form-group"><label>اسمك</label><input type="text" name="name" required></div>
-                    <div class="form-group"><label>رقم تليفونك</label><input type="tel" name="phone" required pattern="[0-9]{8}"></div>
-                    <div class="form-row">
-                        <div class="form-group"><label>اسم المطعم</label><input type="text" name="resto_name" required></div>
-                        <div class="form-group"><label>تليفون المطعم</label><input type="tel" name="resto_phone"></div>
-                    </div>
-                    <div class="form-group"><label>منين؟ (المطعم)</label><input type="text" name="from" id="mekla-from" required></div>
-                    <div class="form-group"><label>لوين؟ (دارك)</label><input type="text" name="to" id="mekla-to" required></div>
-                    <div class="form-group"><label>شنوة تحب تاكل؟</label><input type="text" name="details" required placeholder="2 ساندويتش، 1 جوس..."></div>
-                    <div class="form-group"><label>سوم الماكلة التقديري (دينار)</label><input type="number" name="food_price" required></div>
-                    <div class="modal-price-box" id="mekla-price-box"><h3>سوم التوصيل: <span id="mekla-amount">0</span> دينار</h3></div>
-                    <div class="form-group"><label>ملاحظات</label><input type="text" name="notes" placeholder="بلا حرور..."></div>
-                    <span class="note-text">* الفاتورة الحقيقية للماكلة تتخلص مع المندوب.</span>
-                    <button type="submit" class="btn" onclick="playClick()"><i class="fas fa-paper-plane"></i> إرسال الطلب</button>
-                </form>
-            </div>
-        </div>
-
-        <!-- Facture -->
-        <div id="modal-facture" class="modal">
-            <div class="modal-content">
-                <span class="close-btn" onclick="closeModal('modal-facture')">&times;</span>
-                <h2><i class="fas fa-file-invoice-dollar"></i> خلاص فواتير</h2>
-                <button class="btn-gps" onclick="getLocation('facture'); playClick()"><i class="fas fa-location-arrow"></i> 1. وين قاعد توة؟ (GPS)</button>
-                <div style="font-size: 12px; text-align: center; margin-bottom: 5px; color: #555;">2. حدد أقرب بوسطة/ستاغ</div>
-                <div id="map-facture" class="modal-map-container"></div>
-                <form onsubmit="submitOrder(event, 'Fawtir', 'facture')">
-                    <div class="form-group"><label>اسمك</label><input type="text" name="name" required></div>
-                    <div class="form-group"><label>رقم تليفونك</label><input type="tel" name="phone" required pattern="[0-9]{8}"></div>
-                    <div class="form-group"><label>منين؟ (دارك)</label><input type="text" name="from" id="facture-from" required></div>
-                    <div class="form-group"><label>لوين؟ (البوسطة)</label><input type="text" name="to" id="facture-to" required></div>
-                    <div class="form-group">
-                        <label>نوع الفاتورة؟</label>
-                        <select name="details" required>
-                            <option value="ضو (STEG)">ضو (STEG)</option>
-                            <option value="ما (SONEDE)">ما (SONEDE)</option>
-                            <option value="إنترنت (Topnet/Ooredoo)">إنترنت (Topnet/Ooredoo)</option>
-                            <option value="حاجة أخرى">حاجة أخرى</option>
-                        </select>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group"><label>رقم الفاتورة</label><input type="text" name="bill_ref" required></div>
-                        <div class="form-group"><label>مبلغ الفاتورة</label><input type="number" name="bill_amount" required></div>
-                    </div>
-                    <div class="modal-price-box" id="facture-price-box"><h3>سوم التوصيل (ذهاب وإياب): <span id="facture-amount">0</span> دينار</h3></div>
-                    <div class="form-group"><label>ملاحظات</label><input type="text" name="notes"></div>
-                    <button type="submit" class="btn" onclick="playClick()"><i class="fas fa-paper-plane"></i> إرسال الطلب</button>
-                </form>
-            </div>
-        </div>
-
-        <!-- Achat -->
-        <div id="modal-achat" class="modal">
-            <div class="modal-content">
-                <span class="close-btn" onclick="closeModal('modal-achat')">&times;</span>
-                <h2><i class="fas fa-shopping-cart"></i> قضاء حاجيات</h2>
-                <button class="btn-gps" onclick="getLocation('achat'); playClick()"><i class="fas fa-location-arrow"></i> 1. وين قاعد توة؟ (GPS)</button>
-                <div style="font-size: 12px; text-align: center; margin-bottom: 5px; color: #555;">2. حدد المحل على الخريطة</div>
-                <div id="map-achat" class="modal-map-container"></div>
-                <form onsubmit="submitOrder(event, 'Achat', 'achat')">
-                    <div class="form-group"><label>اسمك</label><input type="text" name="name" required></div>
-                    <div class="form-group"><label>رقم تليفونك</label><input type="tel" name="phone" required pattern="[0-9]{8}"></div>
-                    <div class="form-group"><label>اسم المحل</label><input type="text" name="store_name" required></div>
-                    <div class="form-group"><label>منين؟ (المحل)</label><input type="text" name="from" id="achat-from" required></div>
-                    <div class="form-group"><label>لوين؟ (دارك)</label><input type="text" name="to" id="achat-to" required></div>
-                    <div class="form-group"><label>شنوة تحب نشريلك؟</label><input type="text" name="details" required></div>
-                    <div class="form-group"><label>سوم الحاجيات التقديري (دينار)</label><input type="number" name="goods_price" required></div>
-                    <div class="modal-price-box" id="achat-price-box"><h3>سوم التوصيل: <span id="achat-amount">0</span> دينار</h3></div>
-                    <div class="form-group"><label>ملاحظات</label><input type="text" name="notes"></div>
-                    <span class="note-text">* فلوس الحاجيات تتخلص مع المندوب.</span>
-                    <button type="submit" class="btn" onclick="playClick()"><i class="fas fa-paper-plane"></i> إرسال الطلب</button>
-                </form>
-            </div>
-        </div>
-
-        <!-- Reclamation -->
-        <div id="modal-reclamation" class="modal">
-            <div class="modal-content">
-                <span class="close-btn" onclick="closeModal('modal-reclamation')">&times;</span>
-                <h2><i class="fas fa-headset"></i> شكاوى</h2>
-                <form onsubmit="submitOrder(event, 'شكاوى', '')">
-                    <div class="form-group"><label>اسمك</label><input type="text" name="name" required></div>
-                    <div class="form-group"><label>رقم تليفونك</label><input type="tel" name="phone" required pattern="[0-9]{8}"></div>
-                    <div class="form-group"><label>شنوة المشكل؟</label><textarea name="details" rows="3" required></textarea></div>
-                    <button type="submit" class="btn" onclick="playClick()">إرسال الشكوى</button>
-                </form>
-            </div>
-        </div>
-
-        <!-- Tracking -->
-        <div id="modal-tracking" class="modal">
-            <div class="modal-content">
-                <span class="close-btn" onclick="closeModal('modal-tracking')">&times;</span>
-                <h2><i class="fas fa-search"></i> تتبع طلبك</h2>
-                <div class="form-group"><input type="text" id="tracking-code" placeholder="أدخل كود الطلبية (NEW-XXXX)"></div>
-                <button class="btn" onclick="getTracking(); playClick()">شوف الطلب</button>
-                <div id="tracking-result" class="tracking-box"></div>
-            </div>
-        </div>
-
-        <!-- Driver Login -->
-        <div id="modal-driver-login" class="modal">
-            <div class="modal-content">
-                <span class="close-btn" onclick="closeModal('modal-driver-login')">&times;</span>
-                <h2><i class="fas fa-motorcycle"></i> دخول المندوب</h2>
-                <div class="form-group"><label>رقم تليفونك</label><input type="tel" id="driver-login-phone" pattern="[0-9]{8}" required></div>
-                <button class="btn" onclick="loginDriver(); playClick()">دخول</button>
-            </div>
-        </div>
-
-        <!-- Driver Dashboard -->
-        <div id="modal-driver-dash" class="modal">
-            <div class="modal-content" style="max-width: 500px;">
-                <span class="close-btn" onclick="closeModal('modal-driver-dash')">&times;</span>
-                <h2><i class="fas fa-motorcycle"></i> طلبياتي</h2>
-                <button class="btn" style="background:var(--red); margin-bottom:10px;" onclick="logoutDriver(); playClick()">تسجيل الخروج</button>
-                <div id="driver-orders-list"></div>
-            </div>
-        </div>
-
-        <!-- Chat Modal -->
-        <div id="modal-chat" class="modal">
-            <div class="modal-content">
-                <span class="close-btn" onclick="closeModal('modal-chat')">&times;</span>
-                <h2><i class="fas fa-comments"></i> محادثة</h2>
-                <div id="chat-container">
-                    <div id="chat-messages"></div>
-                    <div class="chat-input-box">
-                        <input type="text" id="chat-input" placeholder="اكتب رسالة...">
-                        <button onclick="sendChatMessage(); playClick()"><i class="fas fa-paper-plane"></i></button>
-                    </div>
+                <div class="form-row">
+                    <div class="form-group"><label>Colis (DT/km)</label><input type="number" id="setting-rate-colis" step="0.01" value="0.800"></div>
+                    <div class="form-group"><label>Mekla (DT/km)</label><input type="number" id="setting-rate-mekla" step="0.01" value="0.600"></div>
                 </div>
+                <div class="form-row">
+                    <div class="form-group"><label>Achat (DT/km)</label><input type="number" id="setting-rate-achat" step="0.01" value="0.600"></div>
+                    <div class="form-group"><label>Facture (DT/km)</label><input type="number" id="setting-rate-facture" step="0.01" value="0.600"></div>
+                </div>
+                <div style="background:#f9f9f9;padding:10px;border-radius:8px;margin:10px 0;">
+                    <h4 style="margin-bottom:5px;font-size:14px;"><span data-i18n="livreurs">Livreurs</span></h4>
+                    <div id="livreurs-list"></div>
+                    <button class="btn" style="padding:8px;font-size:12px;background:var(--green);" onclick="addLivreurInput();playClick()">➕ <span data-i18n="add_driver">إضافة مندوب</span></button>
+                </div>
+                <button class="btn" onclick="saveSettings();playClick()">Enregistrer</button>
+            </div>
+            <div id="tab-active-orders" class="tab-content">
+                <h3 style="color:var(--orange);font-size:16px;margin-bottom:10px;">Commandes Actives</h3>
+                <div id="admin-active-orders"></div>
+            </div>
+            <div id="tab-history-orders" class="tab-content">
+                <h3 style="color:var(--orange);font-size:16px;margin-bottom:10px;">Historique</h3>
+                <input type="text" id="history-search" placeholder="🔍 Code ou téléphone..." style="width:100%;padding:10px;border-radius:8px;border:1px solid #ddd;margin-bottom:15px;" oninput="loadHistoryOrders(this.value)">
+                <div id="admin-history-orders"></div>
             </div>
         </div>
+    </div></div>
 
-        <!-- Admin Modal -->
-        <div id="modal-admin" class="modal">
-            <div class="modal-content" style="max-width: 500px;">
-                <span class="close-btn" onclick="closeModal('modal-admin')">&times;</span>
-                <h2><i class="fas fa-lock"></i> Espace Admin</h2>
-                
-                <div id="admin-login">
-                    <div class="form-group"><label>Email</label><input type="email" id="admin-email"></div>
-                    <div class="form-group"><label>Mot de passe</label><input type="password" id="admin-password"></div>
-                    <button class="btn" onclick="loginAdmin(); playClick()">Connexion</button>
-                </div>
-
-                <div id="admin-content" style="display:none;">
-                    <button class="btn" style="background:var(--red); margin-bottom:15px;" onclick="logoutAdmin(); playClick()">Déconnexion</button>
-                    <div class="admin-tabs">
-                        <div class="admin-tab active" onclick="switchAdminTab('settings', this)">Paramètres</div>
-                        <div class="admin-tab" onclick="switchAdminTab('active-orders', this)">Actives <span id="badge-active" class="badge-count">0</span></div>
-                        <div class="admin-tab" onclick="switchAdminTab('history-orders', this)">Historique</div>
-                    </div>
-
-                    <div id="tab-settings" class="tab-content active">
-                        <div class="form-row">
-                            <div class="form-group"><label>Frais de base (DT)</label><input type="number" id="setting-base-fee" step="0.1" value="1.5"></div>
-                        </div>
-                        <div class="form-row">
-                            <div class="form-group"><label>Taxi (DT/km)</label><input type="number" id="setting-rate-taxi" step="0.01" value="0.800"></div>
-                            <div class="form-group"><label>Moto (DT/km)</label><input type="number" id="setting-rate-moto" step="0.01" value="0.500"></div>
-                        </div>
-                        <div class="form-row">
-                            <div class="form-group"><label>Colis (DT/km)</label><input type="number" id="setting-rate-colis" step="0.01" value="0.800"></div>
-                            <div class="form-group"><label>Mekla (DT/km)</label><input type="number" id="setting-rate-mekla" step="0.01" value="0.600"></div>
-                        </div>
-                        <div class="form-row">
-                            <div class="form-group"><label>Achat (DT/km)</label><input type="number" id="setting-rate-achat" step="0.01" value="0.600"></div>
-                            <div class="form-group"><label>Facture (DT/km)</label><input type="number" id="setting-rate-facture" step="0.01" value="0.600"></div>
-                        </div>
-                        
-                        <div style="background:#f9f9f9; padding:10px; border-radius:8px; margin:10px 0;">
-                            <h4 style="margin-bottom:5px; font-size:14px;">Livreurs (المندوبين)</h4>
-                            <div id="livreurs-list"></div>
-                            <button class="btn" style="padding: 8px; font-size: 12px; background:var(--green);" onclick="addLivreurInput(); playClick()">➕ إضافة مندوب</button>
-                        </div>
-                        <button class="btn" onclick="saveSettings(); playClick()">Enregistrer</button>
-                    </div>
-
-                    <div id="tab-active-orders" class="tab-content">
-                        <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
-                            <h3 style="color: var(--orange); font-size:16px;">Commandes Actives</h3>
-                        </div>
-                        <div id="admin-active-orders"></div>
-                    </div>
-
-                    <div id="tab-history-orders" class="tab-content">
-                        <h3 style="color: var(--orange); font-size:16px; margin-bottom:10px;">Historique</h3>
-                        <input type="text" id="history-search" placeholder="🔍 ابحث بالكود ولا التليفون..." style="width:100%; padding:10px; border-radius:8px; border:1px solid #ddd; margin-bottom:15px;" oninput="loadHistoryOrders(this.value)">
-                        <div id="admin-history-orders"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-      <!-- Rating Modal -->
-<div id="modal-avis" class="modal">
-    <div class="modal-content">
+    <!-- AVIS -->
+    <div id="modal-avis" class="modal"><div class="modal-content">
         <span class="close-btn" onclick="closeModal('modal-avis')">&times;</span>
-        <h2>🌟 كيفاش كانت التجربة؟</h2>
-        <p style="text-align:center; margin-bottom: 15px; color: #555;">قيّم خدمتنا باش نتحسنو ديما!</p>
+        <h2>🌟 <span data-i18n="rate_title">كيفاش كانت التجربة؟</span></h2>
+        <p style="text-align:center;margin-bottom:15px;color:#555;" data-i18n="rate_sub">قيّم خدمتنا باش نتحسنو ديما!</p>
         <div class="rating-stars" id="rating-stars-container">
             <i class="fas fa-star" onclick="setRating(1)"></i>
             <i class="fas fa-star" onclick="setRating(2)"></i>
@@ -474,677 +443,915 @@
             <i class="fas fa-star" onclick="setRating(4)"></i>
             <i class="fas fa-star" onclick="setRating(5)"></i>
         </div>
-        <div class="form-group">
-            <textarea id="rating-comment" rows="3" placeholder="ملاحظاتك (اختياري)"></textarea>
-        </div>
-        <button class="btn" onclick="submitRating(); playClick()">إرسال التقييم</button>
-    </div>
+        <div class="form-group"><textarea id="rating-comment" rows="3" placeholder="..."></textarea></div>
+        <button class="btn" onclick="submitRating();playClick()"><span data-i18n="send_rating">إرسال التقييم</span></button>
+    </div></div>
+
 </div>
+<!-- Leaflet -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
 
-    <!-- 1. Splash Script -->
-    <script>
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                document.getElementById('splash-screen').classList.add('hidden');
-                document.getElementById('main-content').classList.add('active');
-            }, 3000);
-        });
+<!-- Script 1 : UI + Langues (avant Firebase) -->
+<script>
+// Splash
+window.addEventListener('load', function() {
+    setTimeout(function() {
+        var s = document.getElementById('splash-screen');
+        if (s) s.classList.add('hidden');
+        var m = document.getElementById('main-content');
+        if (m) m.classList.add('active');
+    }, 2500);
+});
 
-        // Sound & Vibration
-        function playClick() {
-            if (navigator.vibrate) navigator.vibrate(50);
-            try {
-                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                const oscillator = audioCtx.createOscillator();
-                const gainNode = audioCtx.createGain();
-                oscillator.type = 'sine';
-                oscillator.frequency.setValueAtTime(600, audioCtx.currentTime);
-                gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
-                oscillator.connect(gainNode);
-                gainNode.connect(audioCtx.destination);
-                oscillator.start();
-                oscillator.stop(audioCtx.currentTime + 0.05);
-            } catch (e) {}
-        }
-    </script>
-
-    <!-- 2. Map Scripts -->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
-
-    <!-- 3. Firebase & App Logic -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getDatabase, ref, set, get, child, remove, update, onValue, push, query, orderByChild, equalTo } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
-        import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-
-        const firebaseConfig = {
-            apiKey: "AIzaSyDktgkcprfcndIW1CFRVjhvPr5bf0AHIVM",
-            authDomain: "taxi-motor-120b3.firebaseapp.com",
-            databaseURL: "https://taxi-motor-120b3-default-rtdb.europe-west1.firebasedatabase.app",
-            projectId: "taxi-motor-120b3",
-            storageBucket: "taxi-motor-120b3.firebasestorage.app",
-            messagingSenderId: "965740197595",
-            appId: "1:965740197595:web:86acdfb12f44850d1d3efe"
-        };
-
-        const app = initializeApp(firebaseConfig);
-        const db = getDatabase(app);
-        const auth = getAuth(app);
-        const GEOAPIFY_KEY = "256e91923b134c20bd9b6d6547450f00"; 
-
-        let settings = { baseFee: 1.5, rateTaxi: 0.800, rateMoto: 0.500, rateColis: 0.800, rateMekla: 0.600, rateAchat: 0.600, rateFacture: 0.600, livreurs: [] };
-        let maps = {}, mapFrom = {}, mapTo = {}, mapClickMode = {}, polylines = {};
-        let isAdmin = false, currentDriverPhone = null, chatListener = null, trackingListener = null, trackingMap = null;
-
-        // --- UI Functions ---
-        window.openModal = (id) => { document.getElementById(id).style.display = 'flex'; if(id.startsWith('modal-') && !id.includes('admin') && !id.includes('driver') && !id.includes('chat') && !id.includes('tracking') && !id.includes('reclamation')) setTimeout(() => initMap(id.replace('modal-', '')), 100); };
-        window.closeModal = (id) => { 
-            document.getElementById(id).style.display = 'none'; 
-            if(id === 'modal-chat' && chatListener) { chatListener(); chatListener = null; }
-            if(id === 'modal-tracking' && trackingListener) { trackingListener(); trackingListener = null; }
-        };
-        window.showToast = (msg) => {
-            document.getElementById('toast-message').textContent = msg;
-            document.getElementById('toast').classList.add('show');
-            setTimeout(() => document.getElementById('toast').classList.remove('show'), 3000);
-        };
-
-        // Secret Triggers
-        let adminClicks = 0, driverClicks = 0;
-        window.triggerAdmin = () => { adminClicks++; setTimeout(() => adminClicks = 0, 1000); if (adminClicks >= 5) { adminClicks = 0; openModal('modal-admin'); playClick(); } };
-        window.triggerDriver = () => { driverClicks++; setTimeout(() => driverClicks = 0, 1000); if (driverClicks >= 5) { driverClicks = 0; if(currentDriverPhone) openModal('modal-driver-dash'); else openModal('modal-driver-login'); playClick(); } };
-
-        // --- Maps & Geoapify ---
-        async function reverseGeocode(lat, lng) {
-            try {
-                const r = await fetch(`https://api.geoapify.com/v1/geocode/reverse?lat=${lat}&lon=${lng}&apiKey=${GEOAPIFY_KEY}&lang=ar`);
-                const d = await r.json();
-                if (d.features?.length > 0) return d.features[0].properties.address_line1 ? `${d.features[0].properties.address_line1}, ${d.features[0].properties.city || ''}` : d.features[0].properties.formatted;
-            } catch(e) {}
-            return null;
-        }
-        async function geocodeAddress(text) {
-            if (!text || text.length < 3) return null;
-            try {
-                const r = await fetch(`https://api.geoapify.com/v1/geocode/search?text=${encodeURIComponent(text)}&apiKey=${GEOAPIFY_KEY}&lang=ar&filter=countrycode:tn&limit=1`);
-                const d = await r.json();
-                if (d.features?.length > 0) return { lat: d.features[0].properties.lat, lng: d.features[0].properties.lon };
-            } catch(e) {}
-            return null;
-        }
-
-        const iconFrom = L.divIcon({ html: `<div style="background:var(--red);width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;"><span style="transform:rotate(45deg);color:#fff;">📍</span></div>`, iconSize: [30,30], iconAnchor: [15,30] });
-        const iconTo = L.divIcon({ html: `<div style="background:var(--green);width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;"><span style="transform:rotate(45deg);color:#fff;">🏁</span></div>`, iconSize: [30,30], iconAnchor: [15,30] });
-        const iconDriver = L.divIcon({ html: `<div style="background:var(--blue);width:36px;height:36px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.4);display:flex;align-items:center;justify-content:center;"><i class="fas fa-motorcycle" style="color:#fff;font-size:18px;"></i></div>`, iconSize: [36,36], iconAnchor: [18,18] });
-        
-        function getServiceIcon(type) {
-            let icon = 'fa-box';
-            if(type === 'taxi') icon = 'fa-car';
-            if(type === 'moto') icon = 'fa-motorcycle';
-            if(type === 'mekla') icon = 'fa-hamburger';
-            if(type === 'achat') icon = 'fa-shopping-cart';
-            if(type === 'facture') icon = 'fa-file-invoice';
-            return L.divIcon({ html: `<div style="background:var(--orange);width:30px;height:30px;border-radius:50%;border:2px solid #fff;display:flex;align-items:center;justify-content:center;color:white;font-size:14px;box-shadow:0 2px 5px rgba(0,0,0,0.3);"><i class="fas ${icon}"></i></div>`, iconSize: [30,30], iconAnchor: [15,15] });
-        }
-
-        function initMap(type) {
-            if (maps[type]) return;
-            const container = document.getElementById('map-' + type);
-            if (!container) return;
-            container.style.display = 'block';
-            
-            maps[type] = L.map('map-' + type, { zoomControl: false }).setView([36.8065, 10.1815], 13);
-            L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}').addTo(maps[type]);
-
-            const GeoapifyGeocoder = L.Control.Geocoder.extend({
-                geocode: function(query, cb, context) {
-                    fetch(`https://api.geoapify.com/v1/geocode/search?text=${encodeURIComponent(query)}&apiKey=${GEOAPIFY_KEY}&lang=ar&filter=countrycode:tn&limit=5`)
-                        .then(r => r.json()).then(data => cb.call(context, (data.features || []).map(f => ({ name: f.properties.formatted, center: L.latLng(f.properties.lat, f.properties.lon) })))).catch(() => cb.call(context, []));
-                }
-            });
-
-            L.Control.geocoder({ defaultMarkGeocode: false, placeholder: "🔍 ابحث...", collapsed: false, geocoder: new GeoapifyGeocoder() })
-            .on('markgeocode', function(e) {
-                setMapPoint(type, e.geocode.center, e.geocode.name);
-            }).addTo(maps[type]);
-
-            maps[type].on('click', async function(e) {
-                const nom = await reverseGeocode(e.latlng.lat, e.latlng.lng);
-                setMapPoint(type, e.latlng, nom);
-            });
-
-            setTimeout(() => maps[type].invalidateSize(), 200);
-        }
-
-        async function setMapPoint(type, latlng, name) {
-            if (mapClickMode[type] === 'from' || !mapFrom[type]) {
-                if (mapFrom[type]) maps[type].removeLayer(mapFrom[type]);
-                mapFrom[type] = L.marker(latlng, { icon: iconFrom }).addTo(maps[type]);
-                document.getElementById(type + '-from').value = (name || "موقع") + ` (GPS: ${latlng.lat.toFixed(4)}, ${latlng.lng.toFixed(4)})`;
-                mapClickMode[type] = 'to';
-            } else {
-                if (mapTo[type]) maps[type].removeLayer(mapTo[type]);
-                mapTo[type] = L.marker(latlng, { icon: iconTo }).addTo(maps[type]);
-                document.getElementById(type + '-to').value = (name || "وجهة") + ` (GPS: ${latlng.lat.toFixed(4)}, ${latlng.lng.toFixed(4)})`;
-                mapClickMode[type] = 'from';
-                drawRoute(type);
-            }
-        }
-
-        function drawRoute(type) {
-            if (!mapFrom[type] || !mapTo[type]) return;
-            if (polylines[type]) maps[type].removeLayer(polylines[type]);
-            
-            const latlngs = [mapFrom[type].getLatLng(), mapTo[type].getLatLng()];
-            polylines[type] = L.polyline(latlngs, {color: 'var(--orange)', weight: 4, dashArray: '5, 10'}).addTo(maps[type]);
-            
-            const midPoint = L.latLng((latlngs[0].lat + latlngs[1].lat) / 2, (latlngs[0].lng + latlngs[1].lng) / 2);
-            L.marker(midPoint, { icon: getServiceIcon(type) }).addTo(maps[type]);
-            
-            maps[type].fitBounds(polylines[type].getBounds(), {padding: [20, 20]});
-            calculatePrice(type);
-        }
-
-        window.getLocation = async function(type) {
-            if (!navigator.geolocation) { showToast('GPS غير مدعوم'); return; }
-            showToast('📡 جاري تحديد موقعك...');
-            navigator.geolocation.getCurrentPosition(async (pos) => {
-                const lat = pos.coords.latitude, lon = pos.coords.longitude;
-                if (!maps[type]) initMap(type);
-                maps[type].setView([lat, lon], 16);
-                const nom = await reverseGeocode(lat, lon);
-                setMapPoint(type, L.latLng(lat, lon), nom);
-            }, () => showToast('ما قدرناش ناخذو موقعك. كليكي على الخريطة.'));
-        };
-
-        async function calculatePrice(type) {
-            const fromText = document.getElementById(type + '-from').value;
-            const toText = document.getElementById(type + '-to').value;
-            if (!fromText || !toText) return;
-
-            let fromCoords = null, toCoords = null;
-            const fromMatch = fromText.match(/GPS: ([\d.-]+), ([\d.-]+)/);
-            const toMatch = toText.match(/GPS: ([\d.-]+), ([\d.-]+)/);
-
-            if (fromMatch) fromCoords = { lat: parseFloat(fromMatch[1]), lng: parseFloat(fromMatch[2]) };
-            if (toMatch) toCoords = { lat: parseFloat(toMatch[1]), lng: parseFloat(toMatch[2]) };
-
-            if (fromCoords && toCoords) {
-                let dist = L.latLng(fromCoords.lat, fromCoords.lng).distanceTo(L.latLng(toCoords.lat, toCoords.lng)) / 1000;
-                if(type === 'facture') dist *= 2; // روحة وجية
-                
-                let rate = settings.rateTaxi; 
-                if (type === 'moto') rate = settings.rateMoto; 
-                if (type === 'colis') rate = settings.rateColis;
-                if (type === 'mekla') rate = settings.rateMekla;
-                if (type === 'achat') rate = settings.rateAchat;
-                if (type === 'facture') rate = settings.rateFacture;
-                
-                let total = settings.baseFee + (dist * rate);
-                document.getElementById(type + '-amount').textContent = total.toFixed(2);
-                document.getElementById('modal-' + (type==='mekla'?'mat3em':type)).querySelector('.modal-price-box').style.display = 'block';
-            }
-        }
-
-        // --- Orders Logic ---
-        async function checkActiveOrder(phone) {
-            const q = query(ref(db, 'commandes'), orderByChild('phone'), equalTo(phone));
-            const snap = await get(q);
-            if(snap.exists()) {
-                const orders = snap.val();
-                for(let key in orders) {
-                    if(['pending', 'priced', 'assigned', 'confirmed'].includes(orders[key].status)) return true;
-                }
-            }
-            return false;
-        }
-
-        window.submitOrder = async function(event, service, type) {
-            event.preventDefault();
-            const form = event.target; 
-            const btn = form.querySelector('button[type="submit"]'); 
-            const phone = form.querySelector('[name="phone"]').value;
-            
-            btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري...';
-            
-            // Anti-Spam
-            if(await checkActiveOrder(phone)) {
-                showToast('⚠️ عندك طلبية جارية توة! كمّلها ولا ارفضها قبل.');
-                btn.disabled = false; btn.innerHTML = '<i class="fas fa-paper-plane"></i> إرسال الطلب';
-                return;
-            }
-
-            const data = { service, status: 'pending', createdAt: Date.now(), code: 'NEW-' + Date.now().toString().slice(-4) + Math.floor(10 + Math.random() * 90) };
-            new FormData(form).forEach((value, key) => data[key] = value);
-            
-            if(type === 'colis') data.fragile = form.querySelector('[name="fragile"]').checked;
-
-            // Get Coordinates
-            const fromText = document.getElementById(type + '-from')?.value || '';
-            const toText = document.getElementById(type + '-to')?.value || '';
-            const fromMatch = fromText.match(/GPS: ([\d.-]+), ([\d.-]+)/); 
-            const toMatch = toText.match(/GPS: ([\d.-]+), ([\d.-]+)/);
-            if(fromMatch) { data.fromLat = parseFloat(fromMatch[1]); data.fromLng = parseFloat(fromMatch[2]); }
-            if(toMatch) { data.toLat = parseFloat(toMatch[1]); data.toLng = parseFloat(toMatch[2]); }
-
-            try { 
-                await set(ref(db, 'commandes/' + data.code), data);
-                localStorage.setItem('lastOrder', data.code);
-                closeModal('modal-' + (type==='mekla'?'mat3em':type));
-                form.reset();
-                
-                openModal('modal-tracking');
-                document.getElementById('tracking-code').value = data.code;
-                getTracking();
-            } catch (e) { showToast("خطأ: " + e.message); }
-            
-            btn.disabled = false; btn.innerHTML = '<i class="fas fa-paper-plane"></i> إرسال الطلب';
-        };
-
-        // --- Tracking & Chat ---
-        window.getTracking = async function() {
-            const code = document.getElementById('tracking-code').value.trim() || localStorage.getItem('lastOrder');
-            if(!code) { alert('أدخل الكود'); return; }
-            document.getElementById('tracking-code').value = code;
-            
-            if (trackingListener) trackingListener();
-            if (trackingMap) { trackingMap.remove(); trackingMap = null; }
-            
-            const snap = await get(child(ref(db), 'commandes/' + code));
-            if (!snap.exists()) { alert('الكود غير موجود!'); return; }
-            
-            renderTracking(snap.val(), code);
-            trackingListener = onValue(ref(db, 'commandes/' + code), (s) => { if(s.exists()) renderTracking(s.val(), code); });
-        };
-
-        function renderTracking(data, code) {
-            const div = document.getElementById('tracking-result');
-            div.style.display = 'block';
-            
-            let st = '', actions = '', driver = '';
-            if (data.status === 'pending') st = '<span style="color:orange;">⏳ في انتظار التسعير</span>';
-            if (data.status === 'priced') { st = '<span style="color:blue;">💰 تم التسعير</span>'; actions = `<div class="tracking-actions"><button class="btn-confirm" onclick="confirmOrder('${code}')">✅ تأكيد</button><button class="btn-refuse" onclick="refuseOrder('${code}')">❌ رفض</button></div>`; }
-            if (data.status === 'assigned') { st = '<span style="color:green;">🛵 المندوب في الطريق</span>'; }
-            if (data.status === 'delivered') st = '<span style="color:green;">🎉 تم التسليم</span>';
-            
-            if (data.livreurName) {
-                driver = `<hr><p><b>🛵 المندوب:</b> ${data.livreurName}</p><p><b>📞 هاتفه:</b> <a href="tel:${data.livreurPhone}">${data.livreurPhone}</a></p>
-                <button class="btn" style="background:var(--blue); margin-top:10px;" onclick="openChat('${code}', 'client'); playClick()"><i class="fas fa-comments"></i> محادثة المندوب</button>`;
-            }
-            
-            div.innerHTML = `
-                <h3 style="text-align:center;">الطلبية ${code}</h3>
-                <p><b>الحالة:</b> ${st}</p><hr>
-                <p><b>المجموع:</b> ${data.total || 0} DT</p>
-                ${driver}${actions}
-                ${data.status === 'assigned' || data.status === 'confirmed' ? '<div id="tracking-map"></div>' : ''}
-            `;
-            
-            if (data.status === 'assigned' || data.status === 'confirmed') {
-                setTimeout(() => initTrackingMap(data), 200);
-            }
-        }
-
-        function initTrackingMap(data) {
-            const mapDiv = document.getElementById('tracking-map');
-            if (!mapDiv) return;
-            if (!trackingMap) {
-                trackingMap = L.map('tracking-map').setView([data.fromLat || 36.8, data.fromLng || 10.1], 14);
-                L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}').addTo(trackingMap);
-                if (data.fromLat) L.marker([data.fromLat, data.fromLng], { icon: iconFrom }).addTo(trackingMap).bindPopup('موقعك');
-                if (data.toLat) L.marker([data.toLat, data.toLng], { icon: iconTo }).addTo(trackingMap).bindPopup('الوجهة');
-            }
-            if (data.driverLocation) {
-                if (window.trackingDriverMarker) window.trackingDriverMarker.setLatLng([data.driverLocation.lat, data.driverLocation.lng]);
-                else window.trackingDriverMarker = L.marker([data.driverLocation.lat, data.driverLocation.lng], { icon: iconDriver }).addTo(trackingMap).bindPopup('المندوب');
-            }
-            setTimeout(() => trackingMap.invalidateSize(), 200);
-        }
-
-        window.confirmOrder = async (code) => { await update(ref(db, 'commandes/' + code), { status: 'confirmed', confirmedAt: Date.now() }); showToast('✅ تم التأكيد!'); playClick(); };
-        window.refuseOrder = async (code) => { await update(ref(db, 'commandes/' + code), { status: 'refused', refusedAt: Date.now() }); showToast('تم الرفض'); playClick(); };
-
-        // --- Chat ---
-        window.openChat = (code, role) => {
-            openModal('modal-chat');
-            const chatBox = document.getElementById('chat-messages');
-            chatBox.innerHTML = '<p style="text-align:center; color:#888;">جاري التحميل...</p>';
-            
-            if (chatListener) chatListener();
-            const q = query(ref(db, 'chats/' + code));
-            chatListener = onValue(q, (snap) => {
-                chatBox.innerHTML = '';
-                if(snap.exists()) {
-                    snap.forEach(c => {
-                        const m = c.val();
-                        chatBox.innerHTML += `<div class="msg ${m.sender === role ? 'msg-client' : 'msg-driver'}">${m.text}</div>`;
-                    });
-                    chatBox.scrollTop = chatBox.scrollHeight;
-                } else {
-                    chatBox.innerHTML = '<p style="text-align:center; color:#888;">ابدا المحادثة...</p>';
-                }
-            });
-            window.currentChatCode = code;
-            window.currentChatRole = role;
-        };
-
-        window.sendChatMessage = async () => {
-            const text = document.getElementById('chat-input').value.trim();
-            if(!text || !window.currentChatCode) return;
-            await push(ref(db, 'chats/' + window.currentChatCode), { sender: window.currentChatRole, text, time: Date.now() });
-            document.getElementById('chat-input').value = '';
-        };
-
-        // --- Admin Logic ---
-        onAuthStateChanged(auth, (user) => {
-            isAdmin = !!user;
-            document.getElementById('admin-login').style.display = user ? 'none' : 'block';
-            document.getElementById('admin-content').style.display = user ? 'block' : 'none';
-            if (user) { loadSettings(); loadActiveOrders(); }
-        });
-
-        window.loginAdmin = () => signInWithEmailAndPassword(auth, document.getElementById('admin-email').value, document.getElementById('admin-password').value).catch(() => alert('خطأ في البيانات'));
-        window.logoutAdmin = () => signOut(auth);
-        
-        window.switchAdminTab = (tab, el) => {
-            document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
-            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-            el.classList.add('active');
-            document.getElementById('tab-' + tab).classList.add('active');
-            if(tab === 'active-orders') loadActiveOrders();
-            if(tab === 'history-orders') loadHistoryOrders();
-        };
-
-        function loadSettings() {
-            onValue(ref(db, 'config/settings'), (snap) => {
-                if (snap.exists()) settings = snap.val();
-                document.getElementById('setting-base-fee').value = settings.baseFee || 1.5;
-                document.getElementById('setting-rate-taxi').value = settings.rateTaxi || 0.800;
-                document.getElementById('setting-rate-moto').value = settings.rateMoto || 0.500;
-                document.getElementById('setting-rate-colis').value = settings.rateColis || 0.800;
-                document.getElementById('setting-rate-mekla').value = settings.rateMekla || 0.600;
-                document.getElementById('setting-rate-achat').value = settings.rateAchat || 0.600;
-                document.getElementById('setting-rate-facture').value = settings.rateFacture || 0.600;
-                
-                const list = document.getElementById('livreurs-list'); list.innerHTML = '';
-                (settings.livreurs || []).forEach(l => addLivreurInput(l.name, l.phone, l.active));
-            });
-        }
-
-        window.addLivreurInput = (name = "", phone = "", active = true) => {
-            const div = document.createElement('div'); div.className = 'livreur-row';
-            div.style.cssText = "display:flex; gap:5px; margin-bottom:5px; align-items:center;";
-            div.innerHTML = `
-                <input type="text" placeholder="الاسم" value="${name}" class="livreur-name" style="flex:1; padding:5px;">
-                <input type="tel" placeholder="الهاتف" value="${phone}" class="livreur-phone" style="flex:1; padding:5px;">
-                <input type="checkbox" class="livreur-active" ${active ? 'checked' : ''} title="نشط">
-                <button type="button" onclick="this.parentElement.remove()" style="background:red; color:white; border:none; border-radius:4px; padding:5px; cursor:pointer;">&times;</button>
-            `;
-            document.getElementById('livreurs-list').appendChild(div);
-        };
-
-        window.saveSettings = async () => {
-            settings.baseFee = parseFloat(document.getElementById('setting-base-fee').value);
-            settings.rateTaxi = parseFloat(document.getElementById('setting-rate-taxi').value);
-            settings.rateMoto = parseFloat(document.getElementById('setting-rate-moto').value);
-            settings.rateColis = parseFloat(document.getElementById('setting-rate-colis').value);
-            settings.rateMekla = parseFloat(document.getElementById('setting-rate-mekla').value);
-            settings.rateAchat = parseFloat(document.getElementById('setting-rate-achat').value);
-            settings.rateFacture = parseFloat(document.getElementById('setting-rate-facture').value);
-            
-            settings.livreurs = [];
-            document.querySelectorAll('.livreur-row').forEach(row => {
-                const name = row.querySelector('.livreur-name').value.trim();
-                const phone = row.querySelector('.livreur-phone').value.trim();
-                const active = row.querySelector('.livreur-active').checked;
-                if (name && phone) settings.livreurs.push({ name, phone, active });
-            });
-            await set(ref(db, 'config/settings'), settings);
-            showToast('✅ تم الحفظ!'); playClick();
-        };
-
-        window.loadActiveOrders = async () => {
-            const list = document.getElementById('admin-active-orders');
-            const snap = await get(ref(db, 'commandes'));
-            list.innerHTML = '';
-            let activeCount = 0;
-            
-            if(snap.exists()) {
-                Object.values(snap.val()).filter(o => !['delivered', 'refused'].includes(o.status)).reverse().forEach(o => {
-                    activeCount++;
-                    let timeStr = new Date(o.createdAt).toLocaleTimeString('ar-TN', {hour: '2-digit', minute:'2-digit'});
-                    let details = '';
-                    if(o.service.includes('Mekla')) details = `<p>🍔 المطعم: ${o.resto_name} (${o.resto_phone})</p><p>💵 سوم الماكلة: ${o.food_price} DT</p>`;
-                    if(o.service.includes('Achat')) details = `<p>🛒 المحل: ${o.store_name}</p><p>💵 سوم الحاجيات: ${o.goods_price} DT</p>`;
-                    if(o.service.includes('Fawtir')) details = `<p>🧾 الفاتورة: ${o.bill_ref} - ${o.bill_amount} DT</p>`;
-                    if(o.service.includes('كوليس')) details = `<p>📦 المستقبل: ${o.receiver_phone} | الحجم: ${o.size} | الدفع: ${o.cod_amount} DT</p>`;
-                    if(o.notes) details += `<p>📝 ملاحظات: ${o.notes}</p>`;
-
-                    list.innerHTML += `
-                        <div class="admin-item">
-                            <h4>${o.service} - ${o.code} <span style="color:orange;">(${o.status})</span></h4>
-                            <p style="font-size:11px; color:gray;">⏰ وصلت: ${timeStr}</p>
-                            <p>👤 ${o.name} - <a href="tel:${o.phone}" onclick="playClick()" style="color:blue; font-weight:bold;">📞 ${o.phone}</a></p>
-                            <p>📍 ${o.from}</p>
-                            ${details}
-                            <div class="form-row">
-                                <div class="form-group"><label>السوم (DT)</label><input type="number" id="soum-${o.code}" value="${o.soum||0}" oninput="document.getElementById('total-${o.code}').value = this.value"></div>
-                                <div class="form-group"><label>المجموع (DT)</label><input type="number" id="total-${o.code}" value="${o.total||o.soum||0}"></div>
-                            </div>
-                            <div class="form-group"><label>ملاحظة</label><input type="text" id="note-${o.code}" value="${o.adminNote||''}"></div>
-                            <div style="display:flex; gap:5px; margin-top:10px;">
-                                <button class="btn btn-small" style="background:var(--blue);" onclick="sendOrderToClient('${o.code}'); playClick()">💰 إرسال السعر</button>
-                                <button class="btn btn-small" style="background:var(--green);" onclick="sendToLivreur('${o.code}'); playClick()">🛵 توجيه للمندوب</button>
-                            </div>
-                            <div style="display:flex; gap:5px; margin-top:5px;">
-                                <button class="btn btn-small" style="background:var(--orange);" onclick="manualConfirm('${o.code}'); playClick()">✅ تأكيد يدوي</button>
-                                <button class="btn btn-small" style="background:var(--red);" onclick="deleteOrder('${o.code}'); playClick()">🗑️ حذف</button>
-                            </div>
-                            ${o.status === 'assigned' ? `<button class="btn btn-small" style="background:#28a745; margin-top:5px;" onclick="markAsDelivered('${o.code}'); playClick()">🎉 تم التسليم</button>` : ''}
-                        </div>
-                    `;
-                });
-            }
-            document.getElementById('badge-active').textContent = activeCount;
-            document.getElementById('badge-active').style.display = activeCount > 0 ? 'inline-block' : 'none';
-        };
-
-        window.loadHistoryOrders = async (search = '') => {
-            const list = document.getElementById('admin-history-orders');
-            const snap = await get(ref(db, 'commandes'));
-            list.innerHTML = '';
-            
-            if(snap.exists()) {
-                Object.values(snap.val()).filter(o => ['delivered', 'refused'].includes(o.status)).reverse().forEach(o => {
-                    if(search && !o.code.includes(search) && !o.phone.includes(search)) return;
-                    let st = o.status === 'delivered' ? '🎉 تم التسليم' : '❌ مرفوضة';
-                    list.innerHTML += `
-                        <div class="admin-item" style="opacity:0.8;">
-                            <h4>${o.service} - ${o.code} (${st})</h4>
-                            <p>👤 ${o.name} - ${o.phone}</p>
-                            <p>💰 المجموع: ${o.total || 0} DT</p>
-                            ${o.livreurName ? `<p>🛵 المندوب: ${o.livreurName}</p>` : ''}
-                            <button class="btn btn-small" style="background:var(--red); margin-top:5px;" onclick="deleteOrder('${o.code}'); playClick()">🗑️ حذف</button>
-                        </div>
-                    `;
-                });
-            }
-        };
-
-        window.sendOrderToClient = async (code) => {
-            const total = document.getElementById('total-' + code).value;
-            const soum = document.getElementById('soum-' + code).value;
-            const adminNote = document.getElementById('note-' + code).value;
-            if(!confirm(`إرسال السوم ${total} DT للعميل؟`)) return;
-            
-            const snap = await get(child(ref(db), 'commandes/' + code));
-            if (snap.exists()) {
-                const order = snap.val();
-                await update(ref(db, 'commandes/' + code), { soum, total: parseFloat(total).toFixed(2), adminNote, status: 'priced' });
-                const trackLink = `${window.location.href.split('?')[0]}?track=${code}`;
-                const msg = `مرحبا ${order.name}،\n🧾 طلبيتك: ${code}\n💵 المجموع: ${total} DT\n${adminNote ? '📝 '+adminNote+'\n' : ''}\n🔗 تأكيد ولا رفض:\n${trackLink}`;
-                window.open(`https://wa.me/216${order.phone.replace(/\D/g, '')}?text=${encodeURIComponent(msg)}`, '_blank');
-                loadActiveOrders();
-            }
-        };
-
-        window.sendToLivreur = async (code) => {
-            const snap = await get(child(ref(db), 'commandes/' + code));
-            if (!snap.exists()) return;
-            const order = snap.val();
-            const livreurs = (settings.livreurs || []).filter(l => l.active);
-            
-            if (livreurs.length === 0) return alert("ما فماش مندوبين مسجلين ولا نشطين.");
-            
-            let choiceMsg = "إختار المندوب:\n"; livreurs.forEach((l, i) => { choiceMsg += `\n${i + 1}. ${l.name} (${l.phone})`; });
-            let choice = prompt(choiceMsg);
-            if (!choice) return;
-            let selected = livreurs[parseInt(choice) - 1];
-            if (!selected) return alert('إختيار غالط!');
-            
-            const baseUrl = window.location.href.split('?')[0];
-            const trackLink = `${baseUrl}?track=${code}`;
-            
-            let msg = `🛵 *طلبية جديدة* 🆔 ${code}\n👤 ${order.name}\n📞 ${order.phone}\n📍 ${order.from}\n`;
-            if(order.fromLat) msg += `📌 موقع العميل: https://www.google.com/maps?q=${order.fromLat},${order.fromLng}\n`;
-            if(order.toLat) msg += `🏁 الوجهة: https://www.google.com/maps?q=${order.toLat},${order.toLng}\n`;
-            msg += `💰 ${order.total} DT`;
-            
-            window.open(`https://wa.me/${selected.phone.replace(/\D/g, '')}?text=${encodeURIComponent(msg)}`, '_blank');
-            await update(ref(db, 'commandes/' + code), { status: 'assigned', livreurName: selected.name, livreurPhone: selected.phone });
-            
-            let msgClient = `🎉 مرحبا ${order.name}!\nالمندوب: *${selected.name}*\n📞 ${selected.phone}\n🗺️ تتبع: ${trackLink}`;
-            setTimeout(() => { window.open(`https://wa.me/216${order.phone.replace(/\D/g, '')}?text=${encodeURIComponent(msgClient)}`, '_blank'); }, 1500);
-            loadActiveOrders();
-        };
-
-        window.manualConfirm = async (code) => {
-            await update(ref(db, 'commandes/' + code), { status: 'confirmed' });
-            showToast('تم التأكيد اليدوي!'); playClick();
-        };
-
-        window.markAsDelivered = async (code) => {
-            const snap = await get(child(ref(db), 'commandes/' + code));
-            if(!snap.exists()) return;
-            const total = document.getElementById('total-' + code)?.value || snap.val().total;
-            if(!total || total == 0) return alert('حطلو السوم الأول!');
-            
-            if (!confirm('تأكيد التسليم؟')) return;
-            await update(ref(db, 'commandes/' + code), { status: 'delivered', deliveredAt: Date.now() });
-            loadActiveOrders(); loadHistoryOrders();
-        };
-
-        window.deleteOrder = async (code) => { if(!confirm('حذف؟')) return; await remove(ref(db, 'commandes/' + code)); loadActiveOrders(); loadHistoryOrders(); };
-
-        // --- Driver Logic ---
-        window.loginDriver = async () => {
-            const phone = document.getElementById('driver-login-phone').value.trim();
-            if(!phone || phone.length < 8) return alert('أدخل رقم صحيح');
-            const livreurs = settings.livreurs || [];
-            const isDriver = livreurs.find(l => l.phone === phone && l.active);
-            if(!isDriver) return alert('رقمك غير مسجل عند الإدارة أو غير نشط!');
-            
-            currentDriverPhone = phone;
-            closeModal('modal-driver-login');
-            openModal('modal-driver-dash');
-            loadDriverOrders(phone);
-        };
-
-        window.logoutDriver = () => { currentDriverPhone = null; closeModal('modal-driver-dash'); };
-
-        async function loadDriverOrders(phone) {
-            const list = document.getElementById('driver-orders-list');
-            const q = query(ref(db, 'commandes'), orderByChild('livreurPhone'), equalTo(phone));
-            onValue(q, (snap) => {
-                list.innerHTML = '';
-                if(snap.exists()) {
-                    let found = false;
-                    snap.forEach(c => {
-                        const o = c.val();
-                        if(o.status === 'assigned') {
-                            found = true;
-                            list.innerHTML += `
-                                <div class="driver-card">
-                                    <h4>${o.service} - ${o.code}</h4>
-                                    <p>👤 ${o.name} - <a href="tel:${o.phone}" onclick="playClick()">📞 اتصل</a></p>
-                                    <p>📍 منين: ${o.from}</p>
-                                    ${o.to ? `<p>🏁 لوين: ${o.to}</p>` : ''}
-                                    <div style="display:flex; gap:5px; margin-top:10px;">
-                                        <button class="btn btn-small" style="background:var(--blue);" onclick="openChat('${o.code}', 'driver'); playClick()"><i class="fas fa-comments"></i> شات</button>
-                                        <button class="btn btn-small" style="background:var(--orange);" onclick="shareDriverLocation('${o.code}'); playClick()"><i class="fas fa-map-marker-alt"></i> شارك موقعي</button>
-                                        <button class="btn btn-small" style="background:var(--green);" onclick="driverDeliver('${o.code}'); playClick()"><i class="fas fa-check"></i> تم التسليم</button>
-                                    </div>
-                                </div>
-                            `;
-                        }
-                    });
-                    if(!found) list.innerHTML = '<p style="text-align:center;">لا توجد طلبيات جديدة.</p>';
-                } else {
-                    list.innerHTML = '<p style="text-align:center;">لا توجد طلبيات جديدة.</p>';
-                }
-            });
-        }
-
-        window.shareDriverLocation = (code) => {
-            if (!navigator.geolocation) return alert('GPS غير مدعوم');
-            navigator.geolocation.getCurrentPosition(async (pos) => {
-                const lat = pos.coords.latitude, lng = pos.coords.longitude;
-                await update(ref(db, 'commandes/' + code), { driverLocation: { lat, lng, updatedAt: Date.now() } });
-                showToast('📍 تم مشاركة موقعك!');
-            }, () => alert('ما قدرناش ناخذو موقعك.'));
-        };
-
-        window.driverDeliver = async (code) => {
-            if(!confirm('وصلت للعميل وسلمتو؟')) return;
-            await update(ref(db, 'commandes/' + code), { status: 'delivered', deliveredAt: Date.now() });
-            showToast('✅ يعيشك!');
-        };
-
-        // Check URL Params
-        const urlParams = new URLSearchParams(window.location.search);
-        if (urlParams.get('track')) {
-            setTimeout(() => { openModal('modal-tracking'); document.getElementById('tracking-code').value = urlParams.get('track'); getTracking(); }, 3000);
-        }
-        
-        // --- Rating System ---
-let currentRating = 0;
-let currentAvisCode = null;
-
-window.setRating = function(stars) {
-    currentRating = stars;
-    const starsEls = document.querySelectorAll('#rating-stars-container i');
-    starsEls.forEach((el, index) => {
-        if (index < stars) el.classList.add('active');
-        else el.classList.remove('active');
-    });
-    playClick();
+// Son + vibration
+window.playClick = function() {
+    if (navigator.vibrate) navigator.vibrate(50);
+    try {
+        var ctx = new (window.AudioContext || window.webkitAudioContext)();
+        var osc = ctx.createOscillator();
+        var g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(600, ctx.currentTime);
+        g.gain.setValueAtTime(0.1, ctx.currentTime);
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 0.05);
+    } catch(e) {}
 };
 
-window.submitRating = async function() {
-    if (currentRating === 0) return alert('اختار عدد النجوم أولاً!');
-    const comment = document.getElementById('rating-comment').value;
-    if (!currentAvisCode) return;
+// Toast
+window.showToast = function(msg) {
+    var t = document.getElementById('toast');
+    var m = document.getElementById('toast-message');
+    if (!t || !m) return;
+    m.textContent = msg;
+    t.classList.add('show');
+    setTimeout(function(){ t.classList.remove('show'); }, 3000);
+};
 
-    try {
-        await update(ref(db, 'commandes/' + currentAvisCode), {
-            rating: currentRating,
-            ratingComment: comment,
-            ratedAt: Date.now()
-        });
-        showToast('🌟 يعيشك على التقييم!');
-        closeModal('modal-avis');
-    } catch(e) {
-        alert('خطأ: ' + e.message);
+// ================= TRADUCTIONS =================
+var TRANSLATIONS = {
+    ar: {
+        hero_title: "إنت ما تتحركش... Mosrati Express تتحرك عليك!",
+        hero_sub: "شريكك الموثوق",
+        promo: "عرض خاص: خصم 10% على أول طلبية جديدة!",
+        services_title: "شنوة تحب نعملك؟",
+        s_taxi: "تاكسي", s_taxi2: "سيارة",
+        s_moto: "موتو", s_moto2: "سريع",
+        s_colis: "توصيل", s_colis2: "طلبات",
+        s_mekla: "جلب", s_mekla2: "ماكلة",
+        s_achat: "قضاء", s_achat2: "حاجيات",
+        s_fact: "خلاص", s_fact2: "فواتير",
+        track_btn: "تتبع طلبك",
+        rights: "جميع الحقوق محفوظة.",
+        recl: "شكاوى",
+        gps_btn: "وين قاعد توة؟ (GPS)",
+        click_map: "كليكي على الخريطة",
+        price: "السوم",
+        delivery_price: "سوم التوصيل",
+        delivery_round: "سوم التوصيل (ذهاب وإياب)",
+        send: "إرسال الطلب",
+        send_recl: "إرسال الشكوى",
+        view_order: "شوف الطلب",
+        login: "دخول",
+        logout: "تسجيل الخروج",
+        chat: "محادثة",
+        my_orders: "طلبياتي",
+        driver_login: "دخول المندوب",
+        f_name: "اسمك", f_phone: "رقم تليفونك",
+        f_from: "منين؟", f_to: "لوين؟",
+        f_recv: "رقم المستقبل", f_size: "الحجم",
+        sz_s: "صغير", sz_m: "متوسط", sz_l: "كبير",
+        f_details: "التفاصيل", f_fragile: "قابل للكسر",
+        f_notes: "ملاحظات", f_problem: "شنوة المشكل؟",
+        f_resto: "اسم المطعم", f_resto_ph: "تليفون المطعم",
+        f_from_resto: "منين؟ (المطعم)", f_to_home: "لوين؟ (دارك)",
+        f_food: "شنوة تحب تاكل؟", f_food_price: "سوم الماكلة (دينار)",
+        f_from_home: "منين؟ (دارك)", f_to_post: "لوين؟ (البوسطة)",
+        f_bill_type: "نوع الفاتورة؟",
+        bill_steg: "ضو (STEG)", bill_sonede: "ما (SONEDE)",
+        bill_net: "إنترنت", bill_other: "حاجة أخرى",
+        f_bill_ref: "رقم الفاتورة", f_bill_amt: "مبلغ الفاتورة",
+        f_store: "اسم المحل", f_from_store: "منين؟ (المحل)",
+        f_buy: "شنوة تحب نشريلك؟", f_goods_price: "سوم الحاجيات (دينار)",
+        note_food: "الفاتورة الحقيقية للماكلة تتخلص مع المندوب.",
+        note_goods: "فلوس الحاجيات تتخلص مع المندوب.",
+        rate_title: "كيفاش كانت التجربة؟",
+        rate_sub: "قيّم خدمتنا باش نتحسنو ديما!",
+        send_rating: "إرسال التقييم",
+        tab_settings: "Paramètres", tab_active: "Actives", tab_history: "Historique",
+        livreurs: "Livreurs", add_driver: "إضافة مندوب",
+        admin_trigger: "Espace Admin"
+    },
+    fr: {
+        hero_title: "Ne bougez pas... Mosrati Express bouge pour vous !",
+        hero_sub: "Votre partenaire de confiance",
+        promo: "Offre spéciale : -10% sur votre première commande !",
+        services_title: "Que voulez-vous faire ?",
+        s_taxi: "Taxi", s_taxi2: "Voiture",
+        s_moto: "Moto", s_moto2: "Rapide",
+        s_colis: "Livraison", s_colis2: "Colis",
+        s_mekla: "Repas", s_mekla2: "À emporter",
+        s_achat: "Courses", s_achat2: "Achats",
+        s_fact: "Payer", s_fact2: "Factures",
+        track_btn: "Suivre ma commande",
+        rights: "Tous droits réservés.",
+        recl: "Réclamation",
+        gps_btn: "Où êtes-vous ? (GPS)",
+        click_map: "Cliquez sur la carte",
+        price: "Prix",
+        delivery_price: "Frais de livraison",
+        delivery_round: "Livraison (aller-retour)",
+        send: "Envoyer la commande",
+        send_recl: "Envoyer la réclamation",
+        view_order: "Voir la commande",
+        login: "Connexion",
+        logout: "Déconnexion",
+        chat: "Chat",
+        my_orders: "Mes commandes",
+        driver_login: "Espace Livreur",
+        f_name: "Votre nom", f_phone: "Votre téléphone",
+        f_from: "D'où ?", f_to: "Vers où ?",
+        f_recv: "Tél. destinataire", f_size: "Taille",
+        sz_s: "Petit", sz_m: "Moyen", sz_l: "Grand",
+        f_details: "Détails", f_fragile: "Fragile",
+        f_notes: "Notes", f_problem: "Quel est le problème ?",
+        f_resto: "Nom du restaurant", f_resto_ph: "Tél. restaurant",
+        f_from_resto: "D'où ? (Restaurant)", f_to_home: "Vers où ? (Domicile)",
+        f_food: "Que voulez-vous manger ?", f_food_price: "Prix estimé (DT)",
+        f_from_home: "D'où ? (Domicile)", f_to_post: "Vers où ? (Poste)",
+        f_bill_type: "Type de facture ?",
+        bill_steg: "Électricité (STEG)", bill_sonede: "Eau (SONEDE)",
+        bill_net: "Internet", bill_other: "Autre",
+        f_bill_ref: "N° facture", f_bill_amt: "Montant facture",
+        f_store: "Nom du magasin", f_from_store: "D'où ? (Magasin)",
+        f_buy: "Que voulez-vous acheter ?", f_goods_price: "Prix estimé (DT)",
+        note_food: "La facture réelle du repas sera payée au livreur.",
+        note_goods: "Le prix des articles sera payé au livreur.",
+        rate_title: "Comment était l'expérience ?",
+        rate_sub: "Notez notre service pour nous améliorer !",
+        send_rating: "Envoyer l'avis",
+        tab_settings: "Paramètres", tab_active: "Actives", tab_history: "Historique",
+        livreurs: "Livreurs", add_driver: "Ajouter livreur",
+        admin_trigger: "Espace Admin"
+    },
+    it: {
+        hero_title: "Non muoverti... Mosrati Express si muove per te!",
+        hero_sub: "Il tuo partner di fiducia",
+        promo: "Offerta speciale: -10% sul primo ordine!",
+        services_title: "Cosa vuoi fare?",
+        s_taxi: "Taxi", s_taxi2: "Auto",
+        s_moto: "Moto", s_moto2: "Veloce",
+        s_colis: "Consegna", s_colis2: "Pacchi",
+        s_mekla: "Cibo", s_mekla2: "Da asporto",
+        s_achat: "Spesa", s_achat2: "Acquisti",
+        s_fact: "Paga", s_fact2: "Bollette",
+        track_btn: "Traccia il mio ordine",
+        rights: "Tutti i diritti riservati.",
+        recl: "Reclamo",
+        gps_btn: "Dove sei? (GPS)",
+        click_map: "Clicca sulla mappa",
+        price: "Prezzo",
+        delivery_price: "Costo consegna",
+        delivery_round: "Consegna (andata-ritorno)",
+        send: "Invia ordine",
+        send_recl: "Invia reclamo",
+        view_order: "Vedi ordine",
+        login: "Accedi",
+        logout: "Esci",
+        chat: "Chat",
+        my_orders: "I miei ordini",
+        driver_login: "Area Corriere",
+        f_name: "Il tuo nome", f_phone: "Il tuo telefono",
+        f_from: "Da dove?", f_to: "Verso dove?",
+        f_recv: "Tel. destinatario", f_size: "Dimensione",
+        sz_s: "Piccolo", sz_m: "Medio", sz_l: "Grande",
+        f_details: "Dettagli", f_fragile: "Fragile",
+        f_notes: "Note", f_problem: "Qual è il problema?",
+        f_resto: "Nome ristorante", f_resto_ph: "Tel. ristorante",
+        f_from_resto: "Da dove? (Ristorante)", f_to_home: "Verso dove? (Casa)",
+        f_food: "Cosa vuoi mangiare?", f_food_price: "Prezzo stimato (DT)",
+        f_from_home: "Da dove? (Casa)", f_to_post: "Verso dove? (Ufficio postale)",
+        f_bill_type: "Tipo di bolletta?",
+        bill_steg: "Elettricità (STEG)", bill_sonede: "Acqua (SONEDE)",
+        bill_net: "Internet", bill_other: "Altro",
+        f_bill_ref: "N° bolletta", f_bill_amt: "Importo bolletta",
+        f_store: "Nome negozio", f_from_store: "Da dove? (Negozio)",
+        f_buy: "Cosa vuoi comprare?", f_goods_price: "Prezzo stimato (DT)",
+        note_food: "Il costo del cibo sarà pagato al corriere.",
+        note_goods: "Il costo degli articoli sarà pagato al corriere.",
+        rate_title: "Com'è stata l'esperienza?",
+        rate_sub: "Valuta il nostro servizio per migliorare!",
+        send_rating: "Invia recensione",
+        tab_settings: "Paramètres", tab_active: "Actives", tab_history: "Historique",
+        livreurs: "Livreurs", add_driver: "Aggiungi corriere",
+        admin_trigger: "Espace Admin"
+    },
+    en: {
+        hero_title: "Don't move... Mosrati Express moves for you!",
+        hero_sub: "Your trusted partner",
+        promo: "Special offer: 10% off your first order!",
+        services_title: "What do you need?",
+        s_taxi: "Taxi", s_taxi2: "Car",
+        s_moto: "Moto", s_moto2: "Fast",
+        s_colis: "Delivery", s_colis2: "Parcels",
+        s_mekla: "Food", s_mekla2: "Takeaway",
+        s_achat: "Shopping", s_achat2: "Errands",
+        s_fact: "Pay", s_fact2: "Bills",
+        track_btn: "Track my order",
+        rights: "All rights reserved.",
+        recl: "Complaint",
+        gps_btn: "Where are you? (GPS)",
+        click_map: "Click on the map",
+        price: "Price",
+        delivery_price: "Delivery fee",
+        delivery_round: "Delivery (round trip)",
+        send: "Send order",
+        send_recl: "Send complaint",
+        view_order: "View order",
+        login: "Login",
+        logout: "Logout",
+        chat: "Chat",
+        my_orders: "My orders",
+        driver_login: "Driver Area",
+        f_name: "Your name", f_phone: "Your phone",
+        f_from: "From?", f_to: "To?",
+        f_recv: "Receiver phone", f_size: "Size",
+        sz_s: "Small", sz_m: "Medium", sz_l: "Large",
+        f_details: "Details", f_fragile: "Fragile",
+        f_notes: "Notes", f_problem: "What's the problem?",
+        f_resto: "Restaurant name", f_resto_ph: "Restaurant phone",
+        f_from_resto: "From? (Restaurant)", f_to_home: "To? (Home)",
+        f_food: "What do you want to eat?", f_food_price: "Estimated price (DT)",
+        f_from_home: "From? (Home)", f_to_post: "To? (Post office)",
+        f_bill_type: "Bill type?",
+        bill_steg: "Electricity (STEG)", bill_sonede: "Water (SONEDE)",
+        bill_net: "Internet", bill_other: "Other",
+        f_bill_ref: "Bill N°", f_bill_amt: "Bill amount",
+        f_store: "Store name", f_from_store: "From? (Store)",
+        f_buy: "What to buy?", f_goods_price: "Estimated price (DT)",
+        note_food: "The actual food bill will be paid to the driver.",
+        note_goods: "The items price will be paid to the driver.",
+        rate_title: "How was the experience?",
+        rate_sub: "Rate our service to improve!",
+        send_rating: "Send rating",
+        tab_settings: "Paramètres", tab_active: "Actives", tab_history: "Historique",
+        livreurs: "Livreurs", add_driver: "Add driver",
+        admin_trigger: "Espace Admin"
     }
 };
 
-// فحص الرابط كي يجي العميل من الواتساب
-const urlParams = new URLSearchParams(window.location.search);
-if (urlParams.get('avis')) {
-    currentAvisCode = urlParams.get('avis');
-    setTimeout(() => { openModal('modal-avis'); }, 3000);
+window.setLang = function(lang) {
+    if (!TRANSLATIONS[lang]) lang = 'ar';
+    localStorage.setItem('lang', lang);
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n');
+        if (TRANSLATIONS[lang][key]) el.textContent = TRANSLATIONS[lang][key];
+    });
+    document.querySelectorAll('.lang-btn').forEach(function(b) {
+        b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+    });
+    var html = document.documentElement;
+    if (lang === 'ar') { html.lang = 'ar'; html.dir = 'rtl'; }
+    else if (lang === 'fr') { html.lang = 'fr'; html.dir = 'ltr'; }
+    else if (lang === 'it') { html.lang = 'it'; html.dir = 'ltr'; }
+    else { html.lang = 'en'; html.dir = 'ltr'; }
+};
+
+// استرجاع اللغة المحفوظة
+(function() {
+    var saved = localStorage.getItem('lang');
+    if (saved && TRANSLATIONS[saved]) {
+        setTimeout(function(){ window.setLang(saved); }, 100);
+    }
+})();
+</script>
+
+<!-- Script 2 : Firebase + App logic -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { getDatabase, ref, set, get, child, remove, update, onValue, push, query, orderByChild, equalTo } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyDktgkcprfcndIW1CFRVjhvPr5bf0AHIVM",
+    authDomain: "taxi-motor-120b3.firebaseapp.com",
+    databaseURL: "https://taxi-motor-120b3-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "taxi-motor-120b3",
+    storageBucket: "taxi-motor-120b3.firebasestorage.app",
+    messagingSenderId: "965740197595",
+    appId: "1:965740197595:web:86acdfb12f44850d1d3efe"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+const auth = getAuth(app);
+const GEOAPIFY_KEY = "256e91923b134c20bd9b6d6547450f00";
+
+let settings = { baseFee: 1.5, rateTaxi: 0.800, rateMoto: 0.500, rateColis: 0.800, rateMekla: 0.600, rateAchat: 0.600, rateFacture: 0.600, livreurs: [] };
+let maps = {}, mapFrom = {}, mapTo = {}, mapClickMode = {}, polylines = {};
+let currentDriverPhone = null, chatListener = null, trackingListener = null, trackingMap = null;
+let currentRating = 0, currentAvisCode = null;
+
+// ============ MODAL CONTROL ============
+window.openModal = function(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.style.display = 'flex';
+    if (id.startsWith('modal-') && !id.includes('admin') && !id.includes('driver') && !id.includes('chat') && !id.includes('tracking') && !id.includes('reclamation') && !id.includes('avis')) {
+        setTimeout(function() { initMap(id.replace('modal-', '')); }, 100);
+    }
+};
+
+window.closeModal = function(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.style.display = 'none';
+    if (id === 'modal-chat' && chatListener) { chatListener(); chatListener = null; }
+    if (id === 'modal-tracking' && trackingListener) { trackingListener(); trackingListener = null; }
+};
+
+// ============ SECRET TRIGGERS ============
+var adminClicks = 0, adminTimer = null;
+window.triggerAdmin = function() {
+    adminClicks++;
+    clearTimeout(adminTimer);
+    adminTimer = setTimeout(function(){ adminClicks = 0; }, 1200);
+    if (adminClicks >= 5) {
+        adminClicks = 0;
+        window.openModal('modal-admin');
+        window.playClick();
+    }
+};
+
+var driverClicks = 0, driverTimer = null;
+window.triggerDriver = function() {
+    driverClicks++;
+    clearTimeout(driverTimer);
+    driverTimer = setTimeout(function(){ driverClicks = 0; }, 1200);
+    if (driverClicks >= 5) {
+        driverClicks = 0;
+        if (currentDriverPhone) window.openModal('modal-driver-dash');
+        else window.openModal('modal-driver-login');
+        window.playClick();
+    }
+};
+
+// ============ MAPS ============
+async function reverseGeocode(lat, lng) {
+    try {
+        var r = await fetch('https://api.geoapify.com/v1/geocode/reverse?lat=' + lat + '&lon=' + lng + '&apiKey=' + GEOAPIFY_KEY + '&lang=ar');
+        var d = await r.json();
+        if (d.features && d.features.length > 0) {
+            var p = d.features[0].properties;
+            return p.address_line1 ? p.address_line1 + ', ' + (p.city || '') : p.formatted;
+        }
+    } catch(e) {}
+    return null;
 }
-    </script>
+
+var iconFrom = L.divIcon({ html: '<div style="background:#dc3545;width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;"><span style="transform:rotate(45deg);color:#fff;">📍</span></div>', iconSize: [30,30], iconAnchor: [15,30] });
+var iconTo = L.divIcon({ html: '<div style="background:#28a745;width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;"><span style="transform:rotate(45deg);color:#fff;">🏁</span></div>', iconSize: [30,30], iconAnchor: [15,30] });
+var iconDriver = L.divIcon({ html: '<div style="background:#007bff;width:36px;height:36px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.4);display:flex;align-items:center;justify-content:center;"><i class="fas fa-motorcycle" style="color:#fff;font-size:18px;"></i></div>', iconSize: [36,36], iconAnchor: [18,18] });
+
+function initMap(type) {
+    if (maps[type]) return;
+    var container = document.getElementById('map-' + type);
+    if (!container) return;
+    container.style.display = 'block';
+
+    maps[type] = L.map('map-' + type, { zoomControl: false }).setView([36.8065, 10.1815], 13);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}').addTo(maps[type]);
+
+    var GeoapifyGeocoder = L.Control.Geocoder.extend({
+        geocode: function(query, cb, context) {
+            fetch('https://api.geoapify.com/v1/geocode/search?text=' + encodeURIComponent(query) + '&apiKey=' + GEOAPIFY_KEY + '&lang=ar&filter=countrycode:tn&limit=5')
+                .then(function(r){ return r.json(); })
+                .then(function(data) {
+                    var results = (data.features || []).map(function(f) {
+                        return { name: f.properties.formatted, center: L.latLng(f.properties.lat, f.properties.lon) };
+                    });
+                    cb.call(context, results);
+                })
+                .catch(function(){ cb.call(context, []); });
+        }
+    });
+
+    L.Control.geocoder({ defaultMarkGeocode: false, placeholder: "🔍...", collapsed: false, geocoder: new GeoapifyGeocoder() })
+    .on('markgeocode', function(e) {
+        setMapPoint(type, e.geocode.center, e.geocode.name);
+    }).addTo(maps[type]);
+
+    maps[type].on('click', async function(e) {
+        var nom = await reverseGeocode(e.latlng.lat, e.latlng.lng);
+        setMapPoint(type, e.latlng, nom);
+    });
+
+    setTimeout(function(){ maps[type].invalidateSize(); }, 200);
+}
+
+function setMapPoint(type, latlng, name) {
+    if (mapClickMode[type] === 'from' || !mapFrom[type]) {
+        if (mapFrom[type]) maps[type].removeLayer(mapFrom[type]);
+        mapFrom[type] = L.marker(latlng, { icon: iconFrom }).addTo(maps[type]);
+        var fromEl = document.getElementById(type + '-from');
+        if (fromEl) fromEl.value = (name || "موقع") + ' (GPS: ' + latlng.lat.toFixed(4) + ', ' + latlng.lng.toFixed(4) + ')';
+        mapClickMode[type] = 'to';
+    } else {
+        if (mapTo[type]) maps[type].removeLayer(mapTo[type]);
+        mapTo[type] = L.marker(latlng, { icon: iconTo }).addTo(maps[type]);
+        var toEl = document.getElementById(type + '-to');
+        if (toEl) toEl.value = (name || "وجهة") + ' (GPS: ' + latlng.lat.toFixed(4) + ', ' + latlng.lng.toFixed(4) + ')';
+        mapClickMode[type] = 'from';
+        drawRoute(type);
+    }
+}
+
+function drawRoute(type) {
+    if (!mapFrom[type] || !mapTo[type]) return;
+    if (polylines[type]) maps[type].removeLayer(polylines[type]);
+    var latlngs = [mapFrom[type].getLatLng(), mapTo[type].getLatLng()];
+    polylines[type] = L.polyline(latlngs, { color: '#f37021', weight: 4, dashArray: '5, 10' }).addTo(maps[type]);
+    maps[type].fitBounds(polylines[type].getBounds(), { padding: [20, 20] });
+    calculatePrice(type);
+}
+
+window.getLocation = async function(type) {
+    if (!navigator.geolocation) { window.showToast('GPS غير مدعوم'); return; }
+    window.showToast('📡 جاري تحديد موقعك...');
+    navigator.geolocation.getCurrentPosition(async function(pos) {
+        var lat = pos.coords.latitude, lon = pos.coords.longitude;
+        if (!maps[type]) initMap(type);
+        maps[type].setView([lat, lon], 16);
+        var nom = await reverseGeocode(lat, lon);
+        setMapPoint(type, L.latLng(lat, lon), nom);
+    }, function() { window.showToast('ما قدرناش ناخذو موقعك. كليكي على الخريطة.'); });
+};
+
+async function calculatePrice(type) {
+    var fromText = (document.getElementById(type + '-from') || {}).value || '';
+    var toText = (document.getElementById(type + '-to') || {}).value || '';
+    if (!fromText || !toText) return;
+
+    var fromCoords = null, toCoords = null;
+    var fromMatch = fromText.match(/GPS: ([\d.-]+), ([\d.-]+)/);
+    var toMatch = toText.match(/GPS: ([\d.-]+), ([\d.-]+)/);
+    if (fromMatch) fromCoords = { lat: parseFloat(fromMatch[1]), lng: parseFloat(fromMatch[2]) };
+    if (toMatch) toCoords = { lat: parseFloat(toMatch[1]), lng: parseFloat(toMatch[2]) };
+
+    if (fromCoords && toCoords) {
+        var dist = L.latLng(fromCoords.lat, fromCoords.lng).distanceTo(L.latLng(toCoords.lat, toCoords.lng)) / 1000;
+        if (type === 'facture') dist *= 2;
+        var rate = settings.rateTaxi;
+        if (type === 'moto') rate = settings.rateMoto;
+        if (type === 'colis') rate = settings.rateColis;
+        if (type === 'mekla') rate = settings.rateMekla;
+        if (type === 'achat') rate = settings.rateAchat;
+        if (type === 'facture') rate = settings.rateFacture;
+        var total = settings.baseFee + (dist * rate);
+        var amtEl = document.getElementById(type + '-amount');
+        if (amtEl) amtEl.textContent = total.toFixed(2);
+        var modalId = 'modal-' + (type === 'mekla' ? 'mat3em' : type);
+        var box = (document.getElementById(modalId) || {}).querySelector ? document.getElementById(modalId).querySelector('.modal-price-box') : null;
+        if (box) box.style.display = 'block';
+    }
+}
+
+// ============ ORDERS ============
+async function checkActiveOrder(phone) {
+    try {
+        var q = query(ref(db, 'commandes'), orderByChild('phone'), equalTo(phone));
+        var snap = await get(q);
+        if (snap.exists()) {
+            var orders = snap.val();
+            for (var key in orders) {
+                if (['pending', 'priced', 'assigned', 'confirmed'].indexOf(orders[key].status) !== -1) return true;
+            }
+        }
+    } catch(e) {}
+    return false;
+}
+
+window.submitOrder = async function(event, service, type) {
+    event.preventDefault();
+    var form = event.target;
+    var btn = form.querySelector('button[type="submit"]');
+    var phone = form.querySelector('[name="phone"]').value;
+
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>...';
+
+    if (await checkActiveOrder(phone)) {
+        window.showToast('⚠️ عندك طلبية جارية توة!');
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-paper-plane"></i> ' + (TRANSLATIONS[localStorage.getItem('lang')||'ar'].send);
+        return;
+    }
+
+    var data = { service: service, status: 'pending', createdAt: Date.now(), code: 'NEW-' + Date.now().toString().slice(-4) + Math.floor(10 + Math.random() * 90) };
+    new FormData(form).forEach(function(value, key) { data[key] = value; });
+    if (type === 'colis') {
+        var frag = form.querySelector('[name="fragile"]');
+        data.fragile = frag ? frag.checked : false;
+    }
+
+    if (type) {
+        var fromText = (document.getElementById(type + '-from') || {}).value || '';
+        var toText = (document.getElementById(type + '-to') || {}).value || '';
+        var fromMatch = fromText.match(/GPS: ([\d.-]+), ([\d.-]+)/);
+        var toMatch = toText.match(/GPS: ([\d.-]+), ([\d.-]+)/);
+        if (fromMatch) { data.fromLat = parseFloat(fromMatch[1]); data.fromLng = parseFloat(fromMatch[2]); }
+        if (toMatch) { data.toLat = parseFloat(toMatch[1]); data.toLng = parseFloat(toMatch[2]); }
+    }
+
+    try {
+        await set(ref(db, 'commandes/' + data.code), data);
+        localStorage.setItem('lastOrder', data.code);
+        window.closeModal('modal-' + (type === 'mekla' ? 'mat3em' : type));
+        form.reset();
+        window.openModal('modal-tracking');
+        document.getElementById('tracking-code').value = data.code;
+        window.getTracking();
+    } catch(e) {
+        window.showToast('خطأ: ' + e.message);
+    }
+
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fas fa-paper-plane"></i> ' + (TRANSLATIONS[localStorage.getItem('lang')||'ar'].send);
+};
+
+// ============ TRACKING ============
+window.getTracking = async function() {
+    var code = document.getElementById('tracking-code').value.trim() || localStorage.getItem('lastOrder');
+    if (!code) { alert('أدخل الكود'); return; }
+    document.getElementById('tracking-code').value = code;
+
+    if (trackingListener) trackingListener();
+    if (trackingMap) { trackingMap.remove(); trackingMap = null; }
+
+    var snap = await get(child(ref(db), 'commandes/' + code));
+    if (!snap.exists()) { alert('الكود غير موجود!'); return; }
+
+    renderTracking(snap.val(), code);
+    trackingListener = onValue(ref(db, 'commandes/' + code), function(s) {
+        if (s.exists()) renderTracking(s.val(), code);
+    });
+};
+
+function renderTracking(data, code) {
+    var div = document.getElementById('tracking-result');
+    div.style.display = 'block';
+    var st = '', actions = '', driver = '';
+    if (data.status === 'pending') st = '<span style="color:orange;">⏳ في انتظار التسعير</span>';
+    if (data.status === 'priced') {
+        st = '<span style="color:blue;">💰 تم التسعير</span>';
+        actions = '<div class="tracking-actions"><button class="btn-confirm" onclick="confirmOrder(\'' + code + '\')">✅ تأكيد</button><button class="btn-refuse" onclick="refuseOrder(\'' + code + '\')">❌ رفض</button></div>';
+    }
+    if (data.status === 'assigned') st = '<span style="color:green;">🛵 المندوب في الطريق</span>';
+    if (data.status === 'delivered') st = '<span style="color:green;">🎉 تم التسليم</span>';
+    if (data.livreurName) {
+        driver = '<hr><p><b>🛵 المندوب:</b> ' + data.livreurName + '</p><p><b>📞 هاتفه:</b> <a href="tel:' + data.livreurPhone + '">' + data.livreurPhone + '</a></p><button class="btn" style="background:var(--blue);margin-top:10px;" onclick="openChat(\'' + code + '\',\'client\');playClick()"><i class="fas fa-comments"></i> محادثة</button>';
+    }
+    div.innerHTML = '<h3 style="text-align:center;">' + code + '</h3><p><b>الحالة:</b> ' + st + '</p><hr><p><b>المجموع:</b> ' + (data.total || 0) + ' DT</p>' + driver + actions + ((data.status === 'assigned' || data.status === 'confirmed') ? '<div id="tracking-map"></div>' : '');
+    if (data.status === 'assigned' || data.status === 'confirmed') {
+        setTimeout(function() { initTrackingMap(data); }, 200);
+    }
+}
+
+function initTrackingMap(data) {
+    var mapDiv = document.getElementById('tracking-map');
+    if (!mapDiv) return;
+    if (!trackingMap) {
+        trackingMap = L.map('tracking-map').setView([data.fromLat || 36.8, data.fromLng || 10.1], 14);
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}').addTo(trackingMap);
+        if (data.fromLat) L.marker([data.fromLat, data.fromLng], { icon: iconFrom }).addTo(trackingMap).bindPopup('موقعك');
+        if (data.toLat) L.marker([data.toLat, data.toLng], { icon: iconTo }).addTo(trackingMap).bindPopup('الوجهة');
+    }
+    if (data.driverLocation) {
+        if (window.trackingDriverMarker) window.trackingDriverMarker.setLatLng([data.driverLocation.lat, data.driverLocation.lng]);
+        else window.trackingDriverMarker = L.marker([data.driverLocation.lat, data.driverLocation.lng], { icon: iconDriver }).addTo(trackingMap).bindPopup('المندوب');
+    }
+    setTimeout(function(){ trackingMap.invalidateSize(); }, 200);
+}
+
+window.confirmOrder = async function(code) {
+    await update(ref(db, 'commandes/' + code), { status: 'confirmed', confirmedAt: Date.now() });
+    window.showToast('✅ تم التأكيد!');
+    window.playClick();
+};
+
+window.refuseOrder = async function(code) {
+    await update(ref(db, 'commandes/' + code), { status: 'refused', refusedAt: Date.now() });
+    window.showToast('تم الرفض');
+    window.playClick();
+};
+
+// ============ CHAT ============
+window.openChat = function(code, role) {
+    window.openModal('modal-chat');
+    var chatBox = document.getElementById('chat-messages');
+    chatBox.innerHTML = '<p style="text-align:center;color:#888;">...</p>';
+    if (chatListener) chatListener();
+    chatListener = onValue(ref(db, 'chats/' + code), function(snap) {
+        chatBox.innerHTML = '';
+        if (snap.exists()) {
+            snap.forEach(function(c) {
+                var m = c.val();
+                chatBox.innerHTML += '<div class="msg ' + (m.sender === role ? 'msg-client' : 'msg-driver') + '">' + m.text + '</div>';
+            });
+            chatBox.scrollTop = chatBox.scrollHeight;
+        } else {
+            chatBox.innerHTML = '<p style="text-align:center;color:#888;">...</p>';
+        }
+    });
+    window.currentChatCode = code;
+    window.currentChatRole = role;
+};
+
+window.sendChatMessage = async function() {
+    var text = document.getElementById('chat-input').value.trim();
+    if (!text || !window.currentChatCode) return;
+    await push(ref(db, 'chats/' + window.currentChatCode), { sender: window.currentChatRole, text: text, time: Date.now() });
+    document.getElementById('chat-input').value = '';
+};
+
+// ============ ADMIN ============
+onAuthStateChanged(auth, function(user) {
+    document.getElementById('admin-login').style.display = user ? 'none' : 'block';
+    document.getElementById('admin-content').style.display = user ? 'block' : 'none';
+    if (user) { loadSettings(); loadActiveOrders(); }
+});
+
+window.loginAdmin = function() {
+    signInWithEmailAndPassword(auth, document.getElementById('admin-email').value, document.getElementById('admin-password').value).catch(function() { alert('خطأ في البيانات'); });
+};
+window.logoutAdmin = function() { signOut(auth); };
+
+window.switchAdminTab = function(tab, el) {
+    document.querySelectorAll('.admin-tab').forEach(function(t){ t.classList.remove('active'); });
+    document.querySelectorAll('.tab-content').forEach(function(c){ c.classList.remove('active'); });
+    el.classList.add('active');
+    document.getElementById('tab-' + tab).classList.add('active');
+    if (tab === 'active-orders') loadActiveOrders();
+    if (tab === 'history-orders') loadHistoryOrders();
+};
+
+function loadSettings() {
+    onValue(ref(db, 'config/settings'), function(snap) {
+        if (snap.exists()) settings = snap.val();
+        document.getElementById('setting-base-fee').value = settings.baseFee || 1.5;
+        document.getElementById('setting-rate-taxi').value = settings.rateTaxi || 0.800;
+        document.getElementById('setting-rate-moto').value = settings.rateMoto || 0.500;
+        document.getElementById('setting-rate-colis').value = settings.rateColis || 0.800;
+        document.getElementById('setting-rate-mekla').value = settings.rateMekla || 0.600;
+        document.getElementById('setting-rate-achat').value = settings.rateAchat || 0.600;
+        document.getElementById('setting-rate-facture').value = settings.rateFacture || 0.600;
+        var list = document.getElementById('livreurs-list');
+        list.innerHTML = '';
+        (settings.livreurs || []).forEach(function(l) { addLivreurInput(l.name, l.phone, l.active); });
+    });
+}
+
+window.addLivreurInput = function(name, phone, active) {
+    name = name || ''; phone = phone || ''; active = active === undefined ? true : active;
+    var div = document.createElement('div');
+    div.className = 'livreur-row';
+    div.style.cssText = 'display:flex;gap:5px;margin-bottom:5px;align-items:center;';
+    div.innerHTML = '<input type="text" placeholder="Nom" value="' + name + '" class="livreur-name" style="flex:1;padding:5px;">' +
+                    '<input type="tel" placeholder="Tel" value="' + phone + '" class="livreur-phone" style="flex:1;padding:5px;">' +
+                    '<input type="checkbox" class="livreur-active" ' + (active ? 'checked' : '') + '>' +
+                    '<button type="button" onclick="this.parentElement.remove()" style="background:red;color:white;border:none;border-radius:4px;padding:5px;cursor:pointer;">&times;</button>';
+    document.getElementById('livreurs-list').appendChild(div);
+};
+
+window.saveSettings = async function() {
+    settings.baseFee = parseFloat(document.getElementById('setting-base-fee').value);
+    settings.rateTaxi = parseFloat(document.getElementById('setting-rate-taxi').value);
+    settings.rateMoto = parseFloat(document.getElementById('setting-rate-moto').value);
+    settings.rateColis = parseFloat(document.getElementById('setting-rate-colis').value);
+    settings.rateMekla = parseFloat(document.getElementById('setting-rate-mekla').value);
+    settings.rateAchat = parseFloat(document.getElementById('setting-rate-achat').value);
+    settings.rateFacture = parseFloat(document.getElementById('setting-rate-facture').value);
+    settings.livreurs = [];
+    document.querySelectorAll('.livreur-row').forEach(function(row) {
+        var name = row.querySelector('.livreur-name').value.trim();
+        var phone = row.querySelector('.livreur-phone').value.trim();
+        var active = row.querySelector('.livreur-active').checked;
+        if (name && phone) settings.livreurs.push({ name: name, phone: phone, active: active });
+    });
+    await set(ref(db, 'config/settings'), settings);
+    window.showToast('✅ تم الحفظ!');
+    window.playClick();
+};
+
+window.loadActiveOrders = async function() {
+    var list = document.getElementById('admin-active-orders');
+    var snap = await get(ref(db, 'commandes'));
+    list.innerHTML = '';
+    var activeCount = 0;
+    if (snap.exists()) {
+        var orders = snap.val();
+        Object.values(orders).filter(function(o) { return ['delivered', 'refused'].indexOf(o.status) === -1; }).reverse().forEach(function(o) {
+            activeCount++;
+            var timeStr = new Date(o.createdAt).toLocaleTimeString('ar-TN', { hour: '2-digit', minute: '2-digit' });
+            var details = '';
+            if (o.service.indexOf('Mekla') !== -1) details = '<p>🍔 ' + o.resto_name + ' (' + o.resto_phone + ')</p><p>💵 ' + o.food_price + ' DT</p>';
+            if (o.service.indexOf('Achat') !== -1) details = '<p>🛒 ' + o.store_name + '</p><p>💵 ' + o.goods_price + ' DT</p>';
+            if (o.service.indexOf('Fawtir') !== -1) details = '<p>🧾 ' + o.bill_ref + ' - ' + o.bill_amount + ' DT</p>';
+            if (o.service.indexOf('كوليس') !== -1) details = '<p>📦 ' + o.receiver_phone + ' | ' + o.size + ' | ' + o.cod_amount + ' DT</p>';
+            if (o.notes) details += '<p>📝 ' + o.notes + '</p>';
+            list.innerHTML += '<div class="admin-item"><h4>' + o.service + ' - ' + o.code + ' <span style="color:orange;">(' + o.status + ')</span></h4>' +
+                '<p style="font-size:11px;color:gray;">⏰ ' + timeStr + '</p>' +
+                '<p>👤 ' + o.name + ' - <a href="tel:' + o.phone + '" style="color:blue;font-weight:bold;">📞 ' + o.phone + '</a></p>' +
+                '<p>📍 ' + o.from + '</p>' + details +
+                '<div class="form-row"><div class="form-group"><label>السوم (DT)</label><input type="number" id="soum-' + o.code + '" value="' + (o.soum || 0) + '" oninput="document.getElementById(\'total-' + o.code + '\').value=this.value"></div>' +
+                '<div class="form-group"><label>المجموع (DT)</label><input type="number" id="total-' + o.code + '" value="' + (o.total || o.soum || 0) + '"></div></div>' +
+                '<div class="form-group"><label>ملاحظة</label><input type="text" id="note-' + o.code + '" value="' + (o.adminNote || '') + '"></div>' +
+                '<div style="display:flex;gap:5px;margin-top:10px;"><button class="btn btn-small" style="background:var(--blue);" onclick="sendOrderToClient(\'' + o.code + '\');playClick()">💰 إرسال السعر</button>' +
+                '<button class="btn btn-small" style="background:var(--green);" onclick="sendToLivreur(\'' + o.code + '\');playClick()">🛵 توجيه</button></div>' +
+                '<div style="display:flex;gap:5px;margin-top:5px;"><button class="btn btn-small" style="background:var(--orange);" onclick="manualConfirm(\'' + o.code + '\');playClick()">✅ تأكيد</button>' +
+                '<button class="btn btn-small" style="background:var(--red);" onclick="deleteOrder(\'' + o.code + '\');playClick()">🗑️ حذف</button></div>' +
+                (o.status === 'assigned' ? '<button class="btn btn-small" style="background:#28a745;margin-top:5px;" onclick="markAsDelivered(\'' + o.code + '\');playClick()">🎉 تم التسليم</button>' : '') +
+                '</div>';
+        });
+    }
+    document.getElementById('badge-active').textContent = activeCount;
+    document.getElementById('badge-active').style.display = activeCount > 0 ? 'inline-block' : 'none';
+};
+
+window.loadHistoryOrders = async function(search) {
+    search = search || '';
+    var list = document.getElementById('admin-history-orders');
+    var snap = await get(ref(db, 'commandes'));
+    list.innerHTML = '';
+    if (snap.exists()) {
+        var orders = snap.val();
+        Object.values(orders).filter(function(o) { return ['delivered', 'refused'].indexOf(o.status) !== -1; }).reverse().forEach(function(o) {
+            if (search && o.code.indexOf(search) === -1 && o.phone.indexOf(search) === -1) return;
+            var st = o.status === 'delivered' ? '🎉 تم التسليم' : '❌ مرفوضة';
+            list.innerHTML += '<div class="admin-item" style="opacity:0.8;"><h4>' + o.service + ' - ' + o.code + ' (' + st + ')</h4><p>👤 ' + o.name + ' - ' + o.phone + '</p><p>💰 ' + (o.total || 0) + ' DT</p>' +
+                (o.livreurName ? '<p>🛵 ' + o.livreurName + '</p>' : '') +
+                '<button class="btn btn-small" style="background:var(--red);margin-top:5px;" onclick="deleteOrder(\'' + o.code + '\');playClick()">🗑️ حذف</button></div>';
+        });
+    }
+};
+
+window.sendOrderToClient = async function(code) {
+    var total = document.getElementById('total-' + code).value;
+    var soum = document.getElementById('soum-' + code).value;
+    var adminNote = document.getElementById('note-' + code).value;
+    if (!confirm('إرسال السوم ' + total + ' DT للعميل؟')) return;
+    var snap = await get(child(ref(db), 'commandes/' + code));
+    if (snap.exists()) {
+        var order = snap.val();
+        await update(ref(db, 'commandes/' + code), { soum: soum, total: parseFloat(total).toFixed(2), adminNote: adminNote, status: 'priced' });
+        var trackLink = window.location.href.split('?')[0] + '?track=' + code;
+        var msg = 'مرحبا ' + order.name + ',\n🧾 طلبيتك: ' + code + '\n💵 المجموع: ' + total + ' DT\n' + (adminNote ? '📝 ' + adminNote + '\n' : '') + '\n🔗 ' + trackLink;
+        window.open('https://wa.me/216' + order.phone.replace(/\D/g, '') + '?text=' + encodeURIComponent(msg), '_blank');
+        loadActiveOrders();
+    }
+};
+
+window.sendToLivreur = async function(code) {
+    var snap = await get(child(ref(db), 'commandes/' + code));
+    if (!snap.exists()) return;
+    var order = snap.val();
+    var livreurs = (settings.livreurs || []).filter(function(l) { return l.active; });
+    if (livreurs.length === 0) { alert('ما فماش مندوبين نشطين.'); return; }
+    var choiceMsg = 'إختار المندوب:\n';
+    livreurs.forEach(function(l, i) { choiceMsg += '\n' + (i + 1) + '. ' + l.name + ' (' + l.phone + ')'; });
+    var choice = prompt(choiceMsg);
+    if (!choice) return;
+    var selected = livreurs[parseInt(choice) - 1];
+    if (!selected) { alert('إختيار غالط!'); return; }
+    var baseUrl = window.location.href.split('?')[0];
+    var trackLink = baseUrl + '?track=' + code;
+    var msg = '🛵 *طلبية جديدة* ' + code + '\n👤 ' + order.name + '\n📞 ' + order.phone + '\n📍 ' + order.from + '\n';
+    if (order.fromLat) msg += '📌 ' + 'https://www.google.com/maps?q=' + order.fromLat + ',' + order.fromLng + '\n';
+    if (order.toLat) msg += '🏁 ' + 'https://www.google.com/maps?q=' + order.toLat + ',' + order.toLng + '\n';
+    msg += '💰 ' + order.total + ' DT';
+    window.open('https://wa.me/' + selected.phone.replace(/\D/g, '') + '?text=' + encodeURIComponent(msg), '_blank');
+    await update(ref(db, 'commandes/' + code), { status: 'assigned', livreurName: selected.name, livreurPhone: selected.phone });
+    var msgClient = '🎉 مرحبا ' + order.name + '!\nالمندوب: *' + selected.name + '*\n📞 ' + selected.phone + '\n🗺️ ' + trackLink;
+    setTimeout(function() { window.open('https://wa.me/216' + order.phone.replace(/\D/g, '') + '?text=' + encodeURIComponent(msgClient), '_blank'); }, 1500);
+    loadActiveOrders();
+};
+
+window.manualConfirm = async function(code) {
+    await update(ref(db, 'commandes/' + code), { status: 'confirmed' });
+    window.showToast('تم التأكيد!');
+    window.playClick();
+};
+
+window.markAsDelivered = async function(code) {
+    if (!confirm('تأكيد التسليم؟')) return;
+    await update(ref(db, 'commandes/' + code), { status: 'delivered', deliveredAt: Date.now() });
+    loadActiveOrders();
+    loadHistoryOrders();
+};
+
+window.deleteOrder = async function(code) {
+    if (!confirm('حذف؟')) return;
+    await remove(ref(db, 'commandes/' + code));
+    loadActiveOrders();
+    loadHistoryOrders();
+};
+
+// ============ DRIVER ============
+window.loginDriver = async function() {
+    var phone = document.getElementById('driver-login-phone').value.trim();
+    if (!phone || phone.length < 8) { alert('أدخل رقم صحيح'); return; }
+    var livreurs = settings.livreurs || [];
+    var isDriver = livreurs.find(function(l) { return l.phone === phone && l.active; });
+    if (!isDriver) { alert('رقمك غير مسجل أو غير نشط!'); return; }
+    currentDriverPhone = phone;
+    window.closeModal('modal-driver-login');
+    window.openModal('modal-driver-dash');
+    loadDriverOrders(phone);
+};
+
+window.logoutDriver = function() {
+    currentDriverPhone = null;
+    window.closeModal('modal-driver-dash');
+};
+
+function loadDriverOrders(phone) {
+    var list = document.getElementById('driver-orders-list');
+    var q = query(ref(db, 'commandes'), orderByChild('livreurPhone'), equalTo(phone));
+    onValue(q, function(snap) {
+        list.innerHTML = '';
+        if (snap.exists()) {
+            var found = false;
+            snap.forEach(function(c) {
+                var o = c.val();
+                if (o.status === 'assigned') {
+                    found = true;
+                    list.innerHTML += '<div class="driver-card"><h4>' + o.service + ' - ' + o.code + '</h4>' +
+                        '<p>👤 ' + o.name + ' - <a href="tel:' + o.phone + '">📞</a></p>' +
+                        '<p>📍 ' + o.from + '</p>' +
+                        (o.to ? '<p>🏁 ' + o.to + '</p>' : '') +
+                        '<div style="display:flex;gap:5px;margin-top:10px;">' +
+                        '<button class="btn btn-small" style="background:var(--blue);" onclick="openChat(\'' + o.code + '\',\'driver\');playClick()">💬</button>' +
+                        '<button class="btn btn-small" style="background:var(--orange);" onclick="shareDriverLocation(\'' + o.code + '\');playClick()">📍</button>' +
+                        '<button class="btn btn-small" style="background:var(--green);" onclick="driverDeliver(\'' + o.code + '\');playClick()">✅</button>' +
+                        '</div></div>';
+                }
+            });
+            if (!found) list.innerHTML = '<p style="text-align:center;">...</p>';
+        } else {
+            list.innerHTML = '<p style="text-align:center;">...</p>';
+        }
+    });
+}
+
+window.shareDriverLocation = function(code) {
+    if (!navigator.geolocation) { alert('GPS غير مدعوم'); return; }
+    navigator.geolocation.getCurrentPosition(async function(pos) {
+        await update(ref(db, 'commandes/' + code), { driverLocation: { lat: pos.coords.latitude, lng: pos.coords.longitude, updatedAt: Date.now() } });
+        window.showToast('📍 تم مشاركة موقعك!');
+    }, function() { alert('ما قدرناش ناخذو موقعك.'); });
+};
+
+window.driverDeliver = async function(code) {
+    if (!confirm('وصلت للعميل؟')) return;
+    await update(ref(db, 'commandes/' + code), { status: 'delivered', deliveredAt: Date.now() });
+    window.showToast('✅ يعيشك!');
+};
+
+// ============ RATING ============
+window.setRating = function(stars) {
+    currentRating = stars;
+    document.querySelectorAll('#rating-stars-container i').forEach(function(el, index) {
+        if (index < stars) el.classList.add('active');
+        else el.classList.remove('active');
+    });
+    window.playClick();
+};
+
+window.submitRating = async function() {
+    if (currentRating === 0) { alert('اختار النجوم!'); return; }
+    var comment = document.getElementById('rating-comment').value;
+    if (!currentAvisCode) return;
+    try {
+        await update(ref(db, 'commandes/' + currentAvisCode), { rating: currentRating, ratingComment: comment, ratedAt: Date.now() });
+        window.showToast('🌟 يعيشك!');
+        window.closeModal('modal-avis');
+    } catch(e) { alert('خطأ: ' + e.message); }
+};
+
+// ============ URL PARAMS (مرة وحدة فقط!) ============
+var urlParamsMain = new URLSearchParams(window.location.search);
+if (urlParamsMain.get('track')) {
+    setTimeout(function() {
+        window.openModal('modal-tracking');
+        document.getElementById('tracking-code').value = urlParamsMain.get('track');
+        window.getTracking();
+    }, 3000);
+}
+if (urlParamsMain.get('avis')) {
+    currentAvisCode = urlParamsMain.get('avis');
+    setTimeout(function() { window.openModal('modal-avis'); }, 3000);
+}
+</script>
 </body>
 </html>
