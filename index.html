@@ -14,121 +14,101 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css" />
 <style>
-:root { --orange: #f37021; --black: #111111; --white: #ffffff; --grey: #f8f9fa; --dark-grey: #222; --red: #dc3545; --green: #28a745; --blue: #007bff; }
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
-body { background-color: var(--black); color: var(--black); overflow-x: hidden; }
-
-/* Splash & PWA Install */
-#splash-screen { position: fixed; inset: 0; background-color: var(--black); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 99999; transition: opacity 0.5s ease-out; }
-#splash-screen.hidden { opacity: 0; pointer-events: none; }
-#splash-logo { width: 90%; max-width: 400px; max-height: 80vh; object-fit: contain; border-radius: 15px; }
-.loading-dots { display: flex; gap: 8px; margin-top: 20px; }
-.loading-dots span { width: 10px; height: 10px; background-color: var(--orange); border-radius: 50%; animation: bounce 1.4s infinite ease-in-out both; }
-.loading-dots span:nth-child(1) { animation-delay: -0.32s; }
-.loading-dots span:nth-child(2) { animation-delay: -0.16s; }
-@keyframes bounce { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
-
-#install-banner { display: none; position: fixed; bottom: 0; left: 0; width: 100%; background: var(--black); border-top: 2px solid var(--orange); padding: 15px; z-index: 9999; text-align: center; color: white; box-shadow: 0 -5px 15px rgba(0,0,0,0.3); }
-#install-banner h3 { font-size: 16px; margin-bottom: 10px; color: var(--orange); }
-#install-banner p { font-size: 13px; margin-bottom: 15px; }
-#install-btn { background: var(--orange); color: white; border: none; padding: 10px 20px; border-radius: 10px; font-weight: bold; font-family: 'Cairo'; font-size: 15px; cursor: pointer; width: 100%; max-width: 300px; margin: 0 auto; display: block;}
-#close-install { background: transparent; border: none; color: #888; font-size: 12px; margin-top: 10px; cursor: pointer; text-decoration: underline; }
-
-#main-content { display: none; background-color: var(--grey); min-height: 100vh; }
-#main-content.active { display: block; }
-
-#toast { visibility: hidden; min-width: 250px; background-color: var(--black); color: var(--white); text-align: center; border-radius: 20px; padding: 12px; position: fixed; z-index: 100000; left: 50%; bottom: 20px; transform: translateX(-50%); font-size: 14px; font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.3); border: 2px solid var(--orange); display: flex; align-items: center; justify-content: center; gap: 8px; opacity: 0; transition: opacity 0.3s, bottom 0.3s; }
-#toast.show { visibility: visible; opacity: 1; bottom: 30px; }
-#toast i { color: var(--orange); font-size: 18px; }
-
-header { background-color: var(--black); color: var(--white); padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.2); position: sticky; top: 0; z-index: 100; }
-.secret-trigger { display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; }
-.logo-img { height: 45px; width: auto; max-width: 120px; object-fit: contain; border-radius: 8px; }
-.logo-text { font-size: 18px; font-weight: 900; color: var(--white); }
-.logo-text span { color: var(--orange); }
-
-.header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
-.header-phone { font-weight: 700; font-size: 14px; color: var(--orange); text-decoration: none; display: flex; align-items: center; gap: 5px; direction: ltr; }
-.header-buttons { display: flex; gap: 6px; align-items: center; }
-.facebook-btn, .reclamation-btn { background: var(--red); color: white; font-size: 12px; padding: 5px 10px; border-radius: 15px; cursor: pointer; display: flex; align-items: center; gap: 5px; border: none; font-weight: bold; }
-.facebook-btn { background: #1877f2; }
-
-.hero { background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?q=80&w=1920&auto=format&fit=crop') center/cover; color: var(--white); text-align: center; padding: 30px 15px; }
-.hero h1 { color: var(--orange); margin-bottom: 8px; font-size: 24px; font-weight: 900; line-height: 1.3; }
-.hero p { font-size: 16px; font-weight: 600; }
-
-.services { padding: 20px 10px; text-align: center; background: var(--white); }
-.services h2 { font-size: 22px; margin-bottom: 20px; color: var(--dark-grey);}
-.services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 600px; margin: 0 auto; }
-.service-card { background: var(--grey); padding: 20px 10px; border-radius: 15px; border: 1px solid #eee; border-bottom: 4px solid var(--orange); transition: 0.2s; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 3px 8px rgba(0,0,0,0.06);}
-.service-card:active { transform: scale(0.95); }
-.service-card i { font-size: 35px; color: var(--orange); margin-bottom: 10px; }
-.service-card h3 { font-size: 15px; font-weight: 700; text-align: center; color: var(--dark-grey); line-height: 1.4;}
-
-footer { text-align: center; padding: 15px; background: var(--black); color: #888; font-size: 13px; font-weight: bold; }
-
-.modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 9999; justify-content: center; align-items: center; backdrop-filter: blur(3px); overflow-y: auto; padding: 10px 0;}
-.modal-content { background: var(--white); padding: 20px 15px; border-radius: 20px; width: 95%; max-width: 420px; max-height: 90vh; overflow-y: auto; position: relative; border-top: 5px solid var(--orange); margin: auto;}
-.close-btn { position: absolute; top: 10px; left: 15px; font-size: 30px; cursor: pointer; color: var(--dark-grey); font-weight: bold; line-height: 1; z-index: 10;}
-.modal-content h2 { font-size: 20px; margin-bottom: 15px; text-align: center; color: var(--orange); }
-
-.form-group { margin-bottom: 12px; text-align: right; }
-.form-group label { display: block; margin-bottom: 5px; font-weight: 700; font-size: 14px; color: var(--dark-grey); }
-.form-group label i { color: var(--orange); margin-left: 5px; }
-.form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 10px; font-size: 15px; font-family: 'Cairo', sans-serif; background: #fafafa; transition: 0.3s; outline: none;}
-.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--orange); background: #fff; }
-.form-row { display: flex; gap: 10px; }
-.form-row .form-group { flex: 1; }
-
-.btn { background-color: var(--orange); color: var(--white); padding: 12px; font-size: 16px; font-weight: 700; border-radius: 10px; border: none; width: 100%; cursor: pointer; transition: 0.3s; display: flex; justify-content: center; align-items: center; gap: 8px; font-family: 'Cairo', sans-serif; margin-top: 10px; position: relative; box-shadow: 0 4px 10px rgba(243, 112, 33, 0.3);}
-.btn:active { transform: scale(0.98); }
-.btn:disabled { opacity: 0.7; cursor: not-allowed; }
-.btn-small { padding: 8px; font-size: 13px; margin-top: 5px; }
-.btn-gps { background-color: var(--black); color: var(--white); padding: 12px; font-size: 14px; font-weight: 700; border-radius: 10px; border: none; width: 100%; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; margin-bottom: 10px; }
-
-.modal-price-box { background: #fff3e0; border: 2px dashed var(--orange); padding: 12px; text-align: center; border-radius: 10px; margin: 15px 0; display: none; }
-.modal-price-box h3 { font-size: 15px; }
-.modal-price-box span { color: var(--orange); font-size: 22px; font-weight: 900; }
-.note-text { font-size: 11px; color: #d9534f; margin-top: 5px; display: block; text-align: center; font-weight: bold;}
-
-.modal-map-container { height: 220px; width: 100%; border-radius: 10px; margin-bottom: 12px; border: 1px solid #ddd; display: none; z-index: 1; }
-.leaflet-control-geocoder { border-radius: 10px !important; margin: 10px auto !important; float: none !important; width: 90% !important; max-width: 300px; }
-.leaflet-control-geocoder-form input { padding: 10px !important; font-size: 14px !important; font-family: 'Cairo', sans-serif !important; }
-
-.tracking-box { background: #f9f9f9; border-radius: 12px; padding: 15px; margin-top: 15px; display: none; border: 2px solid var(--orange); font-size: 15px;}
-.tracking-box p { margin-bottom: 8px;}
-.tracking-actions { display: flex; gap: 10px; margin-top: 15px; }
-.tracking-actions button { flex: 1; padding: 12px; font-size: 15px; border-radius: 10px; border: none; cursor: pointer; font-weight: bold; color: white; }
-.btn-confirm { background-color: #28a745; }
-.btn-refuse { background-color: #dc3545; }
-#tracking-map { height: 250px; border-radius: 10px; margin: 15px 0; border: 1px solid #ccc; z-index: 1; }
-
-#chat-container { display: flex; flex-direction: column; height: 300px; border: 1px solid #ddd; border-radius: 10px; margin-top: 15px; background: #fff; }
-#chat-messages { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
-.msg { max-width: 80%; padding: 8px 12px; border-radius: 10px; font-size: 14px; }
-.msg-client { background: var(--orange); color: white; align-self: flex-start; border-bottom-right-radius: 0; }
-.msg-driver { background: #eee; color: black; align-self: flex-end; border-bottom-left-radius: 0; }
-.chat-input-box { display: flex; border-top: 1px solid #ddd; padding: 5px; }
-.chat-input-box input { flex: 1; border: none; padding: 10px; outline: none; font-family: 'Cairo'; }
-.chat-input-box button { background: var(--orange); color: white; border: none; padding: 0 15px; border-radius: 5px; cursor: pointer; }
-
-.admin-tabs { display: flex; gap: 5px; margin-bottom: 15px; position: relative;}
-.admin-tab { flex: 1; padding: 10px 5px; text-align: center; background: #eee; cursor: pointer; border-radius: 8px; font-weight: bold; font-size: 13px;}
-.admin-tab.active { background: var(--orange); color: white; }
-.tab-content { display: none; }
-.tab-content.active { display: block; }
-.admin-item { background: #fff; border: 1px solid #ddd; padding: 12px; margin-bottom: 10px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);}
-.admin-item h4 { color: var(--orange); margin-bottom: 8px; font-size: 15px; border-bottom: 1px dashed #eee; padding-bottom: 5px;}
-.admin-item p { font-size: 13px; margin-bottom: 5px; color: #333;}
-.admin-item input { width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px;}
-.badge-count { position: absolute; top: -6px; right: -6px; background: red; color: white; font-size: 11px; padding: 2px 6px; border-radius: 50%; font-weight: bold; display: none; }
-.driver-card { background: #fff; border-right: 5px solid var(--blue); padding: 15px; margin-bottom: 15px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-
-.rating-stars { display: flex; gap: 15px; justify-content: center; margin: 20px 0; }
-.rating-stars i { font-size: 35px; cursor: pointer; color: #ccc; transition: 0.2s; }
-.rating-stars i.active { color: #ffc107; }
-
-.whatsapp-float { position: fixed; bottom: 20px; right: 20px; background: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); z-index: 1000; text-decoration: none; }
+:root{--orange:#f37021;--black:#111;--white:#fff;--grey:#f8f9fa;--dark-grey:#222;--red:#dc3545;--green:#28a745;--blue:#007bff}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:var(--black);color:var(--black);overflow-x:hidden}
+#splash-screen{position:fixed;inset:0;background:var(--black);display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:99999;transition:opacity .5s}
+#splash-screen.hidden{opacity:0;pointer-events:none}
+#splash-logo{width:90%;max-width:400px;max-height:80vh;object-fit:contain;border-radius:15px}
+.loading-dots{display:flex;gap:8px;margin-top:20px}
+.loading-dots span{width:10px;height:10px;background:var(--orange);border-radius:50%;animation:bounce 1.4s infinite ease-in-out both}
+.loading-dots span:nth-child(1){animation-delay:-.32s}
+.loading-dots span:nth-child(2){animation-delay:-.16s}
+@keyframes bounce{0%,80%,100%{transform:scale(0)}40%{transform:scale(1)}}
+#install-banner{display:none;position:fixed;bottom:0;left:0;width:100%;background:var(--black);border-top:2px solid var(--orange);padding:15px;z-index:9999;text-align:center;color:#fff;box-shadow:0 -5px 15px rgba(0,0,0,.3)}
+#install-banner h3{font-size:16px;margin-bottom:10px;color:var(--orange)}
+#install-banner p{font-size:13px;margin-bottom:15px}
+#install-btn{background:var(--orange);color:#fff;border:none;padding:10px 20px;border-radius:10px;font-weight:bold;font-family:'Cairo';font-size:15px;cursor:pointer;width:100%;max-width:300px;margin:0 auto;display:block}
+#close-install{background:transparent;border:none;color:#888;font-size:12px;margin-top:10px;cursor:pointer;text-decoration:underline}
+#main-content{display:none;background:var(--grey);min-height:100vh}
+#main-content.active{display:block}
+#toast{visibility:hidden;min-width:250px;background:var(--black);color:#fff;text-align:center;border-radius:20px;padding:12px;position:fixed;z-index:100000;left:50%;bottom:20px;transform:translateX(-50%);font-size:14px;font-weight:bold;box-shadow:0 4px 15px rgba(0,0,0,.3);border:2px solid var(--orange);display:flex;align-items:center;justify-content:center;gap:8px;opacity:0;transition:opacity .3s,bottom .3s}
+#toast.show{visibility:visible;opacity:1;bottom:30px}
+#toast i{color:var(--orange);font-size:18px}
+header{background:var(--black);color:#fff;padding:10px 15px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.2);position:sticky;top:0;z-index:100}
+.secret-trigger{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}
+.logo-img{height:45px;width:auto;max-width:120px;object-fit:contain;border-radius:8px}
+.logo-text{font-size:18px;font-weight:900;color:#fff}
+.logo-text span{color:var(--orange)}
+.header-right{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.header-phone{font-weight:700;font-size:14px;color:var(--orange);text-decoration:none;display:flex;align-items:center;gap:5px;direction:ltr}
+.header-buttons{display:flex;gap:6px;align-items:center}
+.facebook-btn,.reclamation-btn{background:var(--red);color:#fff;font-size:12px;padding:5px 10px;border-radius:15px;cursor:pointer;display:flex;align-items:center;gap:5px;border:none;font-weight:bold}
+.facebook-btn{background:#1877f2}
+.hero{background:linear-gradient(rgba(0,0,0,.8),rgba(0,0,0,.6)),url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?q=80&w=1920&auto=format&fit=crop') center/cover;color:#fff;text-align:center;padding:30px 15px}
+.hero h1{color:var(--orange);margin-bottom:8px;font-size:24px;font-weight:900;line-height:1.3}
+.hero p{font-size:16px;font-weight:600}
+.services{padding:20px 10px;text-align:center;background:#fff}
+.services h2{font-size:22px;margin-bottom:20px;color:var(--dark-grey)}
+.services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:600px;margin:0 auto}
+.service-card{background:var(--grey);padding:20px 10px;border-radius:15px;border:1px solid #eee;border-bottom:4px solid var(--orange);transition:.2s;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.06)}
+.service-card:active{transform:scale(.95)}
+.service-card i{font-size:35px;color:var(--orange);margin-bottom:10px}
+.service-card h3{font-size:15px;font-weight:700;text-align:center;color:var(--dark-grey);line-height:1.4}
+footer{text-align:center;padding:15px;background:var(--black);color:#888;font-size:13px;font-weight:bold}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9999;justify-content:center;align-items:center;backdrop-filter:blur(3px);overflow-y:auto;padding:10px 0}
+.modal-content{background:#fff;padding:20px 15px;border-radius:20px;width:95%;max-width:420px;max-height:90vh;overflow-y:auto;position:relative;border-top:5px solid var(--orange);margin:auto}
+.close-btn{position:absolute;top:10px;left:15px;font-size:30px;cursor:pointer;color:var(--dark-grey);font-weight:bold;line-height:1;z-index:10}
+.modal-content h2{font-size:20px;margin-bottom:15px;text-align:center;color:var(--orange)}
+.form-group{margin-bottom:12px;text-align:right}
+.form-group label{display:block;margin-bottom:5px;font-weight:700;font-size:14px;color:var(--dark-grey)}
+.form-group label i{color:var(--orange);margin-left:5px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:15px;font-family:'Cairo',sans-serif;background:#fafafa;transition:.3s;outline:none}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--orange);background:#fff}
+.form-row{display:flex;gap:10px}
+.form-row .form-group{flex:1}
+.btn{background:var(--orange);color:#fff;padding:12px;font-size:16px;font-weight:700;border-radius:10px;border:none;width:100%;cursor:pointer;transition:.3s;display:flex;justify-content:center;align-items:center;gap:8px;font-family:'Cairo',sans-serif;margin-top:10px;box-shadow:0 4px 10px rgba(243,112,33,.3)}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.7;cursor:not-allowed}
+.btn-small{padding:8px;font-size:13px;margin-top:5px}
+.btn-gps{background:var(--black);color:#fff;padding:12px;font-size:14px;font-weight:700;border-radius:10px;border:none;width:100%;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:10px}
+.modal-price-box{background:#fff3e0;border:2px dashed var(--orange);padding:12px;text-align:center;border-radius:10px;margin:15px 0;display:none}
+.modal-price-box h3{font-size:15px}
+.modal-price-box span{color:var(--orange);font-size:22px;font-weight:900}
+.note-text{font-size:11px;color:#d9534f;margin-top:5px;display:block;text-align:center;font-weight:bold}
+.modal-map-container{height:220px;width:100%;border-radius:10px;margin-bottom:12px;border:1px solid #ddd;display:none;z-index:1}
+.leaflet-control-geocoder{border-radius:10px!important;margin:10px auto!important;float:none!important;width:90%!important;max-width:300px}
+.leaflet-control-geocoder-form input{padding:10px!important;font-size:14px!important;font-family:'Cairo',sans-serif!important}
+.tracking-box{background:#f9f9f9;border-radius:12px;padding:15px;margin-top:15px;display:none;border:2px solid var(--orange);font-size:15px}
+.tracking-box p{margin-bottom:8px}
+.tracking-actions{display:flex;gap:10px;margin-top:15px}
+.tracking-actions button{flex:1;padding:12px;font-size:15px;border-radius:10px;border:none;cursor:pointer;font-weight:bold;color:#fff}
+.btn-confirm{background:var(--green)}
+.btn-refuse{background:var(--red)}
+#tracking-map{height:250px;border-radius:10px;margin:15px 0;border:1px solid #ccc;z-index:1}
+#chat-container{display:flex;flex-direction:column;height:300px;border:1px solid #ddd;border-radius:10px;margin-top:15px;background:#fff}
+#chat-messages{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:80%;padding:8px 12px;border-radius:10px;font-size:14px}
+.msg-client{background:var(--orange);color:#fff;align-self:flex-start;border-bottom-right-radius:0}
+.msg-driver{background:#eee;color:#000;align-self:flex-end;border-bottom-left-radius:0}
+.chat-input-box{display:flex;border-top:1px solid #ddd;padding:5px}
+.chat-input-box input{flex:1;border:none;padding:10px;outline:none;font-family:'Cairo'}
+.chat-input-box button{background:var(--orange);color:#fff;border:none;padding:0 15px;border-radius:5px;cursor:pointer}
+.admin-tabs{display:flex;gap:5px;margin-bottom:15px;position:relative}
+.admin-tab{flex:1;padding:10px 5px;text-align:center;background:#eee;cursor:pointer;border-radius:8px;font-weight:bold;font-size:13px}
+.admin-tab.active{background:var(--orange);color:#fff}
+.tab-content{display:none}
+.tab-content.active{display:block}
+.admin-item{background:#fff;border:1px solid #ddd;padding:12px;margin-bottom:10px;border-radius:10px;box-shadow:0 2px 5px rgba(0,0,0,.05)}
+.admin-item h4{color:var(--orange);margin-bottom:8px;font-size:15px;border-bottom:1px dashed #eee;padding-bottom:5px}
+.admin-item p{font-size:13px;margin-bottom:5px;color:#333}
+.admin-item input{width:100%;padding:8px;margin-top:5px;border:1px solid #ccc;border-radius:6px;font-size:14px}
+.badge-count{position:absolute;top:-6px;right:-6px;background:red;color:#fff;font-size:11px;padding:2px 6px;border-radius:50%;font-weight:bold;display:none}
+.driver-card{background:#fff;border-right:5px solid var(--blue);padding:15px;margin-bottom:15px;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,.1)}
+.rating-stars{display:flex;gap:15px;justify-content:center;margin:20px 0}
+.rating-stars i{font-size:35px;cursor:pointer;color:#ccc;transition:.2s}
+.rating-stars i.active{color:#ffc107}
+.whatsapp-float{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;width:60px;height:60px;border-radius:50%;display:flex;justify-content:center;align-items:center;font-size:30px;box-shadow:0 4px 15px rgba(0,0,0,.3);z-index:1000;text-decoration:none}
 </style>
 </head>
 <body>
@@ -138,7 +118,6 @@ footer { text-align: center; padding: 15px; background: var(--black); color: #88
     <div class="loading-dots"><span></span><span></span><span></span></div>
 </div>
 
-<!-- PWA Install Banner -->
 <div id="install-banner">
     <h3>ثبت تطبيق Mosrati Express!</h3>
     <p>إستعمل التطبيق بسرعة وسهولة من الشاشة الرئيسية متاعك.</p>
@@ -197,7 +176,6 @@ footer { text-align: center; padding: 15px; background: var(--black); color: #88
             <div class="form-group"><label><i class="fas fa-home"></i> منين؟</label><input type="text" name="from" id="taxi-from" required oninput="scheduleCalc('taxi')"></div>
             <div class="form-group"><label><i class="fas fa-flag-checkered"></i> لوين؟</label><input type="text" name="to" id="taxi-to" required oninput="scheduleCalc('taxi')"></div>
             <div class="modal-price-box" id="taxi-price-box"><h3>السعر التقديري: <span id="taxi-amount">0</span> دينار</h3></div>
-            <div class="form-group"><label><i class="fas fa-clock"></i> وقتاش؟</label><input type="text" name="time" required placeholder="مثال: توة فيسع"></div>
             <button type="submit" class="btn">إرسال الطلب</button>
         </form>
     </div></div>
@@ -214,7 +192,6 @@ footer { text-align: center; padding: 15px; background: var(--black); color: #88
             <div class="form-group"><label><i class="fas fa-home"></i> منين؟</label><input type="text" name="from" id="moto-from" required oninput="scheduleCalc('moto')"></div>
             <div class="form-group"><label><i class="fas fa-flag-checkered"></i> لوين؟</label><input type="text" name="to" id="moto-to" required oninput="scheduleCalc('moto')"></div>
             <div class="modal-price-box" id="moto-price-box"><h3>السعر التقديري: <span id="moto-amount">0</span> دينار</h3></div>
-            <div class="form-group"><label><i class="fas fa-box"></i> شنوة ننقلولك؟</label><input type="text" name="details" required></div>
             <button type="submit" class="btn">إرسال الطلب</button>
         </form>
     </div></div>
@@ -248,7 +225,6 @@ footer { text-align: center; padding: 15px; background: var(--black); color: #88
             <div class="form-group"><label>منين؟ (المطعم)</label><input type="text" name="from" id="mekla-from" required oninput="scheduleCalc('mekla')"></div>
             <div class="form-group"><label>لوين؟ (دارك)</label><input type="text" name="to" id="mekla-to" required oninput="scheduleCalc('mekla')"></div>
             <div class="form-group"><label>شنوة تحب تاكل؟</label><input type="text" name="details" required></div>
-            <div class="form-group"><label>سوم الماكلة التقديري (دينار)</label><input type="number" name="food_price" required></div>
             <div class="modal-price-box" id="mekla-price-box"><h3>سوم التوصيل التقديري: <span id="mekla-amount">0</span> دينار</h3></div>
             <div class="form-group"><label>ملاحظات</label><input type="text" name="notes"></div>
             <span class="note-text">* الفاتورة الحقيقية للماكلة تتخلص مع المندوب.</span>
@@ -422,7 +398,6 @@ let deferredPrompt;
 window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredPrompt = e;
-    // إظهار البانير كي يكون التطبيق قابل للتثبيت
     document.getElementById('install-banner').style.display = 'block';
 });
 
@@ -525,8 +500,6 @@ function initMap(type) {
     if (!container) return; 
     container.style.display = 'block';
     maps[type] = L.map('map-' + type, { zoomControl: false }).setView([36.8065, 10.1815], 13);
-    
-    // الخريطة كيف ما هي (ArcGIS)
     L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}').addTo(maps[type]);
 
     var GeoapifyGeocoder = L.Control.Geocoder.extend({ geocode: function(query, cb, context) { fetch('https://api.geoapify.com/v1/geocode/search?text=' + encodeURIComponent(query) + '&apiKey=' + GEOAPIFY_KEY + '&lang=ar&filter=countrycode:tn&limit=5').then(function(r){ return r.json(); }).then(function(data) { var results = (data.features || []).map(function(f) { return { name: f.properties.formatted, center: L.latLng(f.properties.lat, f.properties.lon) }; }); cb.call(context, results); }).catch(function(){ cb.call(context, []); }); } });
@@ -577,10 +550,12 @@ async function calculatePrice(type) {
     if (fromCoords && toCoords) {
         var dist = L.latLng(fromCoords.lat, fromCoords.lng).distanceTo(L.latLng(toCoords.lat, toCoords.lng)) / 1000;
         
-        // اللوجيك: ماكلة، حاجيات، فواتير = ذهاب وإياب (نضربو في 2)
-        if (type === 'mekla' || type === 'achat' || type === 'facture') {
-            dist *= 2;
+        if (dist > 40) { 
+            document.getElementById(type + '-amount').textContent = "⚠️ عنوان بعيد"; 
+            return; 
         }
+
+        if (type === 'mekla' || type === 'achat' || type === 'facture') { dist *= 2; }
 
         var rate = settings.rateTaxi; 
         if (type === 'moto') rate = settings.rateMoto; 
@@ -683,10 +658,15 @@ window.loadActiveOrders = async function() {
     if (snap.exists()) {
         Object.values(snap.val()).filter(function(o) { return ['delivered', 'refused'].indexOf(o.status) === -1; }).reverse().forEach(function(o) {
             activeCount++; var timeStr = new Date(o.createdAt).toLocaleTimeString('ar-TN', { hour: '2-digit', minute: '2-digit' });
-            list.innerHTML += '<div class="admin-item"><h4>' + o.service + ' - ' + o.code + ' <span style="color:orange;">(' + o.status + ')</span></h4><p style="font-size:11px;color:gray;">⏰ ' + timeStr + '</p><p>👤 ' + o.name + ' - <a href="tel:' + o.phone + '" style="color:blue;font-weight:bold;">📞 ' + o.phone + '</a></p><p>📍 ' + o.from + '</p>' + (o.details ? '<p>📝 ' + o.details + '</p>' : '') + '<div class="form-row"><div class="form-group"><label>السوم (DT)</label><input type="number" id="soum-' + o.code + '" value="' + (o.soum || 0) + '" oninput="document.getElementById(\'total-' + o.code + '\').value=this.value"></div><div class="form-group"><label>المجموع (DT)</label><input type="number" id="total-' + o.code + '" value="' + (o.total || o.soum || 0) + '"></div></div><div class="form-group"><label>ملاحظة</label><input type="text" id="note-' + o.code + '" value="' + (o.adminNote || '') + '"></div><div style="display:flex;gap:5px;margin-top:10px;"><button class="btn btn-small" style="background:var(--blue);" onclick="sendOrderToClient(\'' + o.code + '\');playClick()">💰 إرسال السعر</button><button class="btn btn-small" style="background:var(--green);" onclick="sendToLivreur(\'' + o.code + '\');playClick()">🛵 توجيه</button></div><div style="display:flex;gap:5px;margin-top:5px;"><button class="btn btn-small" style="background:var(--orange);" onclick="manualConfirm(\'' + o.code + '\');playClick()">✅ تأكيد</button><button class="btn btn-small" style="background:var(--red);" onclick="deleteOrder(\'' + o.code + '\');playClick()">🗑️ حذف</button></div>' + (o.status === 'assigned' ? '<button class="btn btn-small" style="background:#28a745;margin-top:5px;" onclick="markAsDelivered(\'' + o.code + '\');playClick()">🎉 تم التسليم</button>' : '') + '</div>';
+            var details = '';
+            if (o.service.indexOf('Mekla') !== -1) details = '<p>🍔 ' + (o.resto_name || '') + '</p>';
+            if (o.service.indexOf('Achat') !== -1) details = '<p>🛒 ' + (o.store_name || '') + '</p>';
+            if (o.service.indexOf('Fawtir') !== -1) details = '<p>🧾 ' + (o.bill_ref || '') + ' - ' + (o.bill_amount || '') + ' DT</p>';
+
+            list.innerHTML += '<div class="admin-item"><h4>' + o.service + ' - ' + o.code + ' <span style="color:orange;">(' + o.status + ')</span></h4><p style="font-size:11px;color:gray;">⏰ ' + timeStr + '</p><p>👤 ' + o.name + ' - <a href="tel:' + o.phone + '" style="color:blue;font-weight:bold;">📞 ' + o.phone + '</a></p><p>📍 ' + o.from + '</p>' + details + (o.details ? '<p>📝 ' + o.details + '</p>' : '') + '<div class="form-row"><div class="form-group"><label>السوم (DT)</label><input type="number" id="soum-' + o.code + '" value="' + (o.soum || 0) + '" oninput="document.getElementById(\'total-' + o.code + '\').value=this.value"></div><div class="form-group"><label>المجموع (DT)</label><input type="number" id="total-' + o.code + '" value="' + (o.total || o.soum || 0) + '"></div></div><div class="form-group"><label>ملاحظة</label><input type="text" id="note-' + o.code + '" value="' + (o.adminNote || '') + '"></div><div style="display:flex;gap:5px;margin-top:10px;"><button class="btn btn-small" style="background:var(--blue);" onclick="sendOrderToClient(\'' + o.code + '\');playClick()">💰 إرسال السعر</button><button class="btn btn-small" style="background:var(--green);" onclick="sendToLivreur(\'' + o.code + '\');playClick()">🛵 توجيه</button></div><div style="display:flex;gap:5px;margin-top:5px;"><button class="btn btn-small" style="background:var(--orange);" onclick="manualConfirm(\'' + o.code + '\');playClick()">✅ تأكيد</button><button class="btn btn-small" style="background:var(--red);" onclick="deleteOrder(\'' + o.code + '\');playClick()">🗑️ حذف</button></div>' + (o.status === 'assigned' ? '<button class="btn btn-small" style="background:#28a745;margin-top:5px;" onclick="markAsDelivered(\'' + o.code + '\');playClick()">🎉 تم التسليم</button>' : '') + '</div>';
         });
     }
-    document.getElementById('badge-active').textContent = activeCount; document.getElementById('badge-active').style.display = activeCount > 0 ? 'inline-block' : 'none';
+    document.getElementById('badge-active-orders').textContent = activeCount; document.getElementById('badge-active-orders').style.display = activeCount > 0 ? 'inline-block' : 'none';
 };
 
 window.loadHistoryOrders = async function(search) {
