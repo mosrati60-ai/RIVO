@@ -19,14 +19,12 @@
 html,body{overflow-x:hidden}body{background:var(--black);color:var(--dark-grey);-webkit-font-smoothing:antialiased}
 @keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}@keyframes fadeInScale{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}@keyframes bounce{0%,80%,100%{transform:scale(0)}40%{transform:scale(1)}}
 
-/* Welcome Screen Optimized */
 #welcome-screen{position:fixed;inset:0;background:radial-gradient(circle at 50% 20%,#222 0%,#111 70%);display:flex;flex-direction:column;justify-content:space-between;align-items:center;z-index:100000;padding:30px 20px 20px;transition:opacity .6s,transform .6s;overflow-y:auto;overflow-x:hidden}
 #welcome-screen.hidden{opacity:0;pointer-events:none;transform:scale(1.05)}
 .welcome-center{display:flex;flex-direction:column;align-items:center;text-align:center;z-index:2;flex:1;justify-content:center;gap:15px;width:100%}
 .welcome-logo{width:160px;max-width:50vw;height:auto;border-radius:24px;animation:fadeInScale 1s ease-out,pulse 3s ease-in-out 1s infinite;box-shadow:0 20px 60px rgba(243,112,33,.3);margin-bottom:5px}
 .welcome-logo-fallback{display:none;font-size:36px;font-weight:900;color:var(--white);line-height:1.2;animation:fadeInUp 1s ease-out .3s backwards}.welcome-logo-fallback span{color:var(--orange)}
 .welcome-hello{font-size:14px;font-weight:700;color:var(--orange);background:rgba(243,112,33,.15);padding:6px 18px;border-radius:50px;display:inline-block;animation:fadeInUp 1s ease-out .5s backwards}
-.welcome-title{font-size:22px;font-weight:900;color:var(--white);line-height:1.3;animation:fadeInUp 1s ease-out .4s backwards}.welcome-title span{color:var(--orange)}
 .welcome-tagline{font-size:14px;font-weight:600;color:#aaa;max-width:280px;line-height:1.6;animation:fadeInUp 1s ease-out .7s backwards}
 .welcome-badges{display:flex;gap:15px;margin-top:5px;animation:fadeInUp 1s ease-out .9s backwards}
 .welcome-badge{display:flex;flex-direction:column;align-items:center;gap:5px;color:#888;font-size:9px;font-weight:600}
@@ -34,7 +32,6 @@ html,body{overflow-x:hidden}body{background:var(--black);color:var(--dark-grey);
 .welcome-bottom{width:100%;max-width:360px;z-index:2;animation:fadeInUp 1s ease-out 1.1s backwards;padding-top:20px}
 .welcome-start-btn{background:linear-gradient(135deg,var(--orange) 0%,var(--orange-dark) 100%);color:var(--white);border:none;padding:16px 32px;font-size:16px;font-weight:900;border-radius:50px;width:100%;cursor:pointer;font-family:'Cairo';box-shadow:var(--shadow-orange);display:flex;justify-content:center;align-items:center;gap:10px;transition:transform .2s}.welcome-start-btn:active{transform:scale(.96)}
 
-/* Splash */
 #splash-screen{position:fixed;inset:0;background:var(--black);display:none;flex-direction:column;justify-content:center;align-items:center;z-index:99999;transition:opacity .6s}#splash-screen.hidden{opacity:0;pointer-events:none}
 #splash-gif{width:85%;max-width:340px;max-height:60vh;object-fit:contain;border-radius:15px;display:block}#splash-logo{width:85%;max-width:340px;max-height:60vh;object-fit:contain;border-radius:15px;display:none}
 #splash-fallback{display:none;color:var(--orange);font-size:30px;font-weight:900;text-align:center;padding:20px;line-height:1.3}#splash-fallback small{display:block;color:#888;font-size:13px;margin-top:10px;font-weight:600}
@@ -43,7 +40,6 @@ html,body{overflow-x:hidden}body{background:var(--black);color:var(--dark-grey);
 #main-content{display:none;background:var(--grey);min-height:100vh;animation:fadeInUp .5s ease}#main-content.active{display:block}
 #toast{visibility:hidden;min-width:250px;max-width:90vw;background:var(--black);color:var(--white);text-align:center;border-radius:20px;padding:12px 18px;position:fixed;z-index:100000;left:50%;bottom:20px;transform:translateX(-50%);font-size:14px;font-weight:bold;box-shadow:0 8px 24px rgba(0,0,0,.4);border:2px solid var(--orange);display:flex;align-items:center;justify-content:center;gap:8px;opacity:0;transition:opacity .3s,bottom .3s}#toast.show{visibility:visible;opacity:1;bottom:30px}#toast i{color:var(--orange);font-size:18px}
 
-/* Header Optimized */
 header{background:var(--black);color:var(--white);padding:8px 10px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px rgba(0,0,0,.3);position:sticky;top:0;z-index:100;flex-wrap:wrap;gap:6px}
 .logo-text{font-size:15px;font-weight:900;color:var(--white);user-select:none;display:flex;align-items:center;gap:5px;cursor:pointer;padding:4px;border-radius:8px}.logo-img{height:34px;width:auto;max-width:90px;object-fit:contain;border-radius:6px}
 .logo-text .express-word{color:var(--orange);display:inline-block;padding:2px 5px;border-radius:5px;transition:background .2s;cursor:pointer}.logo-text .express-word:active{background:rgba(243,112,33,.4)}
@@ -53,12 +49,10 @@ header{background:var(--black);color:var(--white);padding:8px 10px;display:flex;
 
 .hero{background:linear-gradient(rgba(0,0,0,.85),rgba(0,0,0,.7)),url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?q=80&w=1920&auto=format&fit=crop') center/cover;color:var(--white);text-align:center;padding:22px 15px}.hero h1{color:var(--orange);margin-bottom:6px;font-size:18px;font-weight:900}.hero p{font-size:13px;font-weight:600}.promo-bar{background:linear-gradient(90deg,var(--orange),var(--orange-dark));color:#fff;text-align:center;padding:6px;font-size:11px;font-weight:bold}
 
-/* Services */
 .services{padding:18px 10px;text-align:center;background:var(--white)}.services h2{font-size:18px;margin-bottom:15px;color:var(--dark-grey)}.services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:600px;margin:0 auto}
 .service-card{background:var(--grey);padding:16px 8px;border-radius:14px;border:1px solid #eee;border-bottom:3px solid var(--orange);transition:.25s;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(0,0,0,.05);position:relative;overflow:hidden}.service-card:active{transform:scale(.95)}.service-card i{font-size:28px;color:var(--orange);margin-bottom:8px;transition:transform .25s}.service-card:active i{transform:scale(1.15)}.service-card h3{font-size:13px;font-weight:700;text-align:center;color:var(--dark-grey);line-height:1.4}
 footer{text-align:center;padding:14px;background:var(--black);color:#888;font-size:11px;font-weight:bold}
 
-/* Modals */
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9999;justify-content:center;align-items:flex-start;backdrop-filter:blur(4px);overflow-y:auto;padding:12px 8px;animation:fadeInUp .3s ease}.modal.show{display:flex}
 .modal-content{background:var(--white);padding:18px 14px;border-radius:18px;width:100%;max-width:400px;max-height:90vh;overflow-y:auto;position:relative;border-top:4px solid var(--orange);margin:auto;animation:fadeInScale .35s ease}
 .close-btn{position:absolute;top:8px;left:12px;font-size:24px;cursor:pointer;color:var(--dark-grey);font-weight:bold;z-index:10;line-height:1;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#f0f0f0;transition:.2s}.close-btn:active{background:#ddd;transform:scale(.9)}.modal-content h2{font-size:17px;margin-bottom:12px;text-align:center;color:var(--orange)}
@@ -70,14 +64,12 @@ footer{text-align:center;padding:14px;background:var(--black);color:#888;font-si
 .modal-map-container{height:160px;width:100%;border-radius:10px;margin-bottom:10px;border:1px solid #ddd;display:none;z-index:1;overflow:hidden}
 .leaflet-control-geocoder{border-radius:8px!important;margin:8px auto!important;float:none!important;width:95%!important;max-width:300px}.leaflet-control-geocoder-form input{padding:8px!important;font-size:13px!important;font-family:'Cairo',sans-serif!important}
 
-/* Tracking & Chat */
 .tracking-box{background:#f9f9f9;border-radius:12px;padding:12px;margin-top:12px;display:none;border:2px solid var(--orange);font-size:13px;animation:fadeInUp .3s}.tracking-box p{margin-bottom:6px}.tracking-actions{display:flex;gap:8px;margin-top:10px}.tracking-actions button{flex:1;padding:10px;font-size:13px;border-radius:10px;border:none;cursor:pointer;font-weight:bold;color:#fff}.btn-confirm{background:var(--green)}.btn-refuse{background:var(--red)}
 #tracking-map{height:200px;border-radius:10px;margin:10px 0;border:1px solid #ccc;z-index:1}
 #chat-container{display:flex;flex-direction:column;height:280px;border:1px solid #ddd;border-radius:12px;margin-top:12px;background:#fff;overflow:hidden}#chat-messages{flex:1;overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:6px}
 .msg{max-width:80%;padding:8px 11px;border-radius:10px;font-size:13px;word-wrap:break-word;animation:fadeInUp .2s}.msg-client{background:var(--orange);color:#fff;align-self:flex-start;border-bottom-right-radius:3px}.msg-driver{background:#eee;color:#000;align-self:flex-end;border-bottom-left-radius:3px}
 .chat-input-box{display:flex;border-top:1px solid #ddd;padding:5px;background:#fff}.chat-input-box input{flex:1;border:none;padding:8px;outline:none;font-family:'Cairo';background:transparent;font-size:13px}.chat-input-box button{background:var(--orange);color:#fff;border:none;padding:0 14px;border-radius:6px;cursor:pointer}
 
-/* Admin & Driver */
 .admin-tabs{display:flex;gap:4px;margin-bottom:12px;position:relative}.admin-tab{flex:1;padding:8px 4px;text-align:center;background:#eee;cursor:pointer;border-radius:8px;font-weight:bold;font-size:11px;transition:.2s}.admin-tab.active{background:var(--orange);color:#fff}.tab-content{display:none}.tab-content.active{display:block;animation:fadeInUp .3s}
 .admin-item{background:#fff;border:1px solid #ddd;padding:12px;margin-bottom:10px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.05)}.admin-item h4{color:var(--orange);margin-bottom:6px;font-size:13px;border-bottom:1px dashed #eee;padding-bottom:5px}.admin-item p{font-size:12px;margin-bottom:4px;color:#333;line-height:1.4}.admin-item input{width:100%;padding:7px;margin-top:4px;border:1px solid #ccc;border-radius:6px;font-size:13px}
 .badge-count{position:absolute;top:-6px;right:-6px;background:var(--red);color:#fff;font-size:10px;padding:2px 5px;border-radius:50%;font-weight:bold;display:none}
@@ -88,7 +80,6 @@ footer{text-align:center;padding:14px;background:var(--black);color:#888;font-si
 </head>
 <body>
 
-<!-- Welcome Screen with Install Button -->
 <div id="welcome-screen">
     <div class="welcome-center">
         <img src="logo.png" class="welcome-logo" alt="Mosrati Express" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
@@ -102,16 +93,13 @@ footer{text-align:center;padding:14px;background:var(--black);color:#888;font-si
         </div>
     </div>
     <div class="welcome-bottom">
-        <!-- زر التثبيت -->
-        <button id="install-pwa-btn" class="welcome-start-btn" style="display:none; background:var(--green); margin-bottom:10px;" onclick="installPWA()">
-            <i class="fas fa-download"></i> ثبّت التطبيق
-        </button>
+        <button id="install-pwa-btn" class="welcome-start-btn" style="display:none; background:var(--green); margin-bottom:10px;" onclick="installPWA()"><i class="fas fa-download"></i> ثبّت التطبيق</button>
         <button class="welcome-start-btn" onclick="startApp()">🚀 ابدأ الآن</button>
     </div>
 </div>
 
 <div id="splash-screen">
-    <img src="splash.gif" id="splash-gif" alt="Mosrati Express" onerror="this.style.display='none'; var lg=document.getElementById('splash-logo'); lg.style.display='block'; lg.onerror=function(){this.style.display='none'; document.getElementById('splash-fallback').style.display='block';};">
+    <img src="splash.png" id="splash-gif" alt="Mosrati Express" onerror="this.style.display='none'; var lg=document.getElementById('splash-logo'); lg.style.display='block'; lg.onerror=function(){this.style.display='none'; document.getElementById('splash-fallback').style.display='block';};">
     <img src="logo.png" id="splash-logo" alt="Mosrati Express">
     <div id="splash-fallback">Mosrati <span style="color:#fff;">Express</span><small>Livraison Rapide</small></div>
     <div class="loading-dots"><span></span><span></span><span></span></div>
@@ -380,16 +368,15 @@ footer{text-align:center;padding:14px;background:var(--black);color:#888;font-si
 
     <div id="modal-avis" class="modal"><div class="modal-content">
         <span class="close-btn" onclick="closeModal('modal-avis')">&times;</span>
-        <h2>🌟 <span data-i18n="rate_title">كيفاش كانت التجربة؟</span></h2>
-        <p style="text-align:center;margin-bottom:15px;color:#555;" data-i18n="rate_sub">قيّم خدمتنا!</p>
+        <h2>🌟 كيفاش كانت التجربة؟</h2>
+        <p style="text-align:center;margin-bottom:15px;color:#555;">قيّم خدمتنا!</p>
         <div class="rating-stars" id="rating-stars-container">
             <i class="fas fa-star" onclick="setRating(1)"></i><i class="fas fa-star" onclick="setRating(2)"></i><i class="fas fa-star" onclick="setRating(3)"></i><i class="fas fa-star" onclick="setRating(4)"></i><i class="fas fa-star" onclick="setRating(5)"></i>
         </div>
         <div class="form-group"><textarea id="rating-comment" rows="3" placeholder="..."></textarea></div>
-        <button class="btn" onclick="submitRating(); playClick()"><span data-i18n="send_rating">إرسال التقييم</span></button>
+        <button class="btn" onclick="submitRating(); playClick()">إرسال التقييم</button>
     </div></div>
 </div>
-
 <script>
 window.closeWelcome = function() { localStorage.setItem('welcome_shown', 'true'); document.getElementById('welcome-screen').classList.add('hidden'); startSplash(); };
 window.startApp = function() { localStorage.setItem('welcome_shown', 'true'); document.getElementById('welcome-screen').classList.add('hidden'); startSplash(); };
@@ -435,7 +422,18 @@ let maps = {}, mapFrom = {}, mapTo = {}, mapClickMode = {}, polylines = {};
 let currentDriverPhone = null, chatListener = null, trackingListener = null, trackingMap = null;
 let calcTimers = {};
 
-window.openModal = function(id) { var el = document.getElementById(id); if (!el) return; el.style.display = 'flex'; if (id.startsWith('modal-') && !id.includes('admin') && !id.includes('driver') && !id.includes('chat') && !id.includes('tracking') && !id.includes('reclamation') && !id.includes('avis')) { setTimeout(function() { initMap(id.replace('modal-', '')); }, 300); } };
+window.openModal = function(id) { 
+    var el = document.getElementById(id); 
+    if (!el) return; 
+    el.style.display = 'flex'; 
+    if (id.startsWith('modal-') && !id.includes('admin') && !id.includes('driver') && !id.includes('chat') && !id.includes('tracking') && !id.includes('reclamation') && !id.includes('avis')) { 
+        setTimeout(function() { 
+            var type = id.replace('modal-', '');
+            initMap(type); 
+            if(maps[type]) maps[type].invalidateSize(); 
+        }, 400); 
+    } 
+};
 window.closeModal = function(id) { var el = document.getElementById(id); if (!el) return; el.style.display = 'none'; if (id === 'modal-chat' && chatListener) { chatListener(); chatListener = null; } if (id === 'modal-tracking' && trackingListener) { trackingListener(); trackingListener = null; } };
 
 var adminClicks = 0, adminTimer = null; window.triggerAdmin = function() { adminClicks++; clearTimeout(adminTimer); adminTimer = setTimeout(function(){ adminClicks = 0; }, 1200); if (adminClicks >= 5) { adminClicks = 0; window.openModal('modal-admin'); window.playClick(); } };
@@ -448,13 +446,21 @@ var iconTo = L.divIcon({ html: '<div style="background:#28a745;width:30px;height
 var iconDriver = L.divIcon({ html: '<div style="background:#007bff;width:36px;height:36px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.4);display:flex;align-items:center;justify-content:center;"><i class="fas fa-motorcycle" style="color:#fff;font-size:18px;"></i></div>', iconSize: [36,36], iconAnchor: [18,18] });
 
 function initMap(type) {
-    if (maps[type]) return; var container = document.getElementById('map-' + type); if (!container) return; container.style.display = 'block';
+    if (maps[type]) return; 
+    var container = document.getElementById('map-' + type); 
+    if (!container) return; 
+    container.style.display = 'block';
     maps[type] = L.map('map-' + type, { zoomControl: false }).setView([36.8065, 10.1815], 13);
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}').addTo(maps[type]);
+    
+    // استخدام خريطة OpenStreetMap (مجانية وتخدم)
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap'
+    }).addTo(maps[type]);
+
     var GeoapifyGeocoder = L.Control.Geocoder.extend({ geocode: function(query, cb, context) { fetch('https://api.geoapify.com/v1/geocode/search?text=' + encodeURIComponent(query) + '&apiKey=' + GEOAPIFY_KEY + '&lang=ar&filter=countrycode:tn&limit=5').then(function(r){ return r.json(); }).then(function(data) { var results = (data.features || []).map(function(f) { return { name: f.properties.formatted, center: L.latLng(f.properties.lat, f.properties.lon) }; }); cb.call(context, results); }).catch(function(){ cb.call(context, []); }); } });
     L.Control.geocoder({ defaultMarkGeocode: false, placeholder: "🔍...", collapsed: false, geocoder: new GeoapifyGeocoder() }).on('markgeocode', function(e) { setMapPoint(type, e.geocode.center, e.geocode.name); }).addTo(maps[type]);
     maps[type].on('click', async function(e) { var nom = await reverseGeocode(e.latlng.lat, e.latlng.lng); setMapPoint(type, e.latlng, nom); });
-    setTimeout(function(){ maps[type].invalidateSize(); }, 200);
+    setTimeout(function(){ maps[type].invalidateSize(); }, 500);
 }
 
 function setMapPoint(type, latlng, name) {
@@ -538,7 +544,7 @@ function renderTracking(data, code) {
 
 function initTrackingMap(data) {
     var mapDiv = document.getElementById('tracking-map'); if (!mapDiv) return;
-    if (!trackingMap) { trackingMap = L.map('tracking-map').setView([data.fromLat || 36.8, data.fromLng || 10.1], 14); L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}').addTo(trackingMap); if (data.fromLat) L.marker([data.fromLat, data.fromLng], { icon: iconFrom }).addTo(trackingMap).bindPopup('موقعك'); if (data.toLat) L.marker([data.toLat, data.toLng], { icon: iconTo }).addTo(trackingMap).bindPopup('الوجهة'); }
+    if (!trackingMap) { trackingMap = L.map('tracking-map').setView([data.fromLat || 36.8, data.fromLng || 10.1], 14); L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(trackingMap); if (data.fromLat) L.marker([data.fromLat, data.fromLng], { icon: iconFrom }).addTo(trackingMap).bindPopup('موقعك'); if (data.toLat) L.marker([data.toLat, data.toLng], { icon: iconTo }).addTo(trackingMap).bindPopup('الوجهة'); }
     if (data.driverLocation) { if (window.trackingDriverMarker) window.trackingDriverMarker.setLatLng([data.driverLocation.lat, data.driverLocation.lng]); else window.trackingDriverMarker = L.marker([data.driverLocation.lat, data.driverLocation.lng], { icon: iconDriver }).addTo(trackingMap).bindPopup('المندوب'); }
     setTimeout(function(){ trackingMap.invalidateSize(); }, 200);
 }
@@ -561,7 +567,7 @@ window.loginAdmin = async function() {
     var btn = document.getElementById('admin-login-btn'); var err = document.getElementById('admin-error');
     btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>...'; btn.disabled = true; err.style.display = 'none';
     try { await signInWithEmailAndPassword(auth, email, pass); window.showToast('✅ مرحبا بيك يا مدير!'); }
-    catch (e) { err.style.display = 'block'; if (e.code === 'auth/wrong-password') err.textContent = 'الباسورد غالط!'; else if (e.code === 'auth/user-not-found') err.textContent = 'الحساب ما موجودش!'; else err.textContent = 'خطأ: ' + e.message; }
+    catch (e) { err.style.display = 'block'; if (e.code === 'auth/wrong-password' || e.code === 'auth/invalid-credential') err.textContent = 'الباسورد غالط!'; else if (e.code === 'auth/user-not-found') err.textContent = 'الحساب ما موجودش!'; else err.textContent = 'خطأ: ' + e.message; }
     finally { btn.innerHTML = 'Connexion'; btn.disabled = false; }
 };
 
