@@ -32,14 +32,17 @@ input,select,textarea{font-family:inherit;font-size:15px;user-select:text;backgr
 .hero{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;border-radius:24px;padding:30px 24px;margin-bottom:24px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
 .hero:after{content:"🛵";position:absolute;right:-10px;bottom:-30px;font-size:140px;opacity:0.08;transform:rotate(-10deg)}
 .hero h1{font-size:26px;font-weight:800;margin-bottom:8px}.hero h1 span{color:var(--orange)}
-.search{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:0 18px;height:54px;margin-top:15px}
+.search{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:0 18px;height:54px;margin-top:15px;position:relative}
 .search input{border:none;outline:none;flex:1;font-size:15px;background:none;color:#0f172a}
+.search-suggestions{position:absolute;top:100%;left:0;right:0;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.15);margin-top:8px;max-height:280px;overflow-y:auto;z-index:1000;display:none;color:#0f172a}
+.search-suggestions.on{display:block}
+.search-suggestion{padding:12px 16px;border-bottom:1px solid #f1f5f9;cursor:pointer;display:flex;align-items:center;gap:10px}
+.search-suggestion:hover{background:#f8fafc}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
 .rcard{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;transition:0.3s;position:relative;border:1px solid var(--border)}
 .rcard:hover{transform:translateY(-5px)}
 .rcard .thumb{height:140px;display:grid;place-items:center;font-size:60px;position:relative}
-.rcard .time{position:absolute;top:12px;right:12px;background:rgba(15,23,42,0.7);color:#fff;font-size:12px;font-weight:700;padding:6px 12px;border-radius:20px}
-.rcard .fav{position:absolute;top:12px;left:12px;background:rgba(255,255,255,0.9);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:16px}
+.rcard .fav{position:absolute;top:12px;left:12px;background:rgba(255,255,255,0.9);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:16px;cursor:pointer}
 .rcard .body{padding:16px 18px 20px}.rcard h3{font-size:17px;font-weight:800;margin-bottom:6px}
 .btn{background:var(--orange);color:#fff;font-weight:800;font-size:15px;padding:16px;border-radius:16px;display:flex;align-items:center;justify-content:center;width:100%;text-decoration:none;gap:8px;position:relative;border:none}
 .btn:active{transform:scale(0.98)}.btn.green{background:var(--green)}.btn.red{background:var(--red)}.btn.blue{background:var(--blue)}.btn.gray{background:var(--gray)}
@@ -65,7 +68,7 @@ input,select,textarea{font-family:inherit;font-size:15px;user-select:text;backgr
 .b-nav-item.active{color:var(--orange)}.b-nav-item i{font-size:20px;font-style:normal}
 .modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,0.7);backdrop-filter:blur(4px);z-index:9999;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:0.3s;padding:20px}
 .modal-overlay.on{opacity:1;pointer-events:all}
-.modal-box{background:var(--card);border-radius:24px;padding:24px;width:100%;max-width:400px;transform:scale(0.9);transition:0.3s;max-height:90vh;overflow-y:auto}
+.modal-box{background:var(--card);border-radius:24px;padding:24px;width:100%;max-width:420px;transform:scale(0.9);transition:0.3s;max-height:90vh;overflow-y:auto}
 .modal-overlay.on .modal-box{transform:scale(1)}
 .modal-btns{display:flex;gap:10px;margin-top:20px}
 .toast{position:fixed;top:20px;left:50%;transform:translate(-50%,-100px);background:var(--dark);color:#fff;padding:14px 24px;border-radius:16px;font-size:14px;font-weight:700;opacity:0;transition:.4s;z-index:99999;display:flex;align-items:center;gap:10px;max-width:calc(100% - 40px)}
@@ -92,19 +95,13 @@ input,select,textarea{font-family:inherit;font-size:15px;user-select:text;backgr
 .filter-bar::-webkit-scrollbar{display:none}
 .filter-chip{flex-shrink:0;padding:8px 16px;border-radius:20px;background:var(--card);border:1px solid var(--border);font-size:13px;font-weight:700;color:var(--gray);cursor:pointer}
 .filter-chip.active{background:var(--orange);color:#fff;border-color:var(--orange)}
-.stars{display:inline-flex;gap:2px;font-size:20px;cursor:pointer}
-.stars span{color:#cbd5e1;transition:0.2s}
-.stars span.on{color:#f59e0b}
+.stars-input span{cursor:pointer;font-size:32px;color:#cbd5e1;transition:0.2s}
+.stars-input span.on{color:#f59e0b}
 .qty-btn{width:32px;height:32px;border-radius:50%;background:var(--gray-l);display:grid;place-items:center;font-weight:800;font-size:16px;cursor:pointer}
 .offline-badge{position:fixed;top:0;left:0;right:0;background:var(--red);color:#fff;text-align:center;padding:6px;font-size:12px;font-weight:700;z-index:99999;display:none}
 .offline-badge.on{display:block}
-.search-suggestions{position:absolute;top:100%;left:0;right:0;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.15);margin-top:8px;max-height:280px;overflow-y:auto;z-index:1000;display:none;color:#0f172a}
-.search-suggestions.on{display:block}
-.search-suggestion{padding:12px 16px;border-bottom:1px solid #f1f5f9;cursor:pointer;display:flex;align-items:center;gap:10px}
-.search-suggestion:hover{background:#f8fafc}
-.promo-tag{display:inline-block;background:var(--green);color:#fff;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:800;margin-left:8px}
-.stars-input span{cursor:pointer;font-size:32px;color:#cbd5e1;transition:0.2s}
-.stars-input span.on{color:#f59e0b}
+.img-preview{width:100%;max-height:150px;object-fit:cover;border-radius:12px;margin-top:10px}
+.menu-thumb{width:70px;height:70px;border-radius:12px;object-fit:cover;background:var(--gray-l)}
 </style>
 </head>
 <body>
@@ -151,8 +148,8 @@ input,select,textarea{font-family:inherit;font-size:15px;user-select:text;backgr
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getDatabase, ref, onValue, set, runTransaction, update } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
 
-/* ========== FIREBASE INIT ========== */
 const firebaseConfig = {
   apiKey:"AIzaSyDktgkcprfcndIW1CFRVjhvPr5bf0AHIVM",
   authDomain:"taxi-motor-120b3.firebaseapp.com",
@@ -165,17 +162,17 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 const auth = getAuth(app);
+const storage = getStorage(app);
 const dbPath = 'mosrati_express_data';
 
 /* ========== STATE ========== */
 let currentUser = null, userProfile = null, dbData = null;
-let myChart = null, map = null, mapListener = null;
+let myChart = null, map = null;
 let lastMyOrdersCount = 0;
-let ui = { view:'home', activeRestoId:null, activeOrderId:null, cart:null, search:'', sortBy:'default', dashTab:'orders', adminTab:'overview' };
-let searchState = { focused:false, cursor:0 };
-let tempItemForOptions = null, deferredPrompt = null;
+let ui = { view:'home', activeRestoId:null, activeOrderId:null, cart:null, search:'', sortBy:'default' };
+let deferredPrompt = null;
 let ordersCache = null, ordersCacheVersion = -1, dbVersion = 0;
-let tempRating = 0;
+let tempRating = 0, placing = false, editingMenuItemId = null;
 
 /* ========== HELPERS ========== */
 const $ = s => document.querySelector(s);
@@ -194,14 +191,23 @@ const getOrders = () => {
 const getUsers = () => Object.values(dbData?.users || {});
 const restoById = id => dbData?.restaurants?.[id] || null;
 const orderById = id => dbData?.orders?.[id] || null;
-const userById = id => dbData?.users?.[id] || null;
 
 const LABEL = {
   pending:'En attente', preparing:'En préparation', ready:'Prête',
   delivering:'En livraison', delivered:'Livrée', cancelled:'Annulée', refused:'Refusée'
 };
 
-/* ========== UI UTILS ========== */
+const ERR_FR = {
+  'auth/invalid-email': 'Email invalide',
+  'auth/user-not-found': 'Compte introuvable',
+  'auth/wrong-password': 'Mot de passe incorrect',
+  'auth/email-already-in-use': 'Email déjà utilisé',
+  'auth/weak-password': 'Mot de passe trop faible (6+ caractères)',
+  'auth/network-request-failed': 'Problème de connexion'
+};
+const frErr = e => ERR_FR[e.code] || ERR_FR[e.message] || e.message;
+
+/* ========== UI ========== */
 function toast(msg, type='success') {
   const el = $('#toast');
   el.className = 'toast on ' + type;
@@ -219,11 +225,8 @@ function showModal(title, desc, confirmText, onConfirm) {
   btn.onclick = () => { closeModal(); onConfirm(); };
   $('#modal').classList.add('on');
 }
-window.closeModal = () => { $('#modal').classList.remove('on'); tempItemForOptions = null; };
+window.closeModal = () => { $('#modal').classList.remove('on'); editingMenuItemId = null; };
 
-function showError(msg) { $('#auth-error').textContent = msg; }
-
-/* ========== BEEP ========== */
 let audioCtx = null;
 function playBeep() {
   try {
@@ -237,7 +240,7 @@ function playBeep() {
   } catch(e) {}
 }
 
-/* ========== DARK MODE ========== */
+/* Dark mode */
 if (localStorage.getItem('darkMode') === 'true') {
   document.body.classList.add('dark');
   $('#dark-btn').textContent = '☀️';
@@ -249,7 +252,7 @@ window.toggleDarkMode = () => {
   $('#dark-btn').textContent = isDark ? '☀️' : '🌙';
 };
 
-/* ========== ONLINE/OFFLINE ========== */
+/* Online/offline */
 function updateOnlineStatus() {
   const badge = $('#offline-badge');
   if (navigator.onLine) badge.classList.remove('on');
@@ -259,7 +262,7 @@ window.addEventListener('online', () => { updateOnlineStatus(); toast('Connexion
 window.addEventListener('offline', () => { updateOnlineStatus(); toast('Tu es hors ligne ⚠️', 'error'); });
 updateOnlineStatus();
 
-/* ========== PWA ========== */
+/* PWA */
 window.addEventListener('beforeinstallprompt', e => {
   e.preventDefault();
   deferredPrompt = e;
@@ -273,7 +276,6 @@ window.installPWA = async () => {
   deferredPrompt = null;
 };
 
-/* ========== SERVICE WORKER ========== */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('sw.js').catch(err => console.warn('SW fail:', err));
@@ -290,7 +292,7 @@ window.switchAuth = m => {
   $('#reg-phone').style.display = m === 'register' ? 'block' : 'none';
   $('#reg-role').style.display = m === 'register' ? 'block' : 'none';
   $('#btn-submit').textContent = m === 'login' ? 'Se connecter' : "S'inscrire";
-  showError('');
+  $('#auth-error').textContent = '';
 };
 
 window.submitAuth = async () => {
@@ -299,8 +301,8 @@ window.submitAuth = async () => {
   const name = $('#in-name').value.trim();
   const phone = $('#in-phone').value.trim();
   let role = $('#in-role').value;
-  showError('');
-  if (!email || !pass) return showError('Remplissez les champs');
+  $('#auth-error').textContent = '';
+  if (!email || !pass) return $('#auth-error').textContent = 'Remplissez les champs';
   const btn = $('#btn-submit');
   try {
     btn.classList.add('loading');
@@ -327,7 +329,7 @@ window.submitAuth = async () => {
       toast('Compte créé !');
     }
   } catch (e) {
-    showError(e.message || 'Erreur');
+    $('#auth-error').textContent = frErr(e);
   } finally {
     btn.classList.remove('loading');
   }
@@ -361,9 +363,9 @@ onAuthStateChanged(auth, user => {
         lastMyOrdersCount = count;
       }
       if (userProfile.role === 'livreur') {
-        const readyCount = getOrders().filter(o => o.status === 'ready' && !o.livreur_id).length;
-        if (readyCount > 0 && window._lastReady !== readyCount) { playBeep(); }
-        window._lastReady = readyCount;
+        const ready = getOrders().filter(o => o.status === 'ready' && !o.livreur_id).length;
+        if (window._lastReady !== undefined && ready > window._lastReady) { playBeep(); toast('🛵 Commande disponible !'); }
+        window._lastReady = ready;
       }
       render();
     });
@@ -376,21 +378,21 @@ onAuthStateChanged(auth, user => {
   }
 });
 
-/* ========== SEED DATA ========== */
+/* ========== SEED ========== */
 function getSeedData() {
-  const r = (id,name,emoji,rating,time,fee,grad,tag,m1,p1,opts) => ({
+  const r = (id,name,emoji,rating,time,fee,grad,tag,m1,p1) => ({
     id,name,emoji,rating,ratingCount:10,phone:'212600000000',
     delivery_time:time,fee,grad,isOpen:true,tags:[tag],
     menu:[
-      {id:id+'_a',name:m1,price:p1,options:opts,available:true},
-      {id:id+'_b',name:'Boisson',price:10,options:[],available:true}
+      {id:id+'_a',name:m1,price:p1,img:null,options:[],available:true},
+      {id:id+'_b',name:'Boisson',price:10,img:null,options:[],available:true}
     ]
   });
   const res = {};
   [
-    r('r1','Dar Tajine','🍲',4.7,'25-35 min',10,'linear-gradient(135deg,#f97316,#dc2626)','Marocain','Tajine Poulet',65,[{name:'Pain',price:2},{name:'Olives',price:5}]),
-    r('r2','Pizza Napoli','🍕',4.5,'20-30 min',8,'linear-gradient(135deg,#ef4444,#f59e0b)','Pizza','Margherita',50,[{name:'Fromage Extra',price:8},{name:'Pepperoni',price:12}]),
-    r('r3','Burger House','🍔',4.6,'15-25 min',7,'linear-gradient(135deg,#f59e0b,#b45309)','Burger','Double Cheese',55,[{name:'Frites',price:15},{name:'Coca',price:10}])
+    r('r1','Dar Tajine','🍲',4.7,'25-35 min',10,'linear-gradient(135deg,#f97316,#dc2626)','Marocain','Tajine Poulet',65),
+    r('r2','Pizza Napoli','🍕',4.5,'20-30 min',8,'linear-gradient(135deg,#ef4444,#f59e0b)','Pizza','Margherita',50),
+    r('r3','Burger House','🍔',4.6,'15-25 min',7,'linear-gradient(135deg,#f59e0b,#b45309)','Burger','Double Cheese',55)
   ].forEach(x => res[x.id] = x);
   return {
     users:{}, restaurants:res, orders:{}, seq:1000,
@@ -404,11 +406,8 @@ function getSeedData() {
 /* ========== RENDER ========== */
 function render() {
   if (!userProfile || !dbData) return;
-  const searchEl = document.getElementById('search');
-  if (searchEl) { searchState.focused = document.activeElement === searchEl; searchState.cursor = searchEl.selectionStart; }
   if (myChart) { myChart.destroy(); myChart = null; }
   if (map) { map.remove(); map = null; }
-  if (mapListener) { mapListener(); mapListener = null; }
 
   const y = window.scrollY;
   let html = '';
@@ -429,10 +428,37 @@ function render() {
   }
 
   $('#app').innerHTML = html;
-  if (searchState.focused) { const el = document.getElementById('search'); if (el) { el.focus(); el.setSelectionRange(searchState.cursor, searchState.cursor); } }
+
+  // Search listener
+  const s = document.getElementById('search');
+  if (s) {
+    s.addEventListener('input', debounce(e => {
+      ui.search = e.target.value;
+      const grid = document.querySelector('.grid');
+      if (grid) grid.outerHTML = renderGrid();
+      updateSuggestions(e.target.value);
+    }, 250));
+    s.addEventListener('focus', () => { const sv = s.value; if (sv) updateSuggestions(sv); });
+    s.addEventListener('blur', () => setTimeout(() => {
+      const box = document.getElementById('suggestions');
+      if (box) box.classList.remove('on');
+    }, 200));
+  }
+  const ps = document.getElementById('co-promo');
+  if (ps) ps.addEventListener('input', updatePromoLive);
+
   if (userProfile.role === 'admin' && !myChart) setTimeout(initChart, 50);
   if (ui.view === 'track') setTimeout(initMap, 100);
   window.scrollTo(0, y);
+}
+
+function updateSuggestions(q) {
+  const box = document.getElementById('suggestions');
+  if (!box) return;
+  if (!q || q.length < 2) { box.classList.remove('on'); return; }
+  const matches = getRestos().filter(r => r.name.toLowerCase().includes(q.toLowerCase())).slice(0, 5);
+  box.innerHTML = matches.map(r => `<div class="search-suggestion" onclick="openResto('${r.id}')">${r.emoji} ${esc(r.name)}</div>`).join('');
+  box.classList.toggle('on', matches.length > 0);
 }
 
 function renderBottomNav() {
@@ -445,25 +471,13 @@ function renderBottomNav() {
 
 /* ========== HOME ========== */
 function renderHome() {
-  const q = ui.search.toLowerCase().trim();
-  const favs = userProfile.favorites || [];
-  let filtered = getRestos().filter(r =>
-    !q || r.name.toLowerCase().includes(q) || (r.menu||[]).some(m => m.name.toLowerCase().includes(q))
-  );
-
-  if (ui.sortBy === 'rating') filtered.sort((a,b) => b.rating - a.rating);
-  else if (ui.sortBy === 'fee') filtered.sort((a,b) => a.fee - b.fee);
-  else if (ui.sortBy === 'time') filtered.sort((a,b) => parseInt(a.delivery_time) - parseInt(b.delivery_time));
-  else if (ui.sortBy === 'fav') filtered = filtered.filter(r => favs.includes(r.id));
-
   const act = getOrders().find(o => o.client_id === currentUser.uid && !['delivered','refused','cancelled'].includes(o.status));
-
   return `<div class="wrap">
     <div class="hero">
       <h1>Livraison à <span>Salé</span></h1>
-      <div class="search" style="position:relative">
+      <div class="search">
         <span>🔍</span>
-        <input id="search" placeholder="Resto ou plat..." value="${esc(ui.search)}" autocomplete="off" enterkeyhint="search">
+        <input id="search" placeholder="Resto ou plat..." value="${esc(ui.search)}" autocomplete="off">
         <div class="search-suggestions" id="suggestions"></div>
       </div>
     </div>
@@ -475,40 +489,39 @@ function renderHome() {
       <div class="filter-chip ${ui.sortBy==='fee'?'active':''}" onclick="setSort('fee')">💸 Moins cher</div>
       <div class="filter-chip ${ui.sortBy==='fav'?'active':''}" onclick="setSort('fav')">❤️ Favoris</div>
     </div>
-    <div class="grid">
-      ${filtered.length === 0 ? `<div class="empty-state" style="grid-column:1/-1"><div class="icon">🔍</div><h3>Aucun résultat</h3></div>` : ''}
-      ${filtered.map(r=>`<div class="rcard" onclick="openResto('${r.id}')">
-        <div class="thumb" style="background:${r.grad}">
-          ${r.emoji}
-          <div class="fav" onclick="event.stopPropagation();toggleFav('${r.id}')">${favs.includes(r.id)?'❤️':'🤍'}</div>
-          ${!r.isOpen?'<div style="position:absolute;inset:0;background:rgba(0,0,0,0.6);display:grid;place-items:center;color:#fff;font-weight:bold">Fermé</div>':''}
-        </div>
-        <div class="body">
-          <h3>${esc(r.name)}</h3>
-          <div style="font-size:13px;color:var(--gray);display:flex;justify-content:space-between">
-            <span>⭐ ${r.rating} (${r.ratingCount})</span>
-            <span>🛵 ${fmt(r.fee)}</span>
-          </div>
-        </div>
-      </div>`).join('')}
-    </div>
+    ${renderGrid()}
   </div>`;
 }
 
-/* search handler attached after render */
-const searchHandler = debounce(e => {
-  ui.search = e.target.value;
-  render();
-}, 300);
+function renderGrid() {
+  const q = ui.search.toLowerCase().trim();
+  const favs = userProfile.favorites || [];
+  let filtered = getRestos().filter(r =>
+    !q || r.name.toLowerCase().includes(q) || (r.menu||[]).some(m => m.name.toLowerCase().includes(q))
+  );
+  if (ui.sortBy === 'rating') filtered.sort((a,b) => b.rating - a.rating);
+  else if (ui.sortBy === 'fee') filtered.sort((a,b) => a.fee - b.fee);
+  else if (ui.sortBy === 'time') filtered.sort((a,b) => parseInt(a.delivery_time) - parseInt(b.delivery_time));
+  else if (ui.sortBy === 'fav') filtered = filtered.filter(r => favs.includes(r.id));
 
-const _origRender = render;
-render = function() {
-  _origRender();
-  const s = document.getElementById('search');
-  if (s) {
-    s.addEventListener('input', searchHandler);
-  }
-};
+  return `<div class="grid">
+    ${filtered.length === 0 ? `<div class="empty-state" style="grid-column:1/-1"><div class="icon">🔍</div><h3>Aucun résultat</h3></div>` : ''}
+    ${filtered.map(r=>`<div class="rcard" onclick="openResto('${r.id}')">
+      <div class="thumb" style="background:${r.grad}">
+        ${r.emoji}
+        <div class="fav" onclick="event.stopPropagation();toggleFav('${r.id}')">${favs.includes(r.id)?'❤️':'🤍'}</div>
+        ${!r.isOpen?'<div style="position:absolute;inset:0;background:rgba(0,0,0,0.6);display:grid;place-items:center;color:#fff;font-weight:bold">Fermé</div>':''}
+      </div>
+      <div class="body">
+        <h3>${esc(r.name)}</h3>
+        <div style="font-size:13px;color:var(--gray);display:flex;justify-content:space-between">
+          <span>⭐ ${r.rating} (${r.ratingCount})</span>
+          <span>🛵 ${fmt(r.fee)}</span>
+        </div>
+      </div>
+    </div>`).join('')}
+  </div>`;
+}
 
 /* ========== RESTO PAGE ========== */
 function renderRestoPage() {
@@ -533,9 +546,9 @@ function renderRestoPage() {
     </div>` : ''}
     ${!r.isOpen ? `<div class="panel" style="text-align:center;background:#fee2e2;color:#b91c1c;font-weight:bold">Ce restaurant est actuellement fermé.</div>` : ''}
     <a href="https://wa.me/${esc(r.phone)}?text=Bonjour" target="_blank" class="btn" style="background:#25D366;margin-bottom:20px">💬 WhatsApp</a>
-    ${r.menu.map(m => `<div class="panel" style="display:flex;justify-content:space-between;align-items:center;padding:15px">
-      <div style="display:flex;gap:15px;align-items:center">
-        ${m.img ? `<img src="${esc(m.img)}" alt="" loading="lazy" style="width:60px;height:60px;border-radius:12px;object-fit:cover">` : `<div style="width:60px;height:60px;background:var(--gray-l);border-radius:12px;display:grid;place-items:center;font-size:24px">🍽</div>`}
+    ${(r.menu||[]).map(m => `<div class="panel" style="display:flex;justify-content:space-between;align-items:center;padding:15px">
+      <div style="display:flex;gap:15px;align-items:center;flex:1">
+        ${m.img ? `<img src="${esc(m.img)}" alt="" loading="lazy" class="menu-thumb">` : `<div class="menu-thumb" style="display:grid;place-items:center;font-size:24px">🍽</div>`}
         <div><b>${esc(m.name)}</b><br><span style="color:var(--orange);font-weight:900">${fmt(m.price)}</span></div>
       </div>
       ${m.available !== false && r.isOpen ? `<button type="button" class="btn sm" onclick="selectItem('${r.id}','${m.id}')">+</button>` : '<span style="color:red;font-weight:bold">Indispo</span>'}
@@ -575,17 +588,27 @@ function renderCartPage() {
         <div style="display:flex;justify-content:space-between;padding:14px 0;border-top:2px solid var(--border);margin-top:8px;font-size:18px"><b>Total</b><b style="color:var(--orange)">${fmt(total)}</b></div>
       </div>
     </div>
-    ${items.length > 0 ? `<button type="button" class="btn" onclick="goCheckout()">Commander • ${fmt(total)}</button>` : ''}
+    ${items.length > 0 ? `<button type="button" class="btn" onclick="goCheckout()">Commander • ${fmt(total)}</button>
+    <button type="button" class="btn outline" style="margin-top:10px" onclick="clearCart()">🗑 Vider le panier</button>` : ''}
   </div>`;
 }
 
 /* ========== CHECKOUT ========== */
+function computePromo(code, subtotal) {
+  if (!code) return null;
+  const p = dbData.promos?.[code];
+  if (!p || !p.active || subtotal < p.min) return null;
+  return { code, discount: p.type === 'percent' ? subtotal*(p.value/100) : p.value };
+}
+
 function renderCheckoutPage() {
   if (!ui.cart) return renderHome();
   const r = restoById(ui.cart.rid);
   const items = Object.values(ui.cart.items);
   const subtotal = items.reduce((s,m) => s + m.price*m.qty, 0);
   const lastAddr = localStorage.getItem('lastAddr') || '';
+  const promo = window._promoCode ? computePromo(window._promoCode, subtotal) : null;
+  const discount = promo?.discount || 0;
   return `<div class="wrap">
     <button type="button" onclick="goCart()" class="btn outline sm" style="margin-bottom:15px">← Retour</button>
     <h2 style="margin-bottom:15px">📝 Finaliser la commande</h2>
@@ -604,20 +627,31 @@ function renderCheckoutPage() {
       </div>
       <div class="field"><label>Code promo (optionnel)</label>
         <div style="display:flex;gap:8px">
-          <input type="text" id="co-promo" placeholder="ex: WELCOME10" style="flex:1;text-transform:uppercase">
+          <input type="text" id="co-promo" placeholder="ex: WELCOME10" style="flex:1;text-transform:uppercase" value="${esc(window._promoCode||'')}">
           <button type="button" class="btn sm" onclick="applyPromo()">Appliquer</button>
         </div>
-        <div id="promo-msg" style="font-size:13px;margin-top:8px;font-weight:700"></div>
+        <div id="promo-msg" style="font-size:13px;margin-top:8px;font-weight:700;color:${promo?'var(--green)':'var(--gray)'}">${promo?`✅ -${fmt(discount)}`:'—'}</div>
       </div>
     </div>
     <div class="panel">
       <div style="display:flex;justify-content:space-between;padding:6px 0"><span>Sous-total</span><b>${fmt(subtotal)}</b></div>
       <div style="display:flex;justify-content:space-between;padding:6px 0"><span>Livraison</span><b>${fmt(r.fee)}</b></div>
-      <div id="discount-row" style="display:none;justify-content:space-between;padding:6px 0;color:var(--green)"><span>Réduction</span><b id="discount-val">-0 DH</b></div>
-      <div style="display:flex;justify-content:space-between;padding:14px 0;border-top:2px solid var(--border);margin-top:8px;font-size:18px"><b>Total</b><b id="final-total" style="color:var(--orange)">${fmt(subtotal + r.fee)}</b></div>
+      ${discount>0?`<div style="display:flex;justify-content:space-between;padding:6px 0;color:var(--green)"><span>Réduction</span><b>-${fmt(discount)}</b></div>`:''}
+      <div style="display:flex;justify-content:space-between;padding:14px 0;border-top:2px solid var(--border);margin-top:8px;font-size:18px"><b>Total</b><b style="color:var(--orange)">${fmt(subtotal + r.fee - discount)}</b></div>
     </div>
     <button type="button" class="btn green" id="btn-place-order" onclick="placeOrder()">✅ Confirmer la commande</button>
   </div>`;
+}
+
+function updatePromoLive() {
+  const code = document.getElementById('co-promo').value.trim().toUpperCase();
+  const msg = document.getElementById('promo-msg');
+  if (!code) { msg.textContent='—'; msg.style.color='var(--gray)'; return; }
+  const r = restoById(ui.cart.rid);
+  const subtotal = Object.values(ui.cart.items).reduce((s,i)=>s+i.price*i.qty, 0);
+  const promo = computePromo(code, subtotal);
+  if (promo) { msg.textContent = `✅ -${fmt(promo.discount)}`; msg.style.color='var(--green)'; }
+  else { msg.textContent = '❌ Code invalide ou minimum non atteint'; msg.style.color='var(--red)'; }
 }
 
 /* ========== TRACK ========== */
@@ -642,7 +676,6 @@ function renderTrackPage() {
           <div class="tl-icon">${i<=statusIdx?s.icon:''}</div>
           <div><b>${s.label}</b></div>
         </div>`).join('')}
-        ${o.status==='cancelled'?`<div class="tl-step active" style="opacity:1"><div class="tl-icon" style="background:var(--red);box-shadow:0 0 0 2px var(--red)">✕</div><div><b style="color:var(--red)">Annulée</b></div></div>`:''}
       </div>
       ${o.livreur_name?`<p style="margin-top:10px">🛵 Livreur: <b>${esc(o.livreur_name)}</b></p>`:''}
       <div id="client-map"></div>
@@ -714,19 +747,17 @@ function renderRestoDash() {
     </div>
     <div class="stats">
       <div class="stat"><div class="v">${active.length}</div><div style="font-size:12px;color:var(--gray)">En cours</div></div>
-      <div class="stat"><div class="v">${today.length}</div><div style="font-size:12px;color:var(--gray)">Livrées aujourd'hui</div></div>
-      <div class="stat"><div class="v">${fmt(todayRev)}</div><div style="font-size:12px;color:var(--gray)">CA aujourd'hui</div></div>
+      <div class="stat"><div class="v">${today.length}</div><div style="font-size:12px;color:var(--gray)">Livrées auj.</div></div>
+      <div class="stat"><div class="v">${fmt(todayRev)}</div><div style="font-size:12px;color:var(--gray)">CA auj.</div></div>
     </div>
     <h3 style="margin-bottom:15px">Commandes actives</h3>
     ${active.length===0?'<div class="empty-state"><div class="icon">😴</div><p>Aucune commande active</p></div>':''}
     ${active.map(o => `<div class="ordercard">
-      <div style="display:flex;justify-content:space-between;margin-bottom:8px"><b>#${o.id}</b><span class="promo-tag">${LABEL[o.status]}</span></div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px"><b>#${o.id}</b><span style="background:#fef3c7;padding:4px 10px;border-radius:12px;font-size:12px;font-weight:800">${LABEL[o.status]}</span></div>
       <p><b>${esc(o.customer_name||'Client')}</b> • ${esc(o.client_phone||'')}</p>
       <p style="font-size:13px;color:var(--gray)">📍 ${esc(o.address||'')}</p>
       ${o.notes?`<p style="font-size:13px;background:var(--orange-l);padding:8px;border-radius:8px;margin-top:8px">📝 ${esc(o.notes)}</p>`:''}
-      <div style="margin-top:10px;font-size:14px">
-        ${(o.items||[]).map(it=>`<div>${it.qty}× ${esc(it.name)}</div>`).join('')}
-      </div>
+      <div style="margin-top:10px;font-size:14px">${(o.items||[]).map(it=>`<div>${it.qty}× ${esc(it.name)}</div>`).join('')}</div>
       <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
         ${o.status==='pending'?`<button type="button" class="btn green sm" onclick="restoAction('${o.id}','preparing')">✅ Accepter</button><button type="button" class="btn red sm" onclick="restoAction('${o.id}','refused')">❌ Refuser</button>`:''}
         ${o.status==='preparing'?`<button type="button" class="btn sm" onclick="restoAction('${o.id}','ready')">🍽 Prête</button>`:''}
@@ -734,11 +765,14 @@ function renderRestoDash() {
     </div>`).join('')}
     <h3 style="margin:25px 0 15px">📋 Gérer le menu</h3>
     <div class="panel">
-      ${(r.menu||[]).map(m => `<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);align-items:center">
-        <div><b>${esc(m.name)}</b> — ${fmt(m.price)} ${m.available===false?'<span style="color:red">(Indispo)</span>':''}</div>
+      ${(r.menu||[]).length === 0 ? '<div class="empty-state"><div class="icon">🍽</div><p>Aucun plat. Ajoute ton premier !</p></div>' : ''}
+      ${(r.menu||[]).map(m => `<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);align-items:center;gap:10px">
+        ${m.img ? `<img src="${esc(m.img)}" class="menu-thumb" style="width:50px;height:50px">` : `<div class="menu-thumb" style="width:50px;height:50px;display:grid;place-items:center">🍽</div>`}
+        <div style="flex:1"><b>${esc(m.name)}</b> — ${fmt(m.price)} ${m.available===false?'<span style="color:red;font-size:11px">(Indispo)</span>':''}</div>
         <div style="display:flex;gap:6px">
-          <button type="button" class="btn sm outline" onclick="toggleMenuItem('${rid}','${m.id}')">${m.available===false?'✅':'🚫'}</button>
-          <button type="button" class="btn sm red" onclick="deleteMenuItem('${rid}','${m.id}')">🗑</button>
+          <button type="button" class="btn sm outline" onclick="editMenuItem('${rid}','${m.id}')" title="Modifier">✏️</button>
+          <button type="button" class="btn sm outline" onclick="toggleMenuItem('${rid}','${m.id}')" title="Dispo">${m.available===false?'✅':'🚫'}</button>
+          <button type="button" class="btn sm red" onclick="deleteMenuItem('${rid}','${m.id}')" title="Supprimer">🗑</button>
         </div>
       </div>`).join('')}
       <button type="button" class="btn outline" style="margin-top:12px" onclick="addMenuItem('${rid}')">+ Ajouter un plat</button>
@@ -758,8 +792,8 @@ function renderLivreurDash() {
     <h2 style="margin-bottom:15px">🛵 Livreur</h2>
     <div class="stats">
       <div class="stat"><div class="v">${mine.length}</div><div style="font-size:12px;color:var(--gray)">En cours</div></div>
-      <div class="stat"><div class="v">${delivered.length}</div><div style="font-size:12px;color:var(--gray)">Total livrées</div></div>
-      <div class="stat"><div class="v">${fmt(todayEarnings)}</div><div style="font-size:12px;color:var(--gray)">Gains aujourd'hui</div></div>
+      <div class="stat"><div class="v">${delivered.length}</div><div style="font-size:12px;color:var(--gray)">Livrées</div></div>
+      <div class="stat"><div class="v">${fmt(todayEarnings)}</div><div style="font-size:12px;color:var(--gray)">Gains auj.</div></div>
     </div>
     <h3 style="margin-bottom:15px">Commandes à prendre</h3>
     ${available.length===0?'<div class="empty-state"><div class="icon">😴</div><p>Aucune commande disponible</p></div>':''}
@@ -788,14 +822,14 @@ function renderAdmin() {
     <h2 style="margin-bottom:15px">👑 Admin</h2>
     <div class="stats">
       <div class="stat"><div class="v">${orders.length}</div><div style="font-size:12px;color:var(--gray)">Commandes</div></div>
-      <div class="stat"><div class="v">${fmt(totalRev)}</div><div style="font-size:12px;color:var(--gray)">Revenu total</div></div>
+      <div class="stat"><div class="v">${fmt(totalRev)}</div><div style="font-size:12px;color:var(--gray)">Revenu</div></div>
       <div class="stat"><div class="v">${users.length}</div><div style="font-size:12px;color:var(--gray)">Utilisateurs</div></div>
-      <div class="stat"><div class="v">${getRestos().length}</div><div style="font-size:12px;color:var(--gray)">Restaurants</div></div>
+      <div class="stat"><div class="v">${getRestos().length}</div><div style="font-size:12px;color:var(--gray)">Restos</div></div>
     </div>
     <div class="panel"><canvas id="admin-chart" height="200"></canvas></div>
     <h3 style="margin:20px 0 15px">Utilisateurs</h3>
-    ${users.map(u=>`<div class="panel" style="padding:12px;display:flex;justify-content:space-between;align-items:center">
-      <div><b>${esc(u.name)}</b><br><small style="color:var(--gray)">${esc(u.email)}</small></div>
+    ${users.map(u=>`<div class="panel" style="padding:12px;display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <div style="flex:1"><b>${esc(u.name)}</b><br><small style="color:var(--gray)">${esc(u.email)}</small></div>
       <select onchange="changeUserRole('${u.id}',this.value)" style="padding:6px;border-radius:8px;border:1px solid var(--border);background:var(--gray-l);color:var(--text)">
         <option value="client" ${u.role==='client'?'selected':''}>Client</option>
         <option value="restaurant" ${u.role==='restaurant'?'selected':''}>Resto</option>
@@ -803,15 +837,10 @@ function renderAdmin() {
         <option value="admin" ${u.role==='admin'?'selected':''}>Admin</option>
       </select>
     </div>`).join('')}
-    <h3 style="margin:20px 0 15px">Toutes les commandes</h3>
-    ${orders.slice(0,20).map(o=>`<div class="ordercard" style="padding:12px">
-      <div style="display:flex;justify-content:space-between"><b>#${o.id}</b><span>${LABEL[o.status]}</span></div>
-      <p style="font-size:13px;color:var(--gray)">${esc(o.customer_name||'')} → ${esc(o.restaurant_name||'')} • ${fmt(o.total)}</p>
-    </div>`).join('')}
   </div>`;
 }
 
-/* ========== ACTIONS ========== */
+/* ========== NAV ========== */
 window.goHome = () => { ui.view='home'; ui.activeRestoId=null; render(); };
 window.goHistory = () => { ui.view='history'; render(); };
 window.goProfile = () => { ui.view='profile'; render(); };
@@ -821,6 +850,7 @@ window.goTrack = id => { ui.view='track'; ui.activeOrderId=id; render(); };
 window.openResto = id => { ui.view='restaurant'; ui.activeRestoId=id; render(); };
 window.setSort = by => { ui.sortBy=by; render(); };
 
+/* ========== FAVORITES ========== */
 window.toggleFav = async rid => {
   const favs = new Set(userProfile.favorites || []);
   if (favs.has(rid)) favs.delete(rid); else favs.add(rid);
@@ -829,19 +859,17 @@ window.toggleFav = async rid => {
   catch(e){ toast('Erreur', 'error'); }
 };
 
+/* ========== CART ========== */
 window.selectItem = (rid, mid) => {
   const r = restoById(rid); if (!r) return;
   const item = r.menu.find(m => m.id === mid); if (!item) return;
   if (item.options && item.options.length > 0) {
-    tempItemForOptions = { rid, item };
     const html = item.options.map(o => `<label class="opt-checkbox"><span>${esc(o.name)}</span><span><b>+${fmt(o.price)}</b> <input type="checkbox" data-name="${esc(o.name)}" data-price="${o.price}"></span></label>`).join('');
     showModal(`Options — ${esc(item.name)}`, html, 'Ajouter', () => {
       const opts = [...document.querySelectorAll('.opt-checkbox input:checked')].map(el => ({ name: el.dataset.name, price: +el.dataset.price }));
       addToCart(rid, item, opts);
     });
-  } else {
-    addToCart(rid, item, []);
-  }
+  } else addToCart(rid, item, []);
 };
 
 function addToCart(rid, item, opts) {
@@ -852,78 +880,95 @@ function addToCart(rid, item, opts) {
   const price = item.price + optTotal;
   if (ui.cart.items[key]) ui.cart.items[key].qty++;
   else ui.cart.items[key] = { name:item.name, price, qty:1, opts };
+  persistCart();
   toast(`${item.name} ajouté ✅`);
   render();
 }
+
+function persistCart() {
+  if (ui.cart) localStorage.setItem('cart', JSON.stringify(ui.cart));
+  else localStorage.removeItem('cart');
+}
+
+// Load cart from localStorage
+try {
+  const savedCart = localStorage.getItem('cart');
+  if (savedCart) ui.cart = JSON.parse(savedCart);
+} catch(e) {}
 
 window.changeQty = (key, delta) => {
   if (!ui.cart || !ui.cart.items[key]) return;
   ui.cart.items[key].qty += delta;
   if (ui.cart.items[key].qty <= 0) delete ui.cart.items[key];
   if (Object.keys(ui.cart.items).length === 0) { ui.cart = null; ui.view = 'home'; }
+  persistCart();
   render();
 };
 
-window.applyPromo = () => {
-  const code = $('#co-promo').value.trim().toUpperCase();
-  const msg = $('#promo-msg');
-  if (!code) return;
-  const promo = dbData.promos?.[code];
-  if (!promo || !promo.active) { msg.style.color='var(--red)'; msg.textContent='❌ Code invalide'; return; }
-  const r = restoById(ui.cart.rid);
-  const subtotal = Object.values(ui.cart.items).reduce((s,i)=>s+i.price*i.qty, 0);
-  if (subtotal < promo.min) { msg.style.color='var(--red)'; msg.textContent=`❌ Minimum ${fmt(promo.min)}`; return; }
-  const discount = promo.type === 'percent' ? subtotal * (promo.value/100) : promo.value;
-  window._appliedPromo = { code, discount };
-  msg.style.color='var(--green)'; msg.textContent=`✅ -${fmt(discount)}`;
-  $('#discount-row').style.display = 'flex';
-  $('#discount-val').textContent = '-' + fmt(discount);
-  $('#final-total').textContent = fmt(subtotal + r.fee - discount);
+window.clearCart = () => {
+  showModal('Vider le panier ?', '', 'Vider', () => {
+    ui.cart = null; localStorage.removeItem('cart'); ui.view='home'; render();
+  });
 };
 
+/* ========== PROMO ========== */
+window.applyPromo = () => {
+  const code = document.getElementById('co-promo').value.trim().toUpperCase();
+  const subtotal = Object.values(ui.cart.items).reduce((s,i)=>s+i.price*i.qty, 0);
+  const promo = computePromo(code, subtotal);
+  if (!promo) return toast('Code invalide', 'error');
+  window._promoCode = code;
+  toast('Code appliqué ✅');
+  render();
+};
+
+/* ========== ORDER ========== */
 window.placeOrder = async () => {
-  if (!ui.cart) return;
-  const addr = $('#co-address').value.trim();
-  const phone = $('#co-phone').value.trim();
-  const notes = $('#co-notes').value.trim();
-  const payment = $('#co-payment').value;
-  if (!addr) return toast('Adresse requise', 'error');
-  if (!phone) return toast('Téléphone requis', 'error');
-  const btn = $('#btn-place-order'); btn.classList.add('loading');
+  if (!ui.cart || placing) return;
+  placing = true;
+  const addr = document.getElementById('co-address').value.trim();
+  const phone = document.getElementById('co-phone').value.trim();
+  const notes = document.getElementById('co-notes').value.trim();
+  const payment = document.getElementById('co-payment').value;
+  if (!addr) { placing = false; return toast('Adresse requise', 'error'); }
+  if (!phone) { placing = false; return toast('Téléphone requis', 'error'); }
+  const btn = document.getElementById('btn-place-order'); btn.classList.add('loading');
   try {
     const r = restoById(ui.cart.rid);
     const items = Object.values(ui.cart.items);
     const subtotal = items.reduce((s,i)=>s+i.price*i.qty, 0);
-    const discount = window._appliedPromo?.discount || 0;
+    const promo = window._promoCode ? computePromo(window._promoCode, subtotal) : null;
+    const discount = promo?.discount || 0;
     const total = subtotal + r.fee - discount;
     const tx = await runTransaction(ref(db, `${dbPath}/seq`), s => (s || 1000) + 1);
+    if (!tx.committed) throw new Error('Collision, réessaie');
     const oid = tx.snapshot.val();
     const order = {
       id: oid, client_id: currentUser.uid, customer_name: userProfile.name,
       client_phone: phone, restaurant_id: r.id, restaurant_name: r.name,
       items: items.map(i => ({ name:i.name, price:i.price, qty:i.qty, opts:i.opts })),
       subtotal, fee: r.fee, discount, total, address: addr, notes, payment,
-      status: 'pending', created_at: now(), promo: window._appliedPromo?.code || null
+      status: 'pending', created_at: now(), promo: promo?.code || null
     };
     await set(ref(db, `${dbPath}/orders/${oid}`), order);
     localStorage.setItem('lastAddr', addr);
-    ui.cart = null; window._appliedPromo = null;
+    ui.cart = null; window._promoCode = null; persistCart();
     ui.view = 'track'; ui.activeOrderId = oid;
     toast('Commande envoyée 🎉');
-    confetti({ particleCount: 120, spread: 70, origin: { y: 0.6 } });
+    if (typeof confetti === 'function') confetti({ particleCount: 120, spread: 70, origin: { y: 0.6 } });
     render();
   } catch(e) {
     console.error(e); toast('Erreur: '+e.message, 'error');
-  } finally { btn.classList.remove('loading'); }
+  } finally { placing = false; btn.classList.remove('loading'); }
 };
 
 window.cancelOrder = id => {
-  showModal('Annuler la commande ?', 'Cette action est irréversible.', 'Annuler la commande', async () => {
+  showModal('Annuler la commande ?', 'Action irréversible.', 'Annuler', async () => {
     try {
       const o = orderById(id);
       if (!o || !['pending','preparing'].includes(o.status)) return toast('Impossible', 'error');
       await update(ref(db, `${dbPath}/orders/${id}`), { status:'cancelled', cancelled_at:now() });
-      toast('Commande annulée');
+      toast('Annulée');
     } catch(e){ toast('Erreur', 'error'); }
   });
 };
@@ -933,16 +978,16 @@ window.reorder = id => {
   const r = restoById(o.restaurant_id); if (!r) return;
   ui.cart = { rid: r.id, items:{} };
   o.items.forEach((it,i) => {
-    const key = 'reorder_'+i;
-    ui.cart.items[key] = { name:it.name, price:it.price, qty:it.qty, opts:it.opts||[] };
+    ui.cart.items['reorder_'+i] = { name:it.name, price:it.price, qty:it.qty, opts:it.opts||[] };
   });
-  ui.view = 'cart';
-  render();
+  persistCart();
+  ui.view = 'cart'; render();
 };
 
+/* ========== RATING ========== */
 window.openRateModal = id => {
   tempRating = 0;
-  const html = `<div class="stars-input" id="stars-input">${[1,2,3,4,5].map(n=>`<span data-n="${n}" onclick="setRating(${n})">★</span>`).join('')}</div>
+  const html = `<div style="text-align:center"><div class="stars-input" id="stars-input">${[1,2,3,4,5].map(n=>`<span data-n="${n}" onclick="setRating(${n})">★</span>`).join('')}</div></div>
     <div class="field" style="margin-top:15px"><label>Commentaire (optionnel)</label><textarea id="rate-review" rows="3" placeholder="Comment était la commande ?"></textarea></div>`;
   showModal('Noter la commande', html, 'Envoyer', async () => {
     if (!tempRating) return toast('Choisis une note', 'error');
@@ -950,15 +995,15 @@ window.openRateModal = id => {
     const o = orderById(id);
     try {
       await update(ref(db, `${dbPath}/orders/${id}`), { rating: tempRating, review, rated_at: now() });
-      if (o && o.restaurant_id) {
+      if (o?.restaurant_id) {
         const r = restoById(o.restaurant_id);
         if (r) {
-          const newCount = (r.ratingCount||0)+1;
-          const newRating = ((r.rating*(r.ratingCount||0)) + tempRating) / newCount;
-          await update(ref(db, `${dbPath}/restaurants/${o.restaurant_id}`), { rating: Math.round(newRating*10)/10, ratingCount: newCount });
+          const nc = (r.ratingCount||0)+1;
+          const nr = ((r.rating*(r.ratingCount||0)) + tempRating) / nc;
+          await update(ref(db, `${dbPath}/restaurants/${o.restaurant_id}`), { rating: Math.round(nr*10)/10, ratingCount: nc });
         }
       }
-      toast('Merci pour ton avis !');
+      toast('Merci !');
       render();
     } catch(e){ toast('Erreur', 'error'); }
   });
@@ -968,15 +1013,18 @@ window.setRating = n => {
   document.querySelectorAll('#stars-input span').forEach((s,i) => s.classList.toggle('on', i < n));
 };
 
+/* ========== PROFILE SAVE ========== */
 window.saveProfile = async () => {
-  const name = $('#pf-name').value.trim(), phone = $('#pf-phone').value.trim();
+  const name = document.getElementById('pf-name').value.trim();
+  const phone = document.getElementById('pf-phone').value.trim();
   try {
     await update(ref(db, `${dbPath}/users/${currentUser.uid}`), { name, phone });
     userProfile.name = name; userProfile.phone = phone;
-    toast('Profil sauvegardé');
+    toast('Sauvegardé');
   } catch(e){ toast('Erreur', 'error'); }
 };
 
+/* ========== RESTO ACTIONS ========== */
 window.toggleRestoOpen = async rid => {
   const r = restoById(rid); if (!r) return;
   try { await update(ref(db, `${dbPath}/restaurants/${rid}`), { isOpen: !r.isOpen }); }
@@ -993,6 +1041,113 @@ window.restoAction = async (oid, status) => {
   } catch(e){ toast('Erreur', 'error'); }
 };
 
+/* ========== MENU CRUD (avec photo) ========== */
+async function uploadMenuImage(rid, file) {
+  if (!file) return null;
+  if (file.size > 2 * 1024 * 1024) throw new Error('Image trop lourde (max 2MB)');
+  if (!file.type.startsWith('image/')) throw new Error('Ce n\'est pas une image');
+  const path = `menu/${rid}/${Date.now()}_${file.name}`;
+  const sRef = storageRef(storage, path);
+  await uploadBytes(sRef, file);
+  return await getDownloadURL(sRef);
+}
+
+window.addMenuItem = rid => {
+  editingMenuItemId = null;
+  const html = `
+    <div class="field"><label>Nom du plat *</label>
+      <input id="nm-name" placeholder="ex: Tajine Poulet">
+    </div>
+    <div class="field"><label>Prix (DH) *</label>
+      <input id="nm-price" type="number" inputmode="decimal" placeholder="65">
+    </div>
+    <div class="field">
+      <label>📸 Photo du plat</label>
+      <input type="file" id="nm-file" accept="image/*"
+             style="padding:12px;background:var(--gray-l);border-radius:12px">
+      <small style="color:var(--gray);font-size:12px">JPG/PNG • max 2MB</small>
+      <div id="nm-preview"></div>
+    </div>
+  `;
+  showModal('Nouveau plat', html, 'Ajouter', async () => {
+    const name = document.getElementById('nm-name').value.trim();
+    const price = parseFloat(document.getElementById('nm-price').value);
+    const file = document.getElementById('nm-file').files[0];
+    if (!name || !price) return toast('Nom et prix requis', 'error');
+    if (price <= 0) return toast('Prix invalide', 'error');
+    const btn = document.getElementById('modal-confirm');
+    btn.classList.add('loading');
+    try {
+      const imgUrl = file ? await uploadMenuImage(rid, file) : null;
+      const r = restoById(rid);
+      const menu = [...(r.menu||[]), { id: 'm'+Date.now(), name, price, img: imgUrl, options:[], available:true }];
+      await update(ref(db, `${dbPath}/restaurants/${rid}`), { menu });
+      toast('Plat ajouté ✅');
+      render();
+    } catch(e) {
+      console.error(e); toast(e.message || 'Erreur', 'error');
+    } finally { btn.classList.remove('loading'); }
+  });
+  setTimeout(() => {
+    const fi = document.getElementById('nm-file');
+    fi?.addEventListener('change', e => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => document.getElementById('nm-preview').innerHTML = `<img src="${ev.target.result}" class="img-preview">`;
+      r.readAsDataURL(f);
+    });
+  }, 100);
+};
+
+window.editMenuItem = (rid, mid) => {
+  const r = restoById(rid);
+  const item = r?.menu?.find(m => m.id === mid);
+  if (!item) return;
+  editingMenuItemId = mid;
+  const html = `
+    <div class="field"><label>Nom</label><input id="nm-name" value="${esc(item.name)}"></div>
+    <div class="field"><label>Prix (DH)</label><input id="nm-price" type="number" value="${item.price}"></div>
+    ${item.img ? `<img src="${esc(item.img)}" class="img-preview">` : ''}
+    <div class="field">
+      <label>${item.img ? 'Changer la photo' : 'Ajouter une photo'}</label>
+      <input type="file" id="nm-file" accept="image/*" style="padding:12px;background:var(--gray-l);border-radius:12px">
+    </div>
+  `;
+  showModal('Modifier le plat', html, 'Enregistrer', async () => {
+    const name = document.getElementById('nm-name').value.trim();
+    const price = parseFloat(document.getElementById('nm-price').value);
+    const file = document.getElementById('nm-file').files[0];
+    if (!name || !price) return toast('Nom et prix requis', 'error');
+    const btn = document.getElementById('modal-confirm');
+    btn.classList.add('loading');
+    try {
+      const imgUrl = file ? await uploadMenuImage(rid, file) : item.img;
+      const menu = r.menu.map(m => m.id === mid ? { ...m, name, price, img: imgUrl } : m);
+      await update(ref(db, `${dbPath}/restaurants/${rid}`), { menu });
+      toast('Modifié ✅');
+      render();
+    } catch(e) { toast(e.message || 'Erreur', 'error'); }
+    finally { btn.classList.remove('loading'); }
+  });
+};
+
+window.toggleMenuItem = async (rid, mid) => {
+  const r = restoById(rid); if (!r) return;
+  const menu = r.menu.map(m => m.id===mid ? {...m, available: m.available===false?true:false} : m);
+  try { await update(ref(db, `${dbPath}/restaurants/${rid}`), { menu }); }
+  catch(e){ toast('Erreur', 'error'); }
+};
+
+window.deleteMenuItem = async (rid, mid) => {
+  const r = restoById(rid); if (!r) return;
+  showModal('Supprimer ce plat ?', 'Action irréversible.', 'Supprimer', async () => {
+    const menu = r.menu.filter(m => m.id !== mid);
+    try { await update(ref(db, `${dbPath}/restaurants/${rid}`), { menu }); toast('Supprimé'); }
+    catch(e){ toast('Erreur', 'error'); }
+  });
+};
+
+/* ========== LIVREUR ========== */
 window.acceptDelivery = async oid => {
   try {
     await update(ref(db, `${dbPath}/orders/${oid}`), {
@@ -1009,46 +1164,16 @@ window.completeDelivery = async oid => {
   } catch(e){ toast('Erreur', 'error'); }
 };
 
+/* ========== ADMIN ========== */
 window.changeUserRole = async (uid, role) => {
   try { await update(ref(db, `${dbPath}/users/${uid}`), { role }); toast('Rôle mis à jour'); }
   catch(e){ toast('Erreur', 'error'); }
 };
 
-window.toggleMenuItem = async (rid, mid) => {
-  const r = restoById(rid); const item = r?.menu?.find(m=>m.id===mid);
-  if (!item) return;
-  const menu = r.menu.map(m => m.id===mid ? {...m, available: m.available===false?true:false} : m);
-  try { await update(ref(db, `${dbPath}/restaurants/${rid}`), { menu }); }
-  catch(e){ toast('Erreur', 'error'); }
-};
-
-window.deleteMenuItem = async (rid, mid) => {
-  const r = restoById(rid); if (!r) return;
-  showModal('Supprimer ce plat ?', '', 'Supprimer', async () => {
-    const menu = r.menu.filter(m => m.id !== mid);
-    try { await update(ref(db, `${dbPath}/restaurants/${rid}`), { menu }); toast('Supprimé'); }
-    catch(e){ toast('Erreur', 'error'); }
-  });
-};
-
-window.addMenuItem = rid => {
-  const html = `<div class="field"><label>Nom</label><input id="nm-name"></div>
-    <div class="field"><label>Prix (DH)</label><input id="nm-price" type="number" inputmode="decimal"></div>`;
-  showModal('Nouveau plat', html, 'Ajouter', async () => {
-    const name = document.getElementById('nm-name').value.trim();
-    const price = parseFloat(document.getElementById('nm-price').value);
-    if (!name || !price) return toast('Champs requis', 'error');
-    const r = restoById(rid); if (!r) return;
-    const menu = [...(r.menu||[]), { id: 'm'+Date.now(), name, price, options:[], available:true }];
-    try { await update(ref(db, `${dbPath}/restaurants/${rid}`), { menu }); toast('Ajouté'); }
-    catch(e){ toast('Erreur', 'error'); }
-  });
-};
-
 /* ========== CHART ========== */
 function initChart() {
   const canvas = document.getElementById('admin-chart');
-  if (!canvas) return;
+  if (!canvas || typeof Chart === 'undefined') return;
   const orders = getOrders().filter(o=>o.status==='delivered');
   const days = {};
   for (let i = 6; i >= 0; i--) {
@@ -1070,21 +1195,18 @@ function initChart() {
 /* ========== MAP ========== */
 function initMap() {
   const el = document.getElementById('client-map');
-  if (!el) return;
+  if (!el || typeof L === 'undefined') return;
   const o = orderById(ui.activeOrderId); if (!o) return;
   map = L.map('client-map').setView([34.05, -6.8], 13);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom:19 }).addTo(map);
   L.marker([34.05, -6.8]).addTo(map).bindPopup(esc(o.restaurant_name||'Resto'));
-  if (o.lat && o.lng) L.marker([o.lat, o.lng]).addTo(map).bindPopup('Adresse');
+  if (o.livreur_lat && o.livreur_lng) {
+    L.marker([o.livreur_lat, o.livreur_lng], {
+      icon: L.divIcon({ html:'🛵', className:'driver-icon', iconSize:[40,40] })
+    }).addTo(map).bindPopup('Livreur');
+  }
   setTimeout(() => map && map.invalidateSize(), 200);
 }
-
-/* ========== EXPOSE AUTH TO WINDOW ========== */
-window.switchAuth = window.switchAuth;
-window.submitAuth = window.submitAuth;
-window.logout = window.logout;
-window.toggleDarkMode = window.toggleDarkMode;
-window.installPWA = window.installPWA;
 </script>
 </body>
 </html>
