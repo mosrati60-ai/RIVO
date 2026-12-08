@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Mosrati Express</title>
+  <style>
+    body { font-family: system-ui; background:#f7f7f9; padding:20px; }
+    h1 { color:#ff6b00; }
+    .card { background:#fff; padding:15px; border-radius:12px; margin:10px 0;
+            border:1px solid #eee; cursor:pointer; }
+    .card:hover { box-shadow:0 4px 12px rgba(0,0,0,.1); }
+  </style>
+</head>
+<body>
+  <h1>🛵 Mosrati Express</h1>
+  <p>Choisissez un restaurant :</p>
+  <div id="list">Chargement...</div>
+
+  <script>
+    fetch('/api/restaurants')
+      .then(r => r.json())
+      .then(data => {
+        document.getElementById('list').innerHTML = data.map(r =>
+          `<div class="card">
+             <b>${r.emoji} ${r.name}</b> — Livraison ${r.fee} DH
+           </div>`
+        ).join('');
+      });
+  </script>
+</body>
+</html>
