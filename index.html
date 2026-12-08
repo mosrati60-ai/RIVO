@@ -11,12 +11,16 @@
 body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--dark);padding-bottom:80px;-webkit-tap-highlight-color:transparent}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
 input,select,textarea{font-family:inherit;font-size:15px}
+
+/* Topbar */
 .topbar{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:800;letter-spacing:-.4px}
 .brand .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--orange),#ff9d4d);color:#fff;display:grid;place-items:center;font-size:18px;font-weight:900}
 .brand b{color:var(--orange)}
 .user-info{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700}
 .logout-btn{background:#fee2e2;color:#b91c1c;padding:6px 12px;border-radius:8px;font-size:12px}
+
+/* Layout */
 .wrap{max-width:1080px;margin:0 auto;padding:18px 16px}
 .hero{background:linear-gradient(135deg,#1b1e26,#2a2f3d);color:#fff;border-radius:20px;padding:26px 22px;margin-bottom:20px;position:relative;overflow:hidden}
 .hero:after{content:"🛵";position:absolute;right:-10px;bottom:-24px;font-size:130px;opacity:.09}
@@ -25,6 +29,8 @@ input,select,textarea{font-family:inherit;font-size:15px}
 .hero p{color:#b9bdc9;font-size:14px;margin-bottom:16px}
 .search{display:flex;align-items:center;gap:9px;background:#fff;border-radius:13px;padding:0 14px;height:48px;max-width:460px}
 .search input{border:none;outline:none;flex:1;font-size:15px;background:none}
+
+/* Resto Cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px}
 .rcard{background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--line);cursor:pointer;transition:.15s}
 .rcard:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.09)}
@@ -33,6 +39,8 @@ input,select,textarea{font-family:inherit;font-size:15px}
 .rcard .body{padding:12px 13px 14px}
 .rcard h3{font-size:15px;font-weight:800;margin-bottom:3px}
 .rcard .meta{font-size:12px;color:var(--gray);display:flex;gap:8px;margin-bottom:8px}
+
+/* Buttons & Panels */
 .btn{background:var(--orange);color:#fff;font-weight:800;font-size:14.5px;padding:13px 22px;border-radius:12px;transition:.15s;display:inline-flex;align-items:center;gap:7px;justify-content:center;width:100%;margin-top:10px}
 .btn:hover{background:var(--orange-d)}
 .btn.green{background:var(--green)}.btn.green:hover{background:#128a3d}
@@ -45,6 +53,8 @@ input,select,textarea{font-family:inherit;font-size:15px}
 .field label{display:block;font-size:12.5px;font-weight:700;color:#4b5060;margin-bottom:6px}
 .field input,.field select{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:11px;outline:none;background:#fff}
 .field input:focus{border-color:var(--orange)}
+
+/* Auth Screen */
 #auth-screen{position:fixed;inset:0;background:var(--bg);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px}
 .auth-box{background:#fff;border-radius:20px;padding:30px 24px;width:100%;max-width:400px;box-shadow:0 10px 40px rgba(0,0,0,.1)}
 .auth-box h1{text-align:center;color:var(--orange);margin-bottom:5px;font-size:24px}
@@ -52,6 +62,8 @@ input,select,textarea{font-family:inherit;font-size:15px}
 .auth-tabs{display:flex;gap:10px;margin-bottom:20px}
 .auth-tab{flex:1;text-align:center;padding:10px;border-radius:10px;background:var(--bg);font-weight:700;font-size:14px;cursor:pointer}
 .auth-tab.on{background:#fff7f2;color:var(--orange);border:1px solid var(--orange)}
+
+/* Misc */
 .ordercard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:12px}
 .badge{font-size:11px;font-weight:800;padding:4px 9px;border-radius:20px}
 .b-pending{background:#fef3c7;color:#b45309}
@@ -65,24 +77,21 @@ input,select,textarea{font-family:inherit;font-size:15px}
 .stat .l{font-size:12px;color:var(--gray);font-weight:600}
 .toast{position:fixed;bottom:96px;left:50%;transform:translate(-50%,20px);background:var(--dark);color:#fff;padding:12px 20px;border-radius:12px;font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:999}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-#splash-screen{position:fixed;inset:0;background:#12141a;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity .6s}
+
+/* ===== SPLASH SCREEN (IMAGE) ===== */
+#splash-screen{position:fixed;inset:0;background:#12141a;display:flex;align-items:center;justify-content:center;z-index:9999;transition:opacity .6s ease, visibility .6s}
 #splash-screen.hidden{opacity:0;visibility:hidden}
-.splash-scooter{font-size:85px;margin-bottom:20px;animation:driveIn 1.5s cubic-bezier(.25,1,.5,1) forwards;transform:translateX(-200vw)}
-.splash-title{font-size:34px;font-weight:900;color:#fff;opacity:0;animation:fadeUp .8s ease 1.2s forwards}
-.splash-title span{color:#ff6b00}
-.splash-slogan{font-size:15px;color:#b9bdc9;margin-top:12px;opacity:0;animation:fadeUp .8s ease 1.6s forwards}
-@keyframes driveIn{0%{transform:translateX(-200vw) rotate(-10deg)}70%{transform:translateX(10vw) rotate(0)}85%{transform:translateX(-3vw)}100%{transform:translateX(0)}}
-@keyframes fadeUp{0%{opacity:0;transform:translateY(20px)}100%{opacity:1;transform:translateY(0)}}
+#splash-screen img{width:100%;height:100%;object-fit:cover}
 </style>
 </head>
 <body>
 
+<!-- SPLASH SCREEN M3A TASWIRA -->
 <div id="splash-screen">
-  <div class="splash-scooter">🛵</div>
-  <div class="splash-title">Mosrati <span>Express</span></div>
-  <div class="splash-slogan">El makla li t7ebha, f we9tha ⏱️</div>
+  <img src="splash.jpg" alt="Mosrati Express">
 </div>
 
+<!-- AUTH SCREEN -->
 <div id="auth-screen" style="display:none;">
   <div class="auth-box">
     <h1>🛵 Mosrati Express</h1>
@@ -116,6 +125,7 @@ input,select,textarea{font-family:inherit;font-size:15px}
   </div>
 </div>
 
+<!-- MAIN APP -->
 <div id="app-container" style="display:none;">
   <header class="topbar">
     <div class="brand"><span class="logo">M</span> Mosrati <b>Express</b></div>
@@ -150,13 +160,19 @@ const auth = getAuth(app);
 
 let currentUser = null;
 let userProfile = null;
-let dbData = { restaurants: [], orders: [], seq: 1000, users: [] };
+let dbData = { restaurants: {}, orders: {}, users: {}, seq: 1000 }; // Kanou arrays, daba objects bech ntfadaw mochkil Firebase
 let ui = { view:'home', activeRestoId:null, activeOrderId:null, cart:null, search:'', payOpt:'cash' };
 
 const $ = s => document.querySelector(s);
 const fmt = n => Math.round(n) + ' DH';
-const restoById = id => dbData.restaurants.find(r => r.id === id);
-const orderById = id => dbData.orders.find(o => o.id === id);
+
+// Helpers bach n7awlou objects l arrays 9bel ma n9rawhom
+const getRestos = () => Object.values(dbData.restaurants || {});
+const getOrders = () => Object.values(dbData.orders || {});
+const getUsers = () => Object.values(dbData.users || {});
+
+const restoById = id => (dbData.restaurants && dbData.restaurants[id]) ? dbData.restaurants[id] : null;
+const orderById = id => (dbData.orders && dbData.orders[id]) ? dbData.orders[id] : null;
 
 const BADGE = {pending:'b-pending',preparing:'b-preparing',ready:'b-ready',delivering:'b-delivering',delivered:'b-delivered',refused:'b-refused'};
 const LABEL = {pending:'En attente',preparing:'En préparation',ready:'Prête',delivering:'En livraison',delivered:'Livrée',refused:'Refusée'};
@@ -188,10 +204,7 @@ window.submitAuth = async () => {
 
   if(!email || !pass) return showError('Remplissez tous les champs');
   
-  // ⚠️ HNA EL MAGIC: Ila kan l'email howa mosrati60@gmail.com, yweli Admin direct!
-  if(email === 'mosrati60@gmail.com') {
-      role = 'admin';
-  }
+  if(email === 'mosrati60@gmail.com') { role = 'admin'; }
   
   try {
     if(authMode === 'login') {
@@ -200,10 +213,10 @@ window.submitAuth = async () => {
       if(!name) return showError('Entrez votre nom');
       const cred = await createUserWithEmailAndPassword(auth, email, pass);
       const uid = cred.user.uid;
-      let profile = { name, email, phone: phone || '', role, restaurant_id: role==='restaurant' ? 'r1' : null };
+      let profile = { id: uid, name, email, phone: phone || '', role, restaurant_id: role==='restaurant' ? 'r1' : null };
       
-      if(!dbData.users) dbData.users = [];
-      dbData.users.push({id: uid, ...profile});
+      if(!dbData.users) dbData.users = {};
+      dbData.users[uid] = profile;
       await set(ref(db, 'mosrati_express_data/users/' + uid), profile);
       toast('Compte créé !');
     }
@@ -226,29 +239,28 @@ onAuthStateChanged(auth, async (user) => {
         await set(dbRef, seed);
         return;
       }
+      
       dbData = data;
-      if(!dbData.users) dbData.users = [];
+      if(!dbData.users) dbData.users = {};
+      if(!dbData.restaurants) dbData.restaurants = {};
+      if(!dbData.orders) dbData.orders = {};
       
       if(!userProfile) {
-        const snap = await get(ref(db, 'mosrati_express_data/users'));
-        const users = snap.val() || {};
-        const usersArr = Object.values(users);
-        userProfile = usersArr.find(u => u && u.id === user.uid) || usersArr.find(u => u && u.email === user.email);
-        
-        if(!userProfile) {
-          userProfile = { name: user.email.split('@')[0], role: 'client' };
-        }
+        const uArr = getUsers();
+        userProfile = uArr.find(u => u && u.id === user.uid) || uArr.find(u => u && u.email === user.email);
+        if(!userProfile) userProfile = { name: user.email.split('@')[0], role: 'client' };
       }
 
-      // ⚠️ HNA ZADA: Nchoufou ken l'email mte3ou howa li 3tinah, nbadlou l role l admin
-      if(user.email === 'mosrati60@gmail.com') {
-          userProfile.role = 'admin';
-      }
+      if(user.email === 'mosrati60@gmail.com') { userProfile.role = 'admin'; }
 
       $('#user-name').textContent = userProfile.name + ' (' + userProfile.role + ')';
       $('#auth-screen').style.display = 'none';
       $('#app-container').style.display = 'block';
-      $('#splash-screen').classList.add('hidden');
+      
+      setTimeout(() => {
+        const splash = $('#splash-screen');
+        if(splash) splash.classList.add('hidden');
+      }, 2000);
       
       render();
     });
@@ -257,23 +269,28 @@ onAuthStateChanged(auth, async (user) => {
     userProfile = null;
     $('#auth-screen').style.display = 'flex';
     $('#app-container').style.display = 'none';
-    setTimeout(() => $('#splash-screen').classList.add('hidden'), 2500);
+    
+    setTimeout(() => {
+        const splash = $('#splash-screen');
+        if(splash) splash.classList.add('hidden');
+    }, 2000);
   }
 });
 
 function getSeedData() {
   return {
-    users: [],
-    restaurants: [
-      {id:'r1',name:'Dar Tajine',emoji:'🍲',rating:4.7,delivery_time:'25-35 min',fee:10,grad:'linear-gradient(135deg,#f97316,#dc2626)',tags:['Marocain'],menu:[{id:'a1',name:'Tajine Poulet',desc:'',price:65},{id:'a2',name:'Thé',desc:'',price:15}]},
-      {id:'r2',name:'Pizza Napoli',emoji:'🍕',rating:4.5,delivery_time:'20-30 min',fee:8,grad:'linear-gradient(135deg,#ef4444,#f59e0b)',tags:['Pizza'],menu:[{id:'b1',name:'Margherita',desc:'',price:50},{id:'b2',name:'4 Fromages',desc:'',price:70}]}
-    ],
-    orders:[], seq:1000
+    users: {}, // Object machi array
+    restaurants: {
+      r1: {id:'r1',name:'Dar Tajine',emoji:'🍲',rating:4.7,delivery_time:'25-35 min',fee:10,grad:'linear-gradient(135deg,#f97316,#dc2626)',tags:['Marocain'],menu:[{id:'a1',name:'Tajine Poulet',desc:'',price:65},{id:'a2',name:'Thé',desc:'',price:15}]},
+      r2: {id:'r2',name:'Pizza Napoli',emoji:'🍕',rating:4.5,delivery_time:'20-30 min',fee:8,grad:'linear-gradient(135deg,#ef4444,#f59e0b)',tags:['Pizza'],menu:[{id:'b1',name:'Margherita',desc:'',price:50},{id:'b2',name:'4 Fromages',desc:'',price:70}]}
+    },
+    orders: {}, // Object machi array
+    seq: 1000
   };
 }
 
 function render() {
-  if(!userProfile || !dbData.restaurants) return;
+  if(!userProfile) return;
   let html = '';
   
   if(userProfile.role === 'client') {
@@ -292,8 +309,8 @@ function render() {
 
 function renderHome() {
   const q = ui.search.toLowerCase().trim();
-  const list = dbData.restaurants.filter(r => !q || r.name.toLowerCase().includes(q));
-  const act = dbData.orders.find(o => o.client_id === currentUser.uid && o.status !== 'delivered' && o.status !== 'refused');
+  const list = getRestos().filter(r => !q || r.name.toLowerCase().includes(q));
+  const act = getOrders().find(o => o.client_id === currentUser.uid && o.status !== 'delivered' && o.status !== 'refused');
   
   return `<div class="wrap">
     <div class="hero">
@@ -361,7 +378,7 @@ function renderTrackPage() {
 }
 
 function renderRestoDash() {
-  const myOrders = dbData.orders.filter(o => o.restaurant_id === (userProfile.restaurant_id || 'r1'));
+  const myOrders = getOrders().filter(o => o.restaurant_id === (userProfile.restaurant_id || 'r1'));
   return `<div class="wrap">
     <h2>🍽 Commandes</h2>
     ${myOrders.map(o=>`<div class="ordercard">
@@ -374,8 +391,8 @@ function renderRestoDash() {
 }
 
 function renderLivreurDash() {
-  const available = dbData.orders.filter(o => o.status === 'ready');
-  const mine = dbData.orders.filter(o => o.livreur_id === currentUser.uid && o.status === 'delivering');
+  const available = getOrders().filter(o => o.status === 'ready');
+  const mine = getOrders().filter(o => o.livreur_id === currentUser.uid && o.status === 'delivering');
   return `<div class="wrap">
     <h2>🛵 Courses</h2>
     ${available.map(o=>`<div class="ordercard"><b>#${o.id}</b> - ${o.address} <button class="btn sm blue" onclick="window.updateStatus(${o.id},'delivering')">Accepter</button></div>`).join('')}
@@ -384,13 +401,21 @@ function renderLivreurDash() {
 }
 
 function renderAdmin() {
+  const usersCount = getUsers().length;
+  const ordersCount = getOrders().length;
+  const restosCount = getRestos().length;
+  
   return `<div class="wrap">
     <h2>📊 Admin (Mosrati)</h2>
     <div class="stats">
-      <div class="stat"><div class="v">${dbData.orders.length}</div><div class="l">Total Commandes</div></div>
-      <div class="stat"><div class="v">${dbData.users.length}</div><div class="l">Utilisateurs</div></div>
+      <div class="stat"><div class="v">${ordersCount}</div><div class="l">Total Commandes</div></div>
+      <div class="stat"><div class="v">${usersCount}</div><div class="l">Utilisateurs</div></div>
+      <div class="stat"><div class="v">${restosCount}</div><div class="l">Restaurants</div></div>
     </div>
-    <p style="color:var(--gray)">Mabrouk! Nta daba Admin rasmi f l'app.</p>
+    <div class="panel">
+      <h3>Mabrouk! Nta daba Admin rasmi f l'app.</h3>
+      <p style="color:var(--gray);font-size:14px;line-height:1.6">Had l-page ghatwali fiha l-i7sa2iyat dyal l-app kamla (les commandes, les restaurants, w les livreurs). T9der tzid commandes mn l-comptes lakhrin w tchoufhom hna.</p>
+    </div>
   </div>`;
 }
 
@@ -419,15 +444,19 @@ window.placeOrder = async () => {
   const total = sub + r.fee;
   
   dbData.seq = (dbData.seq || 1000) + 1;
+  const newOrderId = dbData.seq;
+  
   const newOrder = {
-    id: dbData.seq, client_id: currentUser.uid, restaurant_id: r.id, livreur_id: null,
+    id: newOrderId, client_id: currentUser.uid, restaurant_id: r.id, livreur_id: null,
     status: 'pending', items, subtotal: sub, fee: r.fee, total,
     customer_name: name, customer_phone: phone, address: addr, createdAt: Date.now()
   };
   
-  dbData.orders.push(newOrder);
+  if(!dbData.orders) dbData.orders = {};
+  dbData.orders[newOrderId] = newOrder;
+  
   saveDB();
-  ui.cart = null; ui.activeOrderId = newOrder.id; ui.view = 'track';
+  ui.cart = null; ui.activeOrderId = newOrderId; ui.view = 'track';
   render();
 };
 
