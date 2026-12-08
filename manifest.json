@@ -1,11 +1,12 @@
 {
   "name": "Mosrati Express",
   "short_name": "Mosrati",
+  "description": "Livraison Rapide & Sécurisée",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#111111",
   "theme_color": "#f37021",
-  "description": "توصيل سريع وآمن",
+  "orientation": "portrait",
   "icons": [
     {
       "src": "logo.png",
