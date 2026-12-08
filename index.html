@@ -147,76 +147,79 @@ footer{text-align:center;padding:14px;background:var(--black);color:#888;font-si
     <footer><p>&copy; 2024 Mosrati Express. <span data-i18n="rights">جميع الحقوق محفوظة.</span></p></footer>
     <a href="https://wa.me/21623348531" class="whatsapp-float" target="_blank" onclick="playClick()"><i class="fab fa-whatsapp"></i></a>
 
-    <!-- MODALS START -->
+    <!-- TAXI -->
     <div id="modal-taxi" class="modal"><div class="modal-content">
         <span class="close-btn" onclick="closeModal('modal-taxi')">&times;</span>
-        <h2><i class="fas fa-car"></i> تاكسي</h2>
-        <button class="btn-gps" onclick="getLocation('taxi'); playClick()"><i class="fas fa-location-arrow"></i> حدد موقعك (GPS)</button>
-        <div style="font-size:11px;text-align:center;margin-bottom:5px;color:#555;">كليكي على الخريطة</div>
+        <h2><i class="fas fa-car"></i> <span data-i18n="s_taxi">تاكسي</span></h2>
+        <button class="btn-gps" onclick="getLocation('taxi'); playClick()"><i class="fas fa-location-arrow"></i> <span data-i18n="gps_btn">حدد موقعك (GPS)</span></button>
+        <div style="font-size:11px;text-align:center;margin-bottom:5px;color:#555;"><span data-i18n="click_map">كليكي على الخريطة</span></div>
         <div id="map-taxi" class="modal-map-container"></div>
         <form onsubmit="submitOrder(event, 'تاكسي سيارة', 'taxi')">
-            <div class="form-group"><label>اسمك</label><input type="text" name="name" required></div>
-            <div class="form-group"><label>رقم تليفونك</label><input type="tel" name="phone" required pattern="[0-9]{8}"></div>
-            <div class="form-group"><label>منين؟</label><input type="text" name="from" id="taxi-from" required oninput="scheduleCalc('taxi')"></div>
-            <div class="form-group"><label>لوين؟</label><input type="text" name="to" id="taxi-to" required oninput="scheduleCalc('taxi')"></div>
+            <div class="form-group"><label><i class="fas fa-user"></i> <span data-i18n="f_name">اسمك</span></label><input type="text" name="name" required></div>
+            <div class="form-group"><label><i class="fas fa-phone"></i> <span data-i18n="f_phone">رقم تليفونك</span></label><input type="tel" name="phone" required pattern="[0-9]{8}"></div>
+            <div class="form-group"><label><i class="fas fa-home"></i> <span data-i18n="f_from">منين؟</span></label><input type="text" name="from" id="taxi-from" required oninput="scheduleCalc('taxi')"></div>
+            <div class="form-group"><label><i class="fas fa-flag-checkered"></i> <span data-i18n="f_to">لوين؟</span></label><input type="text" name="to" id="taxi-to" required oninput="scheduleCalc('taxi')"></div>
             <div class="form-row">
-                <div class="form-group"><label>نوع السيارة</label><select name="car_type"><option>اقتصادية</option><option>مريحة</option><option>VIP</option></select></div>
-                <div class="form-group"><label>عدد الأشخاص</label><select name="pax"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+                <div class="form-group"><label><span data-i18n="f_car_type">نوع السيارة</span></label><select name="car_type"><option>اقتصادية</option><option>مريحة</option><option>VIP</option></select></div>
+                <div class="form-group"><label><span data-i18n="f_pax">عدد الأشخاص</span></label><select name="pax"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
             </div>
             <div class="modal-price-box" id="taxi-price-box"><h3>السعر التقديري: <span id="taxi-amount">0</span> دينار</h3></div>
-            <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> إرسال الطلب</button>
+            <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> <span data-i18n="send">إرسال الطلب</span></button>
         </form>
     </div></div>
 
+    <!-- MOTO -->
     <div id="modal-moto" class="modal"><div class="modal-content">
         <span class="close-btn" onclick="closeModal('modal-moto')">&times;</span>
-        <h2><i class="fas fa-motorcycle"></i> موتو</h2>
-        <button class="btn-gps" onclick="getLocation('moto'); playClick()"><i class="fas fa-location-arrow"></i> حدد موقعك (GPS)</button>
-        <div style="font-size:11px;text-align:center;margin-bottom:5px;color:#555;">كليكي على الخريطة</div>
+        <h2><i class="fas fa-motorcycle"></i> <span data-i18n="s_moto">موتو</span></h2>
+        <button class="btn-gps" onclick="getLocation('moto'); playClick()"><i class="fas fa-location-arrow"></i> <span data-i18n="gps_btn">حدد موقعك (GPS)</span></button>
+        <div style="font-size:11px;text-align:center;margin-bottom:5px;color:#555;"><span data-i18n="click_map">كليكي على الخريطة</span></div>
         <div id="map-moto" class="modal-map-container"></div>
         <form onsubmit="submitOrder(event, 'موتو', 'moto')">
-            <div class="form-group"><label>اسمك</label><input type="text" name="name" required></div>
-            <div class="form-group"><label>رقم تليفونك</label><input type="tel" name="phone" required pattern="[0-9]{8}"></div>
-            <div class="form-group"><label>منين؟</label><input type="text" name="from" id="moto-from" required oninput="scheduleCalc('moto')"></div>
-            <div class="form-group"><label>لوين؟</label><input type="text" name="to" id="moto-to" required oninput="scheduleCalc('moto')"></div>
+            <div class="form-group"><label><i class="fas fa-user"></i> <span data-i18n="f_name">اسمك</span></label><input type="text" name="name" required></div>
+            <div class="form-group"><label><i class="fas fa-phone"></i> <span data-i18n="f_phone">رقم تليفونك</span></label><input type="tel" name="phone" required pattern="[0-9]{8}"></div>
+            <div class="form-group"><label><i class="fas fa-home"></i> <span data-i18n="f_from">منين؟</span></label><input type="text" name="from" id="moto-from" required oninput="scheduleCalc('moto')"></div>
+            <div class="form-group"><label><i class="fas fa-flag-checkered"></i> <span data-i18n="f_to">لوين؟</span></label><input type="text" name="to" id="moto-to" required oninput="scheduleCalc('moto')"></div>
             <div class="modal-price-box" id="moto-price-box"><h3>السعر التقديري: <span id="moto-amount">0</span> دينار</h3></div>
-            <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> إرسال الطلب</button>
+            <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> <span data-i18n="send">إرسال الطلب</span></button>
         </form>
     </div></div>
 
+    <!-- COLIS -->
     <div id="modal-colis" class="modal"><div class="modal-content">
         <span class="close-btn" onclick="closeModal('modal-colis')">&times;</span>
-        <h2><i class="fas fa-box-open"></i> توصيل</h2>
-        <button class="btn-gps" onclick="getLocation('colis'); playClick()"><i class="fas fa-location-arrow"></i> حدد موقعك (GPS)</button>
-        <div style="font-size:11px;text-align:center;margin-bottom:5px;color:#555;">كليكي على الخريطة</div>
+        <h2><i class="fas fa-box-open"></i> <span data-i18n="s_colis">توصيل</span></h2>
+        <button class="btn-gps" onclick="getLocation('colis'); playClick()"><i class="fas fa-location-arrow"></i> <span data-i18n="gps_btn">حدد موقعك (GPS)</span></button>
+        <div style="font-size:11px;text-align:center;margin-bottom:5px;color:#555;"><span data-i18n="click_map">كليكي على الخريطة</span></div>
         <div id="map-colis" class="modal-map-container"></div>
         <form onsubmit="submitOrder(event, 'كوليس', 'colis')">
-            <div class="form-group"><label>اسمك</label><input type="text" name="name" required></div>
-            <div class="form-group"><label>رقم تليفونك</label><input type="tel" name="phone" required pattern="[0-9]{8}"></div>
-            <div class="form-group"><label>منين؟</label><input type="text" name="from" id="colis-from" required oninput="scheduleCalc('colis')"></div>
-            <div class="form-group"><label>لوين؟</label><input type="text" name="to" id="colis-to" required oninput="scheduleCalc('colis')"></div>
+            <div class="form-group"><label><i class="fas fa-user"></i> <span data-i18n="f_name">اسمك</span></label><input type="text" name="name" required></div>
+            <div class="form-group"><label><i class="fas fa-phone"></i> <span data-i18n="f_phone">رقم تليفونك</span></label><input type="tel" name="phone" required pattern="[0-9]{8}"></div>
+            <div class="form-group"><label><i class="fas fa-home"></i> <span data-i18n="f_from">منين؟</span></label><input type="text" name="from" id="colis-from" required oninput="scheduleCalc('colis')"></div>
+            <div class="form-group"><label><i class="fas fa-flag-checkered"></i> <span data-i18n="f_to">لوين؟</span></label><input type="text" name="to" id="colis-to" required oninput="scheduleCalc('colis')"></div>
             <div class="form-row">
-                <div class="form-group"><label>رقم المستقبل</label><input type="tel" name="receiver_phone" required pattern="[0-9]{8}"></div>
-                <div class="form-group"><label>الحجم</label><select name="size"><option>صغير</option><option>متوسط</option><option>كبير</option></select></div>
+                <div class="form-group"><label><i class="fas fa-phone"></i> <span data-i18n="f_recv">رقم المستقبل</span></label><input type="tel" name="receiver_phone" required pattern="[0-9]{8}"></div>
+                <div class="form-group"><label><i class="fas fa-box"></i> <span data-i18n="f_size">الحجم</span></label><select name="size"><option>صغير</option><option>متوسط</option><option>كبير</option></select></div>
             </div>
-            <div class="form-group"><label>مبلغ الدفع (COD)</label><input type="number" name="cod_amount" placeholder="0" value="0"></div>
+            <div class="form-group"><label><i class="fas fa-money-bill"></i> مبلغ الدفع (COD)</label><input type="number" name="cod_amount" placeholder="0" value="0"></div>
             <div class="modal-price-box" id="colis-price-box"><h3>السعر التقديري: <span id="colis-amount">0</span> دينار</h3></div>
-            <div class="form-group"><label>التفاصيل</label><input type="text" name="details" required></div>
+            <div class="form-group"><label><i class="fas fa-list"></i> <span data-i18n="f_details">التفاصيل</span></label><input type="text" name="details" required></div>
             <div class="form-group" style="display:flex;gap:10px;align-items:center;"><input type="checkbox" name="fragile" id="fragile" style="width:auto;"><label for="fragile" style="margin:0;">قابل للكسر</label></div>
-            <div class="form-group"><label>ملاحظات</label><input type="text" name="notes"></div>
-            <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> إرسال الطلب</button>
+            <div class="form-group"><label><i class="fas fa-pen"></i> <span data-i18n="f_notes">ملاحظات</span></label><input type="text" name="notes"></div>
+            <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> <span data-i18n="send">إرسال الطلب</span></button>
         </form>
     </div></div>
 
+    <!-- MAT3EM -->
     <div id="modal-mat3em" class="modal"><div class="modal-content">
         <span class="close-btn" onclick="closeModal('modal-mat3em')">&times;</span>
-        <h2><i class="fas fa-hamburger"></i> جلب ماكلة</h2>
-        <button class="btn-gps" onclick="getLocation('mekla'); playClick()"><i class="fas fa-location-arrow"></i> حدد موقعك (GPS)</button>
-        <div style="font-size:11px;text-align:center;margin-bottom:5px;color:#555;">كليكي على الخريطة</div>
+        <h2><i class="fas fa-hamburger"></i> <span data-i18n="s_mekla">جلب ماكلة</span></h2>
+        <button class="btn-gps" onclick="getLocation('mekla'); playClick()"><i class="fas fa-location-arrow"></i> <span data-i18n="gps_btn">حدد موقعك (GPS)</span></button>
+        <div style="font-size:11px;text-align:center;margin-bottom:5px;color:#555;"><span data-i18n="click_map">كليكي على الخريطة</span></div>
         <div id="map-mekla" class="modal-map-container"></div>
         <form onsubmit="submitOrder(event, 'Mekla', 'mekla')">
-            <div class="form-group"><label>اسمك</label><input type="text" name="name" required></div>
-            <div class="form-group"><label>رقم تليفونك</label><input type="tel" name="phone" required pattern="[0-9]{8}"></div>
+            <div class="form-group"><label><span data-i18n="f_name">اسمك</span></label><input type="text" name="name" required></div>
+            <div class="form-group"><label><span data-i18n="f_phone">رقم تليفونك</span></label><input type="tel" name="phone" required pattern="[0-9]{8}"></div>
             <div class="form-group"><label>اسم المطعم</label><input type="text" name="resto_name" required></div>
             <div class="form-group"><label>منين؟ (المطعم)</label><input type="text" name="from" id="mekla-from" required oninput="scheduleCalc('mekla')"></div>
             <div class="form-group"><label>لوين؟ (دارك)</label><input type="text" name="to" id="mekla-to" required oninput="scheduleCalc('mekla')"></div>
@@ -225,15 +228,16 @@ footer{text-align:center;padding:14px;background:var(--black);color:#888;font-si
             <div class="modal-price-box" id="mekla-price-box"><h3>سوم التوصيل: <span id="mekla-amount">0</span> دينار</h3></div>
             <div class="form-group"><label>ملاحظات</label><input type="text" name="notes"></div>
             <span class="note-text">* الفاتورة الحقيقية تتخلص مع المندوب.</span>
-            <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> إرسال الطلب</button>
+            <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> <span data-i18n="send">إرسال الطلب</span></button>
         </form>
     </div></div>
 
+    <!-- FACTURE -->
     <div id="modal-facture" class="modal"><div class="modal-content">
         <span class="close-btn" onclick="closeModal('modal-facture')">&times;</span>
-        <h2><i class="fas fa-file-invoice-dollar"></i> خلاص فواتير</h2>
-        <button class="btn-gps" onclick="getLocation('facture'); playClick()"><i class="fas fa-location-arrow"></i> حدد موقعك (GPS)</button>
-        <div style="font-size:11px;text-align:center;margin-bottom:5px;color:#555;">كليكي على الخريطة</div>
+        <h2><i class="fas fa-file-invoice-dollar"></i> <span data-i18n="s_fact">خلاص فواتير</span></h2>
+        <button class="btn-gps" onclick="getLocation('facture'); playClick()"><i class="fas fa-location-arrow"></i> <span data-i18n="gps_btn">حدد موقعك (GPS)</span></button>
+        <div style="font-size:11px;text-align:center;margin-bottom:5px;color:#555;"><span data-i18n="click_map">كليكي على الخريطة</span></div>
         <div id="map-facture" class="modal-map-container"></div>
         <form onsubmit="submitOrder(event, 'Fawtir', 'facture')">
             <div class="form-group"><label>اسمك</label><input type="text" name="name" required></div>
@@ -254,19 +258,20 @@ footer{text-align:center;padding:14px;background:var(--black);color:#888;font-si
             </div>
             <div class="modal-price-box" id="facture-price-box"><h3>سوم التوصيل: <span id="facture-amount">0</span> دينار</h3></div>
             <div class="form-group"><label>ملاحظات</label><input type="text" name="notes"></div>
-            <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> إرسال الطلب</button>
+            <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> <span data-i18n="send">إرسال الطلب</span></button>
         </form>
     </div></div>
 
+    <!-- ACHAT -->
     <div id="modal-achat" class="modal"><div class="modal-content">
         <span class="close-btn" onclick="closeModal('modal-achat')">&times;</span>
-        <h2><i class="fas fa-shopping-cart"></i> قضاء حاجيات</h2>
-        <button class="btn-gps" onclick="getLocation('achat'); playClick()"><i class="fas fa-location-arrow"></i> حدد موقعك (GPS)</button>
-        <div style="font-size:11px;text-align:center;margin-bottom:5px;color:#555;">كليكي على الخريطة</div>
+        <h2><i class="fas fa-shopping-cart"></i> <span data-i18n="s_achat">قضاء حاجيات</span></h2>
+        <button class="btn-gps" onclick="getLocation('achat'); playClick()"><i class="fas fa-location-arrow"></i> <span data-i18n="gps_btn">حدد موقعك (GPS)</span></button>
+        <div style="font-size:11px;text-align:center;margin-bottom:5px;color:#555;"><span data-i18n="click_map">كليكي على الخريطة</span></div>
         <div id="map-achat" class="modal-map-container"></div>
         <form onsubmit="submitOrder(event, 'Achat', 'achat')">
-            <div class="form-group"><label>اسمك</label><input type="text" name="name" required></div>
-            <div class="form-group"><label>رقم تليفونك</label><input type="tel" name="phone" required pattern="[0-9]{8}"></div>
+            <div class="form-group"><label><span data-i18n="f_name">اسمك</span></label><input type="text" name="name" required></div>
+            <div class="form-group"><label><span data-i18n="f_phone">رقم تليفونك</span></label><input type="tel" name="phone" required pattern="[0-9]{8}"></div>
             <div class="form-group"><label>اسم المحل ولا العنوان</label><input type="text" name="store_name" required></div>
             <div class="form-group"><label>منين؟ (المحل)</label><input type="text" name="from" id="achat-from" required oninput="scheduleCalc('achat')"></div>
             <div class="form-group"><label>لوين؟ (دارك)</label><input type="text" name="to" id="achat-to" required oninput="scheduleCalc('achat')"></div>
@@ -275,46 +280,51 @@ footer{text-align:center;padding:14px;background:var(--black);color:#888;font-si
             <div class="modal-price-box" id="achat-price-box"><h3>سوم التوصيل: <span id="achat-amount">0</span> دينار</h3></div>
             <div class="form-group"><label>ملاحظات</label><input type="text" name="notes"></div>
             <span class="note-text" style="color:#666">* فلوس الحاجيات تتخلص مع المندوب.</span>
-            <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> إرسال الطلب</button>
+            <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> <span data-i18n="send">إرسال الطلب</span></button>
         </form>
     </div></div>
 
+    <!-- RECLAMATION -->
     <div id="modal-reclamation" class="modal"><div class="modal-content">
         <span class="close-btn" onclick="closeModal('modal-reclamation')">&times;</span>
-        <h2><i class="fas fa-headset"></i> شكاوى</h2>
+        <h2><i class="fas fa-headset"></i> <span data-i18n="recl">شكاوى</span></h2>
         <form onsubmit="submitOrder(event, 'شكاوى', '')">
             <div class="form-group"><label>اسمك</label><input type="text" name="name" required></div>
             <div class="form-group"><label>رقم تليفونك</label><input type="tel" name="phone" required pattern="[0-9]{8}"></div>
             <div class="form-group"><label>شنوة المشكل؟</label><textarea name="details" rows="3" required></textarea></div>
-            <button type="submit" class="btn">إرسال الشكوى</button>
+            <button type="submit" class="btn"><span data-i18n="send_recl">إرسال الشكوى</span></button>
         </form>
     </div></div>
 
+    <!-- TRACKING -->
     <div id="modal-tracking" class="modal"><div class="modal-content">
         <span class="close-btn" onclick="closeModal('modal-tracking')">&times;</span>
-        <h2><i class="fas fa-search"></i> تتبع طلبك</h2>
+        <h2><i class="fas fa-search"></i> <span data-i18n="track_btn">تتبع طلبك</span></h2>
         <div class="form-group"><input type="text" id="tracking-code" placeholder="NEW-XXXX"></div>
-        <button class="btn" onclick="getTracking(); playClick()">شوف الطلب</button>
+        <button class="btn" onclick="getTracking(); playClick()"><span data-i18n="view_order">شوف الطلب</span></button>
         <div id="tracking-result" class="tracking-box"></div>
     </div></div>
 
+    <!-- DRIVER LOGIN -->
     <div id="modal-driver-login" class="modal"><div class="modal-content">
         <span class="close-btn" onclick="closeModal('modal-driver-login')">&times;</span>
-        <h2><i class="fas fa-motorcycle"></i> دخول المندوب</h2>
-        <div class="form-group"><label>رقم تليفونك</label><input type="tel" id="driver-login-phone" pattern="[0-9]{8}" required></div>
-        <button class="btn" onclick="loginDriver(); playClick()">دخول</button>
+        <h2><i class="fas fa-motorcycle"></i> <span data-i18n="driver_login">دخول المندوب</span></h2>
+        <div class="form-group"><label><span data-i18n="f_phone">رقم تليفونك</span></label><input type="tel" id="driver-login-phone" pattern="[0-9]{8}" required></div>
+        <button class="btn" onclick="loginDriver(); playClick()"><span data-i18n="login">دخول</span></button>
     </div></div>
 
+    <!-- DRIVER DASH -->
     <div id="modal-driver-dash" class="modal"><div class="modal-content" style="max-width:500px;">
         <span class="close-btn" onclick="closeModal('modal-driver-dash')">&times;</span>
-        <h2><i class="fas fa-motorcycle"></i> طلبياتي</h2>
+        <h2><i class="fas fa-motorcycle"></i> <span data-i18n="my_orders">طلبياتي</span></h2>
         <button class="btn" style="background:var(--red);margin-bottom:10px;" onclick="logoutDriver(); playClick()">تسجيل الخروج</button>
         <div id="driver-orders-list"></div>
     </div></div>
 
+    <!-- CHAT -->
     <div id="modal-chat" class="modal"><div class="modal-content">
         <span class="close-btn" onclick="closeModal('modal-chat')">&times;</span>
-        <h2><i class="fas fa-comments"></i> محادثة</h2>
+        <h2><i class="fas fa-comments"></i> <span data-i18n="chat">محادثة</span></h2>
         <div id="chat-container">
             <div id="chat-messages"></div>
             <div class="chat-input-box">
@@ -324,6 +334,7 @@ footer{text-align:center;padding:14px;background:var(--black);color:#888;font-si
         </div>
     </div></div>
 
+    <!-- ADMIN -->
     <div id="modal-admin" class="modal"><div class="modal-content" style="max-width:500px;">
         <span class="close-btn" onclick="closeModal('modal-admin')">&times;</span>
         <h2><i class="fas fa-lock"></i> Espace Admin</h2>
@@ -366,15 +377,16 @@ footer{text-align:center;padding:14px;background:var(--black);color:#888;font-si
         </div>
     </div></div>
 
+    <!-- AVIS -->
     <div id="modal-avis" class="modal"><div class="modal-content">
         <span class="close-btn" onclick="closeModal('modal-avis')">&times;</span>
-        <h2>🌟 كيفاش كانت التجربة؟</h2>
-        <p style="text-align:center;margin-bottom:15px;color:#555;">قيّم خدمتنا!</p>
+        <h2>🌟 <span data-i18n="rate_title">كيفاش كانت التجربة؟</span></h2>
+        <p style="text-align:center;margin-bottom:15px;color:#555;" data-i18n="rate_sub">قيّم خدمتنا!</p>
         <div class="rating-stars" id="rating-stars-container">
             <i class="fas fa-star" onclick="setRating(1)"></i><i class="fas fa-star" onclick="setRating(2)"></i><i class="fas fa-star" onclick="setRating(3)"></i><i class="fas fa-star" onclick="setRating(4)"></i><i class="fas fa-star" onclick="setRating(5)"></i>
         </div>
         <div class="form-group"><textarea id="rating-comment" rows="3" placeholder="..."></textarea></div>
-        <button class="btn" onclick="submitRating(); playClick()">إرسال التقييم</button>
+        <button class="btn" onclick="submitRating(); playClick()"><span data-i18n="send_rating">إرسال التقييم</span></button>
     </div></div>
 </div>
 <script>
@@ -383,11 +395,9 @@ window.startApp = function() { localStorage.setItem('welcome_shown', 'true'); do
 function startSplash() { document.getElementById('splash-screen').style.display = 'flex'; setTimeout(function() { document.getElementById('splash-screen').classList.add('hidden'); document.getElementById('main-content').classList.add('active'); }, 1500); }
 window.addEventListener('load', function() { if (localStorage.getItem('welcome_shown') === 'true') { document.getElementById('welcome-screen').style.display = 'none'; startSplash(); } });
 
-// دالة الاهتزاز فقط (بلا صوت)
 window.playClick = function() { if (navigator.vibrate) navigator.vibrate(50); };
 window.showToast = function(msg) { var t = document.getElementById('toast'); var m = document.getElementById('toast-message'); if (!t || !m) return; m.textContent = msg; t.classList.add('show'); setTimeout(function(){ t.classList.remove('show'); }, 3000); };
 
-// PWA Install Logic
 let deferredPrompt;
 window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
@@ -422,41 +432,64 @@ let maps = {}, mapFrom = {}, mapTo = {}, mapClickMode = {}, polylines = {};
 let currentDriverPhone = null, chatListener = null, trackingListener = null, trackingMap = null;
 let calcTimers = {};
 
-window.openModal = function(id) { 
-    var el = document.getElementById(id); 
-    if (!el) return; 
-    el.style.display = 'flex'; 
-    if (id.startsWith('modal-') && !id.includes('admin') && !id.includes('driver') && !id.includes('chat') && !id.includes('tracking') && !id.includes('reclamation') && !id.includes('avis')) { 
+// --- TRANSLATIONS ---
+const TRANSLATIONS = {
+    ar: { hero_title: "إنت ما تتحركش... Mosrati Express تتحرك عليك!", hero_sub: "شريكك الموثوق", promo: "عرض خاص: خصم 10% على أول طلبية جديدة!", services_title: "شنوة تحب نعملك؟", s_taxi: "تاكسي", s_taxi2: "سيارة", s_moto: "موتو", s_moto2: "سريع", s_colis: "توصيل", s_colis2: "طلبات", s_mekla: "جلب", s_mekla2: "ماكلة", s_achat: "قضاء", s_achat2: "حاجيات", s_fact: "خلاص", s_fact2: "فواتير", track_btn: "تتبع طلبك", rights: "جميع الحقوق محفوظة.", recl: "شكاوى", gps_btn: "حدد موقعك (GPS)", click_map: "كليكي على الخريطة", send: "إرسال الطلب", send_recl: "إرسال الشكوى", view_order: "شوف الطلب", login: "دخول", logout: "تسجيل الخروج", chat: "محادثة", my_orders: "طلبياتي", driver_login: "دخول المندوب", f_name: "اسمك", f_phone: "رقم تليفونك", f_from: "منين؟", f_to: "لوين؟", f_recv: "رقم المستقبل", f_size: "الحجم", f_details: "التفاصيل", f_notes: "ملاحظات", rate_title: "كيفاش كانت التجربة؟", rate_sub: "قيّم خدمتنا!", send_rating: "إرسال التقييم" },
+    fr: { hero_title: "Ne bougez pas... Mosrati Express bouge pour vous !", hero_sub: "Votre partenaire", promo: "Offre spéciale : -10% !", services_title: "Que voulez-vous faire ?", s_taxi: "Taxi", s_taxi2: "Voiture", s_moto: "Moto", s_moto2: "Rapide", s_colis: "Livraison", s_colis2: "Colis", s_mekla: "Repas", s_mekla2: "À emporter", s_achat: "Courses", s_achat2: "Achats", s_fact: "Payer", s_fact2: "Factures", track_btn: "Suivre commande", rights: "Tous droits réservés.", recl: "Réclamation", gps_btn: "Où êtes-vous ? (GPS)", click_map: "Cliquez sur la carte", send: "Envoyer", send_recl: "Envoyer", view_order: "Voir", login: "Connexion", logout: "Déconnexion", chat: "Chat", my_orders: "Commandes", driver_login: "Espace Livreur", f_name: "Votre nom", f_phone: "Téléphone", f_from: "D'où ?", f_to: "Vers où ?", f_recv: "Tél. destinataire", f_size: "Taille", f_details: "Détails", f_notes: "Notes", rate_title: "Comment était-ce ?", rate_sub: "Notez-nous !", send_rating: "Envoyer l'avis" },
+    it: { hero_title: "Non muoverti... Mosrati Express si muove!", hero_sub: "Il tuo partner", promo: "Offerta speciale: -10% !", services_title: "Cosa vuoi fare?", s_taxi: "Taxi", s_taxi2: "Auto", s_moto: "Moto", s_moto2: "Veloce", s_colis: "Consegna", s_colis2: "Pacchi", s_mekla: "Cibo", s_mekla2: "Da asporto", s_achat: "Spesa", s_achat2: "Acquisti", s_fact: "Paga", s_fact2: "Bollette", track_btn: "Traccia", rights: "Tutti i diritti riservati.", recl: "Reclamo", gps_btn: "Dove sei? (GPS)", click_map: "Clicca sulla mappa", send: "Invia", send_recl: "Invia", view_order: "Vedi", login: "Accedi", logout: "Esci", chat: "Chat", my_orders: "Ordini", driver_login: "Area Corriere", f_name: "Nome", f_phone: "Telefono", f_from: "Da dove?", f_to: "Verso dove?", f_recv: "Tel. destinatario", f_size: "Dimensione", f_details: "Dettagli", f_notes: "Note", rate_title: "Com'è andata?", rate_sub: "Valutaci!", send_rating: "Invia recensione" },
+    en: { hero_title: "Don't move... Mosrati Express moves for you!", hero_sub: "Your partner", promo: "Special offer: 10% off!", services_title: "What do you need?", s_taxi: "Taxi", s_taxi2: "Car", s_moto: "Moto", s_moto2: "Fast", s_colis: "Delivery", s_colis2: "Parcels", s_mekla: "Food", s_mekla2: "Takeaway", s_achat: "Shopping", s_achat2: "Errands", s_fact: "Pay", s_fact2: "Bills", track_btn: "Track order", rights: "All rights reserved.", recl: "Complaint", gps_btn: "Where are you? (GPS)", click_map: "Click on map", send: "Send order", send_recl: "Send complaint", view_order: "View order", login: "Login", logout: "Logout", chat: "Chat", my_orders: "My orders", driver_login: "Driver Area", f_name: "Name", f_phone: "Phone", f_from: "From?", f_to: "To?", f_recv: "Receiver phone", f_size: "Size", f_details: "Details", f_notes: "Notes", rate_title: "How was it?", rate_sub: "Rate us!", send_rating: "Send rating" }
+};
+
+window.setLang = function(lang) {
+    if (!TRANSLATIONS[lang]) lang = 'ar';
+    localStorage.setItem('lang', lang);
+    document.querySelectorAll('[data-i18n]').forEach(function(el) { var key = el.getAttribute('data-i18n'); if (TRANSLATIONS[lang][key]) el.textContent = TRANSLATIONS[lang][key]; });
+    document.querySelectorAll('.lang-btn').forEach(function(b) { b.classList.toggle('active', b.getAttribute('data-lang') === lang); });
+    var html = document.documentElement;
+    if (lang === 'ar') { html.lang = 'ar'; html.dir = 'rtl'; } else { html.lang = lang; html.dir = 'ltr'; }
+};
+setTimeout(function() { var saved = localStorage.getItem('lang'); if (saved && TRANSLATIONS[saved]) window.setLang(saved); }, 100);
+
+// --- MODAL CONTROL ---
+window.openModal = function(id) {
+    var el = document.getElementById(id); if (!el) return; el.style.display = 'flex';
+    if (id.startsWith('modal-') && !id.includes('admin') && !id.includes('driver') && !id.includes('chat') && !id.includes('tracking') && !id.includes('reclamation') && !id.includes('avis')) {
         setTimeout(function() { 
             var type = id.replace('modal-', '');
             initMap(type); 
             if(maps[type]) maps[type].invalidateSize(); 
-        }, 400); 
-    } 
+        }, 300);
+    }
 };
-window.closeModal = function(id) { var el = document.getElementById(id); if (!el) return; el.style.display = 'none'; if (id === 'modal-chat' && chatListener) { chatListener(); chatListener = null; } if (id === 'modal-tracking' && trackingListener) { trackingListener(); trackingListener = null; } };
+window.closeModal = function(id) {
+    var el = document.getElementById(id); if (!el) return; el.style.display = 'none';
+    if (id === 'modal-chat' && chatListener) { chatListener(); chatListener = null; }
+    if (id === 'modal-tracking' && trackingListener) { trackingListener(); trackingListener = null; }
+};
 
-var adminClicks = 0, adminTimer = null; window.triggerAdmin = function() { adminClicks++; clearTimeout(adminTimer); adminTimer = setTimeout(function(){ adminClicks = 0; }, 1200); if (adminClicks >= 5) { adminClicks = 0; window.openModal('modal-admin'); window.playClick(); } };
-var driverClicks = 0, driverTimer = null; window.triggerDriver = function() { driverClicks++; clearTimeout(driverTimer); driverTimer = setTimeout(function(){ driverClicks = 0; }, 1200); if (driverClicks >= 5) { driverClicks = 0; if (currentDriverPhone) window.openModal('modal-driver-dash'); else window.openModal('modal-driver-login'); window.playClick(); } };
+// --- SECRET TRIGGERS ---
+var adminClicks = 0, adminTimer = null;
+window.triggerAdmin = function() { adminClicks++; clearTimeout(adminTimer); adminTimer = setTimeout(function(){ adminClicks = 0; }, 1200); if (adminClicks >= 5) { adminClicks = 0; window.openModal('modal-admin'); window.playClick(); } };
+var driverClicks = 0, driverTimer = null;
+window.triggerDriver = function() { driverClicks++; clearTimeout(driverTimer); driverTimer = setTimeout(function(){ driverClicks = 0; }, 1200); if (driverClicks >= 5) { driverClicks = 0; if (currentDriverPhone) window.openModal('modal-driver-dash'); else window.openModal('modal-driver-login'); window.playClick(); } };
 
-async function reverseGeocode(lat, lng) { try { var r = await fetch('https://api.geoapify.com/v1/geocode/reverse?lat=' + lat + '&lon=' + lng + '&apiKey=' + GEOAPIFY_KEY + '&lang=ar'); var d = await r.json(); if (d.features && d.features.length > 0) { var p = d.features[0].properties; return p.address_line1 ? p.address_line1 + ', ' + (p.city || '') : p.formatted; } } catch(e) {} return null; }
+// --- MAPS & GEOAPIFY ---
+async function reverseGeocode(lat, lng) {
+    try { var r = await fetch('https://api.geoapify.com/v1/geocode/reverse?lat=' + lat + '&lon=' + lng + '&apiKey=' + GEOAPIFY_KEY + '&lang=ar'); var d = await r.json(); if (d.features && d.features.length > 0) { var p = d.features[0].properties; return p.address_line1 ? p.address_line1 + ', ' + (p.city || '') : p.formatted; } } catch(e) {} return null;
+}
+async function geocodeAddress(text) {
+    if (!text || text.length < 3) return null;
+    try { var r = await fetch('https://api.geoapify.com/v1/geocode/search?text=' + encodeURIComponent(text) + '&apiKey=' + GEOAPIFY_KEY + '&lang=ar&filter=countrycode:tn&limit=1'); var d = await r.json(); if (d.features && d.features.length > 0) return { lat: d.features[0].properties.lat, lng: d.features[0].properties.lon }; } catch(e) {} return null;
+}
 
 var iconFrom = L.divIcon({ html: '<div style="background:#dc3545;width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;"><span style="transform:rotate(45deg);color:#fff;">📍</span></div>', iconSize: [30,30], iconAnchor: [15,30] });
 var iconTo = L.divIcon({ html: '<div style="background:#28a745;width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;"><span style="transform:rotate(45deg);color:#fff;">🏁</span></div>', iconSize: [30,30], iconAnchor: [15,30] });
 var iconDriver = L.divIcon({ html: '<div style="background:#007bff;width:36px;height:36px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.4);display:flex;align-items:center;justify-content:center;"><i class="fas fa-motorcycle" style="color:#fff;font-size:18px;"></i></div>', iconSize: [36,36], iconAnchor: [18,18] });
 
 function initMap(type) {
-    if (maps[type]) return; 
-    var container = document.getElementById('map-' + type); 
-    if (!container) return; 
-    container.style.display = 'block';
+    if (maps[type]) return; var container = document.getElementById('map-' + type); if (!container) return; container.style.display = 'block';
     maps[type] = L.map('map-' + type, { zoomControl: false }).setView([36.8065, 10.1815], 13);
-    
-    // استخدام خريطة OpenStreetMap (مجانية وتخدم)
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '© OpenStreetMap'
-    }).addTo(maps[type]);
-
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' }).addTo(maps[type]);
     var GeoapifyGeocoder = L.Control.Geocoder.extend({ geocode: function(query, cb, context) { fetch('https://api.geoapify.com/v1/geocode/search?text=' + encodeURIComponent(query) + '&apiKey=' + GEOAPIFY_KEY + '&lang=ar&filter=countrycode:tn&limit=5').then(function(r){ return r.json(); }).then(function(data) { var results = (data.features || []).map(function(f) { return { name: f.properties.formatted, center: L.latLng(f.properties.lat, f.properties.lon) }; }); cb.call(context, results); }).catch(function(){ cb.call(context, []); }); } });
     L.Control.geocoder({ defaultMarkGeocode: false, placeholder: "🔍...", collapsed: false, geocoder: new GeoapifyGeocoder() }).on('markgeocode', function(e) { setMapPoint(type, e.geocode.center, e.geocode.name); }).addTo(maps[type]);
     maps[type].on('click', async function(e) { var nom = await reverseGeocode(e.latlng.lat, e.latlng.lng); setMapPoint(type, e.latlng, nom); });
@@ -511,6 +544,7 @@ async function calculatePrice(type) {
     } else { if (box) box.style.display = 'none'; }
 }
 
+// --- ORDERS ---
 async function checkActiveOrder(phone) { try { var q = query(ref(db, 'commandes'), orderByChild('phone'), equalTo(phone)); var snap = await get(q); if (snap.exists()) { var orders = snap.val(); for (var key in orders) { if (['pending', 'priced', 'assigned', 'confirmed'].indexOf(orders[key].status) !== -1) return true; } } } catch(e) {} return false; }
 
 window.submitOrder = async function(event, service, type) {
@@ -524,6 +558,7 @@ window.submitOrder = async function(event, service, type) {
     btn.disabled = false; btn.innerHTML = '<i class="fas fa-paper-plane"></i> إرسال';
 };
 
+// --- TRACKING & CHAT ---
 window.getTracking = async function() {
     var code = document.getElementById('tracking-code').value.trim() || localStorage.getItem('lastOrder'); if (!code) { alert('أدخل الكود'); return; } document.getElementById('tracking-code').value = code;
     if (trackingListener) trackingListener(); if (trackingMap) { trackingMap.remove(); trackingMap = null; }
@@ -560,6 +595,7 @@ window.openChat = function(code, role) {
 
 window.sendChatMessage = async function() { var text = document.getElementById('chat-input').value.trim(); if (!text || !window.currentChatCode) return; await push(ref(db, 'chats/' + window.currentChatCode), { sender: window.currentChatRole, text: text, time: Date.now() }); document.getElementById('chat-input').value = ''; };
 
+// --- ADMIN ---
 onAuthStateChanged(auth, function(user) { document.getElementById('admin-login').style.display = user ? 'none' : 'block'; document.getElementById('admin-content').style.display = user ? 'block' : 'none'; if (user) { loadSettings(); loadActiveOrders(); } });
 
 window.loginAdmin = async function() {
@@ -643,6 +679,7 @@ window.manualConfirm = async function(code) { await update(ref(db, 'commandes/' 
 window.markAsDelivered = async function(code) { if (!confirm('تأكيد التسليم؟')) return; await update(ref(db, 'commandes/' + code), { status: 'delivered', deliveredAt: Date.now() }); loadActiveOrders(); loadHistoryOrders(); };
 window.deleteOrder = async function(code) { if (!confirm('حذف؟')) return; await remove(ref(db, 'commandes/' + code)); loadActiveOrders(); loadHistoryOrders(); };
 
+// --- DRIVER ---
 window.loginDriver = async function() {
     var phone = document.getElementById('driver-login-phone').value.trim(); if (!phone || phone.length < 8) { alert('أدخل رقم صحيح'); return; }
     var livreurs = settings.livreurs || []; var isDriver = livreurs.find(function(l) { return l.phone === phone && l.active; });
@@ -665,10 +702,12 @@ function loadDriverOrders(phone) {
 window.shareDriverLocation = function(code) { if (!navigator.geolocation) { alert('GPS غير مدعوم'); return; } navigator.geolocation.getCurrentPosition(async function(pos) { await update(ref(db, 'commandes/' + code), { driverLocation: { lat: pos.coords.latitude, lng: pos.coords.longitude, updatedAt: Date.now() } }); window.showToast('📍 تم مشاركة موقعك!'); }, function() { alert('ما قدرناش ناخذو موقعك.'); }); };
 window.driverDeliver = async function(code) { if (!confirm('وصلت للعميل؟')) return; await update(ref(db, 'commandes/' + code), { status: 'delivered', deliveredAt: Date.now() }); window.showToast('✅ يعيشك!'); };
 
+// --- RATING ---
 let currentRating = 0, currentAvisCode = null;
 window.setRating = function(stars) { currentRating = stars; document.querySelectorAll('#rating-stars-container i').forEach(function(el, index) { if (index < stars) el.classList.add('active'); else el.classList.remove('active'); }); window.playClick(); };
 window.submitRating = async function() { if (currentRating === 0) { alert('اختار النجوم!'); return; } var comment = document.getElementById('rating-comment').value; if (!currentAvisCode) return; try { await update(ref(db, 'commandes/' + currentAvisCode), { rating: currentRating, ratingComment: comment, ratedAt: Date.now() }); window.showToast('🌟 يعيشك!'); window.closeModal('modal-avis'); } catch(e) { alert('خطأ: ' + e.message); } };
 
+// --- URL PARAMS (مرة وحدة فقط) ---
 var urlParamsMain = new URLSearchParams(window.location.search);
 if (urlParamsMain.get('track')) { setTimeout(function() { window.openModal('modal-tracking'); document.getElementById('tracking-code').value = urlParamsMain.get('track'); window.getTracking(); }, 3000); }
 if (urlParamsMain.get('avis')) { currentAvisCode = urlParamsMain.get('avis'); setTimeout(function() { window.openModal('modal-avis'); }, 3000); }
