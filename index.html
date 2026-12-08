@@ -289,7 +289,7 @@ input:checked+.slider:before{transform:translateX(26px)}
 
 <div id="modal-chat" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal-chat')">&times;</span><h2><i class="fas fa-comments"></i> محادثة</h2><div id="chat-container"><div id="chat-messages"></div><div class="chat-input-box"><input type="text" id="chat-input" placeholder="اكتب رسالة..."><button onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button></div></div></div></div>
 
-<div id="modal-admin" class="modal"><div class="modal-content" style="max-width:500px"><span class="close-btn" onclick="closeModal('modal-admin')">&times;</span><h2><i class="fas fa-lock"></i> Espace Admin</h2><div id="admin-login"><div class="form-group"><label>Email</label><input type="email" id="admin-email"></div><div class="form-group"><label>Mot de passe</label><input type="password" id="admin-password"></div><button class="btn" onclick="loginAdmin()">Connexion</button></div><div id="admin-content" style="display:none"><button class="btn" style="background:var(--red);margin-bottom:15px" onclick="logoutAdmin()">Déconnexion</button><div class="admin-tabs"><div class="admin-tab active" onclick="switchAdminTab('settings',this)">Paramètres</div><div class="admin-tab" onclick="switchAdminTab('active-orders',this)">Actives <span id="badge-active" class="badge-count">0</span></div><div class="admin-tab" onclick="switchAdminTab('history-orders',this)">Historique</div><div class="admin-tab" onclick="switchAdminTab('stats',this)">📊 Stats</div><div class="admin-tab" onclick="switchAdminTab('promos',this)">🎟️ Promos</div><div class="admin-tab" onclick="switchAdminTab('qrcode',this)">📱 QR</div><div class="admin-tab" onclick="switchAdminTab('restos',this)">🍔 Restos</div></div><div id="tab-settings" class="tab-content active"><div class="form-group"><label>Frais de base (DT)</label><input type="number" id="setting-base-fee" step="0.1" value="1.5"></div><div class="form-row"><div class="form-group"><label>Taxi (DT/km)</label><input type="number" id="setting-rate-taxi" step="0.01" value="0.800"></div><div class="form-group"><label>Moto (DT/km)</label><input type="number" id="setting-rate-moto" step="0.01" value="0.500"></div></div><div class="form-row"><div class="form-group"><label>Colis (DT/km)</label><input type="number" id="setting-rate-colis" step="0.01" value="0.800"></div><div class="form-group"><label>Mekla (DT/km)</label><input type="number" id="setting-rate-mekla" step="0.01" value="0.600"></div></div><div class="form-row"><div class="form-group"><label>Achat (DT/km)</label><input type="number" id="setting-rate-achat" step="0.01" value="0.600"></div><div class="form-group"><label>Facture (DT/km)</label><input type="number" id="setting-rate-facture" step="0.01" value="0.600"></div></div><div class="form-group"><label>Nesba Admin (%)</label><input type="number" id="setting-admin-commission" step="0.5" value="10"></div><div style="background:var(--grey);padding:10px;border-radius:8px;margin:10px 0"><h4 style="margin-bottom:5px;font-size:14px">Livreurs (المندوبين)</h4><div id="livreurs-list"></div><button class="btn" style="padding:8px;font-size:12px;background:var(--green)" onclick="addLivreurInput()">➕ إضافة مندوب</button></div><button class="btn" onclick="saveSettings()">Enregistrer</button></div><div id="tab-active-orders" class="tab-content"><h3 style="color:var(--orange);font-size:16px;margin-bottom:10px">Commandes Actives</h3><div id="admin-active-orders"></div></div><div id="tab-history-orders" class="tab-content"><h3 style="color:var(--orange);font-size:16px;margin-bottom:10px">Historique</h3><input type="text" id="history-search" placeholder="🔍 ابحث..." style="width:100%;padding:10px;border-radius:8px;border:1px solid #ddd;margin-bottom:15px" oninput="loadHistoryOrders(this.value)"><div id="admin-history-orders"></div></div><div id="tab-stats" class="tab-content"><div id="stats-content"><p style="text-align:center;color:#888">جاري التحميل...</p></div></div><div id="tab-promos" class="tab-content"><h3 style="color:var(--orange);font-size:16px;margin-bottom:10px">🎟️ إدارة كودات الخصم</h3><div class="form-row"><div class="form-group"><label>الكود (مثال: RENTREE20)</label><input type="text" id="promo-code-input" style="text-transform:uppercase"></div><div class="form-group"><label>نسبة الخصم (%)</label><input type="number" id="promo-discount-input" value="10" min="1" max="100"></div></div><button class="btn" onclick="addPromoCode()" style="margin-bottom:15px">➕ إضافة الكود</button><div id="promos-list"></div></div><div id="tab-qrcode" class="tab-content"><h3 style="color:var(--orange);font-size:16px;margin-bottom:10px">📱 توليد QR Code</h3><div class="form-group"><label>رابط التطبيق (أو رابط أي صفحة)</label><input type="text" id="qr-link" value="https://mosrati60-ai.github.io/RIVO/" style="direction:ltr"></div><button class="btn" onclick="generateAdminQR()" style="margin-bottom:15px">توليد الـ QR Code</button><div style="text-align:center"><img id="qr-image" src="" style="max-width:100%;display:none;border-radius:10px;border:2px solid #ddd"></div></div><div id="tab-restos" class="tab-content"><h3 style="color:var(--orange);font-size:16px;margin-bottom:10px">🍔 إدارة المطاعم</h3><div style="background:var(--grey);padding:10px;border-radius:8px;margin-bottom:15px"><h4 style="margin-bottom:5px;font-size:14px">➕ إضافة مطعم جديد</h4><input type="text" id="new-resto-name" placeholder="اسم المطعم" style="width:100%;padding:8px;margin-bottom:5px;border-radius:5px;border:1px solid #ccc"><input type="text" id="new-resto-phone" placeholder="رقم تليفون المطعم" style="width:100%;padding:8px;margin-bottom:5px;border-radius:5px;border:1px solid #ccc"><input type="text" id="new-resto-address" placeholder="عنوان المطعم (مثال: سوسة، ...)" style="width:100%;padding:8px;margin-bottom:5px;border-radius:5px;border:1px solid #ccc"><button class="btn" onclick="addRestoAdmin()" style="padding:8px;font-size:13px">إضافة</button></div><div id="admin-restos-list"></div></div></div></div></div>
+<div id="modal-admin" class="modal"><div class="modal-content" style="max-width:500px"><span class="close-btn" onclick="closeModal('modal-admin')">&times;</span><h2><i class="fas fa-lock"></i> Espace Admin</h2><div id="admin-login"><div class="form-group"><label>Email</label><input type="email" id="admin-email"></div><div class="form-group"><label>Mot de passe</label><input type="password" id="admin-password"></div><button class="btn" onclick="loginAdmin()">Connexion</button></div><div id="admin-content" style="display:none"><button class="btn" style="background:var(--red);margin-bottom:15px" onclick="logoutAdmin()">Déconnexion</button><div class="admin-tabs"><div class="admin-tab active" onclick="switchAdminTab('settings',this)">Paramètres</div><div class="admin-tab" onclick="switchAdminTab('active-orders',this)">Actives <span id="badge-active" class="badge-count">0</span></div><div class="admin-tab" onclick="switchAdminTab('history-orders',this)">Historique</div><div class="admin-tab" onclick="switchAdminTab('stats',this)">📊 Stats</div><div class="admin-tab" onclick="switchAdminTab('promos',this)">🎟️ Promos</div><div class="admin-tab" onclick="switchAdminTab('qrcode',this)">📱 QR</div><div class="admin-tab" onclick="switchAdminTab('restos',this)">🍔 Restos</div></div><div id="tab-settings" class="tab-content active"><div class="form-group"><label>Frais de base (DT)</label><input type="number" id="setting-base-fee" step="0.1" value="1.5"></div><div class="form-row"><div class="form-group"><label>Taxi (DT/km)</label><input type="number" id="setting-rate-taxi" step="0.01" value="0.800"></div><div class="form-group"><label>Moto (DT/km)</label><input type="number" id="setting-rate-moto" step="0.01" value="0.500"></div></div><div class="form-row"><div class="form-group"><label>Colis (DT/km)</label><input type="number" id="setting-rate-colis" step="0.01" value="0.800"></div><div class="form-group"><label>Mekla (DT/km)</label><input type="number" id="setting-rate-mekla" step="0.01" value="0.600"></div></div><div class="form-row"><div class="form-group"><label>Achat (DT/km)</label><input type="number" id="setting-rate-achat" step="0.01" value="0.600"></div><div class="form-group"><label>Facture (DT/km)</label><input type="number" id="setting-rate-facture" step="0.01" value="0.600"></div></div><div class="form-group"><label>Nesba Admin (%)</label><input type="number" id="setting-admin-commission" step="0.5" value="10"></div><div style="background:var(--grey);padding:10px;border-radius:8px;margin:10px 0"><h4 style="margin-bottom:5px;font-size:14px">Livreurs (المندوبين)</h4><div id="livreurs-list"></div><button class="btn" style="padding:8px;font-size:12px;background:var(--green)" onclick="addLivreurInput()">➕ إضافة مندوب</button></div><button class="btn" onclick="saveSettings()">Enregistrer</button></div><div id="tab-active-orders" class="tab-content"><h3 style="color:var(--orange);font-size:16px;margin-bottom:10px">Commandes Actives</h3><div id="admin-active-orders"></div></div><div id="tab-history-orders" class="tab-content"><h3 style="color:var(--orange);font-size:16px;margin-bottom:10px">Historique</h3><input type="text" id="history-search" placeholder="🔍 ابحث..." style="width:100%;padding:10px;border-radius:8px;border:1px solid #ddd;margin-bottom:15px" oninput="loadHistoryOrders(this.value)"><div id="admin-history-orders"></div></div><div id="tab-stats" class="tab-content"><div id="stats-content"><p style="text-align:center;color:#888">جاري التحميل...</p></div></div><div id="tab-promos" class="tab-content"><h3 style="color:var(--orange);font-size:16px;margin-bottom:10px">🎟️ إدارة كودات الخصم</h3><div class="form-row"><div class="form-group"><label>الكود (مثال: RENTREE20)</label><input type="text" id="promo-code-input" style="text-transform:uppercase"></div><div class="form-group"><label>نسبة الخصم (%)</label><input type="number" id="promo-discount-input" value="10" min="1" max="100"></div></div><button class="btn" onclick="addPromoCode()" style="margin-bottom:15px">➕ إضافة الكود</button><div id="promos-list"></div></div><div id="tab-qrcode" class="tab-content"><h3 style="color:var(--orange);font-size:16px;margin-bottom:10px">📱 توليد QR Code</h3><div class="form-group"><label>رابط التطبيق (أو رابط أي صفحة)</label><input type="text" id="qr-link" value="https://mosrati60-ai.github.io/RIVO/" style="direction:ltr"></div><button class="btn" onclick="generateAdminQR()" style="margin-bottom:15px">توليد الـ QR Code</button><div style="text-align:center"><img id="qr-image" src="" style="max-width:100%;display:none;border-radius:10px;border:2px solid #ddd"></div></div><div id="tab-restos" class="tab-content"><h3 style="color:var(--orange);font-size:16px;margin-bottom:10px">🍔 إدارة المطاعم</h3><div style="background:var(--grey);padding:10px;border-radius:8px;margin-bottom:15px"><h4 style="margin-bottom:5px;font-size:14px">➕ إضافة مطعم جديد</h4><input type="text" id="new-resto-name" placeholder="اسم المطعم" style="width:100%;padding:8px;margin-bottom:5px;border-radius:5px;border:1px solid #ccc"><input type="text" id="new-resto-phone" placeholder="رقم تليفون المطعم" style="width:100%;padding:8px;margin-bottom:5px;border-radius:5px;border:1px solid #ccc"><input type="text" id="new-resto-address" placeholder="عنوان المطعم (مثال: سوسة، ...)" style="width:100%;padding:8px;margin-bottom:5px;border-radius:5px;border:1px solid #ccc"><button class="btn" onclick="addRestoAdmin(this)" style="padding:8px;font-size:13px">إضافة</button></div><div id="admin-restos-list"></div></div></div></div></div>
 
 <div id="modal-avis" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal-avis')">&times;</span><h2>🌟 كيفاش كانت التجربة؟</h2><p style="text-align:center;margin-bottom:15px;color:#888">قيّم خدمتنا باش نتحسنو ديما!</p><div class="rating-stars" id="rating-stars-container"><i class="fas fa-star" onclick="setRating(1)"></i><i class="fas fa-star" onclick="setRating(2)"></i><i class="fas fa-star" onclick="setRating(3)"></i><i class="fas fa-star" onclick="setRating(4)"></i><i class="fas fa-star" onclick="setRating(5)"></i></div><div class="form-group"><textarea id="rating-comment" rows="3" placeholder="ملاحظاتك (اختياري)"></textarea></div><button class="btn" onclick="submitRating()">إرسال التقييم</button></div></div>
 
@@ -931,6 +931,7 @@ window.switchAdminTab = (tab, el) => {
 
 window.loadAdminRestos = async () => {
   const list = document.getElementById('admin-restos-list');
+  if (!list) return;
   list.innerHTML = '<p style="text-align:center;color:#888">جاري التحميل...</p>';
   try {
     const snap = await get(ref(db, 'restaurants'));
@@ -947,23 +948,45 @@ window.loadAdminRestos = async () => {
         }
         list.innerHTML += `<div class="admin-item"><h4>${resto.name} (${resto.phone})</h4><p style="font-size:12px;color:gray">📍 ${resto.address || ''}</p><div style="margin:10px 0">${platsHtml || '<p style="font-size:12px;color:#888">ما فماش أكل</p>'}</div><button class="btn" style="padding:5px;font-size:12px;background:var(--blue);margin-bottom:5px" onclick="openAddPlatPrompt('${child.key}')">➕ إضافة طبق (Menu & Photo)</button><button class="btn" style="padding:5px;font-size:12px;background:var(--red)" onclick="deleteResto('${child.key}')">🗑️ حذف المطعم</button></div>`;
       });
-    } else list.innerHTML = '<p style="text-align:center;color:#888">ما فماش مطاعم. أضف مطعم جديد من فوق.</p>';
-  } catch(e) { list.innerHTML = '<p style="text-align:center;color:red">خطأ في التحميل - حاول مرة أخرى</p>'; }
+    } else {
+      list.innerHTML = '<p style="text-align:center;color:#888">ما فماش مطاعم. أضف مطعم جديد من فوق.</p>';
+    }
+  } catch(e) {
+    console.error("Error loading restaurants:", e);
+    list.innerHTML = '<p style="text-align:center;color:red">خطأ في التحميل - تحقق من الـ Rules في Firebase</p>';
+  }
 };
 
-window.addRestoAdmin = async () => {
+window.addRestoAdmin = async (btn) => {
   const name = document.getElementById('new-resto-name').value.trim();
   const phone = document.getElementById('new-resto-phone').value.trim();
   const address = document.getElementById('new-resto-address').value.trim();
+  
   if (!name) return showCustomDialog('أدخل اسم المطعم', 'alert');
+
+  // تفعيل وضع التحميل على الزرار
+  const originalText = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الإضافة...';
+
   try {
     await push(ref(db, 'restaurants'), { name, phone, address });
+    
     document.getElementById('new-resto-name').value = '';
     document.getElementById('new-resto-phone').value = '';
     document.getElementById('new-resto-address').value = '';
+    
     showToast('✅ تم إضافة المطعم');
-    loadAdminRestos();
-  } catch(e) { showCustomDialog('خطأ: ' + e.message, 'alert'); }
+    await loadAdminRestos();
+
+  } catch(e) {
+    console.error(e);
+    showCustomDialog('خطأ: ' + e.message, 'alert');
+  } finally {
+    // إيقاف التحميل في كل الحالات
+    btn.disabled = false;
+    btn.innerHTML = originalText;
+  }
 };
 
 window.deleteResto = async (id) => { showCustomDialog('حذف المطعم وكل الأكل متاعو؟', 'confirm', async () => { await remove(ref(db, 'restaurants/' + id)); loadAdminRestos(); }); };
@@ -1167,118 +1190,67 @@ window.sendToLivreur = async (code) => {
     if (order.details) msg += `\n\n🍽️ *الأكل:*\n${order.details}`;
     window.open(`https://wa.me/${selected.phone.replace(/\D/g, '')}?text=${encodeURIComponent(msg)}`, '_blank');
     await update(ref(db, 'commandes/' + code), { status: 'assigned', livreurName: selected.name, livreurPhone: selected.phone });
-    let msgClient = `🎉 مرحبا ${order.name}!\nالمندوب: *${selected.name}*\n📞 ${selected.phone}\n🗺️ تتبع: ${trackLink}`;
-    setTimeout(() => { window.open(`https://wa.me/216${order.phone.replace(/\D/g, '')}?text=${encodeURIComponent(msgClient)}`, '_blank'); }, 1500);
+    let msgClient = `🎉 مرحبا ${order.name}!\nالمندوب: *${selected.name}*\n📞 ${selected.phone}\n\n🔗 تتبع طلبيتك:\n${trackLink}`;
+    window.open(`https://wa.me/216${order.phone.replace(/\D/g, '')}?text=${encodeURIComponent(msgClient)}`, '_blank');
     loadActiveOrders();
   });
 };
 
-window.manualConfirm = async (code) => { await update(ref(db, 'commandes/' + code), { status: 'confirmed' }); showToast('تم التأكيد اليدوي!', 'check-circle'); };
-window.markAsDelivered = async (code) => { showCustomDialog('تأكيد التسليم؟', 'confirm', async () => { await update(ref(db, 'commandes/' + code), { status: 'delivered', deliveredAt: Date.now() }); loadActiveOrders(); loadHistoryOrders(); }); };
-window.deleteOrder = async (code) => { showCustomDialog('حذف الطلبية؟', 'confirm', async () => { await remove(ref(db, 'commandes/' + code)); loadActiveOrders(); loadHistoryOrders(); }); };
+window.manualConfirm = async (code) => { await update(ref(db, 'commandes/' + code), { status: 'confirmed' }); showToast('✅ تم التأكيد اليدوي', 'check-circle'); loadActiveOrders(); };
+window.markAsDelivered = async (code) => { await update(ref(db, 'commandes/' + code), { status: 'delivered', deliveredAt: Date.now() }); showToast('🎉 تم التسليم!', 'check-circle'); loadActiveOrders(); };
+window.deleteOrder = async (code) => { showCustomDialog('حذف الطلبية نهائياً؟', 'confirm', async () => { await remove(ref(db, 'commandes/' + code)); loadActiveOrders(); loadHistoryOrders(); }); };
 
+// --- DRIVER LOGIC ---
 window.loginDriver = async () => {
   const phone = document.getElementById('driver-login-phone').value.trim();
-  if (!phone || phone.length < 8) return showCustomDialog('أدخل رقم صحيح', 'alert');
-  const livreurs = settings.livreurs || [];
-  const isDriver = livreurs.find(l => l.phone === phone && l.active);
-  if (!isDriver) return showCustomDialog('رقمك غير مسجل عند الإدارة أو غير نشط!', 'alert');
-  const statusSnap = await get(ref(db, 'drivers_status/' + phone));
-  if (statusSnap.exists() && statusSnap.val().blocked === true) return showCustomDialog('🚫 حسابك مسكر! تواصل مع الإدارة باش تخلص الفلوس.', 'alert');
-  currentDriverPhone = phone;
-  localStorage.setItem('driverPhone', phone);
-  closeModal('modal-driver-login');
-  openModal('modal-driver-dash');
+  const found = (settings.livreurs || []).find(l => l.phone === phone && l.active);
+  if (!found) return showCustomDialog('رقم غير مسجل أو موقوف', 'alert');
+  currentDriverPhone = phone; localStorage.setItem('driverPhone', phone);
+  closeModal('modal-driver-login'); openModal('modal-driver-dash');
   loadDriverOrders(phone);
-  startDriverTracking(phone);
 };
+window.logoutDriver = () => { currentDriverPhone = null; localStorage.removeItem('driverPhone'); closeModal('modal-driver-dash'); if (driverListener) driverListener(); if (watchId) { navigator.geolocation.clearWatch(watchId); watchId = null; } };
 
-window.logoutDriver = () => { currentDriverPhone = null; localStorage.removeItem('driverPhone'); if(driverListener) { driverListener(); driverListener = null; } if (watchId) { navigator.geolocation.clearWatch(watchId); watchId = null; } closeModal('modal-driver-dash'); };
-
-function startDriverTracking(phone) {
-  if (!navigator.geolocation || watchId) return;
-  watchId = navigator.geolocation.watchPosition(async (pos) => {
-    await update(ref(db, 'drivers_status/' + phone), { lat: pos.coords.latitude, lng: pos.coords.longitude, updatedAt: Date.now(), online: true });
-    if(driverListener) {
-      const snap = await get(query(ref(db, 'commandes'), orderByChild('livreurPhone'), equalTo(phone)));
-      if(snap.exists()) { Object.values(snap.val()).forEach(o => { if(o.status === 'assigned') update(ref(db, 'commandes/' + o.code), { driverLocation: { lat: pos.coords.latitude, lng: pos.coords.longitude, updatedAt: Date.now() } }); }); }
-    }
-  }, null, { enableHighAccuracy: true, maximumAge: 10000, timeout: 5000 });
-}
-
-window.toggleDriverOnline = async (status) => {
-  if(!currentDriverPhone) return;
-  await update(ref(db, 'drivers_status/' + currentDriverPhone), { online: status });
-  if(status) { startDriverTracking(currentDriverPhone); showToast('🟢 إنت توة Online'); }
-  else { if(watchId) { navigator.geolocation.clearWatch(watchId); watchId = null; } showToast('🔴 إنت توة Offline'); }
-};
-
-function loadDriverOrders(phone) {
-  const list = document.getElementById('driver-orders-list');
-  const walletBox = document.getElementById('driver-wallet');
+async function loadDriverOrders(phone) {
   if (driverListener) driverListener();
-  const q = query(ref(db, 'commandes'), orderByChild('livreurPhone'), equalTo(phone));
-  driverListener = onValue(q, (snap) => {
-    list.innerHTML = '';
-    walletBox.style.display = 'block';
-    if (snap.exists()) {
-      let found = false, todayEarnings = 0, todayCount = 0, pendingVoiceOrder = '';
-      snap.forEach(c => {
-        const o = c.val();
-        if (o.status === 'delivered') { const deliveryDate = new Date(o.deliveredAt); const today = new Date(); if (deliveryDate.toDateString() === today.toDateString()) { todayEarnings += parseFloat(o.total || 0); todayCount++; } }
-        else if (o.status === 'assigned') {
-          found = true;
-          if (o.code !== lastDriverOrder) pendingVoiceOrder = o.code;
-          list.innerHTML += `<div class="driver-card"><h4>${o.service} - ${o.code}</h4><p>👤 ${o.name} - <a href="tel:${o.phone}">📞 اتصل</a></p><p>📍 منين: ${o.from}</p>${o.to ? `<p>🏁 لوين: ${o.to}</p>` : ''}<p style="color:var(--green);font-weight:bold">💰 السوم: ${o.total || o.estimatedPrice} DT</p>${o.details ? `<p style="font-size:13px;background:#eee;padding:5px;border-radius:5px;margin-top:5px;color:#000"><b>🍽️ التفاصيل:</b> ${o.details}</p>` : ''}<div style="display:flex;gap:5px;margin-top:10px"><button class="btn btn-small" style="background:#007bff" onclick="openChat('${o.code}','driver')"><i class="fas fa-comments"></i> شات</button><button class="btn btn-small" style="background:#25D366" onclick="waClient('${o.code}','assigned')"><i class="fab fa-whatsapp"></i> واتساب</button><button class="btn btn-small" style="background:#28a745" onclick="driverDeliver('${o.code}')"><i class="fas fa-check"></i> تم التسليم</button></div></div>`;
-        }
-      });
-      if (pendingVoiceOrder) { lastDriverOrder = pendingVoiceOrder; localStorage.setItem('lastDriverOrder', lastDriverOrder); speak("عندك طلبية جديدة!"); }
-      walletBox.innerHTML = `<h3>محفظة اليوم 💰</h3><div class="wallet-amount">${todayEarnings.toFixed(2)} DT</div><div class="wallet-stats"><span>🛵 ${todayCount} طلبية</span></div>`;
-      if (!found) list.innerHTML = '<p style="text-align:center">لا توجد طلبيات جديدة.</p>';
-    } else {
-      walletBox.innerHTML = `<h3>محفظة اليوم 💰</h3><div class="wallet-amount">0.00 DT</div><div class="wallet-stats"><span>🛵 0 طلبية</span></div>`;
-      list.innerHTML = '<p style="text-align:center">لا توجد طلبيات جديدة.</p>';
-    }
+  const container = document.getElementById('driver-orders-list');
+  const statusSnap = await get(ref(db, 'drivers_status/' + phone));
+  document.getElementById('driver-online-toggle').checked = statusSnap.exists() ? (statusSnap.val().online !== false) : true;
+  const walletSnap = await get(ref(db, 'drivers_wallet/' + phone));
+  if (walletSnap.exists()) {
+    document.getElementById('driver-wallet').style.display = 'block';
+    document.getElementById('driver-wallet').innerHTML = `<h3>محفظتي</h3><div class="wallet-amount">${walletSnap.val().balance || 0} DT</div><div class="wallet-stats"><span>طلبيات اليوم: ${walletSnap.val().todayOrders || 0}</span><span>مجموع اليوم: ${walletSnap.val().todayEarnings || 0} DT</span></div>`;
+  }
+  driverListener = onValue(query(ref(db, 'commandes'), orderByChild('livreurPhone'), equalTo(phone)), (snap) => {
+    container.innerHTML = '';
+    if (!snap.exists()) { container.innerHTML = '<p style="text-align:center;color:#888">ما فماش طلبيات</p>'; return; }
+    Object.values(snap.val()).filter(o => !['delivered','refused'].includes(o.status)).forEach(o => {
+      let details = '';
+      if (o.details) details = `<p>📝 ${o.details}</p>`;
+      container.innerHTML += `<div class="driver-card"><h4>${o.service} - ${o.code}</h4><p>👤 ${o.name} | 📞 <a href="tel:${o.phone}">${o.phone}</a></p><p>📍 من: ${o.from}</p><p>🏁 إلى: ${o.to || '-'}</p>${details}<p>💰 المجموع: ${o.total || o.estimatedPrice || 0} DT</p><div style="display:flex;gap:5px;margin-top:10px"><button class="btn btn-small" style="background:#25D366" onclick="waClient('${o.code}','assigned')">💬 واتساب</button><button class="btn btn-small" style="background:var(--blue)" onclick="openChat('${o.code}','driver')">💬 دردشة</button></div><div style="display:flex;gap:5px;margin-top:5px"><button class="btn btn-small" style="background:var(--green)" onclick="markAsDelivered('${o.code}')">✅ تم التسليم</button><button class="btn btn-small" style="background:#dc3545" onclick="refuseDriverOrder('${o.code}')">❌ رفض</button></div></div>`;
+    });
+    if (container.innerHTML === '') container.innerHTML = '<p style="text-align:center;color:#888">ما فماش طلبيات حالياً</p>';
   });
 }
 
-window.driverDeliver = async (code) => { showCustomDialog('وصلت للعميل وسلمتو؟', 'confirm', async () => { await update(ref(db, 'commandes/' + code), { status: 'delivered', deliveredAt: Date.now() }); showToast('✅ يعيشك!', 'check-circle'); }); };
-
-let currentRating = 0, currentAvisCode = null;
-window.setRating = function(stars) { currentRating = stars; document.querySelectorAll('#rating-stars-container i').forEach((el, i) => el.classList.toggle('active', i < stars)); playClick(); };
-window.submitRating = async function() {
-  if (currentRating === 0) return showCustomDialog('اختار عدد النجوم أولاً!', 'alert');
-  const comment = document.getElementById('rating-comment').value;
-  if (!currentAvisCode) return;
-  try { await update(ref(db, 'commandes/' + currentAvisCode), { rating: currentRating, ratingComment: comment, ratedAt: Date.now() }); showToast('🌟 يعيشك على التقييم!', 'star'); closeModal('modal-avis'); }
-  catch(e) { showCustomDialog('خطأ: ' + e.message, 'alert'); }
+window.refuseDriverOrder = async (code) => { await update(ref(db, 'commandes/' + code), { status: 'pending', livreurName: null, livreurPhone: null }); showToast('تم الرفض - رجعت للوحة التحكم', 'times-circle'); };
+window.toggleDriverOnline = async (isOnline) => {
+  if (!currentDriverPhone) return;
+  await update(ref(db, 'drivers_status/' + currentDriverPhone), { online: isOnline });
+  showToast(isOnline ? '🟢 أنت متصل' : '🔴 أنت غير متصل', 'wifi');
 };
 
-const urlParams = new URLSearchParams(window.location.search);
-if (urlParams.get('track')) { setTimeout(() => { openModal('modal-tracking'); document.getElementById('tracking-code').value = urlParams.get('track'); getTracking(); }, 2500); }
-if (urlParams.get('avis')) { currentAvisCode = urlParams.get('avis'); setTimeout(() => { openModal('modal-avis'); }, 2500); }
-
-window.loadMyOrders = async function() {
-  const phone = document.getElementById('myorders-phone').value.trim();
-  if (!phone || phone.length !== 8) return showCustomDialog('أدخل رقم صحيح', 'alert');
-  const list = document.getElementById('myorders-list');
-  list.innerHTML = '<p style="text-align:center;color:#888">جاري التحميل...</p>';
-  const q = query(ref(db, 'commandes'), orderByChild('phone'), equalTo(phone));
-  const snap = await get(q);
-  list.innerHTML = '';
-  if (snap.exists()) {
-    const orders = Object.values(snap.val()).sort((a,b) => b.createdAt - a.createdAt);
-    orders.forEach(o => {
-      let st = o.status;
-      if (st === 'pending') st = '⏳ في الانتظار';
-      if (st === 'priced') st = '💰 مسعرة';
-      if (st === 'assigned') st = '🛵 في الطريق';
-      if (st === 'confirmed') st = '✅ مؤكدة';
-      if (st === 'delivered') st = '🎉 مسلمة';
-      if (st === 'refused') st = '❌ مرفوضة';
-      list.innerHTML += `<div class="order-history-item" onclick="openModal('modal-tracking'); document.getElementById('tracking-code').value='${o.code}'; getTracking();"><div class="order-code">${o.service} - ${o.code}</div><div class="order-status">${st} • ${o.total || o.estimatedPrice || 0} DT</div></div>`;
-    });
-  } else list.innerHTML = '<p style="text-align:center;color:#888">ما فماش طلبيات</p>';
+// --- RATING LOGIC ---
+let currentRating = 0;
+window.openRatingModal = (code) => { currentRating = 0; document.getElementById('rating-comment').value = ''; document.querySelectorAll('#rating-stars-container i').forEach(i => i.classList.remove('active')); openModal('modal-avis'); };
+window.setRating = (val) => { currentRating = val; document.querySelectorAll('#rating-stars-container i').forEach((i, idx) => { if (idx < val) i.classList.add('active'); else i.classList.remove('active'); }); };
+window.submitRating = async () => {
+  if (!currentRating) return showCustomDialog('إختار عدد النجوم', 'alert');
+  const code = localStorage.getItem('lastOrder');
+  const comment = document.getElementById('rating-comment').value;
+  if (code) await update(ref(db, 'commandes/' + code), { rating: currentRating, ratingComment: comment });
+  closeModal('modal-avis');
+  showToast('✅ يعيشك على التقييم!', 'check-circle');
 };
 </script>
 </body>
