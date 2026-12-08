@@ -158,6 +158,15 @@ input:checked + .slider:before { transform: translateX(26px); }
 #custom-dialog-msg { font-size:16px; margin-bottom:20px; color:var(--text); font-weight:bold; white-space: pre-wrap;}
 #custom-dialog-input-container { display:none; margin-bottom:15px; }
 #custom-dialog-input { width:100%; padding:10px; border-radius:8px; border:1px solid #ddd; background:var(--grey); color:var(--text); }
+/* Menu Styles */
+.menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 15px; }
+.menu-item { background: var(--card); border: 1px solid #ddd; border-radius: 10px; overflow: hidden; text-align: center; padding-bottom: 10px; }
+.menu-item img { width: 100%; height: 100px; object-fit: cover; }
+.menu-item h4 { font-size: 13px; margin: 5px 0; color: var(--text); padding: 0 5px; height: 35px; overflow: hidden; }
+.menu-item p { color: var(--green); font-weight: bold; font-size: 14px; margin-bottom: 5px; }
+.qty-controls { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 5px; }
+.qty-controls button { background: var(--orange); color: #fff; border: none; width: 25px; height: 25px; border-radius: 50%; font-weight: bold; cursor: pointer; font-size: 16px; display: flex; justify-content: center; align-items: center; }
+.qty-controls span { font-weight: bold; font-size: 15px; width: 20px; text-align: center; }
 </style>
 </head>
 <body>
@@ -268,11 +277,63 @@ input:checked + .slider:before { transform: translateX(26px); }
   <button class="close-btn-pwa" onclick="document.getElementById('install-prompt').classList.remove('show')">&times;</button>
 </div>
 
-<!-- Modals: نفسها بالضبط من الملف الأصلي -->
+<!-- MODAL JALB MEKLA (MENU) -->
+<div id="modal-mat3em" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeModal('modal-mat3em')">&times;</span>
+    <h2><i class="fas fa-hamburger"></i> جلب ماكلة</h2>
+    
+    <div id="resto-selection">
+      <div class="form-group">
+        <label>إختار المطعم</label>
+        <select id="resto-selector" onchange="loadRestoMenu(this.value)" style="padding:12px;">
+          <option value="">-- إختار المطعم --</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="resto-menu-container" style="display:none;">
+      <h3 id="selected-resto-name" style="color:var(--orange);margin-bottom:10px;text-align:center"></h3>
+      <div id="menu-grid" class="menu-grid"></div>
+      
+      <form onsubmit="submitOrder(event,'Mekla / Kaskrout','mekla')" id="mekla-form">
+        <div id="mekla-form-fields" style="display:none;margin-top:20px;">
+          <div class="form-group"><label>اسمك</label><input type="text" name="name" required></div>
+          <div class="form-group"><label>رقم تليفونك</label><input type="tel" name="phone" required pattern="[0-9]{8}"></div>
+          
+          <input type="hidden" name="resto_name" id="mekla-resto-name">
+          <input type="hidden" name="resto_phone" id="mekla-resto-phone">
+          <input type="hidden" name="from" id="mekla-from-hidden"> 
+          
+          <div class="form-group">
+            <label>وين توصلك؟ (العنوان)</label>
+            <input type="text" name="to" id="mekla-to-input" required placeholder="مثال: سوسة، حي الرياض..." onblur="calculateMeklaDelivery()">
+            <div class="address-btn-group" id="addr-btns-mekla-to"></div>
+          </div>
+          
+          <input type="hidden" name="details" id="mekla-details-hidden">
+          <input type="hidden" name="food_price" id="mekla-food-price-hidden">
+          
+          <div class="modal-price-box" id="mekla-price-box" style="display:block;">
+            <h3>سوم الماكلة: <span id="mekla-food-total">0</span> دينار</h3>
+            <h3 style="margin-top:5px;font-size:13px;color:#888">سوم التوصيل: <span id="mekla-deliv-fee">0.00</span> دينار</h3>
+            <hr style="margin:8px 0;border:1px dashed #ccc">
+            <h3 style="color:var(--orange)">المجموع: <span id="mekla-total">0.00</span> دينار</h3>
+          </div>
+          
+          <div class="form-group"><label>ملاحظات</label><input type="text" name="notes" placeholder="بلا حرور..."></div>
+          
+          <button type="submit" class="btn" id="mekla-submit-btn" disabled><i class="fas fa-paper-plane"></i> إرسال الطلب</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- MODALS O5RIN -->
 <div id="modal-taxi" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal-taxi')">&times;</span><h2><i class="fas fa-car"></i> تاكسي</h2><button class="btn-gps" onclick="getLocation('taxi')"><i class="fas fa-location-arrow"></i> 1. وين قاعد توة؟ (GPS)</button><div style="font-size:12px;text-align:center;margin-bottom:5px;color:#888">2. حدد وجهتك على الخريطة</div><div id="map-taxi" class="modal-map-container"></div><form onsubmit="submitOrder(event,'تاكسي سيارة','taxi')"><div class="form-group"><label>اسمك</label><input type="text" name="name" required></div><div class="form-group"><label>رقم تليفونك</label><input type="tel" name="phone" required pattern="[0-9]{8}"></div><div class="form-group"><label>منين؟</label><input type="text" name="from" id="taxi-from" required><div class="address-btn-group" id="addr-btns-taxi-from"></div></div><div class="form-group"><label>لوين؟</label><input type="text" name="to" id="taxi-to" required><div class="address-btn-group" id="addr-btns-taxi-to"></div></div><div class="modal-price-box" id="taxi-price-box"><h3>السوم: <span id="taxi-amount">0</span> دينار</h3></div><button type="submit" class="btn"><i class="fas fa-paper-plane"></i> إرسال الطلب</button></form></div></div>
 <div id="modal-moto" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal-moto')">&times;</span><h2><i class="fas fa-motorcycle"></i> موتو</h2><button class="btn-gps" onclick="getLocation('moto')"><i class="fas fa-location-arrow"></i> 1. وين قاعد توة؟ (GPS)</button><div style="font-size:12px;text-align:center;margin-bottom:5px;color:#888">2. حدد وجهتك على الخريطة</div><div id="map-moto" class="modal-map-container"></div><form onsubmit="submitOrder(event,'موتو','moto')"><div class="form-group"><label>اسمك</label><input type="text" name="name" required></div><div class="form-group"><label>رقم تليفونك</label><input type="tel" name="phone" required pattern="[0-9]{8}"></div><div class="form-group"><label>منين؟</label><input type="text" name="from" id="moto-from" required><div class="address-btn-group" id="addr-btns-moto-from"></div></div><div class="form-group"><label>لوين؟</label><input type="text" name="to" id="moto-to" required><div class="address-btn-group" id="addr-btns-moto-to"></div></div><div class="modal-price-box" id="moto-price-box"><h3>السوم: <span id="moto-amount">0</span> دينار</h3></div><button type="submit" class="btn"><i class="fas fa-paper-plane"></i> إرسال الطلب</button></form></div></div>
 <div id="modal-colis" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal-colis')">&times;</span><h2><i class="fas fa-box-open"></i> توصيل</h2><button class="btn-gps" onclick="getLocation('colis')"><i class="fas fa-location-arrow"></i> 1. وين قاعد توة؟ (GPS)</button><div style="font-size:12px;text-align:center;margin-bottom:5px;color:#888">2. حدد وجهتك على الخريطة</div><div id="map-colis" class="modal-map-container"></div><form onsubmit="submitOrder(event,'كوليس','colis')"><div class="form-group"><label>اسمك</label><input type="text" name="name" required></div><div class="form-group"><label>رقم تليفونك</label><input type="tel" name="phone" required pattern="[0-9]{8}"></div><div class="form-group"><label>منين؟</label><input type="text" name="from" id="colis-from" required><div class="address-btn-group" id="addr-btns-colis-from"></div></div><div class="form-group"><label>لوين؟</label><input type="text" name="to" id="colis-to" required><div class="address-btn-group" id="addr-btns-colis-to"></div></div><div class="form-row"><div class="form-group"><label>رقم المستقبل</label><input type="tel" name="receiver_phone" required pattern="[0-9]{8}"></div><div class="form-group"><label>الحجم</label><select name="size"><option>صغير</option><option>متوسط</option><option>كبير</option></select></div></div><div class="form-group"><label>سوم الكوليس (COD)</label><input type="number" name="cod_amount" value="0"></div><div class="modal-price-box" id="colis-price-box"><h3>السوم: <span id="colis-amount">0</span> دينار</h3></div><div class="form-group"><label>شنوة ننقلولك؟</label><input type="text" name="details" required></div><div class="form-group" style="display:flex;gap:10px;align-items:center"><input type="checkbox" name="fragile" id="fragile" style="width:auto"><label for="fragile" style="margin:0">قابل للكسر</label></div><div class="form-group"><label>ملاحظات</label><input type="text" name="notes"></div><button type="submit" class="btn"><i class="fas fa-paper-plane"></i> إرسال الطلب</button></form></div></div>
-<div id="modal-mat3em" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal-mat3em')">&times;</span><h2><i class="fas fa-hamburger"></i> جلب ماكلة</h2><button class="btn-gps" onclick="getLocation('mekla')"><i class="fas fa-location-arrow"></i> 1. وين قاعد توة؟ (GPS)</button><div style="font-size:12px;text-align:center;margin-bottom:5px;color:#888">2. حدد المطعم على الخريطة</div><div id="map-mekla" class="modal-map-container"></div><form onsubmit="submitOrder(event,'Mekla / Kaskrout','mekla')"><div class="form-group"><label>اسمك</label><input type="text" name="name" required></div><div class="form-group"><label>رقم تليفونك</label><input type="tel" name="phone" required pattern="[0-9]{8}"></div><div class="form-row"><div class="form-group"><label>اسم المطعم</label><input type="text" name="resto_name" required></div><div class="form-group"><label>تليفون المطعم</label><input type="tel" name="resto_phone"></div></div><div class="form-group"><label>منين؟ (المطعم)</label><input type="text" name="from" id="mekla-from" required><div class="address-btn-group" id="addr-btns-mekla-from"></div></div><div class="form-group"><label>لوين؟ (دارك)</label><input type="text" name="to" id="mekla-to" required><div class="address-btn-group" id="addr-btns-mekla-to"></div></div><div class="form-group"><label>شنوة تحب تاكل؟</label><input type="text" name="details" required placeholder="2 ساندويتش، 1 جوس..."></div><div class="form-group"><label>سوم الماكلة التقديري (دينار)</label><input type="number" name="food_price" required></div><div class="modal-price-box" id="mekla-price-box"><h3>سوم التوصيل: <span id="mekla-amount">0</span> دينار</h3></div><div class="form-group"><label>ملاحظات</label><input type="text" name="notes" placeholder="بلا حرور..."></div><span class="note-text">* الفاتورة الحقيقية للماكلة تتخلص مع المندوب.</span><button type="submit" class="btn"><i class="fas fa-paper-plane"></i> إرسال الطلب</button></form></div></div>
 <div id="modal-facture" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal-facture')">&times;</span><h2><i class="fas fa-file-invoice-dollar"></i> خلاص فواتير</h2><button class="btn-gps" onclick="getLocation('facture')"><i class="fas fa-location-arrow"></i> 1. وين قاعد توة؟ (GPS)</button><div style="font-size:12px;text-align:center;margin-bottom:5px;color:#888">2. حدد أقرب بوسطة/ستاغ</div><div id="map-facture" class="modal-map-container"></div><form onsubmit="submitOrder(event,'Fawtir','facture')"><div class="form-group"><label>اسمك</label><input type="text" name="name" required></div><div class="form-group"><label>رقم تليفونك</label><input type="tel" name="phone" required pattern="[0-9]{8}"></div><div class="form-group"><label>منين؟ (دارك)</label><input type="text" name="from" id="facture-from" required><div class="address-btn-group" id="addr-btns-facture-from"></div></div><div class="form-group"><label>لوين؟ (البوسطة)</label><input type="text" name="to" id="facture-to" required><div class="address-btn-group" id="addr-btns-facture-to"></div></div><div class="form-group"><label>نوع الفاتورة؟</label><select name="details" required><option value="ضو (STEG)">ضو (STEG)</option><option value="ما (SONEDE)">ما (SONEDE)</option><option value="إنترنت">إنترنت</option><option value="حاجة أخرى">حاجة أخرى</option></select></div><div class="form-row"><div class="form-group"><label>رقم الفاتورة</label><input type="text" name="bill_ref" required></div><div class="form-group"><label>مبلغ الفاتورة</label><input type="number" name="bill_amount" required></div></div><div class="modal-price-box" id="facture-price-box"><h3>سوم التوصيل (ذهاب وإياب): <span id="facture-amount">0</span> دينار</h3></div><div class="form-group"><label>ملاحظات</label><input type="text" name="notes"></div><button type="submit" class="btn"><i class="fas fa-paper-plane"></i> إرسال الطلب</button></form></div></div>
 <div id="modal-achat" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal-achat')">&times;</span><h2><i class="fas fa-shopping-cart"></i> قضاء حاجيات</h2><button class="btn-gps" onclick="getLocation('achat')"><i class="fas fa-location-arrow"></i> 1. وين قاعد توة؟ (GPS)</button><div style="font-size:12px;text-align:center;margin-bottom:5px;color:#888">2. حدد المحل على الخريطة</div><div id="map-achat" class="modal-map-container"></div><form onsubmit="submitOrder(event,'Achat','achat')"><div class="form-group"><label>اسمك</label><input type="text" name="name" required></div><div class="form-group"><label>رقم تليفونك</label><input type="tel" name="phone" required pattern="[0-9]{8}"></div><div class="form-group"><label>اسم المحل</label><input type="text" name="store_name" required></div><div class="form-group"><label>منين؟ (المحل)</label><input type="text" name="from" id="achat-from" required><div class="address-btn-group" id="addr-btns-achat-from"></div></div><div class="form-group"><label>لوين؟ (دارك)</label><input type="text" name="to" id="achat-to" required><div class="address-btn-group" id="addr-btns-achat-to"></div></div><div class="form-group"><label>شنوة تحب نشريلك؟</label><input type="text" name="details" required></div><div class="form-group"><label>سوم الحاجيات التقديري (دينار)</label><input type="number" name="goods_price" required></div><div class="modal-price-box" id="achat-price-box"><h3>سوم التوصيل: <span id="achat-amount">0</span> دينار</h3></div><div class="form-group"><label>ملاحظات</label><input type="text" name="notes"></div><span class="note-text">* فلوس الحاجيات تتخلص مع المندوب.</span><button type="submit" class="btn"><i class="fas fa-paper-plane"></i> إرسال الطلب</button></form></div></div>
 <div id="modal-reclamation" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal-reclamation')">&times;</span><h2><i class="fas fa-headset"></i> شكاوى</h2><form onsubmit="submitOrder(event,'شكاوى','')"><div class="form-group"><label>اسمك</label><input type="text" name="name" required></div><div class="form-group"><label>رقم تليفونك</label><input type="tel" name="phone" required pattern="[0-9]{8}"></div><div class="form-group"><label>شنوة المشكل؟</label><textarea name="details" rows="3" required></textarea></div><button type="submit" class="btn">إرسال الشكوى</button></form></div></div>
@@ -280,7 +341,19 @@ input:checked + .slider:before { transform: translateX(26px); }
 <div id="modal-driver-login" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal-driver-login')">&times;</span><h2><i class="fas fa-motorcycle"></i> دخول المندوب</h2><div class="form-group"><label>رقم تليفونك</label><input type="tel" id="driver-login-phone" pattern="[0-9]{8}" required></div><button class="btn" onclick="loginDriver()">دخول</button></div></div>
 <div id="modal-driver-dash" class="modal"><div class="modal-content" style="max-width:500px"><span class="close-btn" onclick="closeModal('modal-driver-dash')">&times;</span><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;"><h2 style="margin:0;"><i class="fas fa-motorcycle"></i> طلبياتي</h2><label class="switch"><input type="checkbox" id="driver-online-toggle" onchange="toggleDriverOnline(this.checked)"><span class="slider"></span></label></div><div id="driver-wallet" class="wallet-card" style="display:none"></div><button class="btn" style="background:var(--red);margin-bottom:10px" onclick="logoutDriver()">تسجيل الخروج</button><div id="driver-orders-list"></div></div></div>
 <div id="modal-chat" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal-chat')">&times;</span><h2><i class="fas fa-comments"></i> محادثة</h2><div id="chat-container"><div id="chat-messages"></div><div class="chat-input-box"><input type="text" id="chat-input" placeholder="اكتب رسالة..."><button onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button></div></div></div></div>
-<div id="modal-admin" class="modal"><div class="modal-content" style="max-width:500px"><span class="close-btn" onclick="closeModal('modal-admin')">&times;</span><h2><i class="fas fa-lock"></i> Espace Admin</h2><div id="admin-login"><div class="form-group"><label>Email</label><input type="email" id="admin-email"></div><div class="form-group"><label>Mot de passe</label><input type="password" id="admin-password"></div><button class="btn" onclick="loginAdmin()">Connexion</button></div><div id="admin-content" style="display:none"><button class="btn" style="background:var(--red);margin-bottom:15px" onclick="logoutAdmin()">Déconnexion</button><div class="admin-tabs"><div class="admin-tab active" onclick="switchAdminTab('settings',this)">Paramètres</div><div class="admin-tab" onclick="switchAdminTab('active-orders',this)">Actives <span id="badge-active" class="badge-count">0</span></div><div class="admin-tab" onclick="switchAdminTab('history-orders',this)">Historique</div><div class="admin-tab" onclick="switchAdminTab('stats',this)">📊 Stats</div><div class="admin-tab" onclick="switchAdminTab('promos',this)">🎟️ Promos</div><div class="admin-tab" onclick="switchAdminTab('qrcode',this)">📱 QR</div></div><div id="tab-settings" class="tab-content active"><div class="form-group"><label>Frais de base (DT)</label><input type="number" id="setting-base-fee" step="0.1" value="1.5"></div><div class="form-row"><div class="form-group"><label>Taxi (DT/km)</label><input type="number" id="setting-rate-taxi" step="0.01" value="0.800"></div><div class="form-group"><label>Moto (DT/km)</label><input type="number" id="setting-rate-moto" step="0.01" value="0.500"></div></div><div class="form-row"><div class="form-group"><label>Colis (DT/km)</label><input type="number" id="setting-rate-colis" step="0.01" value="0.800"></div><div class="form-group"><label>Mekla (DT/km)</label><input type="number" id="setting-rate-mekla" step="0.01" value="0.600"></div></div><div class="form-row"><div class="form-group"><label>Achat (DT/km)</label><input type="number" id="setting-rate-achat" step="0.01" value="0.600"></div><div class="form-group"><label>Facture (DT/km)</label><input type="number" id="setting-rate-facture" step="0.01" value="0.600"></div></div><div style="background:var(--grey);padding:10px;border-radius:8px;margin:10px 0"><h4 style="margin-bottom:5px;font-size:14px">Livreurs (المندوبين)</h4><div id="livreurs-list"></div><button class="btn" style="padding:8px;font-size:12px;background:var(--green)" onclick="addLivreurInput()">➕ إضافة مندوب</button></div><button class="btn" onclick="saveSettings()">Enregistrer</button></div><div id="tab-active-orders" class="tab-content"><h3 style="color:var(--orange);font-size:16px;margin-bottom:10px">Commandes Actives</h3><div id="admin-active-orders"></div></div><div id="tab-history-orders" class="tab-content"><h3 style="color:var(--orange);font-size:16px;margin-bottom:10px">Historique</h3><input type="text" id="history-search" placeholder="🔍 ابحث..." style="width:100%;padding:10px;border-radius:8px;border:1px solid #ddd;margin-bottom:15px" oninput="loadHistoryOrders(this.value)"><div id="admin-history-orders"></div></div><div id="tab-stats" class="tab-content"><div id="stats-content"><p style="text-align:center;color:#888">جاري التحميل...</p></div></div><div id="tab-promos" class="tab-content"><h3 style="color:var(--orange);font-size:16px;margin-bottom:10px">🎟️ إدارة كودات الخصم</h3><div class="form-row"><div class="form-group"><label>الكود (مثال: RENTREE20)</label><input type="text" id="promo-code-input" style="text-transform:uppercase;"></div><div class="form-group"><label>نسبة الخصم (%)</label><input type="number" id="promo-discount-input" value="10" min="1" max="100"></div></div><button class="btn" onclick="addPromoCode()" style="margin-bottom:15px;">➕ إضافة الكود</button><div id="promos-list"></div></div><div id="tab-qrcode" class="tab-content"><h3 style="color:var(--orange);font-size:16px;margin-bottom:10px">📱 توليد QR Code</h3><div class="form-group"><label>رابط التطبيق (أو رابط أي صفحة)</label><input type="text" id="qr-link" value="https://mosrati60-ai.github.io/RIVO/" style="direction:ltr;"></div><button class="btn" onclick="generateAdminQR()" style="margin-bottom:15px;">توليد الـ QR Code</button><div style="text-align:center"><img id="qr-image" src="" style="max-width:100%;display:none;border-radius:10px;border:2px solid #ddd;"></div></div></div></div></div>
+<div id="modal-admin" class="modal"><div class="modal-content" style="max-width:500px"><span class="close-btn" onclick="closeModal('modal-admin')">&times;</span><h2><i class="fas fa-lock"></i> Espace Admin</h2><div id="admin-login"><div class="form-group"><label>Email</label><input type="email" id="admin-email"></div><div class="form-group"><label>Mot de passe</label><input type="password" id="admin-password"></div><button class="btn" onclick="loginAdmin()">Connexion</button></div><div id="admin-content" style="display:none"><button class="btn" style="background:var(--red);margin-bottom:15px" onclick="logoutAdmin()">Déconnexion</button><div class="admin-tabs"><div class="admin-tab active" onclick="switchAdminTab('settings',this)">Paramètres</div><div class="admin-tab" onclick="switchAdminTab('active-orders',this)">Actives <span id="badge-active" class="badge-count">0</span></div><div class="admin-tab" onclick="switchAdminTab('history-orders',this)">Historique</div><div class="admin-tab" onclick="switchAdminTab('stats',this)">📊 Stats</div><div class="admin-tab" onclick="switchAdminTab('promos',this)">🎟️ Promos</div><div class="admin-tab" onclick="switchAdminTab('qrcode',this)">📱 QR</div><div class="admin-tab" onclick="switchAdminTab('restos',this)">🍔 Restos</div></div><div id="tab-settings" class="tab-content active"><div class="form-group"><label>Frais de base (DT)</label><input type="number" id="setting-base-fee" step="0.1" value="1.5"></div><div class="form-row"><div class="form-group"><label>Taxi (DT/km)</label><input type="number" id="setting-rate-taxi" step="0.01" value="0.800"></div><div class="form-group"><label>Moto (DT/km)</label><input type="number" id="setting-rate-moto" step="0.01" value="0.500"></div></div><div class="form-row"><div class="form-group"><label>Colis (DT/km)</label><input type="number" id="setting-rate-colis" step="0.01" value="0.800"></div><div class="form-group"><label>Mekla (DT/km)</label><input type="number" id="setting-rate-mekla" step="0.01" value="0.600"></div></div><div class="form-row"><div class="form-group"><label>Achat (DT/km)</label><input type="number" id="setting-rate-achat" step="0.01" value="0.600"></div><div class="form-group"><label>Facture (DT/km)</label><input type="number" id="setting-rate-facture" step="0.01" value="0.600"></div></div><div style="background:var(--grey);padding:10px;border-radius:8px;margin:10px 0"><h4 style="margin-bottom:5px;font-size:14px">Livreurs (المندوبين)</h4><div id="livreurs-list"></div><button class="btn" style="padding:8px;font-size:12px;background:var(--green)" onclick="addLivreurInput()">➕ إضافة مندوب</button></div><button class="btn" onclick="saveSettings()">Enregistrer</button></div><div id="tab-active-orders" class="tab-content"><h3 style="color:var(--orange);font-size:16px;margin-bottom:10px">Commandes Actives</h3><div id="admin-active-orders"></div></div><div id="tab-history-orders" class="tab-content"><h3 style="color:var(--orange);font-size:16px;margin-bottom:10px">Historique</h3><input type="text" id="history-search" placeholder="🔍 ابحث..." style="width:100%;padding:10px;border-radius:8px;border:1px solid #ddd;margin-bottom:15px" oninput="loadHistoryOrders(this.value)"><div id="admin-history-orders"></div></div><div id="tab-stats" class="tab-content"><div id="stats-content"><p style="text-align:center;color:#888">جاري التحميل...</p></div></div><div id="tab-promos" class="tab-content"><h3 style="color:var(--orange);font-size:16px;margin-bottom:10px">🎟️ إدارة كودات الخصم</h3><div class="form-row"><div class="form-group"><label>الكود (مثال: RENTREE20)</label><input type="text" id="promo-code-input" style="text-transform:uppercase;"></div><div class="form-group"><label>نسبة الخصم (%)</label><input type="number" id="promo-discount-input" value="10" min="1" max="100"></div></div><button class="btn" onclick="addPromoCode()" style="margin-bottom:15px;">➕ إضافة الكود</button><div id="promos-list"></div></div><div id="tab-qrcode" class="tab-content"><h3 style="color:var(--orange);font-size:16px;margin-bottom:10px">📱 توليد QR Code</h3><div class="form-group"><label>رابط التطبيق (أو رابط أي صفحة)</label><input type="text" id="qr-link" value="https://mosrati60-ai.github.io/RIVO/" style="direction:ltr;"></div><button class="btn" onclick="generateAdminQR()" style="margin-bottom:15px;">توليد الـ QR Code</button><div style="text-align:center"><img id="qr-image" src="" style="max-width:100%;display:none;border-radius:10px;border:2px solid #ddd;"></div></div>
+<div id="tab-restos" class="tab-content">
+  <h3 style="color:var(--orange);font-size:16px;margin-bottom:10px">🍔 إدارة المطاعم</h3>
+  <div style="background:var(--grey);padding:10px;border-radius:8px;margin-bottom:15px">
+    <h4 style="margin-bottom:5px;font-size:14px">➕ إضافة مطعم جديد</h4>
+    <input type="text" id="new-resto-name" placeholder="اسم المطعم" style="width:100%;padding:8px;margin-bottom:5px;border-radius:5px;border:1px solid #ccc">
+    <input type="text" id="new-resto-phone" placeholder="رقم تليفون المطعم" style="width:100%;padding:8px;margin-bottom:5px;border-radius:5px;border:1px solid #ccc">
+    <input type="text" id="new-resto-address" placeholder="عنوان المطعم (مثال: سوسة، ...)" style="width:100%;padding:8px;margin-bottom:5px;border-radius:5px;border:1px solid #ccc">
+    <button class="btn" onclick="addRestoAdmin()" style="padding:8px;font-size:13px">إضافة</button>
+  </div>
+  <div id="admin-restos-list"></div>
+</div>
+</div></div></div>
 <div id="modal-avis" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal-avis')">&times;</span><h2>🌟 كيفاش كانت التجربة؟</h2><p style="text-align:center;margin-bottom:15px;color:#888">قيّم خدمتنا باش نتحسنو ديما!</p><div class="rating-stars" id="rating-stars-container"><i class="fas fa-star" onclick="setRating(1)"></i><i class="fas fa-star" onclick="setRating(2)"></i><i class="fas fa-star" onclick="setRating(3)"></i><i class="fas fa-star" onclick="setRating(4)"></i><i class="fas fa-star" onclick="setRating(5)"></i></div><div class="form-group"><textarea id="rating-comment" rows="3" placeholder="ملاحظاتك (اختياري)"></textarea></div><button class="btn" onclick="submitRating()">إرسال التقييم</button></div></div>
 
 <script>
@@ -572,11 +645,154 @@ window.toggleDark = () => {
   playClick();
 };
 
+// --- MENU LOGIC ---
+let currentCart = {};
+let currentResto = null;
+
+async function loadRestoList() {
+  const selector = document.getElementById('resto-selector');
+  selector.innerHTML = '<option value="">جاري التحميل...</option>';
+  try {
+    const snap = await get(ref(db, 'restaurants'));
+    selector.innerHTML = '<option value="">-- إختار المطعم --</option>';
+    if (snap.exists()) {
+      snap.forEach(child => {
+        const resto = child.val();
+        selector.innerHTML += `<option value="${child.key}">${resto.name}</option>`;
+      });
+    } else {
+      selector.innerHTML = '<option value="">ما فماش مطاعم مسجلة</option>';
+    }
+  } catch(e) {
+    selector.innerHTML = '<option value="">خطأ في التحميل</option>';
+  }
+}
+
+async function loadRestoMenu(restoId) {
+  if (!restoId) {
+    document.getElementById('resto-menu-container').style.display = 'none';
+    return;
+  }
+  document.getElementById('resto-menu-container').style.display = 'block';
+  document.getElementById('mekla-form-fields').style.display = 'block';
+  document.getElementById('mekla-submit-btn').disabled = true;
+  currentCart = {};
+
+  const snap = await get(ref(db, 'restaurants/' + restoId));
+  if (!snap.exists()) return;
+  
+  const resto = snap.val();
+  currentResto = resto;
+  
+  document.getElementById('selected-resto-name').innerText = resto.name;
+  document.getElementById('mekla-resto-name').value = resto.name;
+  document.getElementById('mekla-resto-phone').value = resto.phone || '';
+  document.getElementById('mekla-from-hidden').value = resto.address || resto.name;
+  
+  const grid = document.getElementById('menu-grid');
+  grid.innerHTML = '';
+  
+  if (resto.plats) {
+    Object.keys(resto.plats).forEach(platId => {
+      const plat = resto.plats[platId];
+      grid.innerHTML += `
+        <div class="menu-item">
+          <img src="${plat.image || 'https://via.placeholder.com/150?text=Plat'}" alt="${plat.name}">
+          <h4>${plat.name}</h4>
+          <p>${plat.price} DT</p>
+          <div class="qty-controls">
+            <button type="button" onclick="updateCart('${platId}', -1)">-</button>
+            <span id="qty-${platId}">0</span>
+            <button type="button" onclick="updateCart('${platId}', 1)">+</button>
+          </div>
+        </div>
+      `;
+    });
+  } else {
+    grid.innerHTML = '<p style="grid-column:span 2;text-align:center;color:#888">ما فماش أكل مسجل</p>';
+  }
+  calculateMeklaDelivery();
+}
+
+window.updateCart = (platId, change) => {
+  if (!currentResto || !currentResto.plats[platId]) return;
+  const plat = currentResto.plats[platId];
+  
+  if (!currentCart[platId]) currentCart[platId] = { qty: 0, name: plat.name, price: parseFloat(plat.price) };
+  
+  currentCart[platId].qty += change;
+  
+  if (currentCart[platId].qty <= 0) {
+    delete currentCart[platId];
+  }
+  
+  const qtyEl = document.getElementById('qty-' + platId);
+  if (qtyEl) qtyEl.innerText = currentCart[platId] ? currentCart[platId].qty : 0;
+  
+  updateMeklaTotal();
+};
+
+function updateMeklaTotal() {
+  let totalFood = 0;
+  let detailsText = [];
+  
+  Object.values(currentCart).forEach(item => {
+    totalFood += (item.price * item.qty);
+    detailsText.push(`${item.qty}x ${item.name}`);
+  });
+  
+  document.getElementById('mekla-food-total').innerText = totalFood.toFixed(2);
+  document.getElementById('mekla-details-hidden').value = detailsText.join(' + ') || 'ما فماش أكل مختار';
+  document.getElementById('mekla-food-price-hidden').value = totalFood;
+  
+  const submitBtn = document.getElementById('mekla-submit-btn');
+  submitBtn.disabled = Object.keys(currentCart).length === 0;
+}
+
+window.calculateMeklaDelivery = async () => {
+  const address = document.getElementById('mekla-to-input').value.trim();
+  if (!address || address.length < 3) {
+    document.getElementById('mekla-deliv-fee').innerText = '0.00';
+    document.getElementById('mekla-total').innerText = document.getElementById('mekla-food-total').innerText;
+    return;
+  }
+
+  const restoAddress = document.getElementById('mekla-from-hidden').value;
+  const fromGeo = await geocodeAddress(restoAddress);
+  const toGeo = await geocodeAddress(address);
+
+  if (fromGeo && toGeo) {
+    const a = L.latLng(fromGeo.lat, fromGeo.lng);
+    const b = L.latLng(toGeo.lat, toGeo.lng);
+    const dist = a.distanceTo(b) / 1000 * 1.4;
+    const rate = parseFloat(settings.rateMekla) || 0.6;
+    const baseFee = parseFloat(settings.baseFee) || 1.5;
+    const fee = baseFee + (dist * rate);
+    
+    document.getElementById('mekla-deliv-fee').innerText = fee.toFixed(2);
+    
+    const foodTotal = parseFloat(document.getElementById('mekla-food-total').innerText) || 0;
+    document.getElementById('mekla-total').innerText = (foodTotal + fee).toFixed(2);
+    
+    lastDistance['mekla'] = { km: dist.toFixed(2), price: fee.toFixed(2), from: { lat: a.lat, lng: a.lng }, to: { lat: b.lat, lng: b.lng } };
+  }
+};
+
+// --- OPEN MODAL ---
 window.openModal = (id) => {
   document.getElementById(id).style.display = 'flex';
   const type = id.replace('modal-', '');
+  
+  if (type === 'mat3em') {
+    loadRestoList();
+    document.getElementById('resto-selection').style.display = 'block';
+    document.getElementById('resto-menu-container').style.display = 'none';
+    document.getElementById('mekla-form-fields').style.display = 'none';
+    currentCart = {};
+  }
+
   const mapType = (type === 'mat3em') ? 'mekla' : type;
-  if (['taxi','moto','colis','mekla','achat','facture'].includes(mapType)) {
+  if (['taxi','moto','colis','achat','facture'].includes(mapType)) { 
     setTimeout(() => {
         initMap(mapType);
         if (mapFrom[mapType]) { maps[mapType].removeLayer(mapFrom[mapType]); mapFrom[mapType] = null; }
@@ -626,45 +842,62 @@ function initMap(type) {
   const el = document.getElementById('map-' + type);
   if (!el) return;
   el.style.display = 'block';
+  
   maps[type] = L.map('map-' + type, { zoomControl: false }).setView([36.8065, 10.1815], 13);
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}').addTo(maps[type]);
-  const GeoapifyGeocoder = L.Control.Geocoder.extend({
-    geocode: function(query, cb, context) {
-      fetch(`https://api.geoapify.com/v1/geocode/search?text=${encodeURIComponent(query)}&apiKey=${GEOAPIFY_KEY}&lang=ar&filter=countrycode:tn&limit=5`)
-        .then(r => r.json())
-        .then(data => cb.call(context, (data.features || []).map(f => ({ name: f.properties.formatted, center: L.latLng(f.properties.lat, f.properties.lon) }))))
-        .catch(() => cb.call(context, []));
+  
+  maps[type].on('click', async function(e) {
+    suppressInputEvent = true; 
+    try {
+      const nom = await reverseGeocode(e.latlng.lat, e.latlng.lng);
+      
+      if (!mapFrom[type]) {
+        mapFrom[type] = L.marker(e.latlng, { icon: iconFrom }).addTo(maps[type]);
+        const fromInput = document.getElementById(type + '-from');
+        if (fromInput) fromInput.value = (nom || "موقع") + ` (GPS: ${e.latlng.lat.toFixed(4)}, ${e.latlng.lng.toFixed(4)})`;
+      } else {
+        if (mapTo[type]) maps[type].removeLayer(mapTo[type]);
+        mapTo[type] = L.marker(e.latlng, { icon: iconTo }).addTo(maps[type]);
+        const toInput = document.getElementById(type + '-to');
+        if (toInput) toInput.value = (nom || "وجهة") + ` (GPS: ${e.latlng.lat.toFixed(4)}, ${e.latlng.lng.toFixed(4)})`;
+        
+        drawRoute(type);
+      }
+    } catch(err) {
+      console.log("Erreur map click:", err);
+    } finally {
+      setTimeout(() => { suppressInputEvent = false; }, 150);
     }
   });
-  L.Control.geocoder({ defaultMarkGeocode: false, placeholder: "🔍 ابحث...", collapsed: false, geocoder: new GeoapifyGeocoder() })
-    .on('markgeocode', e => setMapPoint(type, e.geocode.center, e.geocode.name))
-    .addTo(maps[type]);
-  maps[type].on('click', async function(e) {
-    const nom = await reverseGeocode(e.latlng.lat, e.latlng.lng);
-    setMapPoint(type, e.latlng, nom);
-  });
-  
+
   const fromInput = document.getElementById(type + '-from');
   const toInput = document.getElementById(type + '-to');
+  
   if (fromInput) {
-      fromInput.addEventListener('input', () => { 
-          if (suppressInputEvent) return;
-          if (mapFrom[type]) { maps[type].removeLayer(mapFrom[type]); mapFrom[type] = null; } 
-          if (polylines[type]) { maps[type].removeLayer(polylines[type]); polylines[type] = null; }
-          const pb = document.getElementById(type + '-price-box'); if(pb) pb.style.display = 'none';
-      });
-      fromInput.addEventListener('blur', () => { if (!suppressInputEvent) handleManualAddress(type, 'from', fromInput.value); });
+    fromInput.addEventListener('input', () => { 
+        if (suppressInputEvent) return;
+        if (mapFrom[type]) { maps[type].removeLayer(mapFrom[type]); mapFrom[type] = null; } 
+        if (polylines[type]) { maps[type].removeLayer(polylines[type]); polylines[type] = null; }
+        const pb = document.getElementById(type + '-price-box'); if(pb) pb.style.display = 'none';
+    });
+    fromInput.addEventListener('blur', () => { 
+        if (!suppressInputEvent) handleManualAddress(type, 'from', fromInput.value); 
+    });
   }
+  
   if (toInput) {
-      toInput.addEventListener('input', () => { 
-          if (suppressInputEvent) return;
-          if (mapTo[type]) { maps[type].removeLayer(mapTo[type]); mapTo[type] = null; } 
-          if (polylines[type]) { maps[type].removeLayer(polylines[type]); polylines[type] = null; }
-          const pb = document.getElementById(type + '-price-box'); if(pb) pb.style.display = 'none';
-      });
-      toInput.addEventListener('blur', () => { if (!suppressInputEvent) handleManualAddress(type, 'to', toInput.value); });
+    toInput.addEventListener('input', () => { 
+        if (suppressInputEvent) return;
+        if (mapTo[type]) { maps[type].removeLayer(mapTo[type]); mapTo[type] = null; } 
+        if (polylines[type]) { maps[type].removeLayer(polylines[type]); polylines[type] = null; }
+        const pb = document.getElementById(type + '-price-box'); if(pb) pb.style.display = 'none';
+    });
+    toInput.addEventListener('blur', () => { 
+        if (!suppressInputEvent) handleManualAddress(type, 'to', toInput.value); 
+    });
   }
-  setTimeout(() => maps[type].invalidateSize(), 200);
+  
+  setTimeout(() => maps[type].invalidateSize(), 300);
 }
 
 async function handleManualAddress(type, which, text) {
@@ -685,25 +918,30 @@ async function handleManualAddress(type, which, text) {
       }
       if (mapFrom[type] && mapTo[type]) drawRoute(type);
     } finally {
-      setTimeout(() => { suppressInputEvent = false; }, 100);
+      setTimeout(() => { suppressInputEvent = false; }, 150);
     }
   }
 }
 
 async function setMapPoint(type, latlng, name) {
+  if (!maps[type]) return;
+  
   suppressInputEvent = true;
   try {
     if (!mapFrom[type]) {
       mapFrom[type] = L.marker(latlng, { icon: iconFrom }).addTo(maps[type]);
-      document.getElementById(type + '-from').value = (name || "موقع") + ` (GPS: ${latlng.lat.toFixed(4)}, ${latlng.lng.toFixed(4)})`;
+      const inp = document.getElementById(type + '-from');
+      if (inp) inp.value = (name || "موقع") + ` (GPS: ${latlng.lat.toFixed(4)}, ${latlng.lng.toFixed(4)})`;
     } else {
       if (mapTo[type]) maps[type].removeLayer(mapTo[type]);
       mapTo[type] = L.marker(latlng, { icon: iconTo }).addTo(maps[type]);
-      document.getElementById(type + '-to').value = (name || "وجهة") + ` (GPS: ${latlng.lat.toFixed(4)}, ${latlng.lng.toFixed(4)})`;
+      const inp = document.getElementById(type + '-to');
+      if (inp) inp.value = (name || "وجهة") + ` (GPS: ${latlng.lat.toFixed(4)}, ${latlng.lng.toFixed(4)})`;
+      
       drawRoute(type);
     }
   } finally {
-    setTimeout(() => { suppressInputEvent = false; }, 100);
+    setTimeout(() => { suppressInputEvent = false; }, 150);
   }
 }
 
@@ -718,10 +956,16 @@ function drawRoute(type) {
 
 async function calculatePrice(type, a, b) {
   if (!a || !b) {
-    if (mapFrom[type] && mapTo[type]) { a = mapFrom[type].getLatLng(); b = mapTo[type].getLatLng(); }
-    else return;
+    if (mapFrom[type] && mapTo[type]) { 
+      a = mapFrom[type].getLatLng(); 
+      b = mapTo[type].getLatLng(); 
+    } else {
+      return; 
+    }
   }
+  
   let distKm = 0, duration = 0, usedOSRM = false;
+  
   try {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 4000);
@@ -729,28 +973,65 @@ async function calculatePrice(type, a, b) {
     const r = await fetch(url, { signal: controller.signal });
     clearTimeout(timeoutId);
     const d = await r.json();
-    if (d.routes && d.routes.length > 0) { distKm = d.routes[0].distance / 1000; duration = Math.round(d.routes[0].duration / 60); usedOSRM = true; }
-  } catch(e) {}
-  if (!usedOSRM) { distKm = a.distanceTo(b) / 1000 * 1.4; duration = Math.round(distKm * 2); }
+    if (d.routes && d.routes.length > 0) { 
+      distKm = d.routes[0].distance / 1000; 
+      duration = Math.round(d.routes[0].duration / 60); 
+      usedOSRM = true; 
+    }
+  } catch(e) { console.log("OSRM Fallback"); }
+  
+  if (!usedOSRM) { 
+    distKm = a.distanceTo(b) / 1000 * 1.4; 
+    duration = Math.round(distKm * 2); 
+  }
+  
   if (type === 'facture') distKm *= 2;
   
-  let rate = parseFloat(settings.rateTaxi) || 0.8;
-  if (type === 'moto') rate = parseFloat(settings.rateMoto) || 0.5;
-  if (type === 'colis') rate = parseFloat(settings.rateColis) || 0.8;
-  if (type === 'mekla') rate = parseFloat(settings.rateMekla) || 0.6;
-  if (type === 'achat') rate = parseFloat(settings.rateAchat) || 0.6;
-  if (type === 'facture') rate = parseFloat(settings.rateFacture) || 0.6;
+  let rate = 0.8, baseFee = 1.5;
+  try {
+    const setSnap = await get(ref(db, 'config/settings'));
+    if (setSnap.exists()) {
+      const s = setSnap.val();
+      baseFee = parseFloat(s.baseFee) || 1.5;
+      if (type === 'taxi') rate = parseFloat(s.rateTaxi) || 0.8;
+      if (type === 'moto') rate = parseFloat(s.rateMoto) || 0.5;
+      if (type === 'colis') rate = parseFloat(s.rateColis) || 0.8;
+      if (type === 'mekla') rate = parseFloat(s.rateMekla) || 0.6;
+      if (type === 'achat') rate = parseFloat(s.rateAchat) || 0.6;
+      if (type === 'facture') rate = parseFloat(s.rateFacture) || 0.6;
+    } else {
+      baseFee = parseFloat(settings.baseFee) || 1.5;
+      if (type === 'taxi') rate = parseFloat(settings.rateTaxi) || 0.8;
+      if (type === 'moto') rate = parseFloat(settings.rateMoto) || 0.5;
+      if (type === 'colis') rate = parseFloat(settings.rateColis) || 0.8;
+      if (type === 'mekla') rate = parseFloat(settings.rateMekla) || 0.6;
+      if (type === 'achat') rate = parseFloat(settings.rateAchat) || 0.6;
+      if (type === 'facture') rate = parseFloat(settings.rateFacture) || 0.6;
+    }
+  } catch(e) {}
   
-  const baseFee = parseFloat(settings.baseFee) || 1.5;
   const total = baseFee + (distKm * rate);
   
-  lastDistance[type] = { km: distKm.toFixed(2), min: duration, price: total.toFixed(2), from: { lat: a.lat, lng: a.lng }, to: { lat: b.lat, lng: b.lng } };
+  lastDistance[type] = { 
+    km: distKm.toFixed(2), 
+    min: duration, 
+    price: total.toFixed(2), 
+    from: { lat: a.lat, lng: a.lng }, 
+    to: { lat: b.lat, lng: b.lng } 
+  };
+  
   const amountEl = document.getElementById(type + '-amount');
   const boxEl = document.getElementById(type + '-price-box');
   if (amountEl) amountEl.textContent = total.toFixed(2);
   if (boxEl) boxEl.style.display = 'block';
+  
   let infoEl = document.getElementById(type + '-dist-info');
-  if (!infoEl && boxEl) { infoEl = document.createElement('div'); infoEl.id = type + '-dist-info'; infoEl.style.cssText = 'font-size:11px;color:#666;margin-top:5px;text-align:center'; boxEl.appendChild(infoEl); }
+  if (!infoEl && boxEl) { 
+    infoEl = document.createElement('div'); 
+    infoEl.id = type + '-dist-info'; 
+    infoEl.style.cssText = 'font-size:11px;color:#666;margin-top:5px;text-align:center'; 
+    boxEl.appendChild(infoEl); 
+  }
   if (infoEl) infoEl.innerHTML = `📍 ${distKm.toFixed(2)} كم · ⏱️ ~${duration} دقيقة${usedOSRM ? '' : ' (تقديري)'}`;
 }
 
@@ -771,7 +1052,7 @@ window.getLocation = async function(type) {
         showToast('✅ تحدد موقعك. حدد الوجهة على الخريطة', 'check-circle');
         if (mapTo[type]) drawRoute(type);
       } finally {
-        setTimeout(() => { suppressInputEvent = false; }, 100);
+        setTimeout(() => { suppressInputEvent = false; }, 150);
       }
     }, 200);
   }, () => showToast('ما قدرناش ناخذو موقعك', 'exclamation-triangle'));
@@ -806,22 +1087,28 @@ window.submitOrder = async function(ev, service, type) {
     btn.disabled = false; btn.innerHTML = '<i class="fas fa-paper-plane"></i> إرسال الطلب';
     return;
   }
+  
   const data = { service, status: 'pending', createdAt: Date.now(), code: 'NEW-' + Date.now().toString().slice(-4) + Math.floor(10 + Math.random() * 90) };
   new FormData(form).forEach((v, k) => data[k] = v);
   if (type === 'colis') data.fragile = form.querySelector('[name="fragile"]')?.checked || false;
   
-  // ✅ الإصلاح 1: حساب السعر حتى إذا ما كانش lastDistance (كتابة يدوية)
+  if (type === 'mekla') {
+    data.food_price = parseFloat(document.getElementById('mekla-food-price-hidden').value) || 0;
+    data.details = document.getElementById('mekla-details-hidden').value;
+    if (!lastDistance['mekla']) await calculateMeklaDelivery(); 
+  }
+
   if (type) {
-    if (!lastDistance[type] && data.from && data.to) {
-      // نحاول نحسبو من النصوص
-      const fromGeo = await geocodeAddress(data.from.replace(/\(GPS:.*\)/, '').trim());
-      const toGeo = await geocodeAddress(data.to.replace(/\(GPS:.*\)/, '').trim());
+    if (!lastDistance[type] || !lastDistance[type].price || lastDistance[type].price == "0.00") {
+      const fromGeo = await geocodeAddress(data.from ? data.from.replace(/\(GPS:.*\)/, '').trim() : "");
+      const toGeo = await geocodeAddress(data.to ? data.to.replace(/\(GPS:.*\)/, '').trim() : "");
       if (fromGeo && toGeo) {
         const a = L.latLng(fromGeo.lat, fromGeo.lng);
         const b = L.latLng(toGeo.lat, toGeo.lng);
         await calculatePrice(type, a, b);
       }
     }
+    
     if (lastDistance[type]) {
       data.fromLat = lastDistance[type].from.lat;
       data.fromLng = lastDistance[type].from.lng;
@@ -846,7 +1133,6 @@ window.submitOrder = async function(ev, service, type) {
           }
       }
     } else {
-      // ما قدرناش نحسبو السعر — نبعثو مع flag
       data.estimatedPrice = 0;
       data.needsPricing = true;
     }
@@ -857,7 +1143,7 @@ window.submitOrder = async function(ev, service, type) {
     localStorage.setItem('lastOrder', data.code);
     localStorage.setItem('lastOrderTime', Date.now());
     
-    const notifyMsg = `🔔 طلبية جديدة!\n🆔 ${data.code}\n📦 ${service}\n👤 ${data.name}\n📞 ${data.phone}\n📍 ${data.from}\n🏁 ${data.to || '-'}\n💰 ${data.estimatedPrice} DT\n${data.promoCode ? '🎁 خصم: '+data.promoCode : ''}`;
+    const notifyMsg = `🔔 طلبية جديدة!\n🆔 ${data.code}\n📦 ${service}\n👤 ${data.name}\n📞 ${data.phone}\n📍 ${data.from}\n🏁 ${data.to || '-'}\n💰 ${data.total || data.estimatedPrice} DT\n${data.promoCode ? '🎁 خصم: '+data.promoCode : ''}`;
     sendNotification(notifyMsg);
 
     closeModal('modal-' + (type === 'mekla' ? 'mat3em' : type));
@@ -907,7 +1193,6 @@ function renderTracking(data, code) {
       etaText = `<p style="color:var(--green);font-weight:bold;margin-top:5px"><i class="fas fa-motorcycle"></i> يوصلك في حدود: ${data.durationMin} دقيقة (ETA)</p>`;
   }
 
-  // ✅ الإصلاح 2: الخريطة فقط في assigned
   div.innerHTML = `<h3 style="text-align:center">الطلبية ${code}</h3><p><b>الحالة:</b> ${st}</p><hr><p><b>المجموع:</b> ${data.total || data.estimatedPrice || 0} DT ${data.promoCode ? `<span style="color:var(--green);font-size:12px">(خصم مطبق)</span>` : ''}</p>${etaText}${driver}${actions}${data.status === 'assigned' && data.fromLat ? '<div id="tracking-map"></div>' : ''}`;
   
   if (data.status === 'assigned' && data.fromLat) setTimeout(() => initTrackingMap(data), 200);
@@ -988,6 +1273,81 @@ window.switchAdminTab = (tab, el) => {
   if (tab === 'active-orders') loadActiveOrders();
   if (tab === 'history-orders') loadHistoryOrders();
   if (tab === 'stats') loadStats();
+  if (tab === 'restos') loadAdminRestos();
+};
+
+window.loadAdminRestos = async () => {
+  const list = document.getElementById('admin-restos-list');
+  list.innerHTML = 'جاري التحميل...';
+  const snap = await get(ref(db, 'restaurants'));
+  list.innerHTML = '';
+  if (snap.exists()) {
+    snap.forEach(child => {
+      const resto = child.val();
+      let platsHtml = '';
+      if (resto.plats) {
+        Object.keys(resto.plats).forEach(platId => {
+          const p = resto.plats[platId];
+          platsHtml += `<div style="display:flex;justify-content:space-between;font-size:12px;border-bottom:1px solid #eee;padding:5px 0">
+            <span>${p.name} - ${p.price} DT</span>
+            <button onclick="deletePlat('${child.key}','${platId}')" style="background:red;color:white;border:none;border-radius:3px;cursor:pointer">حذف</button>
+          </div>`;
+        });
+      }
+      
+      list.innerHTML += `<div class="admin-item">
+        <h4>${resto.name} (${resto.phone})</h4>
+        <p style="font-size:12px;color:gray">📍 ${resto.address || ''}</p>
+        <div style="margin:10px 0">${platsHtml || '<p style="font-size:12px;color:#888">ما فماش أكل</p>'}</div>
+        <button class="btn" style="padding:5px;font-size:12px;background:var(--blue)" onclick="openAddPlatPrompt('${child.key}')">➕ إضافة طبق</button>
+        <button class="btn" style="padding:5px;font-size:12px;background:var(--red)" onclick="deleteResto('${child.key}')">🗑️ حذف المطعم</button>
+      </div>`;
+    });
+  } else {
+    list.innerHTML = '<p style="text-align:center;color:#888">ما فماش مطاعم</p>';
+  }
+};
+
+window.addRestoAdmin = async () => {
+  const name = document.getElementById('new-resto-name').value.trim();
+  const phone = document.getElementById('new-resto-phone').value.trim();
+  const address = document.getElementById('new-resto-address').value.trim();
+  if (!name) return showCustomDialog('أدخل اسم المطعم', 'alert');
+  await push(ref(db, 'restaurants'), { name, phone, address });
+  document.getElementById('new-resto-name').value = '';
+  document.getElementById('new-resto-phone').value = '';
+  document.getElementById('new-resto-address').value = '';
+  loadAdminRestos();
+  showToast('✅ تم إضافة المطعم');
+};
+
+window.deleteResto = async (id) => {
+  showCustomDialog('حذف المطعم وكل الأكل متاعو؟', 'confirm', async () => {
+    await remove(ref(db, 'restaurants/' + id));
+    loadAdminRestos();
+  });
+};
+
+window.openAddPlatPrompt = async (restoId) => {
+  showCustomDialog('اسم الطبق؟', 'prompt', async (name) => {
+    if (!name) return;
+    showCustomDialog('السوم (دينار)؟', 'prompt', async (price) => {
+      if (!price) return;
+      showCustomDialog('رابط الصورة (URL)؟', 'prompt', async (image) => {
+        if (!image) return;
+        await push(ref(db, 'restaurants/' + restoId + '/plats'), { name, price: parseFloat(price), image });
+        loadAdminRestos();
+        showToast('✅ تم إضافة الطبق');
+      });
+    });
+  });
+};
+
+window.deletePlat = async (restoId, platId) => {
+  showCustomDialog('حذف الطبق؟', 'confirm', async () => {
+    await remove(ref(db, 'restaurants/' + restoId + '/plats/' + platId));
+    loadAdminRestos();
+  });
 };
 
 function loadSettingsUI() {
@@ -1049,7 +1409,7 @@ window.loadActiveOrders = async () => {
       activeCount++;
       let timeStr = new Date(o.createdAt).toLocaleTimeString('ar-TN', {hour:'2-digit',minute:'2-digit'});
       let details = '';
-      if (o.service.includes('Mekla')) details = `<p>🍔 ${o.resto_name || ''} (${o.resto_phone || ''})</p><p>💵 ماكلة: ${o.food_price || 0} DT</p>`;
+      if (o.service.includes('Mekla')) details = `<p>🍔 ${o.resto_name || ''} (${o.resto_phone || ''})</p><p>🍽️ ${o.details || ''}</p><p>💵 ماكلة: ${o.food_price || 0} DT</p>`;
       if (o.service.includes('Achat')) details = `<p>🛒 ${o.store_name || ''}</p><p>💵 حاجيات: ${o.goods_price || 0} DT</p>`;
       if (o.service.includes('Fawtir')) details = `<p>🧾 ${o.bill_ref} - ${o.bill_amount} DT</p>`;
       if (o.service.includes('كوليس')) details = `<p>📦 ${o.receiver_phone} | ${o.size} | ${o.cod_amount} DT</p>`;
@@ -1167,7 +1527,6 @@ window.sendOrderToClient = async (code) => {
   });
 };
 
-// ✅ الإصلاح 3: فلترة المندوبين حسب online
 window.sendToLivreur = async (code) => {
   const snap = await get(child(ref(db, 'commandes/' + code)));
   if (!snap.exists()) return;
@@ -1197,6 +1556,9 @@ window.sendToLivreur = async (code) => {
       if (order.fromLat) msg += `📌 موقع العميل: https://www.google.com/maps?q=${order.fromLat},${order.fromLng}\n`;
       if (order.toLat) msg += `🏁 الوجهة: https://www.google.com/maps?q=${order.toLat},${order.toLng}\n`;
       msg += `💰 ${order.total} DT`;
+      
+      if (order.details) msg += `\n\n🍽️ *الأكل:*\n${order.details}`;
+      
       window.open(`https://wa.me/${selected.phone.replace(/\D/g, '')}?text=${encodeURIComponent(msg)}`, '_blank');
       await update(ref(db, 'commandes/' + code), { status: 'assigned', livreurName: selected.name, livreurPhone: selected.phone });
       let msgClient = `🎉 مرحبا ${order.name}!\nالمندوب: *${selected.name}*\n📞 ${selected.phone}\n🗺️ تتبع: ${trackLink}`;
@@ -1306,7 +1668,7 @@ function loadDriverOrders(phone) {
           found = true;
           if (o.code !== lastDriverOrder) { pendingVoiceOrder = o.code; }
           
-          list.innerHTML += `<div class="driver-card"><h4>${o.service} - ${o.code}</h4><p>👤 ${o.name} - <a href="tel:${o.phone}">📞 اتصل</a></p><p>📍 منين: ${o.from}</p>${o.to ? `<p>🏁 لوين: ${o.to}</p>` : ''}<p style="color:var(--green);font-weight:bold">💰 السوم: ${o.total || o.estimatedPrice} DT</p><div style="display:flex;gap:5px;margin-top:10px"><button class="btn btn-small" style="background:#007bff" onclick="openChat('${o.code}','driver')"><i class="fas fa-comments"></i> شات</button><button class="btn btn-small" style="background:#25D366" onclick="waClient('${o.code}','assigned')"><i class="fab fa-whatsapp"></i> واتساب</button><button class="btn btn-small" style="background:#28a745" onclick="driverDeliver('${o.code}')"><i class="fas fa-check"></i> تم التسليم</button></div></div>`;
+          list.innerHTML += `<div class="driver-card"><h4>${o.service} - ${o.code}</h4><p>👤 ${o.name} - <a href="tel:${o.phone}">📞 اتصل</a></p><p>📍 منين: ${o.from}</p>${o.to ? `<p>🏁 لوين: ${o.to}</p>` : ''}<p style="color:var(--green);font-weight:bold">💰 السوم: ${o.total || o.estimatedPrice} DT</p>${o.details ? `<p style="font-size:13px;background:#eee;padding:5px;border-radius:5px;margin-top:5px;color:#000"><b>🍽️ التفاصيل:</b> ${o.details}</p>` : ''}<div style="display:flex;gap:5px;margin-top:10px"><button class="btn btn-small" style="background:#007bff" onclick="openChat('${o.code}','driver')"><i class="fas fa-comments"></i> شات</button><button class="btn btn-small" style="background:#25D366" onclick="waClient('${o.code}','assigned')"><i class="fab fa-whatsapp"></i> واتساب</button><button class="btn btn-small" style="background:#28a745" onclick="driverDeliver('${o.code}')"><i class="fas fa-check"></i> تم التسليم</button></div></div>`;
         }
       });
       
