@@ -576,6 +576,24 @@ function renderChatPage() {
   return `<div class="wrap"><div class="chat-container"><div class="chat-header">💬 Commande #${o.id}<button onclick="closeChat()">✕</button></div><div class="chat-messages" id="chat-messages"></div><div class="chat-input-area"><input id="chat-input" placeholder="Message..."><button onclick="sendMessage()">➤</button></div></div></div>`;
 }
 
+function initChat(orderId) {
+  const msgsDiv = document.getElementById('chat-messages'); if (!msgsDiv) return;
+  if (chatUnsub) chatUnsub();
+  chatUnsub = onValue(ref(db, `${dbPath}/chats/${orderId}`), snap => {
+    const msgs = snap.val() || {};
+    msgsDiv.innerHTML = Object.values(msgs).sort((a,b)=>a.ts-b.ts).map(m => `
+      <div class="chat-msg ${m.sender_id === currentUser.uid ? 'me' : 'them'}">${esc(m.text)}</div>
+    `).join('');
+    msgsDiv.scrollTop = msgsDiv.scrollHeight;
+  });
+}
+
+window.sendMessage = async () => {
+  const input = document.getElementById('chat-input'); const text = input.value.trim(); if (!text) return;
+  input.value = '';
+  try { await set(ref(db, `${dbPath}/chats/${ui.activeChatOrderId}/${now()}`), { sender_id: currentUser.uid, text, ts: now() }); } catch(e) {}
+};
+
 function renderHistory() {
   const orders = getOrders().filter(o => o.client_id === currentUser.uid);
   return `<div class="wrap"><h2>${t('recentOrders')}</h2>${orders.map(o => `<div class="ordercard"><b>#${o.id}</b> — ${esc(o.restaurant_name)}<br><small>${fmt(o.total)}</small></div>`).join('')}</div>`;
@@ -599,16 +617,25 @@ window.placeOrder = async () => {
   try {
     const r = restoById(ui.cart.rid), items = Object.values(ui.cart.items);
     const subtotal = items.reduce((s,i)=>s+i.price*i.qty, 0);
+    
+    // 💰 معالجة كود الخصم
+    let discount = 0;
+    const promoCode = document.getElementById('co-promo').value.trim().toUpperCase();
+    if (promoCode && dbData.promos && dbData.promos[promoCode] && dbData.promos[promoCode].active && subtotal >= dbData.promos[promoCode].min) {
+       const p = dbData.promos[promoCode];
+       discount = p.type === 'percent' ? subtotal * (p.value/100) : p.value;
+    }
+
     const fee = r.fee;
     const commissionRate = 10; // 💰 نسبة التطبيق (10%)
-    const commission = subtotal * (commissionRate / 100);
+    const commission = (subtotal - discount) * (commissionRate / 100);
     
     const tx = await runTransaction(ref(db, `${dbPath}/seq`), s => (s || 1000) + 1);
     const oid = tx.snapshot.val();
     await set(ref(db, `${dbPath}/orders/${oid}`), {
       id: oid, client_id: currentUser.uid, customer_name: userProfile.name, client_phone: document.getElementById('co-phone').value,
       restaurant_id: r.id, restaurant_name: r.name, items: items.map(i => ({ name:i.name, price:i.price, qty:i.qty })),
-      subtotal, fee, total: subtotal + fee, commission, resto_earnings: subtotal - commission,
+      subtotal, fee, discount, total: subtotal + fee - discount, commission, resto_earnings: subtotal - discount - commission,
       address: document.getElementById('co-address').value, payment: document.getElementById('co-payment').value, status: 'pending', created_at: now()
     });
     ui.cart = null; localStorage.removeItem('cart'); ui.view = 'track'; ui.activeOrderId = oid; toast('Commande envoyée !'); render();
@@ -617,9 +644,126 @@ window.placeOrder = async () => {
 
 function initMap() {
   const el = document.getElementById('client-map'); if (!el || typeof L === 'undefined') return;
+  const o = orderById(ui.activeOrderId); if (!o) return;
+  
   map = L.map('client-map').setView([36.8065, 10.1815], 13);
   L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png').addTo(map);
+  
+  if (o.driver_lat && o.driver_lng) {
+    mapDriverMarker = L.marker([o.driver_lat, o.driver_lng]).addTo(map).bindPopup('🛵 Livreur').openPopup();
+  } else {
+    L.marker([36.8065, 10.1815]).addTo(map).bindPopup('Resto');
+  }
+
+  if (mapUnsub) mapUnsub();
+  mapUnsub = onValue(ref(db, `${dbPath}/orders/${o.id}`), snap => {
+    const data = snap.val();
+    if (data?.driver_lat && data?.driver_lng) {
+      if (mapDriverMarker) mapDriverMarker.setLatLng([data.driver_lat, data.driver_lng]);
+      else mapDriverMarker = L.marker([data.driver_lat, data.driver_lng]).addTo(map).bindPopup('🛵 Livreur');
+      map.panTo([data.driver_lat, data.driver_lng]);
+    }
+  });
 }
+
+// ==========================================
+// RESTO DASHBOARD
+// ==========================================
+function renderRestoDash() {
+  const rid = userProfile.restaurant_id, r = restoById(rid);
+  if (!r) return `<div class="wrap"><p>Restaurant introuvable</p></div>`;
+  const orders = getOrders().filter(o => o.restaurant_id === rid);
+  const active = orders.filter(o => !['delivered','cancelled','refused'].includes(o.status));
+  
+  return `<div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px">
+      <h2>${r.emoji} ${esc(r.name)}</h2>
+      <button class="btn sm ${r.isOpen?'green':'red'}" onclick="toggleRestoOpen('${rid}')">${r.isOpen?'🟢 Ouvert':'🔴 Fermé'}</button>
+    </div>
+    <h3>Commandes Actives</h3>
+    ${active.length === 0 ? '<p style="color:var(--gray)">Aucune commande active.</p>' : ''}
+    ${active.map(o => `<div class="ordercard">
+      <b>#${o.id}</b> - ${esc(o.customer_name)}<br>
+      <small>${esc(o.client_phone)} • ${esc(o.address)}</small>
+      <div style="margin:10px 0;font-size:14px">${(o.items||[]).map(it=>`<div>${it.qty}× ${esc(it.name)}</div>`).join('')}</div>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+        <button class="btn outline sm" onclick="goChat('${o.id}')">💬</button>
+        ${o.status==='pending'?`<button class="btn green sm" onclick="restoAction('${o.id}','preparing')">✅ Accepter</button>`:''}
+        ${o.status==='preparing'?`<button class="btn sm" onclick="restoAction('${o.id}','ready')">🍽 Prête</button>`:''}
+      </div>
+    </div>`).join('')}
+    
+    <h3 style="margin-top:25px">Menu</h3>
+    ${(r.menu||[]).map(m => `<div class="panel" style="display:flex;justify-content:space-between;padding:10px;align-items:center;margin-bottom:5px">
+      <div><b>${esc(m.name)}</b> - ${fmt(m.price)}</div>
+      <div style="display:flex;gap:5px"><button class="btn sm red" onclick="deleteMenuItem('${rid}','${m.id}')">🗑</button></div>
+    </div>`).join('')}
+    <button class="btn outline" onclick="addMenuItem('${rid}')">+ Ajouter Plat</button>
+  </div>`;
+}
+
+window.toggleRestoOpen = async rid => { try { await update(ref(db, `${dbPath}/restaurants/${rid}`), { isOpen: !restoById(rid).isOpen }); render(); } catch(e){} };
+window.restoAction = async (oid, status) => { try { await update(ref(db, `${dbPath}/orders/${oid}`), { status }); toast('Statut mis à jour'); render(); } catch(e){} };
+window.addMenuItem = rid => {
+  const html = `<div class="field"><label>Nom</label><input id="nm-name"></div><div class="field"><label>Prix</label><input id="nm-price" type="number"></div><div class="field"><label>Image</label><input type="file" id="nm-file" accept="image/*"></div>`;
+  showModal('Nouveau Plat', html, 'Ajouter', async () => {
+    const name = document.getElementById('nm-name').value, price = parseFloat(document.getElementById('nm-price').value);
+    const file = document.getElementById('nm-file').files[0];
+    if(!name || !price) return toast('Champs requis', 'error');
+    try {
+      const img = file ? await uploadImage(file) : null;
+      const r = restoById(rid);
+      await update(ref(db, `${dbPath}/restaurants/${rid}`), { menu: [...(r.menu||[]), { id:'m'+Date.now(), name, price, img, available:true }] });
+      toast('Ajouté'); render();
+    } catch(e) { toast(e.message, 'error'); }
+  });
+};
+window.deleteMenuItem = (rid, mid) => { showModal('Supprimer ?', '', 'Oui', async () => { const r = restoById(rid); await update(ref(db, `${dbPath}/restaurants/${rid}`), { menu: r.menu.filter(m=>m.id!==mid) }); render(); }); };
+
+// ==========================================
+// LIVREUR DASHBOARD
+// ==========================================
+function renderLivreurDash() {
+  const available = getOrders().filter(o => o.status === 'ready' && !o.livreur_id);
+  const mine = getOrders().filter(o => o.livreur_id === currentUser.uid && o.status === 'delivering');
+  return `<div class="wrap">
+    <h2>🛵 Espace Livreur</h2>
+    <h3>🔥 Disponibles</h3>
+    ${available.length === 0 ? '<p style="color:var(--gray)">Aucune course.</p>' : ''}
+    ${available.map(o => `<div class="ordercard"><b>#${o.id}</b> - ${esc(o.restaurant_name)}<br><small>📍 ${esc(o.address)}</small><br><button class="btn green sm" style="margin-top:10px" onclick="acceptDelivery('${o.id}')">Prendre</button></div>`).join('')}
+    
+    <h3 style="margin-top:25px">📦 En cours</h3>
+    ${mine.length === 0 ? '<p style="color:var(--gray)">Aucune course.</p>' : ''}
+    ${mine.map(o => `<div class="ordercard"><b>#${o.id}</b> - ${esc(o.restaurant_name)}<br><small>📍 ${esc(o.address)}</small><br><div style="display:flex;gap:5px;margin-top:10px"><button class="btn outline sm" onclick="goChat('${o.id}')">💬</button><button class="btn sm" onclick="completeDelivery('${o.id}')">✅ Livrée</button></div></div>`).join('')}
+  </div>`;
+}
+
+window.acceptDelivery = async oid => {
+  try {
+    await update(ref(db, `${dbPath}/orders/${oid}`), { status: 'delivering', livreur_id: currentUser.uid, livreur_name: userProfile.name });
+    if (driverWatchId) navigator.geolocation.clearWatch(driverWatchId);
+    driverWatchId = navigator.geolocation.watchPosition(pos => {
+      update(ref(db, `${dbPath}/orders/${oid}`), { driver_lat: pos.coords.latitude, driver_lng: pos.coords.longitude });
+    }, () => {}, { enableHighAccuracy: true });
+    toast('Course prise'); render();
+  } catch(e){ toast('Erreur', 'error'); }
+};
+window.completeDelivery = async oid => { if (driverWatchId) navigator.geolocation.clearWatch(driverWatchId); await update(ref(db, `${dbPath}/orders/${oid}`), { status:'delivered', delivered_at: now() }); toast('Livrée'); render(); };
+
+// ==========================================
+// ADMIN DASHBOARD
+// ==========================================
+function renderAdmin() {
+  const orders = getOrders();
+  const pendingRestos = getRestos().filter(r => r.isApproved === false);
+  return `<div class="wrap">
+    <h2>👑 Admin</h2>
+    ${pendingRestos.length > 0 ? `<h3 style="color:var(--red)">⚠️ Restos en attente</h3>${pendingRestos.map(r => `<div class="panel" style="display:flex;justify-content:space-between"><b>${esc(r.name)}</b><button class="btn green sm" onclick="approveResto('${r.id}')">Accepter</button></div>`).join('')}` : ''}
+    <h3>Utilisateurs</h3>
+    ${getUsers().map(u=>`<div class="panel" style="padding:10px;margin-bottom:5px"><b>${esc(u.name)}</b> (${u.role})</div>`).join('')}
+  </div>`;
+}
+window.approveResto = async rid => { await update(ref(db, `${dbPath}/restaurants/${rid}`), { isApproved: true }); toast('Approuvé'); render(); };
 </script>
 </body>
 </html>
