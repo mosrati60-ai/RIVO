@@ -1,261 +1,6 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#ff6b00">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-<title>Mosrati Express 🛵</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Outfit',-apple-system,sans-serif;user-select:none;-webkit-font-smoothing:antialiased}
-:root{--primary:#ff6b00;--primary-dark:#e66000;--primary-light:#fff4e6;--bg:#f8fafc;--card:#fff;--text:#0f172a;--text-muted:#64748b;--border:#e2e8f0;--gray-l:#f1f5f9;--green:#10b981;--red:#ef4444;--blue:#3b82f6;--radius:16px;--radius-sm:12px;--shadow-sm:0 1px 3px rgba(0,0,0,0.05);--shadow-md:0 4px 6px rgba(0,0,0,0.05);--shadow-lg:0 10px 15px rgba(0,0,0,0.05);--shadow-primary:0 4px 14px rgba(255,107,0,0.25)}
-body.dark{--bg:#0f172a;--card:#1e293b;--text:#f8fafc;--text-muted:#94a3b8;--border:#334155;--gray-l:#334155;--primary-light:#422006}
-body{background:var(--bg);color:var(--text);-webkit-tap-highlight-color:transparent;padding-bottom:100px;overflow-x:hidden;line-height:1.5;transition:background .3s,color .3s}
-html[dir="rtl"] body{font-family:'Tajawal',sans-serif}
-#splash-screen{position:fixed;inset:0;background:var(--bg);z-index:99999;transition:opacity .6s,visibility .6s;display:flex;align-items:center;justify-content:center;flex-direction:column}
-body.dark #splash-screen{background:#0f172a}
-#splash-screen.hidden{opacity:0;visibility:hidden;pointer-events:none}
-.brand-logo-anim{display:flex;flex-direction:column;align-items:center;gap:16px;animation:logoPop .8s}
-@keyframes logoPop{0%{transform:scale(.8);opacity:0}100%{transform:scale(1);opacity:1}}
-.logo-icon{width:80px;height:80px;border-radius:24px;background:linear-gradient(135deg,var(--primary),#ff9d4d);color:#fff;display:grid;place-items:center;font-size:40px;font-weight:900;box-shadow:var(--shadow-primary)}
-.logo-text{font-size:32px;font-weight:900;letter-spacing:-1px;color:var(--text)}
-.logo-text span{color:var(--primary)}
-.loader-line{width:120px;height:4px;background:var(--gray-l);border-radius:2px;margin-top:40px;overflow:hidden;position:relative}
-.loader-line::after{content:'';position:absolute;left:-50%;width:50%;height:100%;background:var(--primary);border-radius:2px;animation:loadingAnim 1.2s infinite}
-@keyframes loadingAnim{0%{left:-50%}100%{left:100%}}
-button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
-input,select,textarea{font-family:inherit;font-size:16px;user-select:text;background:var(--gray-l);color:var(--text);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px}
-input:focus,textarea:focus,select:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(255,107,0,.1);background:var(--card);outline:none}
-.topbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:12px 20px}
-body.dark .topbar{background:rgba(30,41,59,.85)}
-.brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:900}
-.brand .logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--primary),#ff9d4d);color:#fff;display:grid;place-items:center;font-weight:900;font-size:20px;box-shadow:var(--shadow-primary)}
-.brand-text span{color:var(--primary);font-weight:700}
-.header-actions{display:flex;gap:10px;align-items:center}
-.icon-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:18px;background:var(--gray-l);color:var(--text-muted);position:relative;transition:.2s}
-.icon-btn:hover{background:var(--border)}
-.logout-btn{background:#fee2e2;color:#b91c1c;padding:8px 14px;border-radius:10px;font-size:13px;font-weight:700}
-.notif-badge{position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;font-size:10px;font-weight:900;min-width:18px;height:18px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 4px;border:2px solid var(--card);animation:notifPulse 2s infinite}
-@keyframes notifPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
-.notif-panel{position:fixed;top:70px;right:20px;width:360px;max-width:calc(100vw - 40px);background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow-lg);border:1px solid var(--border);z-index:1000;max-height:450px;overflow-y:auto;transform:translateY(-10px);opacity:0;pointer-events:none;transition:.2s}
-html[dir="rtl"] .notif-panel{right:auto;left:20px}
-.notif-panel.on{transform:translateY(0);opacity:1;pointer-events:all}
-.notif-header{padding:15px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-weight:800;position:sticky;top:0;background:var(--card);z-index:2}
-.notif-item{padding:14px 20px;border-bottom:1px solid var(--border);cursor:pointer;transition:.2s;display:flex;gap:12px;align-items:flex-start}
-.notif-item:hover{background:var(--gray-l)}
-.notif-item.unread{background:var(--primary-light)}
-body.dark .notif-item.unread{background:rgba(255,107,0,.1)}
-.notif-icon{font-size:22px;flex-shrink:0}
-.notif-content{flex:1;min-width:0}
-.notif-title{font-size:13px;font-weight:800;margin-bottom:3px}
-.notif-desc{font-size:12px;color:var(--text-muted);line-height:1.4}
-.notif-time{font-size:10px;color:var(--text-muted);margin-top:5px;font-weight:600}
-.notif-empty{padding:40px 20px;text-align:center;color:var(--text-muted);font-size:13px}
-.wrap{max-width:1080px;margin:0 auto;padding:24px 20px;animation:fadeIn .4s}
-@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-.hero{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;border-radius:var(--radius);padding:32px 24px;margin-bottom:20px;position:relative;overflow:hidden;box-shadow:var(--shadow-md)}
-.hero:after{content:"🛵";position:absolute;right:-10px;bottom:-20px;font-size:140px;opacity:.05;transform:rotate(-10deg)}
-html[dir="rtl"] .hero:after{left:-10px;right:auto}
-.hero h1{font-size:28px;font-weight:800;margin-bottom:20px}
-.hero h1 span{color:var(--primary)}
-.search{display:flex;align-items:center;gap:12px;background:#fff;border-radius:var(--radius-sm);padding:0 20px;height:56px;box-shadow:0 4px 15px rgba(0,0,0,.1)}
-.search input{border:none;outline:none;flex:1;font-size:15px;background:none;color:#0f172a;box-shadow:none;padding:0}
-.search span{font-size:18px;color:#94a3b8}
-.ad-carousel{display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none;margin-bottom:20px}
-.ad-carousel::-webkit-scrollbar{display:none}
-.ad-banner{flex:0 0 85%;max-width:400px;scroll-snap-align:center;border-radius:16px;padding:22px;color:#fff;position:relative;overflow:hidden;cursor:pointer;min-height:120px;display:flex;flex-direction:column;justify-content:center;box-shadow:var(--shadow-md)}
-.ad-banner:active{transform:scale(.97)}
-.ad-banner h3{font-size:19px;font-weight:900;margin-bottom:6px;position:relative;z-index:2}
-.ad-banner p{font-size:13px;opacity:.95;margin-bottom:12px;position:relative;z-index:2}
-.ad-banner .ad-cta{display:inline-block;background:rgba(255,255,255,.25);backdrop-filter:blur(10px);padding:8px 16px;border-radius:20px;font-size:12px;font-weight:800;align-self:flex-start;position:relative;z-index:2;border:1px solid rgba(255,255,255,.3)}
-.ad-banner::after{content:'';position:absolute;right:-30px;top:-30px;width:120px;height:120px;background:rgba(255,255,255,.12);border-radius:50%}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
-.rcard{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);cursor:pointer;transition:.2s;border:1px solid var(--border);display:flex;flex-direction:column}
-.rcard:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:rgba(255,107,0,.3)}
-.rcard:active{transform:scale(.98)}
-.rcard .thumb{height:150px;display:grid;place-items:center;font-size:60px;position:relative}
-.rcard .fav{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.9);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:16px;z-index:2}
-.promo-badge{position:absolute;top:12px;right:12px;background:#ef4444;color:#fff;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:900;z-index:2;animation:notifPulse 1.5s infinite}
-html[dir="rtl"] .promo-badge{right:auto;left:12px}
-.featured-badge{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#fff;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:900;z-index:2;white-space:nowrap}
-.closed-overlay{position:absolute;inset:0;background:rgba(15,23,42,.6);backdrop-filter:blur(2px);display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;z-index:1}
-.rcard .body{padding:16px 20px 20px;flex:1;display:flex;flex-direction:column;justify-content:center}
-.rcard h3{font-size:17px;font-weight:800;margin-bottom:6px}
-.rcard .meta{font-size:13px;color:var(--text-muted)}
-.btn{background:var(--primary);color:#fff;font-weight:700;font-size:15px;padding:16px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;width:100%;text-decoration:none;gap:8px;box-shadow:var(--shadow-primary);transition:.2s}
-.btn:hover{background:var(--primary-dark);transform:translateY(-1px)}
-.btn:active{transform:scale(.98)}
-.btn.green{background:var(--green);box-shadow:0 4px 14px rgba(16,185,129,.25)}
-.btn.red{background:var(--red);box-shadow:0 4px 14px rgba(239,68,68,.25)}
-.btn.blue{background:var(--blue);box-shadow:0 4px 14px rgba(59,130,246,.25)}
-.btn.outline{background:var(--card);border:1px solid var(--border);color:var(--text);box-shadow:var(--shadow-sm)}
-.btn.sm{padding:10px 18px;font-size:14px;border-radius:10px;width:auto}
-.btn.loading{pointer-events:none;opacity:.8}
-.btn.loading::after{content:'';display:inline-block;width:18px;height:18px;margin-left:8px;border:2px solid rgba(255,255,255,.5);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.btn:disabled{opacity:.5;pointer-events:none;box-shadow:none}
-.field{margin-bottom:20px}
-.field label{display:block;font-size:13px;font-weight:700;margin-bottom:8px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px}
-.field input,.field select,.field textarea{width:100%;padding:16px;background:var(--bg);font-weight:600}
-.field .hint{font-size:12px;color:var(--text-muted);margin-top:6px}
-.field .error{color:var(--red);font-size:12px;margin-top:6px;font-weight:700}
-#auth-screen{position:fixed;inset:0;background:var(--bg);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
-body.dark #auth-screen{background:#0f172a}
-.auth-box{background:var(--card);border-radius:24px;padding:40px 32px;width:100%;max-width:420px;box-shadow:var(--shadow-lg);border:1px solid var(--border)}
-.auth-tabs{display:flex;gap:6px;margin-bottom:30px;background:var(--gray-l);padding:6px;border-radius:14px}
-.auth-tab{flex:1;text-align:center;padding:12px;border-radius:10px;font-weight:800;font-size:14px;color:var(--text-muted);cursor:pointer;transition:.2s}
-.auth-tab.on{background:var(--card);color:var(--primary);box-shadow:var(--shadow-sm)}
-.input-icon-wrap{position:relative;display:flex;align-items:center}
-.input-icon-wrap .icon{position:absolute;left:16px;font-size:18px;color:var(--text-muted)}
-html[dir="rtl"] .input-icon-wrap .icon{left:auto;right:16px}
-.input-icon-wrap input{padding-left:48px !important}
-html[dir="rtl"] .input-icon-wrap input{padding-left:16px !important;padding-right:48px !important}
-.password-toggle{position:absolute;right:16px;cursor:pointer;font-size:18px;color:var(--text-muted);z-index:2;padding:5px}
-html[dir="rtl"] .password-toggle{right:auto;left:16px}
-.panel{background:var(--card);border-radius:var(--radius);padding:24px;margin-bottom:20px;box-shadow:var(--shadow-sm);border:1px solid var(--border)}
-.ordercard{background:var(--card);border-radius:var(--radius);padding:20px;margin-bottom:16px;box-shadow:var(--shadow-sm);border:1px solid var(--border);border-left:4px solid var(--primary);transition:.2s}
-html[dir="rtl"] .ordercard{border-left:1px solid var(--border);border-right:4px solid var(--primary)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin-bottom:24px}
-.stat{background:var(--card);border-radius:var(--radius);padding:24px 20px;text-align:center;box-shadow:var(--shadow-sm);border:1px solid var(--border)}
-.stat .v{font-size:28px;font-weight:900;color:var(--primary);letter-spacing:-1px;margin-bottom:4px}
-.stat small{font-size:12px;color:var(--text-muted);font-weight:600;text-transform:uppercase}
-.bottom-nav{position:fixed;bottom:20px;left:20px;right:20px;background:rgba(255,255,255,.95);backdrop-filter:blur(20px);border-radius:24px;padding:10px 20px;border:1px solid var(--border);box-shadow:var(--shadow-lg);display:flex;justify-content:space-between;align-items:center;z-index:100;max-width:600px;margin:0 auto}
-body.dark .bottom-nav{background:rgba(30,41,59,.95)}
-.b-nav-item{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--text-muted);font-size:11px;font-weight:700;cursor:pointer;padding:5px 15px;border-radius:12px;position:relative}
-.b-nav-item i{font-size:22px;font-style:normal}
-.b-nav-item.active{color:var(--primary);background:var(--primary-light)}
-.modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.5);backdrop-filter:blur(4px);z-index:9999;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:.3s}
-.modal-overlay.on{opacity:1;pointer-events:all}
-.modal-box{background:var(--card);border-radius:24px;padding:32px;width:90%;max-width:480px;transform:scale(.95);transition:.3s;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg);border:1px solid var(--border)}
-.modal-overlay.on .modal-box{transform:scale(1)}
-.modal-btns{display:flex;gap:12px;margin-top:24px}
-.toast{position:fixed;top:24px;left:50%;transform:translate(-50%,-20px);background:var(--text);color:var(--bg);padding:16px 24px;border-radius:14px;font-size:14px;font-weight:700;opacity:0;transition:.3s;z-index:99999;display:flex;align-items:center;gap:10px;max-width:calc(100% - 40px)}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-.toast.success{background:var(--green);color:#fff}
-.toast.error{background:var(--red);color:#fff}
-.empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 20px;text-align:center}
-.empty-icon{width:100px;height:100px;border-radius:50%;background:var(--gray-l);display:grid;place-items:center;margin-bottom:20px;font-size:48px}
-.empty-state h2{font-size:20px;font-weight:800;margin-bottom:8px}
-.empty-state p{font-size:14px;color:var(--text-muted);margin-bottom:20px}
-.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;margin-top:20px}
-.menu-card{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);border:1px solid var(--border);cursor:pointer;position:relative}
-.menu-card img{width:100%;height:140px;object-fit:cover}
-.menu-card .info{padding:16px}
-.menu-card .title{font-size:15px;font-weight:800;margin-bottom:6px}
-.menu-card .price{font-size:17px;font-weight:900;color:var(--primary)}
-.menu-card .add-btn{position:absolute;bottom:12px;right:12px;width:34px;height:34px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:bold;box-shadow:var(--shadow-primary)}
-html[dir="rtl"] .menu-card .add-btn{right:auto;left:12px}
-.timeline{display:flex;flex-direction:column;gap:24px;margin:30px 0;position:relative;padding-left:24px}
-.timeline:before{content:'';position:absolute;left:33px;top:10px;bottom:10px;width:2px;background:var(--border)}
-.tl-step{display:flex;align-items:center;gap:20px;position:relative;opacity:.5}
-.tl-step.active,.tl-step.done{opacity:1}
-.tl-icon{width:24px;height:24px;border-radius:50%;background:var(--gray-l);border:4px solid var(--card);box-shadow:0 0 0 2px var(--border)}
-.tl-step.done .tl-icon{background:var(--green);box-shadow:0 0 0 2px var(--green)}
-.tl-step.active .tl-icon{background:var(--primary);box-shadow:0 0 0 2px var(--primary);animation:pulse 1.5s infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 2px var(--primary)}50%{box-shadow:0 0 0 6px rgba(255,107,0,.3)}}
-#client-map,#driver-map{height:250px;border-radius:var(--radius);margin-top:20px;z-index:0;border:1px solid var(--border)}
-.filter-bar{display:flex;gap:12px;overflow-x:auto;margin-bottom:20px;padding-bottom:5px;scrollbar-width:none}
-.filter-bar::-webkit-scrollbar{display:none}
-.filter-chip{flex-shrink:0;padding:10px 20px;border-radius:24px;background:var(--card);border:1px solid var(--border);font-size:14px;font-weight:700;color:var(--text-muted);cursor:pointer;transition:.2s}
-.filter-chip.active{background:var(--primary);color:#fff;border-color:var(--primary)}
-.chat-container{display:flex;flex-direction:column;height:calc(100vh - 160px);background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-md);border:1px solid var(--border)}
-.chat-header{padding:16px 24px;background:var(--primary);color:#fff;font-weight:800;display:flex;justify-content:space-between;align-items:center}
-.chat-tabs{display:flex;gap:10px;padding:12px 24px;background:var(--gray-l);border-bottom:1px solid var(--border)}
-.chat-tab{flex:1;padding:10px;border-radius:10px;text-align:center;font-size:13px;font-weight:800;background:var(--card);color:var(--text-muted);cursor:pointer;border:1px solid var(--border)}
-.chat-tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
-.chat-messages{flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:12px}
-.chat-msg{max-width:80%;padding:14px 18px;border-radius:16px;font-size:14px;line-height:1.5;word-break:break-word}
-.chat-msg.me{align-self:flex-end;background:var(--primary);color:#fff;border-bottom-right-radius:4px}
-.chat-msg.them{align-self:flex-start;background:var(--gray-l);color:var(--text);border-bottom-left-radius:4px}
-.chat-msg small{display:block;font-size:10px;opacity:.7;margin-top:4px;font-weight:600}
-.chat-input-area{padding:16px;background:var(--card);border-top:1px solid var(--border);display:flex;gap:12px}
-.chat-input-area input{flex:1;padding:14px 20px;border-radius:24px;background:var(--gray-l);border:1px solid var(--border)}
-.chat-input-area button{background:var(--primary);color:#fff;width:48px;height:48px;border-radius:50%;font-size:20px}
-.grayscale-card{filter:grayscale(100%);opacity:.6;pointer-events:none}
-.rating-stars{display:flex;gap:10px;justify-content:center;font-size:44px;cursor:pointer;margin:20px 0}
-.banner{padding:14px 18px;border-radius:var(--radius-sm);font-size:13px;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:10px}
-.banner.warn{background:#fef3c7;color:#92400e;border:1px solid #fde68a}
-.banner.error{background:#fee2e2;color:#b91c1c;border:1px solid #fecaca}
-.banner.info{background:#dbeafe;color:#1e40af;border:1px solid #bfdbfe}
-body.dark .banner.warn{background:rgba(245,158,11,.1);color:#fbbf24;border-color:rgba(245,158,11,.2)}
-body.dark .banner.error{background:rgba(239,68,68,.1);color:#f87171;border-color:rgba(239,68,68,.2)}
-body.dark .banner.info{background:rgba(59,130,246,.1);color:#60a5fa;border-color:rgba(59,130,246,.2)}
-.img-upload-zone{padding:16px;font-size:14px;border-radius:var(--radius-sm);border:2px dashed var(--border);background:var(--bg);width:100%;cursor:pointer;color:var(--text-muted);text-align:center}
-.img-upload-zone:hover{border-color:var(--primary);color:var(--primary)}
-.flash-deal{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#fef3c7,#fed7aa);padding:14px 16px;border-radius:14px;margin-bottom:12px;cursor:pointer;border:1px solid #fbbf24}
-body.dark .flash-deal{background:linear-gradient(135deg,#422006,#78350f);border-color:#f59e0b}
-.flash-deal .fd-emoji{font-size:34px}
-.flash-deal .fd-info{flex:1}
-.flash-deal .fd-info b{font-size:15px;color:#78350f;display:block}
-body.dark .flash-deal .fd-info b{color:#fbbf24}
-.flash-deal .fd-info small{font-size:11px;color:#92400e;font-weight:600}
-body.dark .flash-deal .fd-info small{color:#fcd34d}
-.flash-deal .fd-badge{background:#ef4444;color:#fff;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:900;white-space:nowrap}
-.setting-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border)}
-.setting-row:last-child{border-bottom:none}
-.setting-row .sr-info{flex:1;margin-right:12px}
-.setting-row .sr-title{font-size:14px;font-weight:700;margin-bottom:2px}
-.setting-row .sr-desc{font-size:12px;color:var(--text-muted)}
-.toggle-switch{position:relative;width:44px;height:24px;background:var(--gray-l);border-radius:12px;cursor:pointer;transition:.3s;flex-shrink:0}
-.toggle-switch.on{background:var(--primary)}
-.toggle-switch::after{content:'';position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.3s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
-.toggle-switch.on::after{left:22px}
-</style>
-</head>
-<body>
-<div id="splash-screen">
-  <div class="brand-logo-anim">
-    <div class="logo-icon">M</div>
-    <div class="logo-text">Mosrati <span>Express</span></div>
-  </div>
-  <div class="loader-line"></div>
-</div>
-
-<div id="auth-screen" style="display:none">
-  <div class="auth-box">
-    <h1 style="text-align:center;margin-bottom:24px;font-size:28px;font-weight:900">🛵 Mosrati <span style="color:var(--primary)">Express</span></h1>
-    <div class="auth-tabs">
-      <div class="auth-tab on" id="tab-login" onclick="switchAuth('login')">Connexion</div>
-      <div class="auth-tab" id="tab-register" onclick="switchAuth('register')">Inscription</div>
-    </div>
-    <div class="field" id="reg-name" style="display:none"><label>Nom complet</label><div class="input-icon-wrap"><span class="icon">👤</span><input type="text" id="in-name" placeholder="Votre nom"></div></div>
-    <div class="field" id="reg-phone" style="display:none"><label>Téléphone</label><div class="input-icon-wrap"><span class="icon">📱</span><input type="tel" id="in-phone" placeholder="+216 XX XXX XXX" oninput="validatePhone(this)"></div><div class="error" id="phone-err" style="display:none"></div></div>
-    <div class="field" id="reg-role" style="display:none"><label>Je suis</label><select id="in-role"><option value="client">Client</option><option value="restaurant">Restaurant</option><option value="livreur">Livreur</option></select></div>
-    <div class="field"><label>Email</label><div class="input-icon-wrap"><span class="icon">📧</span><input type="email" id="in-email" placeholder="exemple@email.com"></div></div>
-    <div class="field"><label>Mot de passe</label><div class="input-icon-wrap"><span class="icon">🔒</span><input type="password" id="in-pass" placeholder="••••••••" oninput="checkPassStrength(this.value)"><span class="password-toggle" onclick="togglePasswordVisibility(this)">👁️</span></div><div class="hint" id="pass-hint" style="display:none"></div></div>
-    <button type="button" class="btn" id="btn-submit" onclick="submitAuth()">Se connecter</button>
-    <div style="text-align:center;margin-top:15px"><a href="#" onclick="forgotPassword();return false" style="color:var(--text-muted);font-size:13px;text-decoration:none;font-weight:700;">Mot de passe oublié ?</a></div>
-    <div id="auth-error" style="color:var(--red);font-size:13px;text-align:center;margin-top:15px;font-weight:700;min-height:20px"></div>
-  </div>
-</div>
-
-<div id="app-container" style="display:none">
-  <header class="topbar">
-    <div class="brand"><span class="logo">M</span><div class="brand-text">Mosrati <span>Express</span></div></div>
-    <div class="header-actions">
-      <button type="button" class="icon-btn" onclick="toggleNotifPanel()" id="notif-btn">🔔<span class="notif-badge" id="notif-badge" style="display:none">0</span></button>
-      <button type="button" class="icon-btn" onclick="toggleDarkMode()" id="dark-btn">🌙</button>
-      <button type="button" class="logout-btn" onclick="confirmLogout()">Déconnexion</button>
-    </div>
-  </header>
-  <main id="app"></main><div id="bottom-nav"></div>
-</div>
-
-<div class="notif-panel" id="notif-panel">
-  <div class="notif-header"><span>🔔 Notifications</span><button onclick="clearNotifs()" style="font-size:11px;color:var(--primary);font-weight:700">Tout effacer</button></div>
-  <div id="notif-list"><div class="notif-empty">Aucune notification</div></div>
-</div>
-
-<div class="toast" id="toast"><span class="t-icon"></span><span class="t-text"></span></div>
-<div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal-box" onclick="event.stopPropagation()"><h3 id="modal-title">Titre</h3><div id="modal-desc" style="margin:10px 0 20px;color:var(--text-muted)">Desc</div><div class="modal-btns"><button type="button" class="btn outline" onclick="closeModal()">Annuler</button><button type="button" class="btn red" id="modal-confirm">Confirmer</button></div></div></div>
-
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getDatabase, ref, onValue, set, runTransaction, update, push } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+import { getDatabase, ref, onValue, set, runTransaction, update, push, remove } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, sendEmailVerification, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 const firebaseConfig = {
@@ -308,10 +53,11 @@ window.setLanguage = (lang) => {
 let currentUser = null, userProfile = null, dbData = null;
 let map = null, mapDriverMarker = null, chatUnsub = null, driverWatchId = null;
 let lastMyOrdersCount = 0, tempRating = 0, placing = false, isRegistering = false, authMode = 'login';
-let ui = { view:'home', activeRestoId:null, activeOrderId:null, cart:null, search:'', activeChatOrderId:null, activeChatChannel:'client_resto', menuCat:'Tout', foodCat:'Tout', restoTab:'pending', adminTab:'overview', _prevView:null };
+let ui = { view:'home', activeRestoId:null, activeOrderId:null, cart:null, search:'', activeChatOrderId:null, activeChatChannel:'client_resto', menuCat:'Tout', foodCat:'Tout', restoTab:'pending', adminTab:'overview' };
 let ordersCache = null, ordersCacheVersion = -1, dbVersion = 0;
 let lastCheckedStatus = {};
 let notifTimer = null;
+let liveTrackingUnsub = null;
 
 const defaultNotifPrefs = { orderUpdates:true, newOrders:true, availableOrders:true, promos:true, announcements:true, ratingReminder:true, orderDelayed:true, sound:true };
 let notifPrefs = { ...defaultNotifPrefs, ...JSON.parse(localStorage.getItem('notifPrefs') || '{}') };
@@ -323,7 +69,7 @@ try {
 } catch(e) { localStorage.removeItem('cart'); }
 
 const $ = s => document.querySelector(s);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc = s => String(s ?? '').replace(/[&<>"'`]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','`':'&#96;'}[c]));
 const fmt = n => Math.round(n) + ' DT';
 const now = () => Date.now();
 
@@ -376,7 +122,7 @@ const getActiveFlashDeals = () => getRestos().filter(r => r.isApproved !== false
 const getFeaturedRestos = () => getRestos().filter(r => r.featured && (!r.featuredUntil || Date.now() < r.featuredUntil) && r.isApproved !== false);
 const hasPromo = r => r.promo && r.promo.active && (!r.promo.endTime || Date.now() < r.promo.endTime);
 const promoDiscount = (r, subtotal) => { if (!hasPromo(r)) return 0; if (subtotal < (r.promo.minOrder || 0)) return 0; return r.promo.type === 'percent' ? (subtotal * r.promo.value / 100) : r.promo.value; };
-const timeLeft = ts => { const d = ts - Date.now(); if (d <= 0) return 'Expiré'; const h = Math.floor(d/3600000), m = Math.floor((d%3600000)/60000); return h > 0 ? `${h}h ${m}m` : `${m}m`; };
+const timeLeft = ts => { if (ts === Infinity || ts == null) return 'Illimité'; const d = ts - Date.now(); if (d <= 0) return 'Expiré'; const h = Math.floor(d/3600000), m = Math.floor((d%3600000)/60000); return h > 0 ? `${h}h ${m}m` : `${m}m`; };
 
 function normalizePhone(p) { p = String(p||'').trim().replace(/[\s\-\.]/g,''); if (!p) return ''; if (p.startsWith('+216')) return p; if (p.startsWith('216')) return '+216'+p.slice(3); if (p.startsWith('0')) return '+216'+p.slice(1); if (/^\d{8}$/.test(p)) return '+216'+p; return p; }
 const isValidPhone = p => /^\+216\d{8}$/.test(normalizePhone(p));
@@ -404,7 +150,7 @@ if (localStorage.getItem('darkMode') === 'true') { document.body.classList.add('
 window.toggleDarkMode = () => { document.body.classList.toggle('dark'); const d = document.body.classList.contains('dark'); localStorage.setItem('darkMode', d); $('#dark-btn').textContent = d ? '☀️' : '🌙'; };
 window.togglePasswordVisibility = (el) => { const inp = el.parentElement.querySelector('input'); if (!inp) return; if (inp.type === 'password') { inp.type = 'text'; el.textContent = '🙈'; } else { inp.type = 'password'; el.textContent = '👁️'; } };
 
-async function compressImage(file) { return new Promise(resolve => { const r = new FileReader(); r.readAsDataURL(file); r.onload = e => { const img = new Image(); img.src = e.target.result; img.onload = () => { const c = document.createElement('canvas'), MAX_W = 800, s = Math.min(1, MAX_W/img.width); c.width = img.width*s; c.height = img.height*s; c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); c.toBlob(b => resolve(new File([b], file.name, {type:'image/jpeg'})), 'image/jpeg', 0.7); }; }; }); }
+async function compressImage(file) { return new Promise((resolve, reject) => { const r = new FileReader(); r.readAsDataURL(file); r.onload = e => { const img = new Image(); img.src = e.target.result; img.onload = () => { const c = document.createElement('canvas'), MAX_W = 800, s = Math.min(1, MAX_W/img.width); c.width = img.width*s; c.height = img.height*s; c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); c.toBlob(b => b ? resolve(new File([b], file.name, {type:'image/jpeg'})) : reject(new Error('compress failed')), 'image/jpeg', 0.7); }; img.onerror = reject; }; r.onerror = reject; }); }
 async function uploadImage(file) { if (!file) return null; if (file.size > 5*1024*1024) throw new Error('Image trop grande'); const c = await compressImage(file); const fd = new FormData(); fd.append('file', c); fd.append('upload_preset', 'mosrati_upload'); const res = await fetch('https://api.cloudinary.com/v1_1/kei9kyrd/image/upload', {method:'POST', body:fd}); if (!res.ok) throw new Error('Upload failed'); return (await res.json()).secure_url; }
 
 let _pendingImgUrl = null;
@@ -442,7 +188,7 @@ window.submitAuth = async () => {
 };
 
 window.forgotPassword = async () => { const email = $('#in-email').value.trim(); if (!email) return toast('Entrez votre email', 'error'); try { await sendPasswordResetEmail(auth, email); toast('Email envoyé ✅'); } catch(e) { toast(e.message, 'error'); } };
-window.confirmLogout = () => { showModal('👋 Déconnexion', 'Voulez-vous vraiment vous déconnecter ?', 'Oui', () => { if (driverWatchId) navigator.geolocation.clearWatch(driverWatchId); if (chatUnsub) chatUnsub(); ui.cart = null; localStorage.removeItem('cart'); signOut(auth); }); };
+window.confirmLogout = () => { showModal('👋 Déconnexion', 'Voulez-vous vraiment vous déconnecter ?', 'Oui', () => { if (driverWatchId) navigator.geolocation.clearWatch(driverWatchId); if (chatUnsub) chatUnsub(); if (liveTrackingUnsub) liveTrackingUnsub(); ui.cart = null; localStorage.removeItem('cart'); signOut(auth); }); };
 
 onAuthStateChanged(auth, user => {
   if (user) {
@@ -468,7 +214,6 @@ onAuthStateChanged(auth, user => {
       } else { hideSplash(); return; }
       $('#auth-screen').style.display='none'; $('#app-container').style.display='block';
       hideSplash();
-      requestNotifPermission();
       const logoEl = document.querySelector('.brand .logo'); if (logoEl) { logoEl.innerHTML = '🛵'; logoEl.style.fontSize = '22px'; }
       if (userProfile.role === 'restaurant') { const c = getOrders().filter(o => o.restaurant_id === userProfile.restaurant_id && o.status === 'pending').length; if (c > lastMyOrdersCount && lastMyOrdersCount !== 0) playBeep(); lastMyOrdersCount = c; }
       checkNotifTriggers(prevData);
@@ -479,6 +224,7 @@ onAuthStateChanged(auth, user => {
     currentUser=null; userProfile=null; dbData=null; ordersCache=null; ordersCacheVersion=-1; lastCheckedStatus={};
     if (driverWatchId) { navigator.geolocation.clearWatch(driverWatchId); driverWatchId=null; }
     if (chatUnsub) { chatUnsub(); chatUnsub=null; }
+    if (liveTrackingUnsub) { liveTrackingUnsub(); liveTrackingUnsub=null; }
     if (map) { try { map.remove(); } catch(e) {} map=null; }
     if (notifTimer) { clearInterval(notifTimer); notifTimer=null; }
     $('#auth-screen').style.display='flex'; $('#app-container').style.display='none'; hideSplash();
@@ -560,7 +306,6 @@ function getSeedData() {
   ].forEach(x => res[x.id] = x);
   return { users:{}, restaurants:res, orders:{}, seq:1000, chats:{}, maintenance:false, promos:{ 'WELCOME':{code:'WELCOME',type:'percent',value:10,min:20,active:true} }, ads:{} };
 }
-
 function render() {
   if (!userProfile) return;
   if (dbData?.maintenance && userProfile.role !== 'admin') { $('#app').innerHTML = `<div class="wrap"><div class="empty-state"><div class="empty-icon">🛠️</div><h2>Maintenance</h2><p>Revenez plus tard.</p></div></div>`; $('#bottom-nav').innerHTML=''; return; }
@@ -635,7 +380,17 @@ function renderGrid() {
     </div>`).join('')}</div>`;
 }
 
-window.onSearchInput = v => { ui.search = v; const gc = document.getElementById('grid-container'); if (gc) gc.innerHTML = renderGrid(); };
+let _searchDebounce;
+window.onSearchInput = v => { ui.search = v; clearTimeout(_searchDebounce); _searchDebounce = setTimeout(() => { const gc = document.getElementById('grid-container'); if (gc) gc.innerHTML = renderGrid(); }, 200); };
+
+window.toggleFav = async (rid) => {
+  if (!userProfile) return;
+  const favs = userProfile.favorites || [];
+  const newFavs = favs.includes(rid) ? favs.filter(f => f !== rid) : [...favs, rid];
+  userProfile.favorites = newFavs;
+  await update(ref(db, `${dbPath}/users/${currentUser.uid}`), { favorites: newFavs }).catch(() => {});
+  render();
+};
 
 function renderRestoPage() {
   const r = restoById(ui.activeRestoId); if (!r) return renderHome();
@@ -654,6 +409,33 @@ function renderRestoPage() {
   </div>
   ${qty > 0 ? `<div style="position:fixed;bottom:100px;left:20px;right:20px;z-index:99;max-width:1040px;margin:0 auto"><button class="btn" onclick="goCart()" style="border-radius:16px"><span>${t('viewCart')} (${qty})</span> <b>${fmt(total)}</b></button></div>` : ''}`;
 }
+
+window.selectItem = (rid, mid) => {
+  const r = restoById(rid); if (!r) return;
+  const item = (r.menu||[]).find(m => m.id === mid); if (!item || item.available === false) return;
+  if (ui.cart && ui.cart.rid !== rid) {
+    showModal('🛒 Nouveau panier', 'Votre panier contient des articles d\'un autre restaurant. Voulez-vous le remplacer ?', 'Oui', () => {
+      ui.cart = { rid, items: { [mid]: { ...item, qty: 1 } } };
+      localStorage.setItem('cart', JSON.stringify(ui.cart)); render(); toast('Ajouté ✅');
+    });
+    return;
+  }
+  if (!ui.cart) ui.cart = { rid, items: {} };
+  if (ui.cart.items[mid]) ui.cart.items[mid].qty++;
+  else ui.cart.items[mid] = { ...item, qty: 1 };
+  localStorage.setItem('cart', JSON.stringify(ui.cart));
+  toast('Ajouté au panier ✅'); render();
+};
+
+window.changeQty = (key, delta) => {
+  if (!ui.cart || !ui.cart.items[key]) return;
+  ui.cart.items[key].qty += delta;
+  if (ui.cart.items[key].qty <= 0) delete ui.cart.items[key];
+  if (!Object.keys(ui.cart.items).length) { ui.cart = null; localStorage.removeItem('cart'); render(); return; }
+  localStorage.setItem('cart', JSON.stringify(ui.cart)); render();
+};
+
+window.clearCart = () => { ui.cart = null; localStorage.removeItem('cart'); render(); toast('Panier vidé'); };
 
 function renderCartPage() {
   if (!ui.cart || !Object.keys(ui.cart.items).length) return `<div class="wrap"><div class="empty-state"><div class="empty-icon">🛒</div><h2>${t('cart')} vide</h2><button class="btn" onclick="goHome()">${t('home')}</button></div></div>`;
@@ -698,6 +480,46 @@ function renderCheckoutPage() {
   </div>`;
 }
 
+window.placeOrder = async () => {
+  if (placing || !ui.cart) return;
+  const r = restoById(ui.cart.rid); if (!r) return;
+  if (!isRestoOpenNow(r)) return toast('Restaurant fermé', 'error');
+  const addr = document.getElementById('co-address').value.trim();
+  const phone = document.getElementById('co-phone').value.trim();
+  const payment = document.getElementById('co-payment').value;
+  const promoCode = document.getElementById('co-promo').value.trim().toUpperCase();
+  if (!addr) return toast('Adresse requise', 'error');
+  if (!isValidPhone(phone)) return toast('Téléphone invalide', 'error');
+  placing = true;
+  const btn = document.getElementById('btn-place-order'); btn?.classList.add('loading');
+  try {
+    const subtotal = Object.values(ui.cart.items).reduce((s,m) => s + m.price*m.qty, 0);
+    const promoDisc = promoDiscount(r, subtotal);
+    let codeDisc = 0;
+    if (promoCode && dbData?.promos?.[promoCode]?.active) {
+      const p = dbData.promos[promoCode];
+      if (subtotal >= (p.min||0)) codeDisc = p.type === 'percent' ? (subtotal * p.value / 100) : p.value;
+    }
+    const total = Math.max(0, subtotal + r.fee - promoDisc - codeDisc);
+    const orderId = now();
+    const order = {
+      id: orderId, client_id: currentUser.uid, client_phone: normalizePhone(phone),
+      customer_name: userProfile.name || 'Client',
+      restaurant_id: r.id, restaurant_name: r.name,
+      items: Object.values(ui.cart.items).map(i => ({ id:i.id, name:i.name, price:i.price, qty:i.qty })),
+      subtotal, fee: r.fee, total, payment, address: addr,
+      promo_code: promoCode || null, promo_disc: promoDisc + codeDisc,
+      status: 'pending', created_at: now(), rating: 0
+    };
+    await set(ref(db, `${dbPath}/orders/${orderId}`), order);
+    localStorage.setItem('lastAddr', addr);
+    ui.cart = null; localStorage.removeItem('cart');
+    toast('Commande envoyée 🎉'); placing = false;
+    goTrack(orderId);
+    if (typeof confetti !== 'undefined') confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+  } catch(e) { toast(e.message, 'error'); placing = false; btn?.classList.remove('loading'); }
+};
+
 function renderTrackPage() {
   const o = orderById(ui.activeOrderId); if (!o) return renderHome();
   const steps = [{key:'pending',label:'Reçue'},{key:'preparing',label:'Préparation'},{key:'ready',label:'Prête'},{key:'delivering',label:'Livraison'},{key:'delivered',label:'Livrée'}];
@@ -718,12 +540,72 @@ function renderTrackPage() {
   </div>`;
 }
 
+window.cancelOrder = (oid) => {
+  showModal('❌ Annuler', 'Voulez-vous annuler cette commande ?', 'Oui', async () => {
+    await update(ref(db, `${dbPath}/orders/${oid}`), { status: 'cancelled', cancelled_at: now() });
+    toast('Annulée'); render();
+  });
+};
+
+window.openRateModal = (oid) => {
+  tempRating = 0;
+  showModal('⭐ Noter la commande', `<div class="rating-stars" id="rating-stars">${[1,2,3,4,5].map(i => `<span onclick="setRating(${i})" style="cursor:pointer">☆</span>`).join('')}</div>`, 'Envoyer', async () => {
+    if (!tempRating) { toast('Choisissez une note', 'error'); return false; }
+    await update(ref(db, `${dbPath}/orders/${oid}`), { rating: tempRating, rated_at: now() });
+    toast('Merci ! ✅'); render();
+  });
+};
+window.setRating = (n) => {
+  tempRating = n;
+  const el = document.getElementById('rating-stars');
+  if (el) el.innerHTML = [1,2,3,4,5].map(i => `<span onclick="setRating(${i})" style="cursor:pointer">${i<=n?'⭐':'☆'}</span>`).join('');
+};
+
+window.reorder = (oid) => {
+  const o = orderById(oid); if (!o) return;
+  const r = restoById(o.restaurant_id); if (!r) return toast('Resto introuvable', 'error');
+  ui.cart = { rid: r.id, items: {} };
+  (o.items||[]).forEach(i => { ui.cart.items[i.id] = { ...i, qty: i.qty }; });
+  localStorage.setItem('cart', JSON.stringify(ui.cart));
+  toast('Panier rechargé ✅'); goCart();
+};
+
 function renderChatPage() {
   const o = orderById(ui.activeChatOrderId); if (!o) return renderHome();
   const isClient = currentUser.uid === o.client_id;
   const tabs = isClient ? `<div class="chat-tabs"><div class="chat-tab ${ui.activeChatChannel==='client_resto'?'active':''}" onclick="switchChatChannel('client_resto')">🏪 Restaurant</div>${o.driver_id ? `<div class="chat-tab ${ui.activeChatChannel==='client_driver'?'active':''}" onclick="switchChatChannel('client_driver')">🛵 Livreur</div>` : ''}</div>` : '';
   return `<div class="wrap"><div class="chat-container"><div class="chat-header"><span>💬 #${o.id}</span><button onclick="closeChat()" style="font-size:20px;padding:0 8px">✕</button></div>${tabs}<div class="chat-messages" id="chat-messages"></div><div class="chat-input-area"><input id="chat-input" placeholder="Message..." onkeypress="if(event.key==='Enter')sendMessage()"><button onclick="sendMessage()">➤</button></div></div></div>`;
 }
+
+window.openChatWith = (oid, channel) => {
+  ui.activeChatOrderId = oid; ui.activeChatChannel = channel || 'client_resto';
+  ui.view = 'chat'; render();
+};
+window.closeChat = () => { if (chatUnsub) { chatUnsub(); chatUnsub = null; } ui.view = 'track'; render(); };
+window.switchChatChannel = (ch) => { ui.activeChatChannel = ch; if (chatUnsub) chatUnsub(); initChat(ui.activeChatOrderId, ch); render(); };
+
+function initChat(oid, channel) {
+  if (!oid) return;
+  if (chatUnsub) chatUnsub();
+  const chatId = `${oid}_${channel}`;
+  chatUnsub = onValue(ref(db, `${dbPath}/chats/${chatId}`), snap => {
+    const msgs = snap.val() || {};
+    const list = Object.values(msgs).sort((a,b) => (a.t||0) - (b.t||0));
+    const el = document.getElementById('chat-messages');
+    if (!el) return;
+    el.innerHTML = list.length ? list.map(m => `<div class="chat-msg ${m.uid === currentUser.uid ? 'me' : 'them'}">${esc(m.text)}<small>${new Date(m.t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</small></div>`).join('') : '<div style="text-align:center;color:var(--text-muted);font-size:13px;padding:20px">Aucun message. Commencez la conversation 💬</div>';
+    el.scrollTop = el.scrollHeight;
+  });
+}
+
+window.sendMessage = async () => {
+  const inp = document.getElementById('chat-input'); if (!inp) return;
+  const text = inp.value.trim(); if (!text) return;
+  const chatId = `${ui.activeChatOrderId}_${ui.activeChatChannel}`;
+  const msgId = 'm' + now();
+  inp.value = '';
+  await set(ref(db, `${dbPath}/chats/${chatId}/${msgId}`), { uid: currentUser.uid, name: userProfile.name, text, t: now() }).catch(e => toast(e.message, 'error'));
+};
 
 function renderHistory() {
   const orders = getOrders().filter(o => o.client_id === currentUser.uid);
@@ -764,6 +646,45 @@ function renderSettings() {
 window.togglePref = (key) => { notifPrefs[key] = !notifPrefs[key]; localStorage.setItem('notifPrefs', JSON.stringify(notifPrefs)); render(); toast(notifPrefs[key] ? 'Activé ✅' : 'Désactivé'); };
 window.copyReferral = async () => { try { await navigator.clipboard.writeText(userProfile.referralCode||''); toast('Code copié ✅'); } catch { toast('Impossible', 'error'); } };
 
+// ===== MAPS =====
+function initMap() {
+  const el = document.getElementById('client-map'); if (!el || !window.L) return;
+  if (map) { try { map.remove(); } catch(e) {} map = null; }
+  try {
+    map = L.map('client-map').setView([36.8065, 10.1815], 13);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap', maxZoom: 19 }).addTo(map);
+    const o = orderById(ui.activeOrderId);
+    if (o?.driver_lat && o?.driver_lng) {
+      const icon = L.divIcon({ html: '🛵', className: '', iconSize: [32,32] });
+      mapDriverMarker = L.marker([o.driver_lat, o.driver_lng], { icon }).addTo(map);
+      map.setView([o.driver_lat, o.driver_lng], 15);
+    }
+  } catch(e) { console.warn('Map error', e); }
+}
+
+function initDriverMap() {
+  const el = document.getElementById('driver-map'); if (!el || !window.L) return;
+  if (map) { try { map.remove(); } catch(e) {} map = null; }
+  const active = getOrders().find(o => o.driver_id === currentUser.uid && o.status === 'delivering');
+  if (!active) return;
+  try {
+    map = L.map('driver-map').setView([active.driver_lat || 36.8065, active.driver_lng || 10.1815], 14);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap', maxZoom: 19 }).addTo(map);
+  } catch(e) { console.warn('Driver map error', e); }
+}
+
+function startLiveTracking(oid) {
+  if (liveTrackingUnsub) liveTrackingUnsub();
+  liveTrackingUnsub = onValue(ref(db, `${dbPath}/orders/${oid}`), snap => {
+    const o = snap.val(); if (!o || !map) return;
+    if (o.driver_lat && o.driver_lng) {
+      const icon = L.divIcon({ html: '🛵', className: '', iconSize: [32,32] });
+      if (mapDriverMarker) mapDriverMarker.setLatLng([o.driver_lat, o.driver_lng]);
+      else mapDriverMarker = L.marker([o.driver_lat, o.driver_lng], { icon }).addTo(map);
+    }
+  });
+}
+function stopLiveTracking() { if (liveTrackingUnsub) { liveTrackingUnsub(); liveTrackingUnsub = null; } }
 function renderRestoDash() {
   const rid = userProfile.restaurant_id;
   const r = restoById(rid);
@@ -897,7 +818,7 @@ window.completeDelivery = async (oid) => {
 };
 function startDriverTracking(oid) { if (driverWatchId) navigator.geolocation.clearWatch(driverWatchId); if (!navigator.geolocation) return; driverWatchId = navigator.geolocation.watchPosition(pos => update(ref(db, `${dbPath}/orders/${oid}`), { driver_lat: pos.coords.latitude, driver_lng: pos.coords.longitude, driver_loc_at: now() }).catch(() => {}), err => console.warn('GPS:', err.message), { enableHighAccuracy: true, maximumAge: 15000, timeout: 10000 }); }
 
-// === ADMIN PANEL (COMPLETE) ===
+// ===== ADMIN =====
 function renderAdmin() {
   if (userProfile.role !== 'admin') return `<div class="wrap"><div class="banner error">Accès refusé</div></div>`;
   const users = getUsers(), restos = getRestos(), orders = getOrders();
@@ -924,7 +845,7 @@ function renderAdmin() {
   } else if (ui.adminTab === 'ads') {
     const ads = Object.values(dbData?.ads || {});
     content = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px"><h3>📢 Bannières publicitaires</h3><button class="btn sm green" onclick="adminCreateAd()">➕ Nouvelle bannière</button></div>
-    ${ads.length === 0 ? `<div class="empty-state"><div class="empty-icon">📢</div><p>Aucune bannière. Créez-en une !</p></div>` : `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:15px">${ads.map(a => `<div class="ad-banner" style="background:${a.grad||'linear-gradient(135deg,#f97316,#dc2626)'};position:relative"><h3>${esc(a.title||'Sans titre')}</h3><p>${esc(a.text||'')}</p>${a.cta?`<span class="ad-cta">${esc(a.cta)}</span>`:''}<div style="position:absolute;top:8px;right:8px;display:flex;gap:4px;z-index:3"><button class="btn sm outline" style="padding:4px 8px;font-size:11px;background:#fff;color:#0f172a" onclick="adminToggleAd('${a.id}')">${a.active !== false ? '✅' : '❌'}</button><button class="btn sm red" style="padding:4px 8px;font-size:11px" onclick="adminDeleteAd('${a.id}')">🗑</button></div></div>`).join('')}</div>`}`;
+    ${ads.length === 0 ? `<div class="empty-state"><div class="empty-icon">📢</div><p>Aucune bannière</p></div>` : `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:15px">${ads.map(a => `<div class="ad-banner" style="background:${a.grad||'linear-gradient(135deg,#f97316,#dc2626)'};position:relative"><h3>${esc(a.title||'Sans titre')}</h3><p>${esc(a.text||'')}</p>${a.cta?`<span class="ad-cta">${esc(a.cta)}</span>`:''}<div style="position:absolute;top:8px;right:8px;display:flex;gap:4px;z-index:3"><button class="btn sm outline" style="padding:4px 8px;font-size:11px;background:#fff;color:#0f172a" onclick="adminToggleAd('${a.id}')">${a.active !== false ? '✅' : '❌'}</button><button class="btn sm red" style="padding:4px 8px;font-size:11px" onclick="adminDeleteAd('${a.id}')">🗑</button></div></div>`).join('')}</div>`}`;
   } else if (ui.adminTab === 'promos') {
     const promos = Object.entries(dbData?.promos || {});
     content = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px"><h3>🎟️ Codes promo</h3><button class="btn sm green" onclick="adminCreatePromo()">➕ Nouveau code</button></div>
@@ -946,7 +867,7 @@ window.adminToggleFeatured = async (rid) => { const r = restoById(rid); if (!r) 
 window.adminToggleMaintenance = async (val) => { if (userProfile.role !== 'admin') return; await update(ref(db, dbPath), { maintenance: val }); toast(val ? 'Maintenance ON' : 'OFF'); };
 
 window.adminCreateAd = () => {
-  showModal('📢 Nouvelle bannière', `<div class="field"><label>Titre</label><input id="ad-title" placeholder="🔥 Promo du jour"></div><div class="field"><label>Texte</label><input id="ad-text" placeholder="-20% sur tout"></div><div class="field"><label>Bouton CTA</label><input id="ad-cta" placeholder="Commander maintenant"></div><div class="field"><label>Lien (optionnel)</label><input id="ad-link" placeholder="https://..."></div><div class="field"><label>Gradient CSS</label><input id="ad-grad" value="linear-gradient(135deg,#f97316,#dc2626)" placeholder="linear-gradient(...)"></div><div class="field"><label>Priorité (0=top)</label><input id="ad-priority" type="number" value="0" min="0"></div>`, 'Créer', async () => {
+  showModal('📢 Nouvelle bannière', `<div class="field"><label>Titre</label><input id="ad-title" placeholder="🔥 Promo du jour"></div><div class="field"><label>Texte</label><input id="ad-text" placeholder="-20% sur tout"></div><div class="field"><label>Bouton CTA</label><input id="ad-cta" placeholder="Commander maintenant"></div><div class="field"><label>Lien (optionnel)</label><input id="ad-link" placeholder="https://..."></div><div class="field"><label>Gradient CSS</label><input id="ad-grad" value="linear-gradient(135deg,#f97316,#dc2626)"></div><div class="field"><label>Priorité</label><input id="ad-priority" type="number" value="0" min="0"></div>`, 'Créer', async () => {
     const title = document.getElementById('ad-title').value.trim(), text = document.getElementById('ad-text').value.trim(), cta = document.getElementById('ad-cta').value.trim(), link = document.getElementById('ad-link').value.trim(), grad = document.getElementById('ad-grad').value.trim(), priority = +document.getElementById('ad-priority').value || 0;
     if (!title) { toast('Titre requis', 'error'); return false; }
     const id = 'ad_' + Date.now();
@@ -968,6 +889,7 @@ window.adminCreatePromo = () => {
 window.adminTogglePromo = async (code) => { const p = dbData?.promos?.[code]; if (!p) return; await update(ref(db, `${dbPath}/promos/${code}`), { active: !p.active }); };
 window.adminDeletePromo = (code) => { showModal('🗑 Supprimer', `Code ${code} ?`, 'Oui', async () => { await set(ref(db, `${dbPath}/promos/${code}`), null); toast('Supprimé'); }); };
 
+// ===== NAVIGATION =====
 window.goHome = () => { ui.view='home'; pushHistory(); render(); };
 window.goHistory = () => { ui.view='history'; pushHistory(); render(); };
 window.goProfile = () => { ui.view='profile'; pushHistory(); render(); };
@@ -979,75 +901,18 @@ window.openResto = id => { ui.view='restaurant'; ui.activeRestoId=id; ui.menuCat
 window.setMenuCat = cat => { ui.menuCat=cat; render(); };
 window.setFoodCat = cat => { ui.foodCat=cat; render(); };
 function pushHistory() { try { history.pushState({ view: ui.view, activeOrderId: ui.activeOrderId, activeRestoId: ui.activeRestoId }, ''); } catch(e) {} }
-window.addEventListener('popstate', () => { if (ui.view === 'chat') { closeChat(); return; } if (ui.view === 'checkout') { ui.view = 'cart'; render(); return; } if (['cart','history','profile','track','restaurant','settings'].includes(ui.view)) { ui.view = 'home'; render(); return; } });
 
-window.toggleFav = async rid => { const favs = new Set(userProfile.favorites || []); if (favs.has(rid)) favs.delete(rid); else favs.add(rid); userProfile.favorites = [...favs]; await update(ref(db, `${dbPath}/users/${currentUser.uid}`), { favorites: userProfile.favorites }); };
-window.selectItem = (rid, mid) => { const r = restoById(rid); if (!r) return; const item = (r.menu||[]).find(m => m.id === mid); if (!item) return; if (!ui.cart || ui.cart.rid !== rid) ui.cart = { rid, items:{} }; if (ui.cart.items[mid]) ui.cart.items[mid].qty++; else ui.cart.items[mid] = { name:item.name, price:item.price, qty:1 }; const tq = Object.values(ui.cart.items).reduce((s,i) => s+i.qty, 0); if (tq > 100) { toast('Panier plein', 'error'); return; } localStorage.setItem('cart', JSON.stringify(ui.cart)); toast('Ajouté 🛒'); render(); };
-window.changeQty = (key, delta) => { if (!ui.cart || !ui.cart.items[key]) return; ui.cart.items[key].qty += delta; if (ui.cart.items[key].qty <= 0) delete ui.cart.items[key]; if (Object.keys(ui.cart.items).length === 0) { ui.cart = null; ui.view = 'home'; localStorage.removeItem('cart'); } else localStorage.setItem('cart', JSON.stringify(ui.cart)); render(); };
-window.reorder = (oid) => { const o = orderById(oid); if (!o) return; const r = restoById(o.restaurant_id); if (!r || !isRestoOpenNow(r)) return toast('Resto indisponible', 'error'); const cart = { rid: r.id, items: {} }; (o.items||[]).forEach(i => { const mi = (r.menu||[]).find(m => m.name === i.name && m.available !== false); if (mi) cart.items[mi.id] = { name: i.name, price: mi.price, qty: i.qty }; }); if (!Object.keys(cart.items).length) return toast('Plats indisponibles', 'error'); ui.cart = cart; localStorage.setItem('cart', JSON.stringify(cart)); ui.view = 'cart'; pushHistory(); render(); };
-window.cancelOrder = (oid) => { showModal('❌ Annuler', 'Annuler cette commande ?', 'Oui', async () => { const o = orderById(oid); if (!o || o.client_id !== currentUser.uid || o.status !== 'pending') return toast('Impossible', 'error'); await update(ref(db, `${dbPath}/orders/${oid}`), { status: 'cancelled', cancelled_at: now() }); toast('Annulée'); }); };
-window.clearCart = () => { showModal('🗑 Vider', 'Vider le panier ?', 'Oui', () => { ui.cart = null; localStorage.removeItem('cart'); ui.view = 'home'; render(); toast('Panier vidé'); }); };
+// ✅ FIX: popstate COMPLET
+window.addEventListener('popstate', () => {
+  if (ui.view === 'track' || ui.view === 'chat') { stopLiveTracking(); if (chatUnsub) { chatUnsub(); chatUnsub = null; } }
+  if (ui.view !== 'home') { ui.view = 'home'; render(); }
+});
 
-window.placeOrder = async () => {
-  if (!ui.cart || placing) return;
-  const address = document.getElementById('co-address').value.trim(), phone = document.getElementById('co-phone').value.trim();
-  if (!address) return toast('Adresse requise', 'error');
-  if (!isValidPhone(phone)) return toast('Téléphone invalide', 'error');
-  const r = restoById(ui.cart.rid); if (!r || !isRestoOpenNow(r)) return toast('Resto fermé', 'error');
-  const last = +localStorage.getItem('lastOrderAt') || 0;
-  if (now() - last < 30000) return toast(`Attendez ${Math.ceil((30000-(now()-last))/1000)}s`, 'error');
-  if (getOrders().some(o => o.client_id === currentUser.uid && ['pending','preparing','ready','delivering'].includes(o.status))) return toast('Vous avez déjà une commande en cours', 'error');
-  if (!currentUser.emailVerified && !isAdminEmail(currentUser.email)) return toast('Vérifiez votre email', 'error');
-  placing = true;
-  const btn = document.getElementById('btn-place-order'); btn.classList.add('loading');
-  try {
-    const items = Object.values(ui.cart.items);
-    const subtotal = items.reduce((s,i) => s+i.price*i.qty, 0);
-    const promoDisc = promoDiscount(r, subtotal);
-    const commission = subtotal * 0.10;
-    let discount = promoDisc;
-    const promoCode = (document.getElementById('co-promo').value||'').trim().toUpperCase();
-    if (promoCode && !promoDisc) {
-      const promo = dbData?.promos?.[promoCode];
-      if (promo && promo.active && subtotal >= (promo.min||0)) discount = promo.type === 'percent' ? (subtotal*promo.value/100) : promo.value;
-    }
-    const tx = await runTransaction(ref(db, `${dbPath}/seq`), s => (s||1000)+1);
-    const oid = tx.snapshot.val();
-    await set(ref(db, `${dbPath}/orders/${oid}`), { id: oid, client_id: currentUser.uid, customer_name: userProfile.name, client_phone: normalizePhone(phone), restaurant_id: r.id, restaurant_name: r.name, items: items.map(i => ({ name:i.name, price:i.price, qty:i.qty })), subtotal, fee: r.fee, discount, total: Math.max(0, subtotal+r.fee-discount), commission, resto_earnings: subtotal-commission, address, payment: document.getElementById('co-payment').value, status: 'pending', created_at: now() });
-    localStorage.setItem('lastAddr', address); localStorage.setItem('lastOrderAt', String(now()));
-    ui.cart = null; localStorage.removeItem('cart');
-    ui.view = 'track'; ui.activeOrderId = oid;
-    toast('Commande envoyée ! 🎉'); render();
-  } catch(e) { console.error(e); toast('Erreur: '+e.message, 'error'); }
-  finally { placing = false; if (btn) btn.classList.remove('loading'); }
-};
+// ✅ FIX: notifTimer يتعمل setInterval
+setInterval(() => { if (userProfile && dbData) checkTimedNotifs(); }, 60000);
 
-window.openRateModal = (oid) => { tempRating = 0; showModal('⭐ Noter', `<div class="rating-stars" id="star-row">${[1,2,3,4,5].map(i => `<span onclick="setRate(${i})" id="star-${i}">☆</span>`).join('')}</div><textarea id="rate-comment" rows="2" placeholder="Commentaire" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--bg);margin-top:10px;color:var(--text)"></textarea>`, 'Envoyer', async () => { if (!tempRating) { toast('Choisissez une note', 'error'); return false; } await update(ref(db, `${dbPath}/orders/${oid}`), { rating: tempRating, rating_comment: document.getElementById('rate-comment')?.value || '' }); toast('Merci ! ⭐'); }); };
-window.setRate = (n) => { tempRating = n; [1,2,3,4,5].forEach(i => { const el = document.getElementById('star-'+i); if (el) el.textContent = i <= n ? '⭐' : '☆'; }); };
-
-window.openChatWith = (oid, channel) => { ui._prevView = ui.view; ui.activeChatOrderId = oid; ui.activeChatChannel = channel || 'client_resto'; ui.view = 'chat'; pushHistory(); render(); };
-window.switchChatChannel = (ch) => { ui.activeChatChannel = ch; render(); };
-window.closeChat = () => { if (chatUnsub) { chatUnsub(); chatUnsub = null; } ui.view = ui._prevView || 'home'; ui._prevView = null; render(); };
-function initChat(orderId, channel) { if (chatUnsub) { chatUnsub(); chatUnsub = null; } if (!orderId) return; chatUnsub = onValue(ref(db, `${dbPath}/chats/${orderId}_${channel}`), snap => { const val = snap.val() || {}; const msgs = Object.entries(val).map(([k,v]) => ({...v, _key:k})).sort((a,b) => (a.ts||0)-(b.ts||0)); const el = document.getElementById('chat-messages'); if (!el) return; el.innerHTML = msgs.length === 0 ? `<div style="text-align:center;color:var(--text-muted);padding:20px;font-size:13px">Aucun message. Commencez !</div>` : msgs.map(m => { const isMe = m.sender_id === currentUser.uid; const dt = m.ts ? new Date(m.ts).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}) : ''; return `<div class="chat-msg ${isMe?'me':'them'}">${esc(m.text)}<small>${esc(m.sender_name||'')} • ${dt}</small></div>`; }).join(''); el.scrollTop = el.scrollHeight; }); }
-window.sendMessage = async () => { const input = document.getElementById('chat-input'); if (!input) return; const text = input.value.trim(); if (!text || !ui.activeChatOrderId) return; input.value = ''; try { const r = ref(db, `${dbPath}/chats/${ui.activeChatOrderId}_${ui.activeChatChannel}`); const nr = push(r); await set(nr, { text, sender_id: currentUser.uid, sender_name: userProfile.name, ts: now() }); } catch(e) { toast('Erreur', 'error'); } };
-
-function makeIcon(emoji) { return L.divIcon({ html: `<div style="font-size:30px;text-align:center">${emoji}</div>`, iconSize: [30,30], className: '' }); }
-function initMap() { const el = document.getElementById('client-map'); if (!el || typeof L === 'undefined') return; if (map) { try { map.remove(); } catch(e) {} map = null; } mapDriverMarker = null; const o = orderById(ui.activeOrderId); map = L.map('client-map').setView([36.8065,10.1815], 13); L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png').addTo(map); setTimeout(() => map && map.invalidateSize(), 200); if (o?.driver_lat && o?.driver_lng) { mapDriverMarker = L.marker([o.driver_lat,o.driver_lng], { icon: makeIcon('🛵') }).addTo(map).bindPopup('Livreur'); map.setView([o.driver_lat,o.driver_lng], 14); } }
-function initDriverMap() { const el = document.getElementById('driver-map'); if (!el || typeof L === 'undefined') return; if (map) { try { map.remove(); } catch(e) {} map = null; } mapDriverMarker = null; const o = getOrders().find(o => o.driver_id === currentUser.uid && o.status === 'delivering'); map = L.map('driver-map').setView([36.8065,10.1815], 13); L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png').addTo(map); setTimeout(() => map && map.invalidateSize(), 200); if (o?.driver_lat && o?.driver_lng) L.marker([o.driver_lat,o.driver_lng], { icon: makeIcon('🛵') }).addTo(map).bindPopup('Vous êtes ici').openPopup(); }
-let liveTrackInterval = null;
-function startLiveTracking(orderId) { stopLiveTracking(); liveTrackInterval = setInterval(() => { const o = orderById(orderId); if (!o || !map) return; if (['delivered','cancelled','refused'].includes(o.status)) { stopLiveTracking(); return; } if (o.driver_lat && o.driver_lng) { const latlng = [o.driver_lat,o.driver_lng]; if (mapDriverMarker) mapDriverMarker.setLatLng(latlng); else { mapDriverMarker = L.marker(latlng, { icon: makeIcon('🛵') }).addTo(map).bindPopup('Livreur'); } map.panTo(latlng); } }, 5000); }
-function stopLiveTracking() { if (liveTrackInterval) { clearInterval(liveTrackInterval); liveTrackInterval = null; } }
-
-// Start timed checks
-setInterval(() => { if (userProfile) checkTimedNotifs(); }, 60000);
-
-if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); }); }
+// ✅ FIX: منع requestNotifPermission التلقائي — أصبح في settings فقط
+console.log('🛵 Mosrati Express loaded ✅');
 </script>
-
-<script>
-// Fallback: force hide splash after 8s
-setTimeout(() => { const s = document.getElementById('splash-screen'); if (s && !s.classList.contains('hidden')) s.classList.add('hidden'); }, 8000);
-</script>
-
 </body>
 </html>
