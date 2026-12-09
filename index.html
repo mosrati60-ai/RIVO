@@ -148,7 +148,6 @@ input,select,textarea{font-family:inherit;font-size:15px;user-select:text;backgr
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getDatabase, ref, onValue, set, runTransaction, update } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, sendEmailVerification } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
 
 const firebaseConfig = {
   apiKey:"AIzaSyDktgkcprfcndIW1CFRVjhvPr5bf0AHIVM", authDomain:"taxi-motor-120b3.firebaseapp.com",
@@ -158,7 +157,6 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 const auth = getAuth(app);
-const storage = getStorage(app);
 const dbPath = 'mosrati_express_data';
 
 let currentUser = null, userProfile = null, dbData = null;
@@ -880,14 +878,33 @@ window.restoAction = async (oid, status) => {
   catch(e){ toast('Erreur', 'error'); }
 };
 
+// ==========================================
+// NEW CLOUDINARY UPLOAD FUNCTION
+// ==========================================
 async function uploadMenuImage(rid, file) {
   if (!file) return null;
   if (file.size > 2*1024*1024) throw new Error('Max 2MB');
-  const path = `menu/${rid}/${Date.now()}_${file.name}`;
-  const sRef = storageRef(storage, path);
-  await uploadBytes(sRef, file);
-  return await getDownloadURL(sRef);
+  
+  const formData = new FormData();
+  formData.append('file', file);
+  formData.append('upload_preset', 'mosrati_upload');
+
+  try {
+    // Cloud Name: kei9kyrd
+    const res = await fetch(`https://api.cloudinary.com/v1_1/kei9kyrd/image/upload`, {
+      method: 'POST',
+      body: formData
+    });
+    
+    if (!res.ok) throw new Error('فشل رفع الصورة');
+    const data = await res.json();
+    return data.secure_url;
+  } catch (err) {
+    console.error(err);
+    throw new Error('مشكل في الاتصال بـ Cloudinary');
+  }
 }
+// ==========================================
 
 window.addMenuItem = rid => {
   const html = `<div class="field"><label>Nom *</label><input id="nm-name"></div>
