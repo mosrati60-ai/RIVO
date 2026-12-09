@@ -55,7 +55,8 @@ body.dark .notif-item.unread{background:rgba(255,107,0,.1)}
 .notif-desc{font-size:12px;color:var(--text-muted);line-height:1.4}
 .notif-time{font-size:10px;color:var(--text-muted);margin-top:5px;font-weight:600}
 .notif-empty{padding:40px 20px;text-align:center;color:var(--text-muted);font-size:13px}
-.wrap{max-width:1080px;margin:0 auto;padding:24px 20px;animation:fadeIn .4s}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 20px}
+.wrap.animate{animation:fadeIn .4s}
 @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 .hero{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;border-radius:var(--radius);padding:32px 24px;margin-bottom:20px;position:relative;overflow:hidden;box-shadow:var(--shadow-md)}
 .hero:after{content:"🛵";position:absolute;right:-10px;bottom:-20px;font-size:140px;opacity:.05;transform:rotate(-10deg)}
@@ -117,7 +118,7 @@ html[dir="rtl"] .input-icon-wrap input{padding-left:16px !important;padding-righ
 .password-toggle{position:absolute;right:16px;cursor:pointer;font-size:18px;color:var(--text-muted);z-index:2;padding:5px}
 html[dir="rtl"] .password-toggle{right:auto;left:16px}
 .panel{background:var(--card);border-radius:var(--radius);padding:24px;margin-bottom:20px;box-shadow:var(--shadow-sm);border:1px solid var(--border)}
-.ordercard{background:var(--card);border-radius:var(--radius);padding:20px;margin-bottom:16px;box-shadow:var(--shadow-sm);border:1px solid var(--border);border-left:4px solid var(--primary);transition:.2s}
+.ordercard{background:var(--card);border-radius:var(--radius);padding:20px;margin-bottom:16px;box-shadow:var(--shadow-sm);border:1px solid var(--border);border-left:4px solid var(--primary)}
 html[dir="rtl"] .ordercard{border-left:1px solid var(--border);border-right:4px solid var(--primary)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin-bottom:24px}
 .stat{background:var(--card);border-radius:var(--radius);padding:24px 20px;text-align:center;box-shadow:var(--shadow-sm);border:1px solid var(--border)}
@@ -248,7 +249,12 @@ body.dark .flash-deal .fd-info small{color:#fcd34d}
 <div class="notif-panel" id="notif-panel">
   <div class="notif-header"><span>🔔 Notifications</span><button onclick="clearNotifs()" style="font-size:11px;color:var(--primary);font-weight:700">Tout effacer</button></div>
   <div id="notif-list"><div class="notif-empty">Aucune notification</div></div>
-  <script type="module">
+</div>
+
+<div class="toast" id="toast"><span class="t-icon"></span><span class="t-text"></span></div>
+<div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal-box" onclick="event.stopPropagation()"><h3 id="modal-title">Titre</h3><div id="modal-desc" style="margin:10px 0 20px;color:var(--text-muted)">Desc</div><div class="modal-btns"><button type="button" class="btn outline" onclick="closeModal()">Annuler</button><button type="button" class="btn red" id="modal-confirm">Confirmer</button></div></div></div>
+
+<script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getDatabase, ref, onValue, set, runTransaction, update, push, remove } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, sendEmailVerification, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
@@ -276,7 +282,6 @@ document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
 document.documentElement.lang = currentLang;
 const t = (key) => I18N[currentLang]?.[key] || I18N['fr'][key] || key;
 
-// === SPLASH FIX ===
 const SPLASH_MIN_MS = 2500;
 const _splashStart = Date.now();
 let _splashHideScheduled = false;
@@ -297,7 +302,7 @@ window.setLanguage = (lang) => {
   currentLang = lang; localStorage.setItem('appLang', lang);
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   document.documentElement.lang = lang;
-  render(); toast(I18N[lang].language + ' changé ✅');
+  render(true); toast(I18N[lang].language + ' changé ✅');
 };
 
 let currentUser = null, userProfile = null, dbData = null;
@@ -308,6 +313,12 @@ let ordersCache = null, ordersCacheVersion = -1, dbVersion = 0;
 let lastCheckedStatus = {};
 let notifTimer = null;
 let liveTrackingUnsub = null;
+
+// ✅ RENDER STATE (fix admin dancing)
+let _lastStateHash = '';
+let _lastNavKey = '';
+let _renderScheduled = false;
+let _pendingForceRender = false;
 
 const defaultNotifPrefs = { orderUpdates:true, newOrders:true, availableOrders:true, promos:true, announcements:true, ratingReminder:true, orderDelayed:true, sound:true };
 let notifPrefs = { ...defaultNotifPrefs, ...JSON.parse(localStorage.getItem('notifPrefs') || '{}') };
@@ -467,11 +478,11 @@ onAuthStateChanged(auth, user => {
       const logoEl = document.querySelector('.brand .logo'); if (logoEl) { logoEl.innerHTML = '🛵'; logoEl.style.fontSize = '22px'; }
       if (userProfile.role === 'restaurant') { const c = getOrders().filter(o => o.restaurant_id === userProfile.restaurant_id && o.status === 'pending').length; if (c > lastMyOrdersCount && lastMyOrdersCount !== 0) playBeep(); lastMyOrdersCount = c; }
       checkNotifTriggers(prevData);
-      render();
+      scheduleRender();  // ✅ debounced
       updateNotifUI();
     }, (err) => { console.error(err); $('#auth-screen').style.display='flex'; $('#app-container').style.display='none'; $('#auth-error').textContent='Erreur de connexion'; hideSplash(); });
   } else {
-    currentUser=null; userProfile=null; dbData=null; ordersCache=null; ordersCacheVersion=-1; lastCheckedStatus={};
+    currentUser=null; userProfile=null; dbData=null; ordersCache=null; ordersCacheVersion=-1; lastCheckedStatus={}; _lastStateHash=''; _lastNavKey='';
     if (driverWatchId) { navigator.geolocation.clearWatch(driverWatchId); driverWatchId=null; }
     if (chatUnsub) { chatUnsub(); chatUnsub=null; }
     if (liveTrackingUnsub) { liveTrackingUnsub(); liveTrackingUnsub=null; }
@@ -488,7 +499,7 @@ function checkNotifTriggers(prevData) {
     getOrders().filter(o => o.client_id === uid).forEach(o => {
       const prev = lastCheckedStatus['o_'+o.id];
       if (prev && prev !== o.status) {
-        const m = { preparing:['Commande acceptée ✅',`Resto ${o.restaurant_name} 9bel #${o.id}`,'👨‍🍳'], ready:['Commande prête 🍽️',`#${o.id} testanna livreur`,'✅'], delivering:['Livreur fi triq 🛵',`${o.driver_name||'Livreur'} jeb #${o.id}`,'🛵'], delivered:['Commande wselt 🎉',`#${o.id} wselt!`,'🏠'], refused:['Commande refusée ❌',`#${o.id} tle3t`,'❌'], cancelled:['Commande annulée ❌',`#${o.id} tle3t`,'❌'] };
+        const m = { preparing:['Commande acceptée ✅',`#${o.id} acceptée`,'👨‍🍳'], ready:['Commande prête 🍽️',`#${o.id} prête`,'✅'], delivering:['Livreur en route 🛵',`#${o.id} en livraison`,'🛵'], delivered:['Commande livrée 🎉',`#${o.id} livrée!`,'🏠'], refused:['Commande refusée ❌',`#${o.id} refusée`,'❌'], cancelled:['Commande annulée ❌',`#${o.id} annulée`,'❌'] };
         if (m[o.status]) addNotif(m[o.status][0], m[o.status][1], m[o.status][2], { action:'track', actionData:o.id });
       }
       lastCheckedStatus['o_'+o.id] = o.status;
@@ -541,7 +552,7 @@ function checkTimedNotifs() {
     getOrders().filter(o => o.client_id === uid).forEach(o => {
       if (o.status === 'delivered' && !o.rating) {
         const age = Date.now() - (o.delivered_at||o.created_at||0); const key = 'rate_'+o.id;
-        if (age > 30*60000 && !lastCheckedStatus[key]) { lastCheckedStatus[key]=true; addNotif('⭐ Notez votre commande', `#${o.id} wselt, 3tiha nota`, '⭐', { action:'track', actionData:o.id }); }
+        if (age > 30*60000 && !lastCheckedStatus[key]) { lastCheckedStatus[key]=true; addNotif('⭐ Notez votre commande', `#${o.id} livrée, notez-la`, '⭐', { action:'track', actionData:o.id }); }
       }
     });
   }
@@ -556,10 +567,94 @@ function getSeedData() {
   ].forEach(x => res[x.id] = x);
   return { users:{}, restaurants:res, orders:{}, seq:1000, chats:{}, maintenance:false, promos:{ 'WELCOME':{code:'WELCOME',type:'percent',value:10,min:20,active:true} }, ads:{} };
 }
-    function render() {
+
+// ✅ حساب hash باش نتجنبو الرسم الزايد
+function computeStateHash() {
+  if (!userProfile) return '';
+  const p = [ui.view, ui.adminTab, ui.restoTab, ui.menuCat, ui.foodCat, ui.search];
+  if (ui.cart) p.push(JSON.stringify(ui.cart));
+  if (ui.activeRestoId) p.push(ui.activeRestoId);
+  if (ui.activeOrderId) p.push(ui.activeOrderId);
+  if (ui.activeChatOrderId) p.push(ui.activeChatOrderId + ui.activeChatChannel);
+
+  if (ui.view === 'home') {
+    p.push(getRestos().map(r => r.id + ':' + (r.isOpen?1:0) + ':' + (r.isApproved===false?0:1) + ':' + (hasPromo(r)?1:0)).join(','));
+  }
+  if (ui.view === 'restaurant' && ui.activeRestoId) {
+    const r = restoById(ui.activeRestoId);
+    if (r) p.push(r.id + ':' + (r.isOpen?1:0) + ':' + (r.menu||[]).map(m=>m.id+m.price+m.available).join(','));
+  }
+  if (ui.view === 'track' && ui.activeOrderId) {
+    const o = orderById(ui.activeOrderId);
+    if (o) p.push(o.status + ':' + (o.driver_lat||'') + ':' + (o.driver_lng||'') + ':' + (o.rating||0));
+  }
+  if (ui.view === 'history') {
+    p.push(getOrders().filter(o => o.client_id === currentUser?.uid).map(o => o.id + ':' + o.status + ':' + (o.rating||0)).join(','));
+  }
+  if (userProfile.role === 'restaurant' && userProfile.restaurant_id) {
+    const orders = getOrders().filter(o => o.restaurant_id === userProfile.restaurant_id);
+    p.push('r:' + orders.slice(0,30).map(o => o.id + ':' + o.status + ':' + (o.driver_name||'')).join(','));
+  }
+  if (userProfile.role === 'livreur') {
+    const my = getOrders().filter(o => o.driver_id === currentUser?.uid);
+    const av = getOrders().filter(o => o.status === 'ready' && !o.driver_id);
+    p.push('lv:' + my.map(o=>o.id+o.status).join(',') + '|av:' + av.map(o=>o.id).join(','));
+  }
+  if (userProfile.role === 'admin') {
+    const users = getUsers(), restos = getRestos(), orders = getOrders();
+    p.push('u:' + users.length);
+    if (ui.adminTab === 'overview' || ui.adminTab === 'restaurants') {
+      p.push('r:' + restos.map(r => r.id + ':' + (r.isApproved===false?0:1) + ':' + (r.featured?1:0)).join(','));
+    }
+    if (ui.adminTab === 'overview' || ui.adminTab === 'orders') {
+      p.push('o:' + orders.slice(0,30).map(o => o.id + ':' + o.status).join(','));
+    }
+    if (ui.adminTab === 'livreurs') {
+      p.push('lv:' + users.filter(u=>u.role==='livreur').map(u=>u.id+':'+(u.isApproved===false?0:1)).join(','));
+    }
+    if (ui.adminTab === 'ads') {
+      p.push('ads:' + Object.values(dbData?.ads||{}).map(a=>a.id+':'+(a.active!==false?1:0)).join(','));
+    }
+    if (ui.adminTab === 'promos') {
+      p.push('pr:' + Object.entries(dbData?.promos||{}).map(([k,v])=>k+':'+(v.active?1:0)).join(','));
+    }
+  }
+  return p.join('|');
+}
+
+// ✅ render المصلّحة - ما ترقصش
+function render(force = false) {
   if (!userProfile) return;
-  if (dbData?.maintenance && userProfile.role !== 'admin') { $('#app').innerHTML = `<div class="wrap"><div class="empty-state"><div class="empty-icon">🛠️</div><h2>Maintenance</h2><p>Revenez plus tard.</p></div></div>`; $('#bottom-nav').innerHTML=''; return; }
-  const y = window.scrollY; let html = '';
+
+  // ✅ ما نرندرش إذا المستخدم يكتب في input
+  const active = document.activeElement;
+  const isTyping = active && ['INPUT','TEXTAREA','SELECT'].includes(active.tagName)
+    && active.id !== 'search'
+    && $('#app')?.contains(active);
+  if (isTyping && !force) return;
+
+  // ✅ ما نرندرش إذا ما تبدل شيء
+  const navKey = ui.view + '|' + ui.adminTab + '|' + (ui.activeRestoId||'') + '|' + (ui.activeOrderId||'') + '|' + (ui.activeChatOrderId||'');
+  const isNavigation = navKey !== _lastNavKey;
+  const hash = computeStateHash();
+
+  if (!force && !isNavigation && hash === _lastStateHash) return;
+
+  _lastStateHash = hash;
+  _lastNavKey = navKey;
+
+  const y = window.scrollY;
+  const activeId = active?.id;
+  const selStart = active?.selectionStart;
+
+  // maintenance
+  if (dbData?.maintenance && userProfile.role !== 'admin') {
+    $('#app').innerHTML = `<div class="wrap${isNavigation?' animate':''}"><div class="empty-state"><div class="empty-icon">🛠️</div><h2>Maintenance</h2><p>Revenez plus tard.</p></div></div>`;
+    $('#bottom-nav').innerHTML = '';
+    return;
+  }
+
+  let html = '';
   if (ui.view === 'chat') { html = renderChatPage(); $('#bottom-nav').innerHTML = ''; }
   else if (userProfile.role === 'client') {
     if (ui.view === 'restaurant') html = renderRestoPage();
@@ -578,13 +673,41 @@ function getSeedData() {
     else if (userProfile.role === 'admin') html = renderAdmin();
     else html = renderHome();
   }
-  const activeId = document.activeElement?.id, selStart = document.activeElement?.selectionStart;
+
+  // ✅ إذا ماهيش تنقل، نحيدو animation قبل ما نحطو HTML
+  if (!isNavigation) html = html.replace('class="wrap"', 'class="wrap no-anim"');
+  else html = html.replace('class="wrap"', 'class="wrap animate"');
+
   $('#app').innerHTML = html;
-  if (activeId) { const el = document.getElementById(activeId); if (el) { el.focus(); if (selStart !== null && el.setSelectionRange) el.setSelectionRange(selStart, selStart); } }
+
+  // استرجاع focus
+  if (activeId) {
+    const el = document.getElementById(activeId);
+    if (el) {
+      el.focus();
+      if (selStart !== null && el.setSelectionRange) { try { el.setSelectionRange(selStart, selStart); } catch(e) {} }
+    }
+  }
+
+  // استرجاع scroll
+  requestAnimationFrame(() => { window.scrollTo(0, y); });
+
+  // chat / map
   if (ui.view === 'chat') initChat(ui.activeChatOrderId, ui.activeChatChannel);
   if (ui.view === 'track') { setTimeout(initMap, 100); startLiveTracking(ui.activeOrderId); } else stopLiveTracking();
   if (userProfile.role === 'livreur') setTimeout(initDriverMap, 100);
-  window.scrollTo(0, y);
+}
+
+// ✅ debounce
+function scheduleRender(force = false) {
+  if (force) _pendingForceRender = true;
+  if (_renderScheduled) return;
+  _renderScheduled = true;
+  setTimeout(() => {
+    _renderScheduled = false;
+    const f = _pendingForceRender; _pendingForceRender = false;
+    render(f);
+  }, 200);
 }
 
 function renderBottomNav() {
@@ -639,7 +762,7 @@ window.toggleFav = async (rid) => {
   const newFavs = favs.includes(rid) ? favs.filter(f => f !== rid) : [...favs, rid];
   userProfile.favorites = newFavs;
   await update(ref(db, `${dbPath}/users/${currentUser.uid}`), { favorites: newFavs }).catch(() => {});
-  render();
+  render(true);
 };
 
 function renderRestoPage() {
@@ -666,7 +789,7 @@ window.selectItem = (rid, mid) => {
   if (ui.cart && ui.cart.rid !== rid) {
     showModal('🛒 Nouveau panier', 'Votre panier contient des articles d\'un autre restaurant. Voulez-vous le remplacer ?', 'Oui', () => {
       ui.cart = { rid, items: { [mid]: { ...item, qty: 1 } } };
-      localStorage.setItem('cart', JSON.stringify(ui.cart)); render(); toast('Ajouté ✅');
+      localStorage.setItem('cart', JSON.stringify(ui.cart)); render(true); toast('Ajouté ✅');
     });
     return;
   }
@@ -674,18 +797,18 @@ window.selectItem = (rid, mid) => {
   if (ui.cart.items[mid]) ui.cart.items[mid].qty++;
   else ui.cart.items[mid] = { ...item, qty: 1 };
   localStorage.setItem('cart', JSON.stringify(ui.cart));
-  toast('Ajouté au panier ✅'); render();
+  toast('Ajouté au panier ✅'); render(true);
 };
 
 window.changeQty = (key, delta) => {
   if (!ui.cart || !ui.cart.items[key]) return;
   ui.cart.items[key].qty += delta;
   if (ui.cart.items[key].qty <= 0) delete ui.cart.items[key];
-  if (!Object.keys(ui.cart.items).length) { ui.cart = null; localStorage.removeItem('cart'); render(); return; }
-  localStorage.setItem('cart', JSON.stringify(ui.cart)); render();
+  if (!Object.keys(ui.cart.items).length) { ui.cart = null; localStorage.removeItem('cart'); render(true); return; }
+  localStorage.setItem('cart', JSON.stringify(ui.cart)); render(true);
 };
 
-window.clearCart = () => { ui.cart = null; localStorage.removeItem('cart'); render(); toast('Panier vidé'); };
+window.clearCart = () => { ui.cart = null; localStorage.removeItem('cart'); render(true); toast('Panier vidé'); };
 
 function renderCartPage() {
   if (!ui.cart || !Object.keys(ui.cart.items).length) return `<div class="wrap"><div class="empty-state"><div class="empty-icon">🛒</div><h2>${t('cart')} vide</h2><button class="btn" onclick="goHome()">${t('home')}</button></div></div>`;
@@ -793,7 +916,7 @@ function renderTrackPage() {
 window.cancelOrder = (oid) => {
   showModal('❌ Annuler', 'Voulez-vous annuler cette commande ?', 'Oui', async () => {
     await update(ref(db, `${dbPath}/orders/${oid}`), { status: 'cancelled', cancelled_at: now() });
-    toast('Annulée'); render();
+    toast('Annulée'); render(true);
   });
 };
 
@@ -802,7 +925,7 @@ window.openRateModal = (oid) => {
   showModal('⭐ Noter la commande', `<div class="rating-stars" id="rating-stars">${[1,2,3,4,5].map(i => `<span onclick="setRating(${i})" style="cursor:pointer">☆</span>`).join('')}</div>`, 'Envoyer', async () => {
     if (!tempRating) { toast('Choisissez une note', 'error'); return false; }
     await update(ref(db, `${dbPath}/orders/${oid}`), { rating: tempRating, rated_at: now() });
-    toast('Merci ! ✅'); render();
+    toast('Merci ! ✅'); render(true);
   });
 };
 window.setRating = (n) => {
@@ -829,10 +952,10 @@ function renderChatPage() {
 
 window.openChatWith = (oid, channel) => {
   ui.activeChatOrderId = oid; ui.activeChatChannel = channel || 'client_resto';
-  ui.view = 'chat'; render();
+  ui.view = 'chat'; render(true);
 };
-window.closeChat = () => { if (chatUnsub) { chatUnsub(); chatUnsub = null; } ui.view = 'track'; render(); };
-window.switchChatChannel = (ch) => { ui.activeChatChannel = ch; if (chatUnsub) chatUnsub(); initChat(ui.activeChatOrderId, ch); render(); };
+window.closeChat = () => { if (chatUnsub) { chatUnsub(); chatUnsub = null; } ui.view = 'track'; render(true); };
+window.switchChatChannel = (ch) => { ui.activeChatChannel = ch; if (chatUnsub) chatUnsub(); render(true); initChat(ui.activeChatOrderId, ch); };
 
 function initChat(oid, channel) {
   if (!oid) return;
@@ -893,10 +1016,9 @@ function renderSettings() {
     <button class="btn outline" onclick="clearNotifs()">🗑 Effacer notifications</button>
   </div>`;
 }
-window.togglePref = (key) => { notifPrefs[key] = !notifPrefs[key]; localStorage.setItem('notifPrefs', JSON.stringify(notifPrefs)); render(); toast(notifPrefs[key] ? 'Activé ✅' : 'Désactivé'); };
+window.togglePref = (key) => { notifPrefs[key] = !notifPrefs[key]; localStorage.setItem('notifPrefs', JSON.stringify(notifPrefs)); render(true); toast(notifPrefs[key] ? 'Activé ✅' : 'Désactivé'); };
 window.copyReferral = async () => { try { await navigator.clipboard.writeText(userProfile.referralCode||''); toast('Code copié ✅'); } catch { toast('Impossible', 'error'); } };
 
-// ===== MAPS =====
 function initMap() {
   const el = document.getElementById('client-map'); if (!el || !window.L) return;
   if (map) { try { map.remove(); } catch(e) {} map = null; }
@@ -935,7 +1057,8 @@ function startLiveTracking(oid) {
   });
 }
 function stopLiveTracking() { if (liveTrackingUnsub) { liveTrackingUnsub(); liveTrackingUnsub = null; } }
-    function renderRestoDash() {
+
+function renderRestoDash() {
   const rid = userProfile.restaurant_id;
   const r = restoById(rid);
   if (!r) return `<div class="wrap"><div class="empty-state"><div class="empty-icon">🍽</div><h2>Restaurant introuvable</h2></div></div>`;
@@ -998,8 +1121,8 @@ function renderRestoMenu(r) {
 }
 
 window.setRestoTab = t => { ui.restoTab = t; render(); };
-window.toggleRestoOpen = async () => { const r = restoById(userProfile.restaurant_id); await update(ref(db, `${dbPath}/restaurants/${userProfile.restaurant_id}`), { isOpen: !r.isOpen }); toast('Statut mis à jour'); };
-window.restoAction = async (oid, status) => { const o = orderById(oid); if (!o || o.restaurant_id !== userProfile.restaurant_id) return toast('Non autorisé', 'error'); await update(ref(db, `${dbPath}/orders/${oid}`), { status, ['status_'+status+'_at']: now() }); toast('Commande: '+status); };
+window.toggleRestoOpen = async () => { const r = restoById(userProfile.restaurant_id); await update(ref(db, `${dbPath}/restaurants/${userProfile.restaurant_id}`), { isOpen: !r.isOpen }); toast('Statut mis à jour'); render(true); };
+window.restoAction = async (oid, status) => { const o = orderById(oid); if (!o || o.restaurant_id !== userProfile.restaurant_id) return toast('Non autorisé', 'error'); await update(ref(db, `${dbPath}/orders/${oid}`), { status, ['status_'+status+'_at']: now() }); toast('Commande: '+status); render(true); };
 
 window.restoAddItem = () => {
   _pendingImgUrl = null;
@@ -1009,7 +1132,7 @@ window.restoAddItem = () => {
     const r = restoById(userProfile.restaurant_id);
     const menu = [...(r.menu||[]), { id: userProfile.restaurant_id + '_' + Date.now(), name, price, cat, available: true, img: _pendingImgUrl || null }];
     await update(ref(db, `${dbPath}/restaurants/${userProfile.restaurant_id}`), { menu });
-    toast('Plat ajouté ✅');
+    toast('Plat ajouté ✅'); render(true);
   });
 };
 
@@ -1020,11 +1143,11 @@ window.restoEditItem = (mid) => {
     const name = document.getElementById('mi-name').value.trim(), price = +document.getElementById('mi-price').value, cat = document.getElementById('mi-cat').value.trim() || 'Général';
     if (!name || !price || price <= 0 || price > MAX_PRICE) { toast('Invalide', 'error'); return false; }
     const menu = (r.menu||[]).map(m => m.id === mid ? {...m, name, price, cat, img: _pendingImgUrl} : m);
-    await update(ref(db, `${dbPath}/restaurants/${userProfile.restaurant_id}`), { menu }); toast('Modifié ✅');
+    await update(ref(db, `${dbPath}/restaurants/${userProfile.restaurant_id}`), { menu }); toast('Modifié ✅'); render(true);
   });
 };
-window.restoDeleteItem = async (mid) => { const r = restoById(userProfile.restaurant_id); const menu = (r.menu||[]).filter(m => m.id !== mid); await update(ref(db, `${dbPath}/restaurants/${userProfile.restaurant_id}`), { menu }); toast('Supprimé'); };
-window.restoToggleItem = async (mid) => { const r = restoById(userProfile.restaurant_id); const menu = (r.menu||[]).map(m => m.id === mid ? {...m, available: !m.available} : m); await update(ref(db, `${dbPath}/restaurants/${userProfile.restaurant_id}`), { menu }); };
+window.restoDeleteItem = async (mid) => { const r = restoById(userProfile.restaurant_id); const menu = (r.menu||[]).filter(m => m.id !== mid); await update(ref(db, `${dbPath}/restaurants/${userProfile.restaurant_id}`), { menu }); toast('Supprimé'); render(true); };
+window.restoToggleItem = async (mid) => { const r = restoById(userProfile.restaurant_id); const menu = (r.menu||[]).map(m => m.id === mid ? {...m, available: !m.available} : m); await update(ref(db, `${dbPath}/restaurants/${userProfile.restaurant_id}`), { menu }); render(true); };
 window.saveRestoHours = async () => { const o = document.getElementById('resto-open-time').value, c = document.getElementById('resto-close-time').value; if (!o || !c) return toast('Remplir les heures', 'error'); await update(ref(db, `${dbPath}/restaurants/${userProfile.restaurant_id}`), { openTime: o, closeTime: c }); toast('Enregistré ✅'); };
 
 window.createRestoPromo = () => {
@@ -1032,10 +1155,10 @@ window.createRestoPromo = () => {
     const type = document.getElementById('pr-type').value, value = +document.getElementById('pr-value').value, minOrder = +document.getElementById('pr-min').value || 0, hours = +document.getElementById('pr-hours').value || 24;
     if (!value || value <= 0) { toast('Valeur invalide', 'error'); return false; }
     await update(ref(db, `${dbPath}/restaurants/${userProfile.restaurant_id}`), { promo: { type, value, minOrder, active: true, endTime: now() + hours*3600000 } });
-    toast('Flash Deal créé ⚡');
+    toast('Flash Deal créé ⚡'); render(true);
   });
 };
-window.cancelRestoPromo = async () => { await update(ref(db, `${dbPath}/restaurants/${userProfile.restaurant_id}`), { promo: null }); toast('Promo annulée'); };
+window.cancelRestoPromo = async () => { await update(ref(db, `${dbPath}/restaurants/${userProfile.restaurant_id}`), { promo: null }); toast('Promo annulée'); render(true); };
 
 function renderLivreurDash() {
   if (userProfile.isApproved === false) return `<div class="wrap"><div class="empty-state"><div class="empty-icon">⏳</div><h2>Compte en attente</h2><p>Un admin doit approuver votre compte.</p></div></div>`;
@@ -1057,18 +1180,17 @@ function renderLivreurDash() {
 window.acceptDelivery = async (oid) => {
   let ok = false;
   await runTransaction(ref(db, `${dbPath}/orders/${oid}`), o => { if (!o || o.driver_id) return o; ok = true; return { ...o, driver_id: currentUser.uid, driver_name: userProfile.name, driver_phone: userProfile.phone, status: 'delivering', accepted_at: now() }; });
-  if (ok) { startDriverTracking(oid); toast('Accepté ✅'); render(); } else toast('Déjà prise', 'error');
+  if (ok) { startDriverTracking(oid); toast('Accepté ✅'); render(true); } else toast('Déjà prise', 'error');
 };
 window.completeDelivery = async (oid) => {
   const o = orderById(oid); if (!o || o.driver_id !== currentUser.uid) return toast('Non autorisé', 'error');
   if (driverWatchId) { navigator.geolocation.clearWatch(driverWatchId); driverWatchId = null; }
   await update(ref(db, `${dbPath}/orders/${oid}`), { status: 'delivered', delivered_at: now() });
   if (typeof confetti !== 'undefined') confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
-  toast('Livrée ! 🎉'); render();
+  toast('Livrée ! 🎉'); render(true);
 };
 function startDriverTracking(oid) { if (driverWatchId) navigator.geolocation.clearWatch(driverWatchId); if (!navigator.geolocation) return; driverWatchId = navigator.geolocation.watchPosition(pos => update(ref(db, `${dbPath}/orders/${oid}`), { driver_lat: pos.coords.latitude, driver_lng: pos.coords.longitude, driver_loc_at: now() }).catch(() => {}), err => console.warn('GPS:', err.message), { enableHighAccuracy: true, maximumAge: 15000, timeout: 10000 }); }
 
-// ===== ADMIN =====
 function renderAdmin() {
   if (userProfile.role !== 'admin') return `<div class="wrap"><div class="banner error">Accès refusé</div></div>`;
   const users = getUsers(), restos = getRestos(), orders = getOrders();
@@ -1122,7 +1244,7 @@ window.adminCreateAd = () => {
     if (!title) { toast('Titre requis', 'error'); return false; }
     const id = 'ad_' + Date.now();
     await set(ref(db, `${dbPath}/ads/${id}`), { id, title, text, cta, link, grad, priority, active: true, createdAt: now() });
-    toast('Bannière créée ✅');
+    toast('Bannière créée ✅'); render(true);
   });
 };
 window.adminToggleAd = async (id) => { const a = dbData?.ads?.[id]; if (!a) return; await update(ref(db, `${dbPath}/ads/${id}`), { active: !a.active }); };
@@ -1133,13 +1255,12 @@ window.adminCreatePromo = () => {
     const code = document.getElementById('pr-code').value.trim().toUpperCase(), type = document.getElementById('pr-type').value, value = +document.getElementById('pr-value').value, min = +document.getElementById('pr-min').value || 0;
     if (!code || !value) { toast('Invalide', 'error'); return false; }
     await set(ref(db, `${dbPath}/promos/${code}`), { code, type, value, min, active: true });
-    toast('Code créé ✅');
+    toast('Code créé ✅'); render(true);
   });
 };
 window.adminTogglePromo = async (code) => { const p = dbData?.promos?.[code]; if (!p) return; await update(ref(db, `${dbPath}/promos/${code}`), { active: !p.active }); };
 window.adminDeletePromo = (code) => { showModal('🗑 Supprimer', `Code ${code} ?`, 'Oui', async () => { await set(ref(db, `${dbPath}/promos/${code}`), null); toast('Supprimé'); }); };
 
-// ===== NAVIGATION =====
 window.goHome = () => { ui.view='home'; pushHistory(); render(); };
 window.goHistory = () => { ui.view='history'; pushHistory(); render(); };
 window.goProfile = () => { ui.view='profile'; pushHistory(); render(); };
@@ -1152,21 +1273,15 @@ window.setMenuCat = cat => { ui.menuCat=cat; render(); };
 window.setFoodCat = cat => { ui.foodCat=cat; render(); };
 function pushHistory() { try { history.pushState({ view: ui.view, activeOrderId: ui.activeOrderId, activeRestoId: ui.activeRestoId }, ''); } catch(e) {} }
 
-// ✅ FIX: popstate COMPLET
 window.addEventListener('popstate', () => {
   if (ui.view === 'track' || ui.view === 'chat') { stopLiveTracking(); if (chatUnsub) { chatUnsub(); chatUnsub = null; } }
-  if (ui.view !== 'home') { ui.view = 'home'; render(); }
+  if (ui.view !== 'home') { ui.view = 'home'; render(true); }
 });
 
-// ✅ FIX: notifTimer يتعمل setInterval
+// timed notifs كل دقيقة
 setInterval(() => { if (userProfile && dbData) checkTimedNotifs(); }, 60000);
 
-// ✅ FIX: منع requestNotifPermission التلقائي — أصبح في settings فقط
 console.log('🛵 Mosrati Express loaded ✅');
 </script>
 </body>
 </html>
-</div>
-
-<div class="toast" id="toast"><span class="t-icon"></span><span class="t-text"></span></div>
-<div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal-box" onclick="event.stopPropagation()"><h3 id="modal-title">Titre</h3><div id="modal-desc" style="margin:10px 0 20px;color:var(--text-muted)">Desc</div><div class="modal-btns"><button type="button" class="btn outline" onclick="closeModal()">Annuler</button><button type="button" class="btn red" id="modal-confirm">Confirmer</button></div></div></div>
