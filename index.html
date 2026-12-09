@@ -10,18 +10,56 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 <title>Mosrati Express 🛵</title>
+
+<!-- 🔴 حط روابط الصور هنا 🔴 -->
+<script>
+  // ⚠️ بدل الروابط اللي تحت بروابط الصور متاعك
+  window.APP_LOGO_URL = "حط_رابط_اللوقو_هنا"; 
+  window.APP_BG_URL = "حط_رابط_الخلفية_هنا";
+  
+  // أيقونة المتصفح (Favicon)
+  document.write('<link rel="icon" type="image/png" href="' + window.APP_LOGO_URL + '">');
+  document.write('<link rel="apple-touch-icon" href="' + window.APP_LOGO_URL + '">');
+</script>
+<!-- 🔴 ---------------------------------- 🔴 -->
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Outfit',-apple-system,sans-serif;user-select:none;-webkit-font-smoothing:antialiased}
 :root{--primary:#ff6b00;--primary-dark:#e66000;--primary-light:#fff4e6;--bg:#f8fafc;--card:#fff;--text:#0f172a;--text-muted:#64748b;--border:#e2e8f0;--gray-l:#f1f5f9;--green:#10b981;--red:#ef4444;--blue:#3b82f6;--radius:16px;--radius-sm:12px;--shadow-sm:0 1px 3px rgba(0,0,0,0.05);--shadow-md:0 4px 6px rgba(0,0,0,0.05);--shadow-lg:0 10px 15px rgba(0,0,0,0.05);--shadow-primary:0 4px 14px rgba(255,107,0,0.25)}
 body.dark{--bg:#0f172a;--card:#1e293b;--text:#f8fafc;--text-muted:#94a3b8;--border:#334155;--gray-l:#334155;--primary-light:#422006}
 body{background:var(--bg);color:var(--text);-webkit-tap-highlight-color:transparent;padding-bottom:100px;overflow-x:hidden;line-height:1.5;transition:background .3s,color .3s}
 html[dir="rtl"] body{font-family:'Tajawal',sans-serif}
+
+/* 🖼️ الخلفية الجديدة */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: var(--app-bg-image);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  opacity: 0.08; /* شفافية الخلفية باش ما تغطيش الكلام */
+  pointer-events: none;
+  z-index: -1;
+}
+body.dark::before {
+  opacity: 0.15;
+}
+
+/* 🖼️ اللوقو */
+.app-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: inherit;
+}
 #splash-screen{position:fixed;inset:0;background:var(--bg);z-index:99999;transition:opacity .6s,visibility .6s;display:flex;align-items:center;justify-content:center;flex-direction:column}
 body.dark #splash-screen{background:#0f172a}
 #splash-screen.hidden{opacity:0;visibility:hidden;pointer-events:none}
 .brand-logo-anim{display:flex;flex-direction:column;align-items:center;gap:16px;animation:logoPop .8s}
 @keyframes logoPop{0%{transform:scale(.8);opacity:0}100%{transform:scale(1);opacity:1}}
-.logo-icon{width:80px;height:80px;border-radius:24px;background:linear-gradient(135deg,var(--primary),#ff9d4d);color:#fff;display:grid;place-items:center;font-size:40px;font-weight:900;box-shadow:var(--shadow-primary)}
+.logo-icon{width:120px;height:120px;border-radius:24px;background:transparent;color:#fff;display:grid;place-items:center;font-size:40px;font-weight:900;box-shadow:var(--shadow-primary);overflow:hidden;padding:10px}
 .logo-text{font-size:32px;font-weight:900;letter-spacing:-1px;color:var(--text)}
 .logo-text span{color:var(--primary)}
 .loader-line{width:120px;height:4px;background:var(--gray-l);border-radius:2px;margin-top:40px;overflow:hidden;position:relative}
@@ -33,7 +71,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--primary);box-shadow:0
 .topbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:12px 20px}
 body.dark .topbar{background:rgba(30,41,59,.85)}
 .brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:900}
-.brand .logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--primary),#ff9d4d);color:#fff;display:grid;place-items:center;font-weight:900;font-size:20px;box-shadow:var(--shadow-primary)}
+.brand .logo{width:38px;height:38px;border-radius:12px;background:transparent;color:#fff;display:grid;place-items:center;font-weight:900;font-size:20px;box-shadow:var(--shadow-primary);overflow:hidden;padding:2px}
 .brand-text span{color:var(--primary);font-weight:700}
 .header-actions{display:flex;gap:10px;align-items:center}
 .icon-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:18px;background:var(--gray-l);color:var(--text-muted);position:relative;transition:.2s}
@@ -210,7 +248,8 @@ body.dark .flash-deal .fd-info small{color:#fcd34d}
 <body>
 <div id="splash-screen">
   <div class="brand-logo-anim">
-    <div class="logo-icon">M</div>
+    <!-- 🔴 اللوقو في السبلاش -->
+    <div class="logo-icon"><img src="حط_رابط_اللوقو_هنا" class="app-logo-img" alt="Logo"></div>
     <div class="logo-text">Mosrati <span>Express</span></div>
   </div>
   <div class="loader-line"></div>
@@ -218,7 +257,10 @@ body.dark .flash-deal .fd-info small{color:#fcd34d}
 
 <div id="auth-screen" style="display:none">
   <div class="auth-box">
-    <h1 style="text-align:center;margin-bottom:24px;font-size:28px;font-weight:900">🛵 Mosrati <span style="color:var(--primary)">Express</span></h1>
+    <!-- 🔴 اللوقو في صفحة الدخول -->
+    <div style="text-align:center; margin-bottom:24px">
+      <img src="حط_رابط_اللوقو_هنا" style="max-height:80px; max-width:200px; object-fit:contain" alt="Mosrati Express">
+    </div>
     <div class="auth-tabs">
       <div class="auth-tab on" id="tab-login" onclick="switchAuth('login')">Connexion</div>
       <div class="auth-tab" id="tab-register" onclick="switchAuth('register')">Inscription</div>
@@ -236,7 +278,8 @@ body.dark .flash-deal .fd-info small{color:#fcd34d}
 
 <div id="app-container" style="display:none">
   <header class="topbar">
-    <div class="brand"><span class="logo">M</span><div class="brand-text">Mosrati <span>Express</span></div></div>
+    <!-- 🔴 اللوقو في الهيدر -->
+    <div class="brand"><span class="logo"><img src="حط_رابط_اللوقو_هنا" class="app-logo-img" alt="Logo"></span><div class="brand-text">Mosrati <span>Express</span></div></div>
     <div class="header-actions">
       <button type="button" class="icon-btn" onclick="toggleNotifPanel()" id="notif-btn">🔔<span class="notif-badge" id="notif-badge" style="display:none">0</span></button>
       <button type="button" class="icon-btn" onclick="toggleDarkMode()" id="dark-btn">🌙</button>
@@ -258,6 +301,9 @@ body.dark .flash-deal .fd-info small{color:#fcd34d}
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getDatabase, ref, onValue, set, runTransaction, update, push, remove } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, sendEmailVerification, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+// 🖼️ تفعيل الخلفية في الـ CSS
+document.documentElement.style.setProperty('--app-bg-image', `url('${window.APP_BG_URL}')`);
 
 const firebaseConfig = {
   apiKey:"AIzaSyDktgkcprfcndIW1CFRVjhvPr5bf0AHIVM", authDomain:"taxi-motor-120b3.firebaseapp.com",
@@ -314,7 +360,6 @@ let lastCheckedStatus = {};
 let notifTimer = null;
 let liveTrackingUnsub = null;
 
-// ✅ RENDER STATE (fix admin dancing)
 let _lastStateHash = '';
 let _lastNavKey = '';
 let _renderScheduled = false;
@@ -343,7 +388,7 @@ window.requestNotifPermission = async () => {
 
 window.showNativeNotif = (title, body, icon = '🛵') => {
   if (!('Notification' in window) || Notification.permission !== 'granted') return;
-  try { new Notification(title, { body, icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">'+icon+'</text></svg>' }); } catch(e) {}
+  try { new Notification(title, { body, icon: window.APP_LOGO_URL }); } catch(e) {}
 };
 
 function addNotif(title, desc, icon = '📦', opts = {}) {
@@ -475,10 +520,9 @@ onAuthStateChanged(auth, user => {
       } else { hideSplash(); return; }
       $('#auth-screen').style.display='none'; $('#app-container').style.display='block';
       hideSplash();
-      const logoEl = document.querySelector('.brand .logo'); if (logoEl) { logoEl.innerHTML = '🛵'; logoEl.style.fontSize = '22px'; }
       if (userProfile.role === 'restaurant') { const c = getOrders().filter(o => o.restaurant_id === userProfile.restaurant_id && o.status === 'pending').length; if (c > lastMyOrdersCount && lastMyOrdersCount !== 0) playBeep(); lastMyOrdersCount = c; }
       checkNotifTriggers(prevData);
-      scheduleRender();  // ✅ debounced
+      scheduleRender();  
       updateNotifUI();
     }, (err) => { console.error(err); $('#auth-screen').style.display='flex'; $('#app-container').style.display='none'; $('#auth-error').textContent='Erreur de connexion'; hideSplash(); });
   } else {
@@ -568,7 +612,6 @@ function getSeedData() {
   return { users:{}, restaurants:res, orders:{}, seq:1000, chats:{}, maintenance:false, promos:{ 'WELCOME':{code:'WELCOME',type:'percent',value:10,min:20,active:true} }, ads:{} };
 }
 
-// ✅ حساب hash باش نتجنبو الرسم الزايد
 function computeStateHash() {
   if (!userProfile) return '';
   const p = [ui.view, ui.adminTab, ui.restoTab, ui.menuCat, ui.foodCat, ui.search];
@@ -622,18 +665,15 @@ function computeStateHash() {
   return p.join('|');
 }
 
-// ✅ render المصلّحة - ما ترقصش
 function render(force = false) {
   if (!userProfile) return;
 
-  // ✅ ما نرندرش إذا المستخدم يكتب في input
   const active = document.activeElement;
   const isTyping = active && ['INPUT','TEXTAREA','SELECT'].includes(active.tagName)
     && active.id !== 'search'
     && $('#app')?.contains(active);
   if (isTyping && !force) return;
 
-  // ✅ ما نرندرش إذا ما تبدل شيء
   const navKey = ui.view + '|' + ui.adminTab + '|' + (ui.activeRestoId||'') + '|' + (ui.activeOrderId||'') + '|' + (ui.activeChatOrderId||'');
   const isNavigation = navKey !== _lastNavKey;
   const hash = computeStateHash();
@@ -647,7 +687,6 @@ function render(force = false) {
   const activeId = active?.id;
   const selStart = active?.selectionStart;
 
-  // maintenance
   if (dbData?.maintenance && userProfile.role !== 'admin') {
     $('#app').innerHTML = `<div class="wrap${isNavigation?' animate':''}"><div class="empty-state"><div class="empty-icon">🛠️</div><h2>Maintenance</h2><p>Revenez plus tard.</p></div></div>`;
     $('#bottom-nav').innerHTML = '';
@@ -674,13 +713,11 @@ function render(force = false) {
     else html = renderHome();
   }
 
-  // ✅ إذا ماهيش تنقل، نحيدو animation قبل ما نحطو HTML
   if (!isNavigation) html = html.replace('class="wrap"', 'class="wrap no-anim"');
   else html = html.replace('class="wrap"', 'class="wrap animate"');
 
   $('#app').innerHTML = html;
 
-  // استرجاع focus
   if (activeId) {
     const el = document.getElementById(activeId);
     if (el) {
@@ -689,16 +726,13 @@ function render(force = false) {
     }
   }
 
-  // استرجاع scroll
   requestAnimationFrame(() => { window.scrollTo(0, y); });
 
-  // chat / map
   if (ui.view === 'chat') initChat(ui.activeChatOrderId, ui.activeChatChannel);
   if (ui.view === 'track') { setTimeout(initMap, 100); startLiveTracking(ui.activeOrderId); } else stopLiveTracking();
   if (userProfile.role === 'livreur') setTimeout(initDriverMap, 100);
 }
 
-// ✅ debounce
 function scheduleRender(force = false) {
   if (force) _pendingForceRender = true;
   if (_renderScheduled) return;
@@ -1278,7 +1312,6 @@ window.addEventListener('popstate', () => {
   if (ui.view !== 'home') { ui.view = 'home'; render(true); }
 });
 
-// timed notifs كل دقيقة
 setInterval(() => { if (userProfile && dbData) checkTimedNotifs(); }, 60000);
 
 console.log('🛵 Mosrati Express loaded ✅');
