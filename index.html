@@ -560,6 +560,7 @@ onAuthStateChanged(auth, user => {
     currentUser = null; userProfile = null; dbData = null; ordersCache = null; ordersCacheVersion = -1;
     if (driverWatchId) { navigator.geolocation.clearWatch(driverWatchId); driverWatchId = null; }
     if (chatUnsub) { chatUnsub(); chatUnsub = null; }
+    stopLiveTracking();
     if (map) { try { map.remove(); } catch(e) {} map = null; }
     $('#auth-screen').style.display = 'flex'; $('#app-container').style.display = 'none';
     setTimeout(() => $('#splash-screen').classList.add('hidden'), 800);
@@ -613,7 +614,12 @@ function render() {
   if (activeId) { const el = document.getElementById(activeId); if (el) { el.focus(); if (selStart !== null && el.setSelectionRange) el.setSelectionRange(selStart, selStart); } }
 
   if (ui.view === 'chat') initChat(ui.activeChatOrderId, ui.activeChatChannel);
-  if (ui.view === 'track') setTimeout(initMap, 100);
+  if (ui.view === 'track') {
+    setTimeout(initMap, 100);
+    startLiveTracking(ui.activeOrderId);
+  } else {
+    stopLiveTracking();
+  }
   if (userProfile.role === 'livreur') setTimeout(initDriverMap, 100);
   window.scrollTo(0, y);
 }
@@ -701,10 +707,12 @@ function renderRestoPage() {
 function renderCartPage() {
   if (!ui.cart || Object.keys(ui.cart.items).length === 0) return `<div class="wrap"><div class="empty-state"><div class="empty-icon">🛒</div><h2>${t('cart')} vide</h2><button class="btn" onclick="goHome()">${t('home')}</button></div></div>`;
   const r = restoById(ui.cart.rid); if (!r) { ui.cart = null; localStorage.removeItem('cart'); return renderHome(); }
+  const isClosed = !isRestoOpenNow(r);
   const items = Object.entries(ui.cart.items).map(([k,v]) => ({...v, key:k}));
   const subtotal = items.reduce((s,m) => s + m.price*m.qty, 0);
   return `<div class="wrap">
     <button type="button" onclick="openResto('${r.id}')" class="btn outline sm" style="margin-bottom:15px">← Menu</button>
+    ${isClosed ? `<div class="banner error" style="margin-bottom:15px">🚫 ${esc(r.name)} مسكّر توّا. ما تنجّمش تكمّل الطلب.</div><button class="btn red" style="margin-bottom:15px" onclick="clearCart()">🗑 فرّغ البانيي</button>` : ''}
     <div class="panel"><h3>🛒 ${t('cart')} — ${esc(r.name)}</h3>
       ${items.map(m => `<div style="display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid var(--border);align-items:center">
         <div><b>${esc(m.name)}</b><br><span style="color:var(--orange);font-weight:800">${fmt(m.price)}</span></div>
@@ -712,7 +720,7 @@ function renderCartPage() {
       </div>`).join('')}
       <div style="margin-top:20px;font-size:14px"><div style="display:flex;justify-content:space-between"><span>Sous-total</span><b>${fmt(subtotal)}</b></div><div style="display:flex;justify-content:space-between"><span>Livraison</span><b>${fmt(r.fee)}</b></div><div style="display:flex;justify-content:space-between;font-size:18px;margin-top:10px"><b>${t('total')}</b><b style="color:var(--orange)">${fmt(subtotal + r.fee)}</b></div></div>
     </div>
-    <button class="btn" onclick="goCheckout()">${t('checkout')}</button>
+    <button class="btn" onclick="goCheckout()" ${isClosed ? 'disabled' : ''}>${t('checkout')}</button>
   </div>`;
 }
 
@@ -856,6 +864,20 @@ function renderRestoDash() {
       <div class="stat"><div class="v">${active.length}</div><small>En cours</small></div>
       <div class="stat"><div class="v">${today.length}</div><small>Aujourd'hui</small></div>
       <div class="stat"><div class="v">${fmt(revenue)}</div><small>Recettes</small></div>
+    </div>
+    <div class="panel">
+      <h3>🕐 أوقات الفتح والإغلاق</h3>
+      <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+        <div style="flex:1;min-width:140px">
+          <label style="font-size:12px;color:var(--gray);font-weight:700">فتح</label>
+          <input type="time" id="resto-open-time" value="${r.openTime || '09:00'}" style="width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg);color:var(--text);margin-top:5px">
+        </div>
+        <div style="flex:1;min-width:140px">
+          <label style="font-size:12px;color:var(--gray);font-weight:700">غلق</label>
+          <input type="time" id="resto-close-time" value="${r.closeTime || '23:00'}" style="width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg);color:var(--text);margin-top:5px">
+        </div>
+      </div>
+      <button class="btn green sm" style="margin-top:12px" onclick="saveRestoHours()">💾 حفظ</button>
     </div>
     <div class="filter-bar">
       <div class="filter-chip ${ui.restoTab === 'pending' ? 'active' : ''}" onclick="setRestoTab('pending')">🔔 Nouvelles (${pending.length})</div>
@@ -1348,6 +1370,58 @@ function initDriverMap() {
     L.marker([o.driver_lat, o.driver_lng], { icon: makeIcon('🛵') }).addTo(map).bindPopup('Vous êtes ici').openPopup();
   }
 }
+
+// ==================== LIVE DRIVER TRACKING ====================
+let liveTrackInterval = null;
+
+function startLiveTracking(orderId) {
+  stopLiveTracking();
+  liveTrackInterval = setInterval(() => {
+    const o = orderById(orderId);
+    if (!o || !map) return;
+    if (o.status === 'delivered' || o.status === 'cancelled' || o.status === 'refused') {
+      stopLiveTracking();
+      return;
+    }
+    if (o.driver_lat && o.driver_lng) {
+      const latlng = [o.driver_lat, o.driver_lng];
+      if (mapDriverMarker) {
+        mapDriverMarker.setLatLng(latlng);
+      } else {
+        mapDriverMarker = L.marker(latlng, { icon: makeIcon('🛵') }).addTo(map).bindPopup('Livreur');
+      }
+      map.panTo(latlng);
+    }
+  }, 5000);
+}
+
+function stopLiveTracking() {
+  if (liveTrackInterval) {
+    clearInterval(liveTrackInterval);
+    liveTrackInterval = null;
+  }
+}
+
+window.clearCart = () => {
+  showModal('🗑 فرّغ البانيي؟', 'البانيي باش يتنحّى كامل. متأكد؟', 'نعم، فرّغ', () => {
+    ui.cart = null;
+    localStorage.removeItem('cart');
+    ui.view = 'home';
+    render();
+    toast('البانيي تفرّغ');
+  });
+};
+
+window.saveRestoHours = async () => {
+  const openT = document.getElementById('resto-open-time').value;
+  const closeT = document.getElementById('resto-close-time').value;
+  if (!openT || !closeT) return toast('حدّد الوقتين', 'error');
+  await update(ref(db, `${dbPath}/restaurants/${userProfile.restaurant_id}`), {
+    openTime: openT,
+    closeTime: closeT
+  });
+  toast('تم الحفظ ✅');
+};
 
 // ==================== SERVICE WORKER ====================
 if ('serviceWorker' in navigator) {
