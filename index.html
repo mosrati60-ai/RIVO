@@ -2,9 +2,12 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#ff6b00">
 <meta name="description" content="Livraison à Tunis — Mosrati Express">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://www.gstatic.com">
 <link rel="preconnect" href="https://api.cloudinary.com">
 <link rel="preconnect" href="https://firebasedatabase.app">
@@ -24,7 +27,6 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;transition
 input,select,textarea{font-family:inherit;font-size:16px;user-select:text;background:var(--gray-l);color:var(--text)}
 .topbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.85);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:12px 20px;transition:0.3s}
 body.dark .topbar{background:rgba(30,41,59,0.85)}
-.topbar.hidden{transform:translateY(-100%)}
 .brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:900}
 .brand .logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--orange),#ff9d4d);color:#fff;display:grid;place-items:center;box-shadow:0 4px 15px rgba(255,107,0,0.3);font-weight:900}
 .brand b{background:linear-gradient(135deg,#ff6b00,#ff9d4d,#ff6b00);background-size:200% 200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shine 3s infinite}
@@ -53,10 +55,13 @@ html[dir="rtl"] .hero:after{left:-10px;right:auto}
 .btn.sm{padding:10px 16px;font-size:13px;border-radius:12px;width:auto}
 .btn.loading{pointer-events:none;opacity:0.7}
 .btn.loading::after{content:'';display:inline-block;width:16px;height:16px;margin-left:10px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:spin 0.8s linear infinite}
+.btn:disabled{opacity:0.5;pointer-events:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 .field{margin-bottom:16px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:8px;color:var(--gray)}
 .field input,.field select,.field textarea{width:100%;padding:16px;border:1.5px solid var(--border);border-radius:14px;outline:none;font-weight:600;transition:0.2s;resize:vertical;background:var(--bg);box-shadow:inset 0 2px 4px rgba(0,0,0,0.02)}
 .field input:focus,.field textarea:focus{border-color:var(--orange);box-shadow:0 0 0 4px rgba(255,107,0,0.1);background:var(--card)}
+.field .hint{font-size:11px;color:var(--gray);margin-top:4px}
+.field .error{color:var(--red);font-size:11px;margin-top:4px;font-weight:700}
 #auth-screen{position:fixed;inset:0;background:radial-gradient(circle at top left,var(--orange-l) 0%,var(--bg) 40%);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
 .auth-box{background:var(--card);border-radius:24px;padding:40px 30px;width:100%;max-width:420px;box-shadow:0 20px 40px rgba(0,0,0,0.08);animation:slideUp 0.6s ease-out}
 @keyframes slideUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
@@ -68,7 +73,7 @@ html[dir="rtl"] .hero:after{left:-10px;right:auto}
 html[dir="rtl"] .input-icon-wrap .icon{left:auto;right:16px}
 .input-icon-wrap input{padding-left:48px !important}
 html[dir="rtl"] .input-icon-wrap input{padding-left:16px !important;padding-right:48px !important}
-.password-toggle{position:absolute;right:16px;cursor:pointer;font-size:18px;color:var(--gray)}
+.password-toggle{position:absolute;right:16px;cursor:pointer;font-size:18px;color:var(--gray);z-index:2}
 html[dir="rtl"] .password-toggle{right:auto;left:16px}
 .panel{background:var(--card);border-radius:var(--radius);padding:20px;margin-bottom:15px;box-shadow:var(--shadow);border:1px solid var(--border)}
 .ordercard{background:var(--card);border-radius:18px;padding:20px;margin-bottom:14px;box-shadow:var(--shadow);border-left:4px solid var(--orange);border-top:1px solid var(--border);border-right:1px solid var(--border);border-bottom:1px solid var(--border)}
@@ -82,7 +87,6 @@ body.dark .bottom-nav{background:rgba(30,41,59,0.85);border-color:rgba(255,255,2
 .b-nav-item i{font-size:22px;font-style:normal;transition:0.2s}
 .b-nav-item.active{color:var(--orange)}
 .b-nav-item.active i{transform:scale(1.15) translateY(-2px);filter:drop-shadow(0 4px 8px rgba(255,107,0,0.3))}
-.bottom-nav.hidden-nav{transform:translateY(150%)}
 .modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,0.6);backdrop-filter:blur(4px);z-index:9999;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:0.3s}
 .modal-overlay.on{opacity:1;pointer-events:all}
 .modal-box{background:var(--card);border-radius:24px 24px 0 0;padding:24px;width:100%;max-width:500px;transform:translateY(100%);transition:transform 0.35s cubic-bezier(0.16,1,0.3,1);max-height:85vh;overflow-y:auto;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
@@ -118,15 +122,17 @@ html[dir="rtl"] .menu-card .add-btn{right:auto;left:10px}
 .tl-icon{width:28px;height:28px;border-radius:50%;background:var(--gray-l);display:grid;place-items:center;font-size:12px;color:#fff;border:4px solid var(--card);box-shadow:0 0 0 2px var(--gray-l);transition:0.4s}
 .tl-step.done .tl-icon{background:var(--green);box-shadow:0 0 0 2px var(--green)}
 .tl-step.active .tl-icon{background:var(--orange);box-shadow:0 0 0 2px var(--orange);animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 2px var(--orange),0 0 0 0 rgba(255,107,0,0.5)}50%{box-shadow:0 0 0 2px var(--orange),0 0 0 8px rgba(255,107,0,0)}}
 #client-map,#driver-map{height:250px;border-radius:16px;margin-top:20px;z-index:0}
 .filter-bar{display:flex;gap:10px;overflow-x:auto;margin-bottom:15px;padding-bottom:5px;scrollbar-width:none}
 .filter-bar::-webkit-scrollbar{display:none}
-.filter-chip{flex-shrink:0;padding:8px 16px;border-radius:20px;background:var(--card);border:1px solid var(--border);font-size:13px;font-weight:700;color:var(--gray);cursor:pointer}
+.filter-chip{flex-shrink:0;padding:8px 16px;border-radius:20px;background:var(--card);border:1px solid var(--border);font-size:13px;font-weight:700;color:var(--gray);cursor:pointer;text-transform:capitalize}
 .filter-chip.active{background:var(--orange);color:#fff;border-color:var(--orange)}
-.badge-pickup{background:#3b82f6;color:#fff;padding:3px 8px;border-radius:8px;font-size:11px;font-weight:800}
-.badge-delivery{background:#ff6b00;color:#fff;padding:3px 8px;border-radius:8px;font-size:11px;font-weight:800}
 .chat-container{display:flex;flex-direction:column;height:calc(100vh - 160px);background:var(--card);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border)}
 .chat-header{padding:15px 20px;background:var(--orange);color:#fff;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+.chat-tabs{display:flex;gap:8px;padding:10px 20px;background:var(--gray-l);border-bottom:1px solid var(--border)}
+.chat-tab{flex:1;padding:8px;border-radius:8px;text-align:center;font-size:12px;font-weight:800;background:var(--card);color:var(--gray);cursor:pointer}
+.chat-tab.active{background:var(--orange);color:#fff}
 .chat-messages{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:10px}
 .chat-msg{max-width:80%;padding:12px 16px;border-radius:16px;font-size:14px;line-height:1.4;word-break:break-word}
 .chat-msg.me{align-self:flex-end;background:var(--orange);color:#fff;border-bottom-right-radius:4px}
@@ -137,11 +143,15 @@ html[dir="rtl"] .menu-card .add-btn{right:auto;left:10px}
 .chat-input-area button{background:var(--orange);color:#fff;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:18px}
 .grayscale-card{filter:grayscale(100%);opacity:0.5;pointer-events:none}
 .rcard:active,.menu-card:active,.ordercard:active{transform:scale(0.96)!important}
-@keyframes firePulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(239,68,68,0.7)}50%{transform:scale(1.05);box-shadow:0 0 0 8px rgba(239,68,68,0)}}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 2px var(--orange),0 0 0 0 rgba(255,107,0,0.5)}50%{box-shadow:0 0 0 2px var(--orange),0 0 0 8px rgba(255,107,0,0)}}
 .rating-stars{display:flex;gap:8px;justify-content:center;font-size:40px;cursor:pointer;margin:20px 0;user-select:none}
 .rating-stars span{transition:transform 0.2s}
 .rating-stars span:active{transform:scale(1.2)}
+.banner{padding:12px 16px;border-radius:12px;font-size:13px;font-weight:700;margin-bottom:15px}
+.banner.warn{background:#fef3c7;color:#92400e}
+.banner.error{background:#fee2e2;color:#b91c1c}
+.banner.info{background:#dbeafe;color:#1e40af}
+.img-upload-zone{padding:12px;font-size:13px;border-radius:12px;border:2px dashed var(--border);background:var(--bg);width:100%;cursor:pointer;transition:0.2s}
+.img-upload-zone:active{border-color:var(--orange);background:var(--orange-l)}
 </style>
 </head>
 <body>
@@ -155,10 +165,10 @@ html[dir="rtl"] .menu-card .add-btn{right:auto;left:10px}
       <div class="auth-tab" id="tab-register" onclick="switchAuth('register')">Inscription</div>
     </div>
     <div class="field" id="reg-name" style="display:none"><label>Nom complet</label><div class="input-icon-wrap"><span class="icon">👤</span><input type="text" id="in-name" placeholder="Votre nom"></div></div>
-    <div class="field" id="reg-phone" style="display:none"><label>Téléphone</label><div class="input-icon-wrap"><span class="icon">📱</span><input type="tel" id="in-phone" placeholder="+216 XX XXX XXX"></div></div>
+    <div class="field" id="reg-phone" style="display:none"><label>Téléphone</label><div class="input-icon-wrap"><span class="icon">📱</span><input type="tel" id="in-phone" placeholder="+216 XX XXX XXX" oninput="validatePhone(this)"></div><div class="hint">Format: +216 XX XXX XXX ou 8 chiffres</div><div class="error" id="phone-err" style="display:none"></div></div>
     <div class="field" id="reg-role" style="display:none"><label>Je suis</label><select id="in-role"><option value="client">Client</option><option value="restaurant">Restaurant</option><option value="livreur">Livreur</option></select></div>
     <div class="field"><label>Email</label><div class="input-icon-wrap"><span class="icon">📧</span><input type="email" id="in-email" placeholder="exemple@email.com"></div></div>
-    <div class="field"><label>Mot de passe</label><div class="input-icon-wrap"><span class="icon">🔒</span><input type="password" id="in-pass" placeholder="••••••••"><span class="password-toggle" onclick="togglePasswordVisibility()">👁️</span></div></div>
+    <div class="field"><label>Mot de passe</label><div class="input-icon-wrap"><span class="icon">🔒</span><input type="password" id="in-pass" placeholder="••••••••" oninput="checkPassStrength(this.value)"><span class="password-toggle" onclick="togglePasswordVisibility(this)">👁️</span></div><div class="hint" id="pass-hint" style="display:none"></div></div>
     <button type="button" class="btn" id="btn-submit" onclick="submitAuth()">Se connecter</button>
     <div style="text-align:center;margin-top:15px"><a href="#" onclick="forgotPassword();return false" style="color:var(--gray);font-size:13px;text-decoration:none;font-weight:700;">Mot de passe oublié ?</a></div>
     <div id="auth-error" style="color:var(--red);font-size:13px;text-align:center;margin-top:15px;font-weight:700;min-height:20px"></div>
@@ -177,7 +187,7 @@ html[dir="rtl"] .menu-card .add-btn{right:auto;left:10px}
 </div>
 
 <div class="toast" id="toast"><span class="t-icon"></span><span class="t-text"></span></div>
-<div class="modal-overlay" id="modal"><div class="modal-box"><h3 id="modal-title">Titre</h3><div id="modal-desc" style="margin:10px 0 20px;color:var(--gray)">Desc</div><div class="modal-btns"><button type="button" class="btn outline" onclick="closeModal()">Annuler</button><button type="button" class="btn red" id="modal-confirm">Confirmer</button></div></div></div>
+<div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal-box" onclick="event.stopPropagation()"><h3 id="modal-title">Titre</h3><div id="modal-desc" style="margin:10px 0 20px;color:var(--gray)">Desc</div><div class="modal-btns"><button type="button" class="btn outline" onclick="closeModal()">Annuler</button><button type="button" class="btn red" id="modal-confirm">Confirmer</button></div></div></div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
@@ -194,11 +204,22 @@ const db = getDatabase(app);
 const auth = getAuth(app);
 const dbPath = 'mosrati_express_data';
 
+// ==================================================
+// 🔑 ADMIN WHITELIST — بدّل هوني بإيميلك!
+// ==================================================
+const ADMIN_EMAILS = [
+  'admin@mosrati.tn',
+  'ton-email@gmail.com'
+];
+const isAdminEmail = (email) =>
+  ADMIN_EMAILS.map(e => e.toLowerCase().trim())
+              .includes(String(email||'').toLowerCase().trim());
+
 // ==================== I18N ====================
 const I18N = {
-  fr: { home:"Accueil", orders:"Commandes", profile:"Profil", logout:"Déconnexion", search:"Resto ou plat...", hero:"Livraison à", city:"Tunis", viewCart:"Voir le panier", cart:"Panier", checkout:"Finaliser", address:"Adresse", phone:"Téléphone", total:"Total", confirm:"Confirmer", cancel:"Annuler", add:"Ajouter", open:"Ouvert", closed:"Fermé", menu:"Menu", reviews:"Avis", noResults:"Aucun résultat", recentOrders:"Mes commandes", noOrders:"Aucune commande", deliverTo:"Livrer à", save:"Enregistrer", language:"Langue" },
-  ar: { home:"الرئيسية", orders:"طلباتي", profile:"حسابي", logout:"تسجيل الخروج", search:"ابحث عن مطعم أو طبق...", hero:"توصيل في", city:"تونس", viewCart:"عرض السلة", cart:"السلة", checkout:"إتمام الطلب", address:"العنوان", phone:"رقم الهاتف", total:"المجموع", confirm:"تأكيد", cancel:"إلغاء", add:"إضافة", open:"مفتوح", closed:"مغلق", menu:"المنيو", reviews:"التقييمات", noResults:"لا توجد نتائج", recentOrders:"طلباتي", noOrders:"لا توجد طلبات", deliverTo:"التوصيل إلى", save:"حفظ", language:"اللغة" },
-  en: { home:"Home", orders:"Orders", profile:"Profile", logout:"Logout", search:"Restaurant or dish...", hero:"Delivery to", city:"Tunis", viewCart:"View cart", cart:"Cart", checkout:"Checkout", address:"Address", phone:"Phone", total:"Total", confirm:"Confirm", cancel:"Cancel", add:"Add", open:"Open", closed:"Closed", menu:"Menu", reviews:"Reviews", noResults:"No results", recentOrders:"My orders", noOrders:"No orders", deliverTo:"Deliver to", save:"Save", language:"Language" }
+  fr: { home:"Accueil", orders:"Commandes", profile:"Profil", search:"Resto ou plat...", hero:"Livraison à", city:"Tunis", viewCart:"Voir le panier", cart:"Panier", checkout:"Finaliser", address:"Adresse", phone:"Téléphone", total:"Total", confirm:"Confirmer", cancel:"Annuler", open:"Ouvert", closed:"Fermé", noResults:"Aucun résultat", recentOrders:"Mes commandes", noOrders:"Aucune commande", language:"Langue" },
+  ar: { home:"الرئيسية", orders:"طلباتي", profile:"حسابي", search:"ابحث عن مطعم أو طبق...", hero:"توصيل في", city:"تونس", viewCart:"عرض السلة", cart:"السلة", checkout:"إتمام الطلب", address:"العنوان", phone:"رقم الهاتف", total:"المجموع", confirm:"تأكيد", cancel:"إلغاء", open:"مفتوح", closed:"مغلق", noResults:"لا توجد نتائج", recentOrders:"طلباتي", noOrders:"لا توجد طلبات", language:"اللغة" },
+  en: { home:"Home", orders:"Orders", profile:"Profile", search:"Restaurant or dish...", hero:"Delivery to", city:"Tunis", viewCart:"View cart", cart:"Cart", checkout:"Checkout", address:"Address", phone:"Phone", total:"Total", confirm:"Confirm", cancel:"Cancel", open:"Open", closed:"Closed", noResults:"No results", recentOrders:"My orders", noOrders:"No orders", language:"Language" }
 };
 let currentLang = localStorage.getItem('appLang') || 'fr';
 document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
@@ -215,12 +236,11 @@ window.setLanguage = (lang) => {
 
 // ==================== STATE ====================
 let currentUser = null, userProfile = null, dbData = null;
-let myChart = null, map = null, mapDriverMarker = null, mapUnsub = null, chatUnsub = null, driverWatchId = null;
+let map = null, mapDriverMarker = null, chatUnsub = null, driverWatchId = null;
 let lastMyOrdersCount = 0, tempRating = 0, placing = false, isRegistering = false, authMode = 'login';
-let ui = { view:'home', activeRestoId:null, activeOrderId:null, cart:null, search:'', sortBy:'default', activeChatOrderId:null, menuCat:'Tout', foodCat:'Tout', restoTab:'pending', _prevView:null };
+let ui = { view:'home', activeRestoId:null, activeOrderId:null, cart:null, search:'', activeChatOrderId:null, activeChatChannel:'client_resto', menuCat:'Tout', foodCat:'Tout', restoTab:'pending', _prevView:null };
 let ordersCache = null, ordersCacheVersion = -1, dbVersion = 0;
 
-// ✅ Restaurer le panier depuis localStorage
 try {
   const savedCart = localStorage.getItem('cart');
   if (savedCart) {
@@ -233,8 +253,37 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = n => Math.round(n) + ' DT';
 const now = () => Date.now();
-const debounce = (fn, ms=300) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
 
+// ✅ Normalisation téléphone
+function normalizePhone(p) {
+  p = String(p||'').trim().replace(/[\s\-\.]/g,'');
+  if (!p) return '';
+  if (p.startsWith('+216')) return p;
+  if (p.startsWith('216')) return '+216' + p.slice(3);
+  if (p.startsWith('0')) return '+216' + p.slice(1);
+  if (/^\d{8}$/.test(p)) return '+216' + p;
+  return p;
+}
+function isValidPhone(p) { return /^\+216\d{8}$/.test(normalizePhone(p)); }
+window.validatePhone = function(input) {
+  const err = document.getElementById('phone-err') || document.getElementById('co-phone-err');
+  if (!input.value) { if(err) err.style.display='none'; return true; }
+  const ok = isValidPhone(input.value);
+  if (err) { err.textContent = 'Format invalide'; err.style.display = ok ? 'none' : 'block'; }
+  return ok;
+};
+window.checkPassStrength = function(v) {
+  const hint = document.getElementById('pass-hint');
+  if (!hint) return;
+  if (authMode !== 'register') { hint.style.display = 'none'; return; }
+  hint.style.display = 'block';
+  const len = v.length, hasNum = /\d/.test(v), hasAlpha = /[a-zA-Z]/.test(v);
+  if (len < 8) hint.innerHTML = '<span style="color:var(--red)">⚠️ Minimum 8 caractères</span>';
+  else if (hasNum && hasAlpha) hint.innerHTML = '<span style="color:var(--green)">✅ Bon mot de passe</span>';
+  else hint.innerHTML = '<span style="color:#f59e0b">⚠️ Ajoutez chiffres + lettres</span>';
+};
+
+const MAX_PRICE = 999;
 const getRestos = () => Object.values(dbData?.restaurants || {});
 const getOrders = () => {
   if (ordersCache && ordersCacheVersion === dbVersion) return ordersCache;
@@ -302,13 +351,15 @@ window.toggleDarkMode = () => {
   localStorage.setItem('darkMode', isDark);
   $('#dark-btn').textContent = isDark ? '☀️' : '🌙';
 };
-window.togglePasswordVisibility = () => {
-  const input = document.getElementById('in-pass'), icon = document.querySelector('.password-toggle');
-  if (input.type === 'password') { input.type = 'text'; icon.textContent = '🙈'; }
-  else { input.type = 'password'; icon.textContent = '👁️'; }
+window.togglePasswordVisibility = (el) => {
+  const wrap = el.parentElement;
+  const input = wrap.querySelector('input');
+  if (!input) return;
+  if (input.type === 'password') { input.type = 'text'; el.textContent = '🙈'; }
+  else { input.type = 'password'; el.textContent = '👁️'; }
 };
 
-// ==================== UPLOAD ====================
+// ==================== UPLOAD IMAGE ====================
 async function compressImage(file) {
   return new Promise((resolve) => {
     const reader = new FileReader(); reader.readAsDataURL(file);
@@ -325,13 +376,40 @@ async function compressImage(file) {
 }
 async function uploadImage(file) {
   if (!file) return null;
+  if (file.size > 5 * 1024 * 1024) throw new Error('Image trop grande (max 5MB)');
   const compressed = await compressImage(file);
   const formData = new FormData();
-  formData.append('file', compressed); formData.append('upload_preset', 'mosrati_upload');
+  formData.append('file', compressed);
+  formData.append('upload_preset', 'mosrati_upload');
   const res = await fetch(`https://api.cloudinary.com/v1_1/kei9kyrd/image/upload`, { method: 'POST', body: formData });
   if (!res.ok) throw new Error('Upload failed');
   return (await res.json()).secure_url;
 }
+
+// ✅ Upload handler pour menu items
+let _pendingImgUrl = null;
+window.onMiImgChange = async (input) => {
+  const file = input.files[0];
+  if (!file) return;
+  const preview = document.getElementById('mi-img-preview');
+  if (preview) preview.innerHTML = '<div style="color:var(--gray);font-size:12px;padding:10px;text-align:center">⏳ Upload en cours...</div>';
+  try {
+    const url = await uploadImage(file);
+    _pendingImgUrl = url;
+    if (preview) preview.innerHTML = `<img src="${url}" style="width:100%;max-height:180px;object-fit:cover;border-radius:12px;margin-top:8px">`;
+    toast('Photo uploadée ✅');
+  } catch(e) {
+    console.error(e);
+    if (preview) preview.innerHTML = `<div style="color:var(--red);font-size:12px;padding:10px;text-align:center">❌ ${e.message || 'Échec upload'}</div>`;
+    toast('Échec upload', 'error');
+  }
+};
+window.clearMiImg = () => {
+  _pendingImgUrl = null;
+  const prev = document.getElementById('mi-img-preview');
+  if (prev) prev.innerHTML = '';
+  toast('Photo supprimée');
+};
 
 // ==================== AUTH ====================
 window.switchAuth = m => {
@@ -341,6 +419,8 @@ window.switchAuth = m => {
   ['reg-name','reg-phone','reg-role'].forEach(id => $('#'+id).style.display = m === 'register' ? 'block' : 'none');
   $('#btn-submit').textContent = m === 'login' ? 'Se connecter' : "S'inscrire";
   $('#auth-error').textContent = '';
+  const hint = document.getElementById('pass-hint');
+  if (hint) hint.style.display = m === 'register' ? 'block' : 'none';
 };
 
 window.submitAuth = async () => {
@@ -348,10 +428,21 @@ window.submitAuth = async () => {
   const name = $('#in-name').value.trim(), phone = $('#in-phone').value.trim(), role = $('#in-role').value;
   $('#auth-error').textContent = '';
   if (!email || !pass) return $('#auth-error').textContent = 'Remplissez les champs';
+
+  if (authMode === 'register') {
+    if (pass.length < 8) return $('#auth-error').textContent = 'Mot de passe: 8 caractères min';
+    if (!/\d/.test(pass) || !/[a-zA-Z]/.test(pass)) return $('#auth-error').textContent = 'Ajoutez chiffres + lettres';
+    if (!isValidPhone(phone)) return $('#auth-error').textContent = 'Téléphone invalide';
+  }
+
   const btn = $('#btn-submit'); btn.classList.add('loading');
   try {
-    if (authMode === 'login') await signInWithEmailAndPassword(auth, email, pass);
-    else {
+    if (authMode === 'login') {
+      const cred = await signInWithEmailAndPassword(auth, email, pass);
+      if (cred.user && !cred.user.emailVerified && !isAdminEmail(email)) {
+        setTimeout(() => toast('⚠️ Vérifiez votre email pour commander', 'error'), 1500);
+      }
+    } else {
       if (!name || !phone) throw new Error('Nom et téléphone requis');
       isRegistering = true;
       const cred = await createUserWithEmailAndPassword(auth, email, pass);
@@ -361,12 +452,19 @@ window.submitAuth = async () => {
       if (role === 'restaurant') {
         restaurant_id = 'r' + Date.now();
         await set(ref(db, `${dbPath}/restaurants/${restaurant_id}`), {
-          id: restaurant_id, name, emoji: '🍽', rating: 5, ratingCount: 1, phone: '+216 ' + phone, fee: 3, delivery_time: '20-30 min',
+          id: restaurant_id, name, emoji: '🍽', rating: 5, ratingCount: 1,
+          phone: normalizePhone(phone), fee: 3, delivery_time: '20-30 min',
           grad: 'linear-gradient(135deg,#f97316,#dc2626)', isOpen: true, menu: [], isApproved: false
         });
       }
       const myCode = 'MOSRATI' + Math.random().toString(36).substring(2, 6).toUpperCase();
-      await set(ref(db, `${dbPath}/users/${uid}`), { id: uid, name, email, phone: '+216 ' + phone, role, restaurant_id, favorites: [], referralCode: myCode, points: 0 });
+      const finalRole = isAdminEmail(email) ? 'admin' : role;
+      await set(ref(db, `${dbPath}/users/${uid}`), {
+        id: uid, name, email, phone: normalizePhone(phone), role: finalRole,
+        restaurant_id, favorites: [], referralCode: myCode, points: 0,
+        isApproved: finalRole === 'livreur' ? false : true,
+        createdAt: now()
+      });
       toast('Compte créé ! Vérifiez votre email.');
       setTimeout(() => isRegistering = false, 3000);
     }
@@ -394,11 +492,37 @@ onAuthStateChanged(auth, user => {
       const prevData = dbData;
       dbVersion++; dbData = snap.val();
       if (!dbData) { set(ref(db, dbPath), getSeedData()); return; }
+      if (!dbData.restaurants || !Object.keys(dbData.restaurants).length) {
+        update(ref(db, dbPath), { restaurants: getSeedData().restaurants });
+        return;
+      }
       const fresh = getUsers().find(u => u.id === user.uid);
-      if (fresh) userProfile = fresh;
-      else if (!isRegistering) {
-        userProfile = { id: user.uid, name: user.email.split('@')[0], email: user.email, role: 'client', favorites: [], points: 0, referralCode: 'MOSRATI' + Math.random().toString(36).substring(2,6).toUpperCase() };
-        set(ref(db, `${dbPath}/users/${user.uid}`), userProfile);
+
+      // ✅ ADMIN AUTO-PROMOTE
+      if (fresh) {
+        userProfile = fresh;
+        if (isAdminEmail(user.email) && fresh.role !== 'admin') {
+          userProfile = { ...fresh, role: 'admin', isApproved: true };
+          update(ref(db, `${dbPath}/users/${user.uid}`), { role: 'admin', isApproved: true }).catch(() => {});
+          toast('👑 Promu admin automatiquement');
+        }
+      } else if (!isRegistering) {
+        if (isAdminEmail(user.email)) {
+          userProfile = {
+            id: user.uid, name: user.email.split('@')[0], email: user.email,
+            role: 'admin', favorites: [], points: 0, isApproved: true,
+            referralCode: 'MOSRATI' + Math.random().toString(36).substring(2,6).toUpperCase()
+          };
+          set(ref(db, `${dbPath}/users/${user.uid}`), userProfile);
+          toast('👑 Compte admin créé');
+        } else {
+          userProfile = null;
+          $('#app-container').style.display = 'none';
+          $('#auth-screen').style.display = 'flex';
+          $('#auth-error').textContent = 'Compte non configuré. Contactez l\'admin.';
+          signOut(auth);
+          return;
+        }
       } else return;
 
       $('#auth-screen').style.display = 'none';
@@ -411,22 +535,18 @@ onAuthStateChanged(auth, user => {
         lastMyOrdersCount = count;
       }
 
-      // ✅ Smart re-render: skip full re-render si seulement GPS driver a changé sur page track
       const prevO = prevData?.orders?.[ui.activeOrderId];
       const newO = dbData?.orders?.[ui.activeOrderId];
       if (ui.view === 'track' && ui.activeOrderId && prevO && newO) {
-        const criticalKeys = ['status','rating','rating_comment','items','total','subtotal','address','client_phone','driver_id','driver_name','driver_phone'];
-        let onlyLocChanged = true;
-        for (const k of criticalKeys) {
-          if (JSON.stringify(prevO[k]) !== JSON.stringify(newO[k])) { onlyLocChanged = false; break; }
-        }
-        if (onlyLocChanged) {
-          // Update marker only
+        const crit = ['status','rating','rating_comment','items','total','subtotal','address','client_phone','driver_id','driver_name','driver_phone'];
+        let onlyLoc = true;
+        for (const k of crit) if (JSON.stringify(prevO[k]) !== JSON.stringify(newO[k])) { onlyLoc = false; break; }
+        if (onlyLoc) {
           if (map && newO.driver_lat && newO.driver_lng) {
             const latlng = [newO.driver_lat, newO.driver_lng];
             if (mapDriverMarker) mapDriverMarker.setLatLng(latlng);
             else {
-              mapDriverMarker = L.marker(latlng, { icon: L.divIcon({ html: '<div style="font-size:30px">🛵</div>', iconSize: [30,30], className: '' }) }).addTo(map).bindPopup('Livreur');
+              mapDriverMarker = L.marker(latlng, { icon: makeIcon('🛵') }).addTo(map).bindPopup('Livreur');
               map.setView(latlng, 14);
             }
           }
@@ -452,8 +572,12 @@ function getSeedData() {
     menu:[{id:id+'_a',name:m1,price:p1,cat:'Plats',available:true},{id:id+'_b',name:'Boisson',price:3,cat:'Boissons',available:true}]
   });
   const res = {};
-  [ r('r1','Dar Tajine','🍲',4.7,'25-35 min',2,'linear-gradient(135deg,#f97316,#dc2626)','Marocain','Tajine',15), r('r2','Pizza Napoli','🍕',4.5,'20-30 min',2.5,'linear-gradient(135deg,#ef4444,#f59e0b)','Pizza','Margherita',12), r('r3','Burger House','🍔',4.6,'15-25 min',2,'linear-gradient(135deg,#f59e0b,#b45309)','Burger','Double Cheese',14) ].forEach(x => res[x.id] = x);
-  return { users:{}, restaurants:res, orders:{}, seq:1000, chats:{}, maintenance: false, promos:{ 'WELCOME':{code:'WELCOME',type:'percent',value:10,min:20,active:true} } };
+  [ r('r1','Dar Tajine','🍲',4.7,'25-35 min',2,'linear-gradient(135deg,#f97316,#dc2626)','Marocain','Tajine',15),
+    r('r2','Pizza Napoli','🍕',4.5,'20-30 min',2.5,'linear-gradient(135deg,#ef4444,#f59e0b)','Pizza','Margherita',12),
+    r('r3','Burger House','🍔',4.6,'15-25 min',2,'linear-gradient(135deg,#f59e0b,#b45309)','Burger','Double Cheese',14)
+  ].forEach(x => res[x.id] = x);
+  return { users:{}, restaurants:res, orders:{}, seq:1000, chats:{}, maintenance: false,
+    promos:{ 'WELCOME':{code:'WELCOME',type:'percent',value:10,min:20,active:true} } };
 }
 
 // ==================== RENDER ====================
@@ -488,7 +612,7 @@ function render() {
   $('#app').innerHTML = html;
   if (activeId) { const el = document.getElementById(activeId); if (el) { el.focus(); if (selStart !== null && el.setSelectionRange) el.setSelectionRange(selStart, selStart); } }
 
-  if (ui.view === 'chat') initChat(ui.activeChatOrderId);
+  if (ui.view === 'chat') initChat(ui.activeChatOrderId, ui.activeChatChannel);
   if (ui.view === 'track') setTimeout(initMap, 100);
   if (userProfile.role === 'livreur') setTimeout(initDriverMap, 100);
   window.scrollTo(0, y);
@@ -517,16 +641,15 @@ function renderHome() {
       <h1>${t('hero')} <span>${t('city')}</span></h1>
       <div class="search"><span>🔍</span><input id="search" placeholder="${t('search')}" value="${esc(ui.search)}" oninput="onSearchInput(this.value)"></div>
     </div>
-    ${act ? `<div class="panel" onclick="goTrack('${act.id}')" style="cursor:pointer;border-left:4px solid var(--orange);background:var(--orange-l)"><b>🛵 Suivi #${act.id}</b> — ${act.restaurant_name}</div>` : ''}
+    ${act ? `<div class="panel" onclick="goTrack('${act.id}')" style="cursor:pointer;border-left:4px solid var(--orange);background:var(--orange-l)"><b>🛵 Suivi #${act.id}</b> — ${esc(act.restaurant_name)}</div>` : ''}
     ${(() => {
       const cats = ['Tout', ...new Set(getRestos().flatMap(r => (r.menu||[]).map(m => m.cat).filter(Boolean)))];
       return `<div class="filter-bar">${cats.map(c => `<div class="filter-chip ${ui.foodCat === c ? 'active' : ''}" onclick="setFoodCat('${c.replace(/'/g,"\\'")}')">${esc(c)}</div>`).join('')}</div>`;
     })()}
-    ${renderGrid()}
+    <div id="grid-container">${renderGrid()}</div>
   </div>`;
 }
 
-// ✅ Filtre par catégorie + recherche
 function renderGrid() {
   const q = ui.search.toLowerCase().trim(), favs = userProfile.favorites || [];
   let filtered = getRestos().filter(r => {
@@ -539,9 +662,7 @@ function renderGrid() {
     return true;
   });
   filtered.sort((a,b) => (isRestoOpenNow(a) === isRestoOpenNow(b)) ? 0 : isRestoOpenNow(a) ? -1 : 1);
-
   if (!filtered.length) return `<div class="empty-state"><div class="empty-icon">🔍</div><p>${t('noResults')}</p></div>`;
-
   return `<div class="grid">${filtered.map(r => `
     <div class="rcard ${!isRestoOpenNow(r) ? 'grayscale-card' : ''}" onclick="openResto('${r.id}')">
       <div class="thumb" style="background:${r.grad}">${r.emoji}<div class="fav" onclick="event.stopPropagation();toggleFav('${r.id}')">${favs.includes(r.id)?'❤️':'🤍'}</div>${!isRestoOpenNow(r) ? '<div class="closed-overlay">Fermé</div>' : ''}</div>
@@ -549,16 +670,10 @@ function renderGrid() {
     </div>`).join('')}</div>`;
 }
 
-// ✅ Recherche live (re-render فقط للـ grid بلا ما نفقد التركيز)
 window.onSearchInput = function(v) {
   ui.search = v;
-  const grid = document.querySelector('#app .grid');
-  if (grid) grid.outerHTML = renderGrid();
-  else {
-    // Si pas de grid (empty state), re-render
-    const home = document.querySelector('#app .wrap');
-    if (home) { const y = window.scrollY; render(); window.scrollTo(0, y); }
-  }
+  const gc = document.getElementById('grid-container');
+  if (gc) gc.innerHTML = renderGrid();
 };
 
 function renderRestoPage() {
@@ -568,11 +683,10 @@ function renderRestoPage() {
   const qty = ui.cart && ui.cart.rid === r.id ? Object.values(ui.cart.items).reduce((a,b) => a+b.qty, 0) : 0;
   const total = qty > 0 ? Object.values(ui.cart.items).reduce((s,i) => s+i.price*i.qty, 0) : 0;
   const isClosed = !isRestoOpenNow(r);
-
   return `<div class="wrap">
     <button type="button" onclick="goHome()" class="btn outline sm" style="margin-bottom:15px">← ${t('home')}</button>
     <div class="hero" style="background:${r.grad};padding:30px"><h1>${r.emoji} ${esc(r.name)}</h1><p>⭐ ${r.rating} • 🛵 ${fmt(r.fee)} • ⏱ ${r.delivery_time||'20-30 min'}</p></div>
-    ${isClosed ? `<div class="panel" style="text-align:center;background:#fee2e2;color:#b91c1c;font-weight:bold">${t('closed')}</div>` : ''}
+    ${isClosed ? `<div class="banner error">🚫 ${t('closed')}</div>` : ''}
     <div class="filter-bar">${categories.map(c => `<div class="filter-chip ${ui.menuCat === c ? 'active' : ''}" onclick="setMenuCat('${c.replace(/'/g,"\\'")}')">${esc(c)}</div>`).join('')}</div>
     <div class="menu-grid">${filteredMenu.map(m => `
       <div class="menu-card ${m.available === false || isClosed ? 'grayscale-card' : ''}" onclick="${!isClosed && m.available !== false ? `selectItem('${r.id}','${m.id}')` : ''}">
@@ -605,12 +719,15 @@ function renderCartPage() {
 function renderCheckoutPage() {
   if (!ui.cart) return renderHome();
   const r = restoById(ui.cart.rid); if (!r) return renderHome();
+  if (!isRestoOpenNow(r)) return `<div class="wrap"><div class="banner error">🚫 Restaurant fermé</div><button class="btn" onclick="goHome()">Retour</button></div>`;
   const subtotal = Object.values(ui.cart.items).reduce((s,m) => s + m.price*m.qty, 0);
+  const emailWarn = currentUser && !currentUser.emailVerified && !isAdminEmail(currentUser.email) ? `<div class="banner warn">⚠️ Email non vérifié — vérifiez avant de commander</div>` : '';
   return `<div class="wrap">
     <button type="button" onclick="goCart()" class="btn outline sm" style="margin-bottom:15px">← Retour</button>
+    ${emailWarn}
     <div class="panel">
       <div class="field"><label>📍 ${t('address')}</label><textarea id="co-address" rows="2">${esc(localStorage.getItem('lastAddr')||'')}</textarea></div>
-      <div class="field"><label>📞 ${t('phone')}</label><input type="tel" id="co-phone" value="${esc(userProfile.phone||'')}"></div>
+      <div class="field"><label>📞 ${t('phone')}</label><input type="tel" id="co-phone" value="${esc(userProfile.phone||'')}" oninput="validatePhone(this)"><div class="error" id="co-phone-err" style="display:none">Téléphone invalide</div></div>
       <div class="field"><label>Paiement</label><select id="co-payment"><option value="cash">💵 Espèces</option><option value="card">💳 Carte</option></select></div>
       <div class="field"><label>Code promo (optionnel)</label><input type="text" id="co-promo" placeholder="WELCOME"></div>
     </div>
@@ -624,7 +741,7 @@ function renderTrackPage() {
   const steps = [{key:'pending',label:'Reçue'},{key:'preparing',label:'Préparation'},{key:'ready',label:'Prête'},{key:'delivering',label:'Livraison'},{key:'delivered',label:'Livrée'}];
   const statusIdx = steps.findIndex(s => s.key === o.status);
   const isRefused = ['refused', 'cancelled'].includes(o.status);
-
+  const canCancel = ['pending'].includes(o.status);
   return `<div class="wrap">
     <button type="button" onclick="goHome()" class="btn outline sm" style="margin-bottom:15px">← ${t('home')}</button>
     <div class="panel">
@@ -632,38 +749,41 @@ function renderTrackPage() {
         <h2>Commande #${o.id}</h2>
         <b style="color:var(--orange)">${fmt(o.total)}</b>
       </div>
-      ${isRefused ? `<div style="padding:15px;background:#fee2e2;color:#b91c1c;border-radius:12px;text-align:center;font-weight:bold">❌ Commande ${o.status === 'refused' ? 'refusée' : 'annulée'}</div>` : `
+      ${isRefused ? `<div class="banner error">❌ Commande ${o.status === 'refused' ? 'refusée' : 'annulée'}</div>` : `
         <div class="timeline">${steps.map((s,i) => `<div class="tl-step ${i<statusIdx?'done':''} ${i===statusIdx?'active':''}"><div class="tl-icon"></div><div><b>${s.label}</b></div></div>`).join('')}</div>
       `}
       <div id="client-map"></div>
     </div>
-
     <div class="panel">
       <h3>🏪 ${esc(o.restaurant_name)}</h3>
       <div style="margin-top:10px;font-size:14px">${(o.items||[]).map(i => `• ${i.qty}× ${esc(i.name)} — ${fmt(i.price * i.qty)}`).join('<br>')}</div>
       <div style="margin-top:15px;border-top:1px solid var(--border);padding-top:10px;font-size:13px;color:var(--gray)">
-        📍 ${esc(o.address||'')}<br>
-        📞 ${esc(o.client_phone||'')}<br>
-        💳 ${o.payment === 'card' ? 'Carte' : 'Espèces'}
+        📍 ${esc(o.address||'')}<br>📞 ${esc(o.client_phone||'')}<br>💳 ${o.payment === 'card' ? 'Carte' : 'Espèces'}
       </div>
     </div>
-
     ${o.driver_name ? `<div class="panel" style="border-left:4px solid var(--blue)">
       <h3>🛵 Votre livreur</h3>
       <div style="margin-top:10px"><b>${esc(o.driver_name)}</b></div>
       <div style="margin-top:5px;color:var(--gray)">${esc(o.driver_phone||'')}</div>
-      <button class="btn blue" style="margin-top:12px" onclick="openChatWith(${o.id})">💬 Discuter</button>
+      <button class="btn blue" style="margin-top:12px" onclick="openChatWith(${o.id}, 'client_driver')">💬 Discuter</button>
     </div>` : ''}
-
+    ${canCancel ? `<button class="btn red" onclick="cancelOrder(${o.id})">❌ Annuler la commande</button>` : ''}
     ${o.status === 'delivered' && !o.rating ? `<button class="btn" onclick="openRateModal(${o.id})">⭐ Noter la commande</button>` : ''}
-    ${o.rating ? `<div class="panel" style="text-align:center"><h3>Merci pour votre avis !</h3><div style="font-size:30px;margin:10px 0">${'⭐'.repeat(o.rating)}</div>${o.rating_comment ? `<p style="color:var(--gray);font-size:13px">"${esc(o.rating_comment)}"</p>` : ''}</div>` : ''}
+    ${o.rating ? `<div class="panel" style="text-align:center"><h3>Merci !</h3><div style="font-size:30px;margin:10px 0">${'⭐'.repeat(o.rating)}</div>${o.rating_comment ? `<p style="color:var(--gray);font-size:13px">"${esc(o.rating_comment)}"</p>` : ''}</div>` : ''}
   </div>`;
 }
 
 function renderChatPage() {
   const o = orderById(ui.activeChatOrderId); if (!o) return renderHome();
+  const isClient = currentUser.uid === o.client_id;
+  const tabs = isClient ? `
+    <div class="chat-tabs">
+      <div class="chat-tab ${ui.activeChatChannel === 'client_resto' ? 'active' : ''}" onclick="switchChatChannel('client_resto')">🏪 Restaurant</div>
+      ${o.driver_id ? `<div class="chat-tab ${ui.activeChatChannel === 'client_driver' ? 'active' : ''}" onclick="switchChatChannel('client_driver')">🛵 Livreur</div>` : ''}
+    </div>` : '';
   return `<div class="wrap"><div class="chat-container">
     <div class="chat-header"><span>💬 Commande #${o.id}</span><button onclick="closeChat()" style="font-size:20px;padding:0 8px">✕</button></div>
+    ${tabs}
     <div class="chat-messages" id="chat-messages"></div>
     <div class="chat-input-area"><input id="chat-input" placeholder="Message..." onkeypress="if(event.key==='Enter')sendMessage()"><button onclick="sendMessage()">➤</button></div>
   </div></div>`;
@@ -688,31 +808,42 @@ function renderHistory() {
 }
 
 function renderProfile() {
+  const waText = `Salut ! Essaie Mosrati Express 🛵 commande ta livraison à Tunis avec mon code ${userProfile.referralCode}`;
   return `<div class="wrap">
     <div class="panel" style="text-align:center;padding:30px 20px">
-      <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--orange),#ff9d4d);color:#fff;display:grid;place-items:center;font-size:36px;margin:0 auto 15px;font-weight:900">${esc(userProfile.name?.[0]||'?').toUpperCase()}</div>
+      <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--orange),#ff9d4d);color:#fff;display:grid;place-items:center;font-size:36px;margin:0 auto 15px;font-weight:900">${esc((userProfile.name||'?')[0]).toUpperCase()}</div>
       <h2>${esc(userProfile.name)}</h2>
       <p style="color:var(--gray);margin-top:5px">${esc(userProfile.email)}</p>
       <p style="color:var(--gray);font-size:13px;margin-top:3px">${esc(userProfile.phone||'')}</p>
-      <div style="margin-top:15px;font-size:13px;color:var(--orange);font-weight:800">🎁 Code parrainage: ${esc(userProfile.referralCode||'—')}</div>
+    </div>
+    <div class="panel">
+      <h3>🎁 Parrainage</h3>
+      <div style="margin-top:10px;font-size:13px;color:var(--orange);font-weight:800">Code: ${esc(userProfile.referralCode||'—')}</div>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <a class="btn sm green" href="https://wa.me/?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener">📲 Partager WhatsApp</a>
+        <button class="btn sm outline" onclick="copyReferral()">📋 Copier le code</button>
+      </div>
     </div>
     <div class="panel"><label>🌍 ${t('language')}</label><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn sm ${currentLang==='fr'?'':'outline'}" onclick="setLanguage('fr')">🇫🇷 FR</button><button class="btn sm ${currentLang==='ar'?'':'outline'}" onclick="setLanguage('ar')">🇹🇳 AR</button><button class="btn sm ${currentLang==='en'?'':'outline'}" onclick="setLanguage('en')">🇬🇧 EN</button></div></div>
   </div>`;
 }
+window.copyReferral = async () => {
+  try { await navigator.clipboard.writeText(userProfile.referralCode||''); toast('Code copié ✅'); }
+  catch { toast('Impossible de copier', 'error'); }
+};
 
 // ==================== RESTO DASHBOARD ====================
 function renderRestoDash() {
   const rid = userProfile.restaurant_id;
   const r = restoById(rid);
-  if (!r) return `<div class="wrap"><div class="empty-state"><div class="empty-icon">🍽</div><h2>Restaurant introuvable</h2><p>Contactez l'admin.</p></div></div>`;
-
-  if (r.isApproved === false) return `<div class="wrap"><div class="empty-state"><div class="empty-icon">⏳</div><h2>En attente d'approbation</h2><p>Votre restaurant sera visible dès qu'un admin l'aura approuvé.</p></div></div>`;
+  if (!r) return `<div class="wrap"><div class="empty-state"><div class="empty-icon">🍽</div><h2>Restaurant introuvable</h2></div></div>`;
+  if (r.isApproved === false) return `<div class="wrap"><div class="empty-state"><div class="empty-icon">⏳</div><h2>En attente d'approbation</h2><p>Un admin doit approuver votre restaurant.</p></div></div>`;
 
   const orders = getOrders().filter(o => o.restaurant_id === rid);
   const pending = orders.filter(o => o.status === 'pending');
   const active = orders.filter(o => ['preparing','ready','delivering'].includes(o.status));
   const done = orders.filter(o => ['delivered','cancelled','refused'].includes(o.status)).slice(0, 20);
-  const today = orders.filter(o => o.status === 'delivered' && (now() - o.created_at) < 86400000);
+  const today = orders.filter(o => o.status === 'delivered' && (now() - (o.delivered_at || o.created_at)) < 86400000);
   const revenue = today.reduce((s,o) => s + (o.resto_earnings || o.subtotal || 0), 0);
 
   return `<div class="wrap">
@@ -726,14 +857,12 @@ function renderRestoDash() {
       <div class="stat"><div class="v">${today.length}</div><small>Aujourd'hui</small></div>
       <div class="stat"><div class="v">${fmt(revenue)}</div><small>Recettes</small></div>
     </div>
-
     <div class="filter-bar">
       <div class="filter-chip ${ui.restoTab === 'pending' ? 'active' : ''}" onclick="setRestoTab('pending')">🔔 Nouvelles (${pending.length})</div>
       <div class="filter-chip ${ui.restoTab === 'active' ? 'active' : ''}" onclick="setRestoTab('active')">🔄 En cours (${active.length})</div>
       <div class="filter-chip ${ui.restoTab === 'menu' ? 'active' : ''}" onclick="setRestoTab('menu')">📋 Menu</div>
       <div class="filter-chip ${ui.restoTab === 'done' ? 'active' : ''}" onclick="setRestoTab('done')">✅ Historique</div>
     </div>
-
     ${ui.restoTab === 'pending' ? renderRestoOrders(pending, 'pending') : ''}
     ${ui.restoTab === 'active' ? renderRestoOrders(active, 'active') : ''}
     ${ui.restoTab === 'done' ? renderRestoOrders(done, 'done') : ''}
@@ -745,23 +874,19 @@ function renderRestoOrders(orders, tab) {
   if (!orders.length) return `<div class="empty-state"><div class="empty-icon">📭</div><p>Aucune commande</p></div>`;
   return orders.map(o => `
     <div class="ordercard">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <b>#${o.id}</b>
-        <b style="color:var(--orange)">${fmt(o.total)}</b>
-      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><b>#${o.id}</b><b style="color:var(--orange)">${fmt(o.total)}</b></div>
       <div style="margin:8px 0;font-size:13px;color:var(--gray)">👤 ${esc(o.customer_name)} • 📞 ${esc(o.client_phone || '—')}</div>
       <div style="margin:8px 0;font-size:14px">${(o.items||[]).map(i => `• ${i.qty}× ${esc(i.name)}`).join('<br>')}</div>
       <div style="font-size:12px;color:var(--gray);margin-top:6px">📍 ${esc(o.address || '')}</div>
-      ${tab === 'pending' ? `
-        <div class="modal-btns" style="margin-top:12px">
-          <button class="btn red" onclick="restoAction(${o.id}, 'refused')">Refuser</button>
-          <button class="btn green" onclick="restoAction(${o.id}, 'preparing')">Accepter</button>
-        </div>` : ''}
+      ${tab === 'pending' ? `<div class="modal-btns" style="margin-top:12px">
+        <button class="btn red" onclick="restoAction(${o.id}, 'refused')">Refuser</button>
+        <button class="btn green" onclick="restoAction(${o.id}, 'preparing')">Accepter</button>
+      </div>` : ''}
       ${tab === 'active' && o.status === 'preparing' ? `<button class="btn blue" style="margin-top:12px" onclick="restoAction(${o.id}, 'ready')">Marquer Prête ✅</button>` : ''}
       ${tab === 'active' && o.status === 'ready' ? `<div style="margin-top:10px;color:var(--green);font-weight:bold">✓ En attente d'un livreur</div>` : ''}
       ${tab === 'active' && o.status === 'delivering' ? `<div style="margin-top:10px;color:var(--blue);font-weight:bold">🛵 En livraison — ${esc(o.driver_name||'')}</div>` : ''}
       ${tab === 'done' ? `<div style="margin-top:8px;font-size:12px;color:var(--gray)">Statut: ${o.status} ${o.rating ? '• ' + '⭐'.repeat(o.rating) : ''}</div>` : ''}
-      <button class="btn sm outline" style="margin-top:10px" onclick="openChatWith(${o.id})">💬 Chat</button>
+      <button class="btn sm outline" style="margin-top:10px" onclick="openChatWith(${o.id}, 'client_resto')">💬 Chat</button>
     </div>
   `).join('');
 }
@@ -777,68 +902,106 @@ function renderRestoMenu(r) {
             <div class="info">
               <div class="title">${esc(m.name)}</div>
               <div class="price">${fmt(m.price)}</div>
-              <div style="margin-top:8px;display:flex;gap:5px">
+              <div style="margin-top:8px;display:flex;gap:5px;flex-wrap:wrap">
+                <button class="btn sm outline" onclick="restoEditItem('${m.id}')" style="font-size:11px">✏️</button>
                 <button class="btn sm outline" onclick="restoToggleItem('${m.id}')" style="flex:1;font-size:11px">${m.available === false ? 'Activer' : 'Désactiver'}</button>
                 <button class="btn sm red" onclick="restoDeleteItem('${m.id}')" style="font-size:11px">🗑</button>
               </div>
             </div>
-          </div>
-        `).join('')}
-      </div>
-    `}
+          </div>`).join('')}
+      </div>`}
   </div>`;
 }
 
 window.setRestoTab = t => { ui.restoTab = t; render(); };
 window.toggleRestoOpen = async () => {
-  const rid = userProfile.restaurant_id;
-  const r = restoById(rid);
-  await update(ref(db, `${dbPath}/restaurants/${rid}`), { isOpen: !r.isOpen });
+  const r = restoById(userProfile.restaurant_id);
+  await update(ref(db, `${dbPath}/restaurants/${userProfile.restaurant_id}`), { isOpen: !r.isOpen });
   toast('Statut mis à jour');
 };
 window.restoAction = async (oid, status) => {
+  const o = orderById(oid);
+  if (!o || o.restaurant_id !== userProfile.restaurant_id) return toast('Non autorisé', 'error');
   await update(ref(db, `${dbPath}/orders/${oid}`), { status, ['status_' + status + '_at']: now() });
   toast('Commande: ' + status);
-  if (status === 'refused') playBeep();
 };
+
+// ✅ ADD ITEM avec upload photo
 window.restoAddItem = () => {
+  _pendingImgUrl = null;
   showModal('➕ Nouveau plat', `
+    <div class="field">
+      <label>📸 Photo du plat</label>
+      <input type="file" accept="image/*" onchange="onMiImgChange(this)" class="img-upload-zone">
+      <div id="mi-img-preview"></div>
+      <div class="hint">Optionnel — JPG/PNG, max 5MB</div>
+    </div>
     <div class="field"><label>Nom</label><input id="mi-name" placeholder="Ex: Pizza Margherita"></div>
-    <div class="field"><label>Prix (DT)</label><input id="mi-price" type="number" min="1" placeholder="12"></div>
+    <div class="field"><label>Prix (DT)</label><input id="mi-price" type="number" min="1" max="${MAX_PRICE}" placeholder="12"></div>
     <div class="field"><label>Catégorie</label><input id="mi-cat" placeholder="Plats, Boissons, Pizza..."></div>
   `, 'Ajouter', async () => {
     const name = document.getElementById('mi-name').value.trim();
     const price = +document.getElementById('mi-price').value;
     const cat = document.getElementById('mi-cat').value.trim() || 'Général';
-    if (!name || !price || price <= 0) { toast('Remplissez tout correctement', 'error'); return false; }
-    const rid = userProfile.restaurant_id, r = restoById(rid);
-    const mid = rid + '_' + Date.now();
-    const menu = [...(r.menu||[]), { id: mid, name, price, cat, available: true }];
-    await update(ref(db, `${dbPath}/restaurants/${rid}`), { menu });
+    if (!name || !price || price <= 0 || price > MAX_PRICE) { toast('Invalide', 'error'); return false; }
+    const r = restoById(userProfile.restaurant_id);
+    const menu = [...(r.menu||[]), {
+      id: userProfile.restaurant_id + '_' + Date.now(),
+      name, price, cat, available: true,
+      img: _pendingImgUrl || null
+    }];
+    await update(ref(db, `${dbPath}/restaurants/${userProfile.restaurant_id}`), { menu });
     toast('Plat ajouté ✅');
   });
 };
+
+// ✅ EDIT ITEM avec upload photo
+window.restoEditItem = (mid) => {
+  const r = restoById(userProfile.restaurant_id);
+  const item = (r.menu||[]).find(m => m.id === mid); if (!item) return;
+  _pendingImgUrl = item.img || null;
+  showModal('✏️ Modifier le plat', `
+    <div class="field">
+      <label>📸 Photo</label>
+      <input type="file" accept="image/*" onchange="onMiImgChange(this)" class="img-upload-zone">
+      <div id="mi-img-preview">${item.img ? `<img src="${esc(item.img)}" style="width:100%;max-height:180px;object-fit:cover;border-radius:12px;margin-top:8px">` : ''}</div>
+      ${item.img ? `<button type="button" class="btn sm outline" style="margin-top:8px;font-size:12px" onclick="clearMiImg()">🗑 Supprimer la photo</button>` : ''}
+    </div>
+    <div class="field"><label>Nom</label><input id="mi-name" value="${esc(item.name)}"></div>
+    <div class="field"><label>Prix</label><input id="mi-price" type="number" min="1" max="${MAX_PRICE}" value="${item.price}"></div>
+    <div class="field"><label>Catégorie</label><input id="mi-cat" value="${esc(item.cat||'Général')}"></div>
+  `, 'Enregistrer', async () => {
+    const name = document.getElementById('mi-name').value.trim();
+    const price = +document.getElementById('mi-price').value;
+    const cat = document.getElementById('mi-cat').value.trim() || 'Général';
+    if (!name || !price || price <= 0 || price > MAX_PRICE) { toast('Invalide', 'error'); return false; }
+    const menu = (r.menu||[]).map(m => m.id === mid ? {...m, name, price, cat, img: _pendingImgUrl} : m);
+    await update(ref(db, `${dbPath}/restaurants/${userProfile.restaurant_id}`), { menu });
+    toast('Modifié ✅');
+  });
+};
+
 window.restoDeleteItem = async (mid) => {
-  const rid = userProfile.restaurant_id, r = restoById(rid);
+  const r = restoById(userProfile.restaurant_id);
   const menu = (r.menu||[]).filter(m => m.id !== mid);
-  await update(ref(db, `${dbPath}/restaurants/${rid}`), { menu });
+  await update(ref(db, `${dbPath}/restaurants/${userProfile.restaurant_id}`), { menu });
   toast('Supprimé');
 };
 window.restoToggleItem = async (mid) => {
-  const rid = userProfile.restaurant_id, r = restoById(rid);
+  const r = restoById(userProfile.restaurant_id);
   const menu = (r.menu||[]).map(m => m.id === mid ? {...m, available: !m.available} : m);
-  await update(ref(db, `${dbPath}/restaurants/${rid}`), { menu });
+  await update(ref(db, `${dbPath}/restaurants/${userProfile.restaurant_id}`), { menu });
 };
 
 // ==================== LIVREUR DASHBOARD ====================
 function renderLivreurDash() {
+  if (userProfile.isApproved === false) return `<div class="wrap"><div class="empty-state"><div class="empty-icon">⏳</div><h2>Compte en attente</h2><p>Un admin doit approuver votre compte livreur.</p></div></div>`;
   const myDeliveries = getOrders().filter(o => o.driver_id === currentUser.uid);
   const active = myDeliveries.find(o => o.status === 'delivering');
   const available = getOrders().filter(o => o.status === 'ready' && !o.driver_id);
   const done = myDeliveries.filter(o => o.status === 'delivered');
   const earnings = done.reduce((s,o) => s + (o.fee || 0), 0);
   const todayDone = done.filter(o => (now() - (o.delivered_at || o.created_at)) < 86400000);
-
   return `<div class="wrap">
     <h1 style="margin-bottom:20px">🛵 Espace Livreur</h1>
     <div class="stats">
@@ -847,32 +1010,23 @@ function renderLivreurDash() {
       <div class="stat"><div class="v">${todayDone.length}</div><small>Aujourd'hui</small></div>
       <div class="stat"><div class="v">${fmt(earnings)}</div><small>Gains</small></div>
     </div>
-
-    ${active ? `
-      <div class="panel" style="border-left:4px solid var(--orange)">
-        <h3>🛵 Livraison en cours #${active.id}</h3>
-        <div style="margin:10px 0">🏪 ${esc(active.restaurant_name)}</div>
-        <div style="margin:10px 0">📍 ${esc(active.address)}</div>
-        <div style="margin:10px 0">📞 ${esc(active.client_phone || '—')}</div>
-        <div style="margin:10px 0;font-weight:bold">${fmt(active.total)} — dont ${fmt(active.fee)} pour vous</div>
-        <div id="driver-map"></div>
-        <button class="btn green" style="margin-top:15px" onclick="completeDelivery(${active.id})">✅ Marquer Livrée</button>
-        <button class="btn outline" style="margin-top:10px" onclick="openChatWith(${active.id})">💬 Contacter le client</button>
-      </div>
-    ` : ''}
-
-    ${available.length > 0 && !active ? `
-      <h3 style="margin:20px 0 10px">📦 Commandes disponibles (${available.length})</h3>
-      ${available.map(o => `
-        <div class="ordercard">
-          <div style="display:flex;justify-content:space-between"><b>#${o.id}</b><b style="color:var(--orange)">${fmt(o.fee)}</b></div>
-          <div style="margin:8px 0;font-size:13px">🏪 ${esc(o.restaurant_name)}</div>
-          <div style="margin:8px 0;font-size:13px">📍 ${esc(o.address)}</div>
-          <button class="btn green" style="margin-top:10px" onclick="acceptDelivery(${o.id})">Accepter</button>
-        </div>
-      `).join('')}
-    ` : available.length === 0 && !active ? `<div class="empty-state"><div class="empty-icon">⏳</div><p>Aucune commande disponible</p></div>` : ''}
-
+    ${active ? `<div class="panel" style="border-left:4px solid var(--orange)">
+      <h3>🛵 Livraison #${active.id}</h3>
+      <div style="margin:10px 0">🏪 ${esc(active.restaurant_name)}</div>
+      <div style="margin:10px 0">📍 ${esc(active.address)}</div>
+      <div style="margin:10px 0">📞 ${esc(active.client_phone || '—')}</div>
+      <div style="margin:10px 0;font-weight:bold">${fmt(active.total)} — dont ${fmt(active.fee)} pour vous</div>
+      <div id="driver-map"></div>
+      <button class="btn green" style="margin-top:15px" onclick="completeDelivery(${active.id})">✅ Marquer Livrée</button>
+      <button class="btn outline" style="margin-top:10px" onclick="openChatWith(${active.id}, 'client_driver')">💬 Contacter le client</button>
+    </div>` : ''}
+    ${available.length > 0 && !active ? `<h3 style="margin:20px 0 10px">📦 Disponibles (${available.length})</h3>${available.map(o => `
+      <div class="ordercard">
+        <div style="display:flex;justify-content:space-between"><b>#${o.id}</b><b style="color:var(--orange)">${fmt(o.fee)}</b></div>
+        <div style="margin:8px 0;font-size:13px">🏪 ${esc(o.restaurant_name)}</div>
+        <div style="margin:8px 0;font-size:13px">📍 ${esc(o.address)}</div>
+        <button class="btn green" style="margin-top:10px" onclick="acceptDelivery(${o.id})">Accepter</button>
+      </div>`).join('')}` : available.length === 0 && !active ? `<div class="empty-state"><div class="empty-icon">⏳</div><p>Aucune commande disponible</p></div>` : ''}
     ${done.length > 0 ? `<h3 style="margin:20px 0 10px">✅ Mes livraisons</h3>${done.slice(0,10).map(o => `<div class="ordercard" style="border-left-color:var(--green)"><b>#${o.id}</b> • ${fmt(o.fee)}<br><small style="color:var(--gray)">${esc(o.restaurant_name)} — ${esc(o.address)}</small></div>`).join('')}` : ''}
   </div>`;
 }
@@ -888,22 +1042,19 @@ window.acceptDelivery = async (oid) => {
   else toast('Déjà prise', 'error');
 };
 window.completeDelivery = async (oid) => {
+  const o = orderById(oid);
+  if (!o || o.driver_id !== currentUser.uid) return toast('Non autorisé', 'error');
   if (driverWatchId) { navigator.geolocation.clearWatch(driverWatchId); driverWatchId = null; }
   await update(ref(db, `${dbPath}/orders/${oid}`), { status: 'delivered', delivered_at: now() });
   if (typeof confetti !== 'undefined') confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
-  toast('Livrée ! 🎉');
-  render();
+  toast('Livrée ! 🎉'); render();
 };
 
 function startDriverTracking(oid) {
   if (driverWatchId) navigator.geolocation.clearWatch(driverWatchId);
   if (!navigator.geolocation) return;
   driverWatchId = navigator.geolocation.watchPosition(
-    pos => {
-      update(ref(db, `${dbPath}/orders/${oid}`), {
-        driver_lat: pos.coords.latitude, driver_lng: pos.coords.longitude, driver_loc_at: now()
-      }).catch(() => {});
-    },
+    pos => update(ref(db, `${dbPath}/orders/${oid}`), { driver_lat: pos.coords.latitude, driver_lng: pos.coords.longitude, driver_loc_at: now() }).catch(() => {}),
     err => console.warn('GPS:', err.message),
     { enableHighAccuracy: true, maximumAge: 15000, timeout: 10000 }
   );
@@ -911,13 +1062,14 @@ function startDriverTracking(oid) {
 
 // ==================== ADMIN ====================
 function renderAdmin() {
+  if (userProfile.role !== 'admin') return `<div class="wrap"><div class="banner error">Accès refusé</div></div>`;
   const users = getUsers();
   const restos = getRestos();
   const orders = getOrders();
   const pendingRestos = restos.filter(r => r.isApproved === false);
+  const pendingLiv = users.filter(u => u.role === 'livreur' && u.isApproved === false);
   const revenue = orders.filter(o => o.status === 'delivered').reduce((s,o) => s + (o.commission || 0), 0);
   const recentOrders = orders.slice(0, 15);
-
   return `<div class="wrap">
     <h1 style="margin-bottom:20px">⚙️ Admin Panel</h1>
     <div class="stats">
@@ -926,7 +1078,6 @@ function renderAdmin() {
       <div class="stat"><div class="v">${orders.length}</div><small>Commandes</small></div>
       <div class="stat"><div class="v">${fmt(revenue)}</div><small>Commissions</small></div>
     </div>
-
     ${pendingRestos.length > 0 ? `<div class="panel">
       <h3>⏳ Restaurants à approuver (${pendingRestos.length})</h3>
       ${pendingRestos.map(r => `<div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border);align-items:center;gap:10px">
@@ -937,7 +1088,16 @@ function renderAdmin() {
         </div>
       </div>`).join('')}
     </div>` : ''}
-
+    ${pendingLiv.length > 0 ? `<div class="panel">
+      <h3>🛵 Livreurs à approuver (${pendingLiv.length})</h3>
+      ${pendingLiv.map(u => `<div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border);align-items:center;gap:10px">
+        <div><b>${esc(u.name)}</b><br><small style="color:var(--gray)">${esc(u.phone||'')}</small></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn sm red" onclick="adminUserApprove('${u.id}', false)">Refuser</button>
+          <button class="btn sm green" onclick="adminUserApprove('${u.id}', true)">Approuver</button>
+        </div>
+      </div>`).join('')}
+    </div>` : ''}
     <div class="panel">
       <h3>🛠 Maintenance</h3>
       <label style="display:flex;align-items:center;gap:10px;margin-top:10px;cursor:pointer">
@@ -945,44 +1105,55 @@ function renderAdmin() {
         Activer le mode maintenance
       </label>
     </div>
-
     <div class="panel">
       <h3>🛒 Commandes récentes</h3>
       ${recentOrders.length === 0 ? `<p style="color:var(--gray);margin-top:10px">Aucune commande</p>` : recentOrders.map(o => `<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px">
         <span>#${o.id} — ${esc(o.restaurant_name)}</span><span style="color:var(--orange)">${fmt(o.total)}</span>
       </div>`).join('')}
     </div>
-
-    <div class="panel">
-      <h3>👥 Utilisateurs (${users.length})</h3>
-      ${users.slice(0,20).map(u => `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px">
-        <span>${esc(u.name)}</span><span style="color:var(--gray)">${esc(u.role)}</span>
-      </div>`).join('')}
-    </div>
   </div>`;
 }
 window.adminRestoApprove = async (rid, ok) => {
+  if (userProfile.role !== 'admin') return toast('Non autorisé', 'error');
   await update(ref(db, `${dbPath}/restaurants/${rid}`), { isApproved: ok });
   toast(ok ? 'Approuvé ✅' : 'Refusé');
 };
+window.adminUserApprove = async (uid, ok) => {
+  if (userProfile.role !== 'admin') return toast('Non autorisé', 'error');
+  await update(ref(db, `${dbPath}/users/${uid}`), { isApproved: ok });
+  toast(ok ? 'Approuvé ✅' : 'Refusé');
+};
 window.adminToggleMaintenance = async (val) => {
+  if (userProfile.role !== 'admin') return toast('Non autorisé', 'error');
   await update(ref(db, dbPath), { maintenance: val });
   toast(val ? 'Maintenance ON' : 'Maintenance OFF');
 };
 
 // ==================== NAVIGATION ====================
-window.goHome = () => { ui.view='home'; render(); };
-window.goHistory = () => { ui.view='history'; render(); };
-window.goProfile = () => { ui.view='profile'; render(); };
-window.goCart = () => { ui.view='cart'; render(); };
-window.goCheckout = () => { ui.view='checkout'; render(); };
-window.goTrack = id => { ui.view='track'; ui.activeOrderId=id; render(); };
-window.openResto = id => { ui.view='restaurant'; ui.activeRestoId=id; ui.menuCat='Tout'; render(); };
+window.goHome = () => { ui.view='home'; pushHistory(); render(); };
+window.goHistory = () => { ui.view='history'; pushHistory(); render(); };
+window.goProfile = () => { ui.view='profile'; pushHistory(); render(); };
+window.goCart = () => { ui.view='cart'; pushHistory(); render(); };
+window.goCheckout = () => { ui.view='checkout'; pushHistory(); render(); };
+window.goTrack = id => { ui.view='track'; ui.activeOrderId=id; pushHistory(); render(); };
+window.openResto = id => { ui.view='restaurant'; ui.activeRestoId=id; ui.menuCat='Tout'; pushHistory(); render(); };
 window.setMenuCat = cat => { ui.menuCat=cat; render(); };
 window.setFoodCat = cat => { ui.foodCat=cat; render(); };
+
+function pushHistory() {
+  try { history.pushState({ view: ui.view, activeOrderId: ui.activeOrderId, activeRestoId: ui.activeRestoId }, ''); } catch(e) {}
+}
+window.addEventListener('popstate', () => {
+  if (ui.view === 'chat') { closeChat(); return; }
+  if (ui.view === 'checkout') { ui.view = 'cart'; render(); return; }
+  if (ui.view === 'cart' || ui.view === 'history' || ui.view === 'profile' || ui.view === 'track' || ui.view === 'restaurant') {
+    ui.view = 'home'; render(); return;
+  }
+});
+
 window.toggleFav = async rid => {
   const favs = new Set(userProfile.favorites || []);
-  favs.has(rid) ? favs.delete(rid) : favs.add(rid);
+  if (favs.has(rid)) favs.delete(rid); else favs.add(rid);
   userProfile.favorites = [...favs];
   await update(ref(db, `${dbPath}/users/${currentUser.uid}`), { favorites: userProfile.favorites });
 };
@@ -992,6 +1163,8 @@ window.selectItem = (rid, mid) => {
   if (!ui.cart || ui.cart.rid !== rid) ui.cart = { rid, items:{} };
   if (ui.cart.items[mid]) ui.cart.items[mid].qty++;
   else ui.cart.items[mid] = { name:item.name, price:item.price, qty:1 };
+  const totalQty = Object.values(ui.cart.items).reduce((s,i) => s+i.qty, 0);
+  if (totalQty > 100) { toast('Panier plein (100 items max)', 'error'); return; }
   localStorage.setItem('cart', JSON.stringify(ui.cart));
   toast('Ajouté 🛒'); render();
 };
@@ -1003,56 +1176,68 @@ window.changeQty = (key, delta) => {
   else localStorage.setItem('cart', JSON.stringify(ui.cart));
   render();
 };
-
 window.reorder = (oid) => {
   const o = orderById(oid); if (!o) return;
   const r = restoById(o.restaurant_id);
   if (!r) return toast('Restaurant indisponible', 'error');
+  if (!isRestoOpenNow(r)) return toast('Restaurant fermé', 'error');
   const cart = { rid: r.id, items: {} };
   (o.items||[]).forEach(i => {
     const menuItem = (r.menu||[]).find(m => m.name === i.name && m.available !== false);
     if (menuItem) cart.items[menuItem.id] = { name: i.name, price: menuItem.price, qty: i.qty };
   });
   if (!Object.keys(cart.items).length) return toast('Plats indisponibles', 'error');
-  ui.cart = cart;
-  localStorage.setItem('cart', JSON.stringify(cart));
-  ui.view = 'cart'; render();
-  toast('Ajouté au panier 🛒');
+  ui.cart = cart; localStorage.setItem('cart', JSON.stringify(cart));
+  ui.view = 'cart'; pushHistory(); render(); toast('Ajouté au panier 🛒');
+};
+window.cancelOrder = (oid) => {
+  showModal('❌ Annuler', 'Voulez-vous vraiment annuler cette commande ?', 'Oui, annuler', async () => {
+    const o = orderById(oid); if (!o) return;
+    if (o.client_id !== currentUser.uid) return toast('Non autorisé', 'error');
+    if (o.status !== 'pending') return toast('Trop tard pour annuler', 'error');
+    await update(ref(db, `${dbPath}/orders/${oid}`), { status: 'cancelled', cancelled_at: now() });
+    toast('Commande annulée');
+  });
 };
 
 // ==================== PLACE ORDER ====================
 window.placeOrder = async () => {
   if (!ui.cart || placing) return;
   const address = document.getElementById('co-address').value.trim();
+  const phone = document.getElementById('co-phone').value.trim();
   if (!address) return toast('Adresse requise', 'error');
+  if (!isValidPhone(phone)) return toast('Téléphone invalide', 'error');
+  const r = restoById(ui.cart.rid); if (!r) return toast('Resto introuvable', 'error');
+  if (!isRestoOpenNow(r)) return toast('Restaurant fermé', 'error');
+  const lastOrderAt = +localStorage.getItem('lastOrderAt') || 0;
+  if (now() - lastOrderAt < 30000) {
+    const wait = Math.ceil((30000 - (now() - lastOrderAt)) / 1000);
+    return toast(`Attendez ${wait}s avant une nouvelle commande`, 'error');
+  }
+  const hasActive = getOrders().some(o => o.client_id === currentUser.uid && ['pending','preparing','ready','delivering'].includes(o.status));
+  if (hasActive) return toast('Vous avez déjà une commande en cours', 'error');
+  if (!currentUser.emailVerified && !isAdminEmail(currentUser.email)) return toast('Vérifiez votre email avant de commander', 'error');
+
   placing = true;
   const btn = document.getElementById('btn-place-order'); btn.classList.add('loading');
   try {
-    const r = restoById(ui.cart.rid); if (!r) throw new Error('Resto introuvable');
     const items = Object.values(ui.cart.items);
     const subtotal = items.reduce((s,i)=>s+i.price*i.qty, 0);
     const fee = r.fee;
-    const commissionRate = 10;
-    const commission = subtotal * (commissionRate / 100);
-
-    // Promo
+    const commission = subtotal * 0.10;
     let discount = 0;
     const promoCode = (document.getElementById('co-promo').value||'').trim().toUpperCase();
     if (promoCode) {
       const promo = dbData?.promos?.[promoCode];
-      if (promo && promo.active) {
-        if (subtotal >= (promo.min || 0)) {
-          discount = promo.type === 'percent' ? (subtotal * promo.value / 100) : promo.value;
-        }
+      if (promo && promo.active && subtotal >= (promo.min || 0)) {
+        discount = promo.type === 'percent' ? (subtotal * promo.value / 100) : promo.value;
       }
     }
-
     const tx = await runTransaction(ref(db, `${dbPath}/seq`), s => (s || 1000) + 1);
     const oid = tx.snapshot.val();
-
     await set(ref(db, `${dbPath}/orders/${oid}`), {
       id: oid, client_id: currentUser.uid, customer_name: userProfile.name,
-      client_phone: document.getElementById('co-phone').value,
+      client_phone: normalizePhone(phone),
       restaurant_id: r.id, restaurant_name: r.name,
       items: items.map(i => ({ name:i.name, price:i.price, qty:i.qty })),
       subtotal, fee, discount, total: Math.max(0, subtotal + fee - discount),
@@ -1061,6 +1246,7 @@ window.placeOrder = async () => {
       status: 'pending', created_at: now()
     });
     localStorage.setItem('lastAddr', address);
+    localStorage.setItem('lastOrderAt', String(now()));
     ui.cart = null; localStorage.removeItem('cart');
     ui.view = 'track'; ui.activeOrderId = oid;
     toast('Commande envoyée ! 🎉'); render();
@@ -1072,54 +1258,49 @@ window.placeOrder = async () => {
 window.openRateModal = (oid) => {
   tempRating = 0;
   showModal('⭐ Noter la commande', `
-    <div class="rating-stars" id="star-row">
-      ${[1,2,3,4,5].map(i => `<span onclick="setRate(${i})" id="star-${i}">☆</span>`).join('')}
-    </div>
+    <div class="rating-stars" id="star-row">${[1,2,3,4,5].map(i => `<span onclick="setRate(${i})" id="star-${i}">☆</span>`).join('')}</div>
     <textarea id="rate-comment" rows="2" placeholder="Commentaire (optionnel)" style="width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--border);background:var(--bg);margin-top:10px;color:var(--text)"></textarea>
   `, 'Envoyer', async () => {
     if (!tempRating) { toast('Choisissez une note', 'error'); return false; }
-    await update(ref(db, `${dbPath}/orders/${oid}`), {
-      rating: tempRating,
-      rating_comment: document.getElementById('rate-comment')?.value || ''
-    });
+    await update(ref(db, `${dbPath}/orders/${oid}`), { rating: tempRating, rating_comment: document.getElementById('rate-comment')?.value || '' });
     toast('Merci ! ⭐');
   });
 };
 window.setRate = (n) => {
   tempRating = n;
-  [1,2,3,4,5].forEach(i => {
-    const el = document.getElementById('star-' + i);
-    if (el) el.textContent = i <= n ? '⭐' : '☆';
-  });
+  [1,2,3,4,5].forEach(i => { const el = document.getElementById('star-' + i); if (el) el.textContent = i <= n ? '⭐' : '☆'; });
 };
 
 // ==================== CHAT ====================
-window.openChatWith = (oid) => {
+window.openChatWith = (oid, channel) => {
   ui._prevView = ui.view;
   ui.activeChatOrderId = oid;
+  ui.activeChatChannel = channel || 'client_resto';
   ui.view = 'chat';
-  render();
+  pushHistory(); render();
 };
+window.switchChatChannel = (ch) => { ui.activeChatChannel = ch; render(); };
 window.closeChat = () => {
   if (chatUnsub) { chatUnsub(); chatUnsub = null; }
-  ui.view = ui._prevView || 'home';
-  ui._prevView = null;
+  ui.view = ui._prevView || 'home'; ui._prevView = null;
   render();
 };
-function initChat(orderId) {
+
+function initChat(orderId, channel) {
   if (chatUnsub) { chatUnsub(); chatUnsub = null; }
   if (!orderId) return;
-  chatUnsub = onValue(ref(db, `${dbPath}/chats/${orderId}`), snap => {
+  chatUnsub = onValue(ref(db, `${dbPath}/chats/${orderId}_${channel}`), snap => {
     const val = snap.val() || {};
     const msgs = Object.entries(val).map(([k,v]) => ({...v, _key:k})).sort((a,b) => (a.ts||0) - (b.ts||0));
     const el = document.getElementById('chat-messages');
     if (!el) return;
-    el.innerHTML = msgs.length === 0 ? `<div style="text-align:center;color:var(--gray);padding:20px;font-size:13px">Aucun message. Commencez la conversation !</div>` :
-      msgs.map(m => {
-        const isMe = m.sender_id === currentUser.uid;
-        const dt = m.ts ? new Date(m.ts).toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'}) : '';
-        return `<div class="chat-msg ${isMe ? 'me' : 'them'}">${esc(m.text)}<small>${esc(m.sender_name||'')} • ${dt}</small></div>`;
-      }).join('');
+    el.innerHTML = msgs.length === 0
+      ? `<div style="text-align:center;color:var(--gray);padding:20px;font-size:13px">Aucun message. Commencez !</div>`
+      : msgs.map(m => {
+          const isMe = m.sender_id === currentUser.uid;
+          const dt = m.ts ? new Date(m.ts).toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'}) : '';
+          return `<div class="chat-msg ${isMe ? 'me' : 'them'}">${esc(m.text)}<small>${esc(m.sender_name||'')} • ${dt}</small></div>`;
+        }).join('');
     el.scrollTop = el.scrollHeight;
   });
 }
@@ -1130,11 +1311,9 @@ window.sendMessage = async () => {
   if (!text || !ui.activeChatOrderId) return;
   input.value = '';
   try {
-    const chatRef = ref(db, `${dbPath}/chats/${ui.activeChatOrderId}`);
+    const chatRef = ref(db, `${dbPath}/chats/${ui.activeChatOrderId}_${ui.activeChatChannel}`);
     const newMsgRef = push(chatRef);
-    await set(newMsgRef, {
-      text, sender_id: currentUser.uid, sender_name: userProfile.name, ts: now()
-    });
+    await set(newMsgRef, { text, sender_id: currentUser.uid, sender_name: userProfile.name, ts: now() });
   } catch(e) { toast('Erreur', 'error'); }
 };
 
@@ -1146,11 +1325,11 @@ function initMap() {
   const el = document.getElementById('client-map');
   if (!el || typeof L === 'undefined') return;
   if (map) { try { map.remove(); } catch(e) {} map = null; }
-  if (mapUnsub) { mapUnsub(); mapUnsub = null; }
   mapDriverMarker = null;
   const o = orderById(ui.activeOrderId);
   map = L.map('client-map').setView([36.8065, 10.1815], 13);
   L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png').addTo(map);
+  setTimeout(() => map && map.invalidateSize(), 200);
   if (o?.driver_lat && o?.driver_lng) {
     mapDriverMarker = L.marker([o.driver_lat, o.driver_lng], { icon: makeIcon('🛵') }).addTo(map).bindPopup('Livreur');
     map.setView([o.driver_lat, o.driver_lng], 14);
@@ -1164,9 +1343,17 @@ function initDriverMap() {
   const o = getOrders().find(o => o.driver_id === currentUser.uid && o.status === 'delivering');
   map = L.map('driver-map').setView([36.8065, 10.1815], 13);
   L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png').addTo(map);
+  setTimeout(() => map && map.invalidateSize(), 200);
   if (o?.driver_lat && o?.driver_lng) {
     L.marker([o.driver_lat, o.driver_lng], { icon: makeIcon('🛵') }).addTo(map).bindPopup('Vous êtes ici').openPopup();
   }
+}
+
+// ==================== SERVICE WORKER ====================
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
 }
 </script>
 </body>
