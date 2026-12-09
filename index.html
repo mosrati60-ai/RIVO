@@ -8,7 +8,6 @@
 <link rel="preconnect" href="https://www.gstatic.com">
 <link rel="preconnect" href="https://api.cloudinary.com">
 <link rel="preconnect" href="https://firebasedatabase.app">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -23,9 +22,8 @@ body{background:var(--bg);color:var(--text);-webkit-tap-highlight-color:transpar
 html[dir="rtl"] body{font-family:'Tajawal',sans-serif}
 button{font-family:inherit;cursor:pointer;border:none;background:none;transition:0.2s;outline:none;color:inherit}
 input,select,textarea{font-family:inherit;font-size:16px;user-select:text;background:var(--gray-l);color:var(--text)}
-.topbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.85);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:12px 20px;transition:0.3s}
+.topbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.85);backdrop-filter:blur(15px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:12px 20px;transition:0.3s}
 body.dark .topbar{background:rgba(30,41,59,0.85)}
-.topbar.hidden{transform:translateY(-100%)}
 .brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:900}
 .brand .logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--orange),#ff9d4d);color:#fff;display:grid;place-items:center;box-shadow:0 4px 15px rgba(255,107,0,0.3);font-weight:900}
 .brand b{background:linear-gradient(135deg,#ff6b00,#ff9d4d,#ff6b00);background-size:200% 200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shine 3s infinite}
@@ -36,19 +34,16 @@ body.dark .topbar{background:rgba(30,41,59,0.85)}
 .wrap{max-width:1080px;margin:0 auto;padding:20px;animation:fadeIn 0.4s ease-out}
 @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .hero{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;border-radius:24px;padding:30px 24px;margin-bottom:24px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
-.hero:after{content:"🛵";position:absolute;right:-10px;bottom:-30px;font-size:140px;opacity:0.08;transform:rotate(-10deg)}
-html[dir="rtl"] .hero:after{left:-10px;right:auto}
 .hero h1{font-size:26px;font-weight:800;margin-bottom:8px}.hero h1 span{color:var(--orange)}
-.search{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:0 18px;height:54px;margin-top:15px;position:relative}
+.search{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:0 18px;height:54px;margin-top:15px}
 .search input{border:none;outline:none;flex:1;font-size:15px;background:none;color:#0f172a}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
 .rcard{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.04),0 8px 24px rgba(0,0,0,0.06);cursor:pointer;transition:0.3s;position:relative;border:1px solid var(--border)}
-.rcard:active{transform:scale(0.97)}
 .rcard .thumb{height:140px;display:grid;place-items:center;font-size:60px;position:relative}
 .rcard .fav{position:absolute;top:12px;left:12px;background:rgba(255,255,255,0.9);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:16px;cursor:pointer;z-index:2}
 .closed-overlay{position:absolute;inset:0;background:rgba(15,23,42,0.65);display:grid;place-items:center;color:#fff;font-weight:900;font-size:22px;z-index:1}
 .rcard .body{padding:16px 18px 20px}.rcard h3{font-size:17px;font-weight:800;margin-bottom:6px}
-.btn{background:var(--orange);color:#fff;font-weight:800;font-size:15px;padding:16px;border-radius:16px;display:flex;align-items:center;justify-content:center;width:100%;text-decoration:none;gap:8px;position:relative;border:none;box-shadow:0 4px 15px rgba(0,0,0,0.05)}
+.btn{background:var(--orange);color:#fff;font-weight:800;font-size:15px;padding:16px;border-radius:16px;display:flex;align-items:center;justify-content:center;width:100%;text-decoration:none;gap:8px;border:none;box-shadow:0 4px 15px rgba(0,0,0,0.05)}
 .btn:active{transform:scale(0.97)}.btn.green{background:var(--green)}.btn.red{background:var(--red)}.btn.blue{background:var(--blue)}.btn.gray{background:var(--gray)}
 .btn.outline{background:var(--card);border:2px solid var(--border);color:var(--text)}
 .btn.sm{padding:10px 16px;font-size:13px;border-radius:12px;width:auto}
@@ -56,7 +51,7 @@ html[dir="rtl"] .hero:after{left:-10px;right:auto}
 .btn.loading::after{content:'';display:inline-block;width:16px;height:16px;margin-left:10px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:spin 0.8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .field{margin-bottom:16px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:8px;color:var(--gray)}
-.field input,.field select,.field textarea{width:100%;padding:16px;border:1.5px solid var(--border);border-radius:14px;outline:none;font-weight:600;transition:0.2s;resize:vertical;background:var(--bg);box-shadow:inset 0 2px 4px rgba(0,0,0,0.02)}
+.field input,.field select,.field textarea{width:100%;padding:16px;border:1.5px solid var(--border);border-radius:14px;outline:none;font-weight:600;transition:0.2s;resize:vertical;background:var(--bg)}
 .field input:focus,.field textarea:focus{border-color:var(--orange);box-shadow:0 0 0 4px rgba(255,107,0,0.1);background:var(--card)}
 #auth-screen{position:fixed;inset:0;background:radial-gradient(circle at top left,var(--orange-l) 0%,var(--bg) 40%);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
 .auth-box{background:var(--card);border-radius:24px;padding:40px 30px;width:100%;max-width:420px;box-shadow:0 20px 40px rgba(0,0,0,0.08);animation:slideUp 0.6s ease-out}
@@ -64,31 +59,21 @@ html[dir="rtl"] .hero:after{left:-10px;right:auto}
 .auth-tabs{display:flex;gap:8px;margin-bottom:24px;background:var(--gray-l);padding:6px;border-radius:14px}
 .auth-tab{flex:1;text-align:center;padding:12px;border-radius:10px;font-weight:800;font-size:14px;color:var(--gray);cursor:pointer}
 .auth-tab.on{background:var(--card);color:var(--orange);box-shadow:0 2px 10px rgba(0,0,0,0.05)}
-.input-icon-wrap{position:relative;display:flex;align-items:center}
-.input-icon-wrap .icon{position:absolute;left:16px;font-size:18px;color:var(--gray)}
-html[dir="rtl"] .input-icon-wrap .icon{left:auto;right:16px}
-.input-icon-wrap input{padding-left:48px !important}
-html[dir="rtl"] .input-icon-wrap input{padding-left:16px !important;padding-right:48px !important}
-.password-toggle{position:absolute;right:16px;cursor:pointer;font-size:18px;color:var(--gray)}
-html[dir="rtl"] .password-toggle{right:auto;left:16px}
 .panel{background:var(--card);border-radius:var(--radius);padding:20px;margin-bottom:15px;box-shadow:var(--shadow);border:1px solid var(--border)}
 .ordercard{background:var(--card);border-radius:18px;padding:20px;margin-bottom:14px;box-shadow:var(--shadow);border-left:4px solid var(--orange);border-top:1px solid var(--border);border-right:1px solid var(--border);border-bottom:1px solid var(--border)}
 html[dir="rtl"] .ordercard{border-left:1px solid var(--border);border-right:4px solid var(--orange)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin-bottom:24px}
 .stat{background:var(--card);border-radius:var(--radius);padding:20px;text-align:center;box-shadow:var(--shadow);border:1px solid var(--border)}
 .stat .v{font-size:26px;font-weight:900;color:var(--orange)}
-.bottom-nav{position:fixed;bottom:15px;left:20px;right:20px;background:rgba(255,255,255,0.85);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);border-radius:30px;padding:8px 20px;border:1px solid rgba(255,255,255,0.4);box-shadow:0 10px 30px rgba(0,0,0,0.08);display:flex;justify-content:space-between;align-items:center;z-index:100;transition:0.3s}
+.bottom-nav{position:fixed;bottom:15px;left:20px;right:20px;background:rgba(255,255,255,0.85);backdrop-filter:blur(15px);border-radius:30px;padding:8px 20px;border:1px solid rgba(255,255,255,0.4);box-shadow:0 10px 30px rgba(0,0,0,0.08);display:flex;justify-content:space-between;align-items:center;z-index:100;transition:0.3s}
 body.dark .bottom-nav{background:rgba(30,41,59,0.85);border-color:rgba(255,255,255,0.05)}
 .b-nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--gray);font-size:11px;font-weight:700;transition:0.2s;cursor:pointer;width:60px}
-.b-nav-item i{font-size:22px;font-style:normal;transition:0.2s}
+.b-nav-item i{font-size:22px;font-style:normal}
 .b-nav-item.active{color:var(--orange)}
-.b-nav-item.active i{transform:scale(1.15) translateY(-2px);filter:drop-shadow(0 4px 8px rgba(255,107,0,0.3))}
-.bottom-nav.hidden-nav{transform:translateY(150%)}
 .modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,0.6);backdrop-filter:blur(4px);z-index:9999;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:0.3s}
 .modal-overlay.on{opacity:1;pointer-events:all}
-.modal-box{background:var(--card);border-radius:24px 24px 0 0;padding:24px;width:100%;max-width:500px;transform:translateY(100%);transition:transform 0.35s cubic-bezier(0.16,1,0.3,1);max-height:85vh;overflow-y:auto;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.modal-box{background:var(--card);border-radius:24px 24px 0 0;padding:24px;width:100%;max-width:500px;transform:translateY(100%);transition:transform 0.35s cubic-bezier(0.16,1,0.3,1);max-height:85vh;overflow-y:auto}
 .modal-overlay.on .modal-box{transform:translateY(0)}
-.modal-box::before{content:'';display:block;width:40px;height:4px;background:var(--gray-l);border-radius:2px;margin:0 auto 15px}
 .modal-btns{display:flex;gap:10px;margin-top:20px}
 .toast{position:fixed;top:20px;left:50%;transform:translate(-50%,-100px);background:rgba(15,23,42,0.92);backdrop-filter:blur(20px);color:#fff;padding:14px 22px;border-radius:16px;font-size:13px;font-weight:700;opacity:0;transition:.4s;z-index:99999;display:flex;align-items:center;gap:10px;max-width:calc(100% - 40px);box-shadow:0 20px 50px rgba(0,0,0,0.3)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -136,15 +121,6 @@ html[dir="rtl"] .menu-card .add-btn{right:auto;left:10px}
 .chat-input-area input{flex:1;padding:12px 18px;border-radius:20px;border:1px solid var(--border);background:var(--gray-l);color:var(--text);outline:none}
 .chat-input-area button{background:var(--orange);color:#fff;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:18px}
 .grayscale-card{filter:grayscale(100%);opacity:0.5;pointer-events:none}
-/* Animations & Premium touches */
-.rcard:active,.menu-card:active,.ordercard:active{transform:scale(0.96)!important}
-@keyframes firePulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(239,68,68,0.7)}50%{transform:scale(1.05);box-shadow:0 0 0 8px rgba(239,68,68,0)}}
-.rcard div[style*="linear-gradient(135deg,#ef4444,#f59e0b)"]{animation:firePulse 2s infinite ease-in-out}
-.img-shimmer-wrapper{position:relative;overflow:hidden;background:var(--gray-l)}
-.img-shimmer-wrapper::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.6),transparent);transform:translateX(-100%);animation:shimmerEffect 1.5s infinite;z-index:1}
-.img-shimmer-wrapper img{opacity:0;transition:opacity 0.5s;position:relative;z-index:2}
-.img-shimmer-wrapper img.loaded{opacity:1}
-@keyframes shimmerEffect{100%{transform:translateX(100%)}}
 </style>
 </head>
 <body>
@@ -157,11 +133,11 @@ html[dir="rtl"] .menu-card .add-btn{right:auto;left:10px}
       <div class="auth-tab on" id="tab-login" onclick="switchAuth('login')">Connexion</div>
       <div class="auth-tab" id="tab-register" onclick="switchAuth('register')">Inscription</div>
     </div>
-    <div class="field" id="reg-name" style="display:none"><label>Nom complet</label><div class="input-icon-wrap"><span class="icon">👤</span><input type="text" id="in-name" placeholder="Votre nom"></div></div>
-    <div class="field" id="reg-phone" style="display:none"><label>Téléphone</label><div class="input-icon-wrap"><span class="icon">📱</span><input type="tel" id="in-phone" placeholder="+216 XX XXX XXX"></div></div>
+    <div class="field" id="reg-name" style="display:none"><label>Nom complet</label><input type="text" id="in-name" placeholder="Votre nom"></div>
+    <div class="field" id="reg-phone" style="display:none"><label>Téléphone</label><input type="tel" id="in-phone" placeholder="+216 XX XXX XXX"></div>
     <div class="field" id="reg-role" style="display:none"><label>Je suis</label><select id="in-role"><option value="client">Client</option><option value="restaurant">Restaurant</option><option value="livreur">Livreur</option></select></div>
-    <div class="field"><label>Email</label><div class="input-icon-wrap"><span class="icon">📧</span><input type="email" id="in-email" placeholder="exemple@email.com"></div></div>
-    <div class="field"><label>Mot de passe</label><div class="input-icon-wrap"><span class="icon">🔒</span><input type="password" id="in-pass" placeholder="••••••••"><span class="password-toggle" onclick="togglePasswordVisibility()">👁️</span></div></div>
+    <div class="field"><label>Email</label><input type="email" id="in-email" placeholder="exemple@email.com"></div>
+    <div class="field"><label>Mot de passe</label><input type="password" id="in-pass" placeholder="••••••••"></div>
     <button type="button" class="btn" id="btn-submit" onclick="submitAuth()">Se connecter</button>
     <div style="text-align:center;margin-top:15px"><a href="#" onclick="forgotPassword()" style="color:var(--gray);font-size:13px;text-decoration:none;font-weight:700;">Mot de passe oublié ?</a></div>
     <div id="auth-error" style="color:var(--red);font-size:13px;text-align:center;margin-top:15px;font-weight:700;min-height:20px"></div>
@@ -198,7 +174,7 @@ const auth = getAuth(app);
 const dbPath = 'mosrati_express_data';
 
 // ==========================================
-// I18N SYSTEM (Multi-Langues)
+// I18N SYSTEM
 // ==========================================
 const I18N = {
   fr: { home:"Accueil", orders:"Commandes", profile:"Profil", logout:"Déconnexion", search:"Resto ou plat...", hero:"Livraison à", city:"Tunis", viewCart:"Voir le panier", cart:"Panier", checkout:"Finaliser", address:"Adresse", phone:"Téléphone", total:"Total", confirm:"Confirmer", cancel:"Annuler", add:"Ajouter", open:"Ouvert", closed:"Fermé", menu:"Menu", reviews:"Avis", noResults:"Aucun résultat", recentOrders:"Mes commandes", noOrders:"Aucune commande", deliverTo:"Livrer à", save:"Enregistrer", language:"Langue" },
@@ -229,7 +205,7 @@ let ordersCache = null, ordersCacheVersion = -1, dbVersion = 0;
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt = n => Math.round(n) + ' DT'; // 💰 العملة التونسية
+const fmt = n => Math.round(n) + ' DT';
 const now = () => Date.now();
 const debounce = (fn, ms=300) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
 
@@ -251,11 +227,6 @@ const isRestoOpenNow = (r) => {
   const [oh, om] = r.openTime.split(':').map(Number), [ch, cmm] = r.closeTime.split(':').map(Number);
   const om2 = oh * 60 + om, cm2 = ch * 60 + cmm;
   return om2 <= cm2 ? (cm >= om2 && cm <= cm2) : (cm >= om2 || cm <= cm2);
-};
-const getDistance = (lat1, lon1, lat2, lon2) => {
-  const R = 6371, dLat = (lat2-lat1)*(Math.PI/180), dLon = (lon2-lon1)*(Math.PI/180);
-  const a = Math.sin(dLat/2)**2 + Math.cos(lat1*(Math.PI/180))*Math.cos(lat2*(Math.PI/180))*Math.sin(dLon/2)**2;
-  return (R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a))).toFixed(1);
 };
 
 function playBeep() {
@@ -299,11 +270,6 @@ window.toggleDarkMode = () => {
   const isDark = document.body.classList.contains('dark');
   localStorage.setItem('darkMode', isDark);
   $('#dark-btn').textContent = isDark ? '☀️' : '🌙';
-};
-window.togglePasswordVisibility = () => {
-  const input = document.getElementById('in-pass'), icon = document.querySelector('.password-toggle');
-  if (input.type === 'password') { input.type = 'text'; icon.textContent = '🙈'; }
-  else { input.type = 'password'; icon.textContent = '👁️'; }
 };
 
 // ==========================================
@@ -389,6 +355,7 @@ onAuthStateChanged(auth, user => {
     onValue(ref(db, dbPath), snap => {
       dbVersion++; dbData = snap.val();
       if (!dbData) { set(ref(db, dbPath), getSeedData()); return; }
+      
       const fresh = getUsers().find(u => u.id === user.uid);
       if (fresh) userProfile = fresh;
       else if (!isRegistering) {
@@ -436,8 +403,21 @@ function render() {
   }
   const y = window.scrollY; let html = '';
 
+  // فصل الصلاحيات (Role-Based Routing)
   if (ui.view === 'chat') { html = renderChatPage(); $('#bottom-nav').innerHTML = ''; }
-  else if (userProfile.role === 'client') {
+  else if (userProfile.role === 'admin') {
+    $('#bottom-nav').innerHTML = '';
+    html = renderAdmin();
+  }
+  else if (userProfile.role === 'restaurant') {
+    $('#bottom-nav').innerHTML = '';
+    html = renderRestoDash();
+  }
+  else if (userProfile.role === 'livreur') {
+    $('#bottom-nav').innerHTML = '';
+    html = renderLivreurDash();
+  }
+  else { // Client
     if (ui.view === 'restaurant') html = renderRestoPage();
     else if (ui.view === 'cart') html = renderCartPage();
     else if (ui.view === 'checkout') html = renderCheckoutPage();
@@ -446,11 +426,6 @@ function render() {
     else if (ui.view === 'profile') html = renderProfile();
     else html = renderHome();
     renderBottomNav();
-  } else {
-    $('#bottom-nav').innerHTML = '';
-    if (userProfile.role === 'restaurant') html = renderRestoDash();
-    else if (userProfile.role === 'livreur') html = renderLivreurDash();
-    else if (userProfile.role === 'admin') html = renderAdmin();
   }
 
   const activeId = document.activeElement?.id, selStart = document.activeElement?.selectionStart;
@@ -618,7 +593,6 @@ window.placeOrder = async () => {
     const r = restoById(ui.cart.rid), items = Object.values(ui.cart.items);
     const subtotal = items.reduce((s,i)=>s+i.price*i.qty, 0);
     
-    // 💰 معالجة كود الخصم
     let discount = 0;
     const promoCode = document.getElementById('co-promo').value.trim().toUpperCase();
     if (promoCode && dbData.promos && dbData.promos[promoCode] && dbData.promos[promoCode].active && subtotal >= dbData.promos[promoCode].min) {
@@ -627,7 +601,7 @@ window.placeOrder = async () => {
     }
 
     const fee = r.fee;
-    const commissionRate = 10; // 💰 نسبة التطبيق (10%)
+    const commissionRate = 10;
     const commission = (subtotal - discount) * (commissionRate / 100);
     
     const tx = await runTransaction(ref(db, `${dbPath}/seq`), s => (s || 1000) + 1);
