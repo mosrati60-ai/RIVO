@@ -1,7 +1,17 @@
-[
-  {
-    "origin": ["*"],
-    "method": ["GET"],
-    "maxAgeSeconds": 3600
-  }
-]
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff9d4d" />
+      <stop offset="100%" stop-color="#ff6b00" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Fond orange avec coins arrondis -->
+  <rect width="192" height="192" rx="40" fill="url(#grad)" />
+  
+  <!-- Lettre M -->
+  <text x="96" y="100" text-anchor="middle" font-size="60" font-weight="900" font-family="Arial, sans-serif" fill="#ffffff">M</text>
+  
+  <!-- Scooter -->
+  <text x="96" y="150" text-anchor="middle" font-size="50" font-family="Arial">🛵</text>
+</svg>
