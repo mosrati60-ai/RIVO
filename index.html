@@ -31,22 +31,15 @@ body{background:var(--bg);color:var(--text);-webkit-tap-highlight-color:transpar
 html[dir="rtl"] body{font-family:'Tajawal',sans-serif}
 
 /* 🖼️ الخلفية الجديدة */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image: var(--app-bg-image);
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
-  opacity: 0.08; /* شفافية الخلفية باش ما تغطيش الكلام */
-  pointer-events: none;
-  z-index: -1;
+body {
+  background: linear-gradient(rgba(248, 250, 252, 0.85), rgba(248, 250, 252, 0.85)), var(--app-bg-image) !important;
+  background-size: cover !important;
+  background-attachment: fixed !important;
+  background-position: center !important;
 }
-body.dark::before {
-  opacity: 0.15;
+body.dark {
+  background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.85)), var(--app-bg-image) !important;
 }
-
 /* 🖼️ اللوقو */
 .app-logo-img {
   width: 100%;
