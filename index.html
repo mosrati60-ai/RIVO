@@ -285,7 +285,21 @@ input,select,textarea{transition:border-color .18s,box-shadow .18s,background .1
   --shadow-lg:0 18px 48px rgba(15,23,42,.13);
 }
 body{letter-spacing:.005em}
-#splash-screen .app-logo-img{width:min(220px,58vw);height:min(220px,58vw);object-fit:contain}
+#splash-screen{background:radial-gradient(ellipse at 50% 42%,#292019 0%,#11100f 42%,#080808 100%);color:#fff;overflow:hidden}
+#splash-screen::before{content:"";position:absolute;width:min(78vw,390px);aspect-ratio:1;border-radius:50%;background:rgba(255,107,0,.16);filter:blur(72px);top:26%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+#splash-screen .brand-logo-anim{position:relative;z-index:1;gap:10px;animation:splashBrandIn .9s cubic-bezier(.2,.75,.25,1) both}
+#splash-screen .app-logo-img{display:block;width:min(190px,49vw);height:min(190px,49vw);object-fit:contain;filter:drop-shadow(0 12px 30px rgba(255,107,0,.2));animation:splashLogoFloat 3s ease-in-out infinite}
+#splash-screen .logo-text{font-size:clamp(27px,8vw,36px);font-weight:900;letter-spacing:-1.3px;color:#fff;text-transform:uppercase;margin-top:5px}
+#splash-screen .logo-text span{color:#ff7a1a}
+#splash-screen .splash-tagline{font-size:10px;letter-spacing:4px;font-weight:700;color:#c9c0b8;margin-top:3px}
+#splash-screen .splash-scooter{font-size:28px;margin-top:32px;filter:drop-shadow(0 4px 12px rgba(255,107,0,.5));animation:scooterRide 1.7s ease-in-out infinite}
+#splash-screen .loader-line{width:154px;height:3px;margin-top:18px;background:rgba(255,255,255,.14)}
+#splash-screen .loader-line::after{background:linear-gradient(90deg,#ff6b00,#ffb15c);box-shadow:0 0 12px rgba(255,107,0,.7)}
+#splash-screen.hidden{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes splashBrandIn{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes splashLogoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes scooterRide{0%,100%{transform:translateX(-10px)}50%{transform:translateX(10px)}}
+@media(prefers-reduced-motion:reduce){#splash-screen .brand-logo-anim,#splash-screen .app-logo-img,#splash-screen .splash-scooter,#splash-screen .loader-line::after{animation:none!important}}
 .topbar{padding:8px max(14px,calc((100vw - 1080px)/2));box-shadow:0 4px 18px rgba(15,23,42,.035)}
 .brand{gap:10px}
 .brand .logo{border-radius:14px}
@@ -395,15 +409,53 @@ body.dark .bottom-nav{background:rgba(25,34,53,.93);border-color:var(--border)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+
+
+/* ===== MICRO-INTERACTIONS · subtle, accessible, CSS-only ===== */
+:root{--motion-fast:160ms;--motion-normal:240ms;--ease-premium:cubic-bezier(.2,.75,.25,1)}
+button,.btn,.icon-btn,.filter-chip,.status-badge,.b-nav-item,.auth-tab,.rcard,.menu-card,.ordercard,.panel,.stat{
+  -webkit-tap-highlight-color:transparent;
+}
+.btn{isolation:isolate;overflow:hidden}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.18) 48%,transparent 76%);transform:translateX(-125%);transition:transform 650ms var(--ease-premium);pointer-events:none}
+.btn:hover::before{transform:translateX(125%)}
+.btn:active,.icon-btn:active,.filter-chip:active,.auth-tab:active{filter:brightness(.97)}
+.rcard .thumb img,.menu-card img{transition:transform 500ms var(--ease-premium),filter 300ms ease}
+.rcard:hover .thumb img,.menu-card:hover img{transform:scale(1.045)}
+.rcard .fav{transition:transform var(--motion-normal) var(--ease-premium),background var(--motion-fast) ease}
+.rcard .fav:active{transform:scale(.88)}
+.menu-card:active,.ordercard:active{transform:scale(.992)}
+.stat,.panel,.ordercard{transition:box-shadow var(--motion-normal) ease,border-color var(--motion-normal) ease}
+.stat:hover,.panel:hover{box-shadow:var(--shadow-md)}
+.filter-chip{transition:background var(--motion-fast) ease,color var(--motion-fast) ease,border-color var(--motion-fast) ease,transform var(--motion-fast) ease}
+.filter-chip:active{transform:scale(.97)}
+.b-nav-item{transition:background var(--motion-fast) ease,color var(--motion-fast) ease,transform var(--motion-fast) ease}
+.b-nav-item.active{background:var(--primary-light);color:var(--primary)}
+input,select,textarea{transition:border-color var(--motion-fast) ease,box-shadow var(--motion-fast) ease,background var(--motion-fast) ease}
+input::placeholder,textarea::placeholder{transition:opacity var(--motion-fast) ease}
+input:focus::placeholder,textarea:focus::placeholder{opacity:.55}
+.toast{animation:toastEnter 260ms var(--ease-premium) both}
+@keyframes toastEnter{from{opacity:0;transform:translate(-50%,12px) scale(.97)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+.modal-overlay{animation:overlayEnter 180ms ease both}
+.modal-box{animation:modalEnter 260ms var(--ease-premium) both}
+@keyframes overlayEnter{from{opacity:0}to{opacity:1}}
+@keyframes modalEnter{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.notif-panel{transform-origin:top right;transition:opacity 180ms ease,transform 240ms var(--ease-premium)}
+.icon-btn:focus-visible,.btn:focus-visible,.filter-chip:focus-visible,.b-nav-item:focus-visible{outline:3px solid rgba(243,107,33,.4);outline-offset:3px}
+@media(hover:none){.btn:hover::before{transform:translateX(-125%)}.stat:hover,.panel:hover{box-shadow:var(--shadow-sm)}}
+@media(prefers-reduced-motion:reduce){.btn::before{display:none}.toast,.modal-overlay,.modal-box{animation:none!important}}
+
 </style>
 </head>
 <body>
-<div id="splash-screen">
+<div id="splash-screen" aria-label="Mosrati Express loading">
   <div class="brand-logo-anim">
-    <div class="logo-icon"><img src="https://i.imgur.com/ie4HUil.png" class="app-logo-img" alt="Logo"></div>
-    <div class="logo-text"> <span></span></div>
+    <div class="logo-icon"><img src="https://i.imgur.com/ie4HUil.png" class="app-logo-img" alt="Mosrati Express"></div>
+    <div class="logo-text">MOSRATI <span>EXPRESS</span></div>
+    <div class="splash-tagline">FAST&nbsp; • &nbsp;FRESH&nbsp; • &nbsp;EXPRESS</div>
+    <div class="splash-scooter" aria-hidden="true">🛵</div>
+    <div class="loader-line" role="progressbar" aria-label="Chargement"></div>
   </div>
-  <div class="loader-line"></div>
 </div>
 
 <div id="auth-screen" style="display:none">
