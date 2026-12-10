@@ -486,6 +486,22 @@ function renderCheckoutPage() {
       <div class="field"><label>📍 Adresse</label><textarea id="co-addr" rows="2"></textarea></div>
       <div class="field"><label>📞 Téléphone</label><input type="tel" id="co-phone" value="${esc(userProfile.phone||'')}"></div>
       <div class="field"><label>💁 Pourboire Livreur</label><select id="co-tip"><option value="0">Aucun</option><option value="2">2 DT</option><option value="5">5 DT</option></select></div>
+      
+      <!-- Choix de paiement -->
+      <div class="field">
+        <label>💳 Mode de paiement</label>
+        <select id="co-pay-method" onchange="document.getElementById('flousi-box').style.display = this.value === 'flousi' ? 'block' : 'none';">
+          <option value="cash">💵 Espèces (Cash à la livraison)</option>
+          <option value="flousi">📱 Flousi (Transfert direct)</option>
+        </select>
+      </div>
+
+      <!-- Box Flousi -->
+      <div id="flousi-box" style="display:none; background:var(--primary-light); padding:15px; border-radius:10px; margin-bottom:15px; border:1px solid var(--primary);">
+        <p><b>Numéro Flousi:</b> <span style="font-size:18px; color:var(--primary); font-weight:900;">12 345 678</span> (Mosrati Express)</p>
+        <p style="font-size:12px; color:var(--text-muted); margin-top:5px;">Envoyez le montant total à ce numéro, puis entrez la <b>Référence de transaction</b> ci-dessous.</p>
+        <input type="text" id="co-flousi-ref" placeholder="Ex: TXN-123456789" style="margin-top:10px; width:100%;">
+      </div>
     </div>
     <button class="btn green" onclick="window.submitOrder()">Confirmer la commande</button>`;
 }
@@ -495,7 +511,11 @@ window.submitOrder = async () => {
   const addr = document.getElementById('co-addr').value.trim();
   const phone = document.getElementById('co-phone').value.trim();
   const tip = +document.getElementById('co-tip').value;
+  const payMethod = document.getElementById('co-pay-method').value;
+  const flousiRef = document.getElementById('co-flousi-ref')?.value.trim();
+
   if (!addr || !phone) { toast('Remplir adresse et tel', 'error'); placing = false; return; }
+  if (payMethod === 'flousi' && !flousiRef) { toast('Entrez la référence Flousi', 'error'); placing = false; return; }
   
   const r = restoById(ui.cart.rid);
   const surge = dbData?.settings?.surge || 0;
@@ -508,7 +528,9 @@ window.submitOrder = async () => {
       id, client_id: currentUser.uid, customer_name: userProfile.name, client_phone: phone,
       restaurant_id: r.id, restaurant_name: r.name, address: addr,
       items: Object.values(ui.cart.items), subtotal: sub, fee: r.fee, surge: surge, tip: tip, total,
-      status: 'pending', created_at: now()
+      status: 'pending', created_at: now(),
+      payment_method: payMethod,
+      flousi_ref: flousiRef || null
     });
     ui.cart = null; toast('Commande envoyée 🎉'); goTrack(id);
   } catch(e) { toast(e.message, 'error'); }
@@ -610,6 +632,9 @@ function renderRestoDash() {
     <div class="filter-bar"><div class="filter-chip active">🔔 Nouvelles (${orders.length})</div></div>
     ${orders.map(o=>`<div class="ordercard">
       <div style="display:flex;justify-content:space-between"><b>#${o.id}</b><b style="color:var(--primary)">${fmt(o.total)}</b></div>
+      <div style="margin-top:5px">
+        ${o.payment_method === 'flousi' ? `<span class="banner info" style="display:inline-block; margin:0 0 10px 0; padding:5px 10px; font-size:11px;">📱 Payé par Flousi (Réf: ${o.flousi_ref})</span>` : `<span class="banner warn" style="display:inline-block; margin:0 0 10px 0; padding:5px 10px; font-size:11px;">💵 Paiement Cash</span>`}
+      </div>
       <div>${o.items.map(i=>`${i.qty}x ${i.name}`).join('<br>')}</div>
       <div style="margin-top:10px;display:flex;gap:5px">
         ${o.status==='pending'?`<button class="btn green sm" onclick="window.restoAct('${o.id}','preparing')">Accepter</button>`:''}
@@ -623,7 +648,7 @@ window.toggleRush = async () => { const r = restoById(userProfile.restaurant_id)
 window.restoAct = async (oid, status) => { await update(ref(db, `${dbPath}/orders/${oid}`), { status }); render(); };
 window.printTicket = (oid) => {
   const o = orderById(oid); if (!o) return;
-  const div = document.createElement('div'); div.id = 'print-area'; div.innerHTML = `<h2>Mosrati Express</h2><h3>Commande #${o.id}</h3><p>${o.items.map(i=>`${i.qty}x ${i.name}`).join('<br>')}</p><p>${o.address}</p><p>${o.client_phone}</p>`;
+  const div = document.createElement('div'); div.id = 'print-area'; div.innerHTML = `<h2>Mosrati Express</h2><h3>Commande #${o.id}</h3><p>${o.items.map(i=>`${i.qty}x ${i.name}`).join('<br>')}</p><p>${o.address}</p><p>${o.client_phone}</p><p>Paiement: ${o.payment_method === 'flousi' ? 'Flousi (Réf: '+o.flousi_ref+')' : 'Cash'}</p>`;
   document.body.appendChild(div); window.print(); document.body.removeChild(div);
 };
 
@@ -645,13 +670,16 @@ function renderLivreurDash() {
     ${active ? `<div class="panel" style="border-left:4px solid var(--primary)">
       <h3>Livraison #${active.id}</h3>
       <p>${esc(active.address)}</p>
+      <div style="margin: 10px 0;">
+         ${active.payment_method === 'flousi' ? `<span class="banner info" style="margin:0; padding:10px;">📱 Déjà payé via Flousi (Ne pas encaisser)</span>` : `<span class="banner warn" style="margin:0; padding:10px;">💵 Encaisser: ${fmt(active.total)} (Cash)</span>`}
+      </div>
       <a href="https://waze.com/ul?q=${encodeURIComponent(active.address)}" target="_blank" class="btn blue sm" style="margin-top:10px;text-decoration:none">Waze</a>
       <div id="driver-map"></div>
-      <button class="btn green" style="margin-top:10px" onclick="window.completeDel('${active.id}')">Terminer (Cash: ${active.total})</button>
+      <button class="btn green" style="margin-top:10px" onclick="window.completeDel('${active.id}')">Terminer</button>
     </div>` : ''}
     <div class="panel"><h3>Disponibles</h3>
       ${avail.map(o=>`<div style="padding:10px;border:1px solid var(--border);margin-top:10px;border-radius:10px">
-        <b>#${o.id} - ${fmt(o.total)}</b><br>${esc(o.restaurant_name)} → ${esc(o.address)}
+        <b>#${o.id} - ${fmt(o.total)}</b> ${o.payment_method === 'flousi' ? '📱 (Déjà payé)' : '💵 (Cash)'}<br>${esc(o.restaurant_name)} → ${esc(o.address)}
         <button class="btn green sm" style="margin-top:10px" ${blocked?'disabled':''} onclick="window.acceptDel('${o.id}')">Accepter</button>
       </div>`).join('') || '<p>Aucune commande</p>'}
     </div>`;
@@ -660,7 +688,12 @@ window.acceptDel = async (oid) => { await update(ref(db, `${dbPath}/orders/${oid
 window.completeDel = async (oid) => {
   const o = orderById(oid); if (!o) return;
   await update(ref(db, `${dbPath}/orders/${oid}`), { status: 'delivered', delivered_at: now() });
-  await update(ref(db, `${dbPath}/users/${currentUser.uid}`), { cashCollected: (userProfile.cashCollected||0) + o.total });
+  
+  // Si c'est payé en cash, on ajoute à la caisse du livreur. Si Flousi, on n'ajoute rien.
+  if (o.payment_method !== 'flousi') {
+    await update(ref(db, `${dbPath}/users/${currentUser.uid}`), { cashCollected: (userProfile.cashCollected||0) + o.total });
+  }
+  
   if(driverWatchId) { navigator.geolocation.clearWatch(driverWatchId); driverWatchId = null; }
   window._driverSig = null;
   render();
