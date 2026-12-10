@@ -239,11 +239,29 @@ const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 const auth = getAuth(app);
 const dbPath = 'mosrati_express_data';
+// --- 🚨 SPLASH SCREEN FIX (MTWER) 🚨 ---
+const _splashStart = Date.now();
+const _minSplashTime = 2500; // ⬅️ BADDEL HNA: 2000 = 2 secondes, 3000 = 3 secondes
 
-// --- 🚨 SPLASH SCREEN FIX 🚨 ---
-const forceHideSplash = () => { document.getElementById('splash-screen').classList.add('hidden'); };
-setTimeout(forceHideSplash, 3000); // 3 seconds hard limit
+const forceHideSplash = () => { 
+    const elapsed = Date.now() - _splashStart;
+    const wait = Math.max(0, _minSplashTime - elapsed);
+    setTimeout(() => {
+        document.getElementById('splash-screen').classList.add('hidden'); 
+    }, wait);
+};
+// Hard limit (ila l-internet dhi3if barcha wala Firebase t3atlet)
+setTimeout(() => document.getElementById('splash-screen').classList.add('hidden'), 6000); 
 
+const forceHideSplash = () => { 
+    const elapsed = Date.now() - _splashStart;
+    const wait = Math.max(0, _minSplashTime - elapsed);
+    setTimeout(() => {
+        document.getElementById('splash-screen').classList.add('hidden'); 
+    }, wait);
+};
+// Hard limit (ila l-internet dhi3if barcha wala Firebase t3atlet)
+setTimeout(() => document.getElementById('splash-screen').classList.add('hidden'), 6000); 
 const ADMIN_EMAILS = ['admin@mosrati.tn', 'mosrati60@gmail.com'];
 const isAdminEmail = (email) => ADMIN_EMAILS.map(e => e.toLowerCase().trim()).includes(String(email||'').toLowerCase().trim());
 
