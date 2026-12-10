@@ -252,16 +252,6 @@ const forceHideSplash = () => {
 };
 // Hard limit (ila l-internet dhi3if barcha wala Firebase t3atlet)
 setTimeout(() => document.getElementById('splash-screen').classList.add('hidden'), 6000); 
-
-const forceHideSplash = () => { 
-    const elapsed = Date.now() - _splashStart;
-    const wait = Math.max(0, _minSplashTime - elapsed);
-    setTimeout(() => {
-        document.getElementById('splash-screen').classList.add('hidden'); 
-    }, wait);
-};
-// Hard limit (ila l-internet dhi3if barcha wala Firebase t3atlet)
-setTimeout(() => document.getElementById('splash-screen').classList.add('hidden'), 6000); 
 const ADMIN_EMAILS = ['admin@mosrati.tn', 'mosrati60@gmail.com'];
 const isAdminEmail = (email) => ADMIN_EMAILS.map(e => e.toLowerCase().trim()).includes(String(email||'').toLowerCase().trim());
 
