@@ -15,7 +15,6 @@
 <script>
   window.APP_LOGO_URL = "https://i.imgur.com/ie4HUil.png"; 
   document.write('<link rel="icon" type="image/png" href="' + window.APP_LOGO_URL + '">');
-  // PWA Manifest Inline
   const manifest = { name:"Mosrati Express", short_name:"Mosrati", start_url:".", display:"standalone", background_color:"#ff6b00", theme_color:"#ff6b00", icons:[{src:window.APP_LOGO_URL, sizes:"192x192", type:"image/png"}] };
   document.write('<link rel="manifest" href="data:application/json;base64,' + btoa(JSON.stringify(manifest)) + '">');
 </script>
@@ -32,7 +31,7 @@ body.dark #splash-screen{background:#0f172a}
 #splash-screen.hidden{opacity:0;visibility:hidden;pointer-events:none}
 .brand-logo-anim{display:flex;flex-direction:column;align-items:center;gap:16px;animation:logoPop .8s}
 @keyframes logoPop{0%{transform:scale(.8);opacity:0}100%{transform:scale(1);opacity:1}}
-.logo-icon{width:auto;height:auto ;border-radius:0px;background:transparent important;color:#fff;display:block important;place-items:center;font-size:40px;font-weight:900;box-shadow:none important;overflow: visible important:hidden;padding:0px}
+.logo-icon{width:auto;height:auto;border-radius:0px;background:transparent;color:#fff;display:block;place-items:center;font-size:40px;font-weight:900;box-shadow:none;overflow:visible;padding:0px}
 .logo-text{font-size:32px;font-weight:900;letter-spacing:-1px;color:var(--text)}
 .logo-text span{color:var(--primary)}
 .loader-line{width:120px;height:4px;background:var(--gray-l);border-radius:2px;margin-top:40px;overflow:hidden;position:relative}
@@ -44,7 +43,8 @@ input:focus,textarea:focus,select:focus{border-color:var(--primary);box-shadow:0
 .topbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0px}
 body.dark .topbar{background:rgba(30,41,59,.85)}
 .brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:900}
-.brand .logo{width:48px;height:48px;border-radius:8px;background:transparent;color:#fff;display:flex;place-items:center;font-weight:900;font-size:20px;box-shadow:none(--shadow-primary);overflow:hidden;padding:2px}
+.brand .logo{width:48px;height:48px;border-radius:8px;background:transparent;color:#fff;display:flex;place-items:center;font-weight:900;font-size:20px;box-shadow:none;overflow:hidden;padding:2px}
+.brand .logo .app-logo-img{width:100%!important;height:100%!important;object-fit:contain}
 .brand-text span{color:var(--primary);font-weight:700}
 .header-actions{display:flex;gap:10px;align-items:center}
 .icon-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:18px;background:var(--gray-l);color:var(--text-muted);position:relative;transition:.2s}
@@ -100,6 +100,7 @@ body.dark .topbar{background:rgba(30,41,59,.85)}
 .field{margin-bottom:20px}
 .field label{display:block;font-size:13px;font-weight:700;margin-bottom:8px;color:var(--text-muted);text-transform:uppercase}
 .field input,.field select,.field textarea{width:100%;padding:16px;background:var(--bg);font-weight:600}
+.hint{font-size:12px;margin-top:6px;font-weight:700}
 #auth-screen{position:fixed;inset:0;background:var(--bg);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
 body.dark #auth-screen{background:#0f172a}
 .auth-box{background:var(--card);border-radius:24px;padding:40px 32px;width:100%;max-width:420px;box-shadow:var(--shadow-lg)}
@@ -239,10 +240,10 @@ const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 const auth = getAuth(app);
 const dbPath = 'mosrati_express_data';
-// --- 🚨 SPLASH SCREEN FIX (MTWER) 🚨 ---
-const _splashStart = Date.now();
-const _minSplashTime = 2500; // ⬅️ BADDEL HNA: 2000 = 2 secondes, 3000 = 3 secondes
 
+// --- SPLASH SCREEN ---
+const _splashStart = Date.now();
+const _minSplashTime = 2500;
 const forceHideSplash = () => { 
     const elapsed = Date.now() - _splashStart;
     const wait = Math.max(0, _minSplashTime - elapsed);
@@ -250,8 +251,13 @@ const forceHideSplash = () => {
         document.getElementById('splash-screen').classList.add('hidden'); 
     }, wait);
 };
-// Hard limit (ila l-internet dhi3if barcha wala Firebase t3atlet)
-setTimeout(() => document.getElementById('splash-screen').classList.add('hidden'), 6000); 
+setTimeout(() => {
+  document.getElementById('splash-screen').classList.add('hidden');
+  if (document.getElementById('app-container').style.display !== 'block') {
+      document.getElementById('auth-screen').style.display = 'flex';
+  }
+}, 6000);
+
 const ADMIN_EMAILS = ['admin@mosrati.tn', 'mosrati60@gmail.com'];
 const isAdminEmail = (email) => ADMIN_EMAILS.map(e => e.toLowerCase().trim()).includes(String(email||'').toLowerCase().trim());
 
@@ -287,7 +293,6 @@ window.showModal = (title, desc, confirmText, onConfirm) => {
   document.getElementById('modal').classList.add('on');
 };
 
-// Init Data & Auth
 onAuthStateChanged(auth, user => {
   if (user) {
     currentUser = user;
@@ -315,17 +320,37 @@ onAuthStateChanged(auth, user => {
     });
   } else {
     currentUser=null; userProfile=null; dbData=null;
+    ui = { view:'home', activeRestoId:null, activeOrderId:null, cart:null, search:'', activeChatOrderId:null, activeChatChannel:'client_resto', menuCat:'Tout', foodCat:'Tout', restoTab:'pending', adminTab:'overview' };
+    window._trackSig = null; window._chatSig = null; window._driverSig = null;
+    if (liveTrackingUnsub) { liveTrackingUnsub(); liveTrackingUnsub = null; }
+    if (chatUnsub) { chatUnsub(); chatUnsub = null; }
     document.getElementById('auth-screen').style.display='flex'; 
     document.getElementById('app-container').style.display='none'; 
     forceHideSplash();
   }
 });
 
-// Render logic
+// --- RENDER ---
 function render() {
   if (!userProfile) return;
+  
+  // Track: skip re-render if only GPS moved (status/sos/rating unchanged)
+  if (ui.view === 'track') {
+    const o = orderById(ui.activeOrderId);
+    const sig = o ? `${o.status}|${o.sos?1:0}|${o.rating||0}` : 'none';
+    if (window._trackSig === sig && document.getElementById('client-map')) return;
+    window._trackSig = sig;
+  } else { window._trackSig = null; }
+  
+  // Chat: skip re-render (chat has own subscription)
+  if (ui.view === 'chat') {
+    const chatSig = ui.activeChatOrderId + '_' + ui.activeChatChannel;
+    if (window._chatSig === chatSig && document.getElementById('chat-messages')) return;
+    window._chatSig = chatSig;
+  } else { window._chatSig = null; }
+  
   let html = '';
-  if (ui.view === 'chat') html = renderChatPage();
+  if (ui.view === 'chat') { document.getElementById('bottom-nav').innerHTML = ''; html = renderChatPage(); }
   else if (userProfile.role === 'client') {
     if (ui.view === 'restaurant') html = renderRestoPage();
     else if (ui.view === 'cart') html = renderCartPage();
@@ -343,7 +368,14 @@ function render() {
   }
   document.getElementById('app').innerHTML = `<div class="wrap animate">${html}</div>`;
   if (ui.view === 'track') { setTimeout(initMap, 100); startLiveTracking(ui.activeOrderId); } else stopLiveTracking();
-  if (userProfile.role === 'livreur') setTimeout(initDriverMap, 100);
+  if (userProfile.role === 'livreur') {
+    const active = getOrders().find(o => o.driver_id === currentUser.uid && o.status === 'delivering');
+    const dsig = active ? `active|${active.id}` : 'idle';
+    if (window._driverSig !== dsig) {
+      window._driverSig = dsig;
+      setTimeout(initDriverMap, 100);
+    }
+  }
   if (userProfile.role === 'admin' && ui.adminTab === 'overview') setTimeout(initAdminMap, 100);
 }
 
@@ -353,14 +385,13 @@ function renderHome() {
   const ads = getActiveAds();
   const restos = getRestos().filter(r => r.isApproved !== false);
   
-  // AI Recommendations
   const myOrders = getOrders().filter(o => o.client_id === currentUser.uid);
   let recs = [];
   if (myOrders.length > 0) {
      const freq = {}; myOrders.forEach(o => freq[o.restaurant_id] = (freq[o.restaurant_id]||0) + 1);
      recs = Object.keys(freq).sort((a,b)=>freq[b]-freq[a]).map(id=>restoById(id)).filter(Boolean).slice(0,3);
   }
-  if (!recs.length) recs = restos.slice(0,3); // fallback
+  if (!recs.length) recs = restos.slice(0,3);
 
   return `
     <div class="hero"><h1>Livraison à <span>Tunis</span></h1><div class="search"><span>🔍</span><input id="search" placeholder="Resto ou plat..." value="${esc(ui.search)}" oninput="window.onSearch(this.value)"></div></div>
@@ -398,7 +429,7 @@ function renderGrid() {
     </div>`).join('');
 }
 
-window.onSearch = v => { ui.search = v; document.getElementById('grid-container').innerHTML = renderGrid(); };
+window.onSearch = v => { ui.search = v; const g = document.getElementById('grid-container'); if (g) g.innerHTML = renderGrid(); };
 window.setCat = c => { ui.foodCat = c; render(); };
 
 function renderRestoPage() {
@@ -428,7 +459,7 @@ window.addToCart = (rid, mid) => {
 
 window.goCart = () => { ui.view = 'cart'; render(); };
 window.goHome = () => { ui.view = 'home'; render(); };
-window.goTrack = (id) => { ui.view = 'track'; ui.activeOrderId = String(id); render(); };
+window.goTrack = (id) => { ui.view = 'track'; ui.activeOrderId = String(id); window._trackSig = null; render(); };
 window.openResto = (id) => { ui.view = 'restaurant'; ui.activeRestoId = id; render(); };
 
 function renderCartPage() {
@@ -472,13 +503,16 @@ window.submitOrder = async () => {
   const total = sub + r.fee + surge + tip;
 
   const id = now();
-  await set(ref(db, `${dbPath}/orders/${id}`), {
-    id, client_id: currentUser.uid, customer_name: userProfile.name, client_phone: phone,
-    restaurant_id: r.id, restaurant_name: r.name, address: addr,
-    items: Object.values(ui.cart.items), subtotal: sub, fee: r.fee, surge: surge, tip: tip, total,
-    status: 'pending', created_at: now()
-  });
-  ui.cart = null; placing = false; toast('Commande envoyée 🎉'); goTrack(id);
+  try {
+    await set(ref(db, `${dbPath}/orders/${id}`), {
+      id, client_id: currentUser.uid, customer_name: userProfile.name, client_phone: phone,
+      restaurant_id: r.id, restaurant_name: r.name, address: addr,
+      items: Object.values(ui.cart.items), subtotal: sub, fee: r.fee, surge: surge, tip: tip, total,
+      status: 'pending', created_at: now()
+    });
+    ui.cart = null; toast('Commande envoyée 🎉'); goTrack(id);
+  } catch(e) { toast(e.message, 'error'); }
+  finally { placing = false; }
 };
 
 function renderTrackPage() {
@@ -507,10 +541,11 @@ window.triggerSOS = async (oid) => {
 };
 
 window.rateOrder = (oid) => {
+  tempRating = 0;
   showModal('⭐ Noter', `<div class="rating-stars" id="stars">${[1,2,3,4,5].map(i=>`<span onclick="window.setRating(${i})">☆</span>`).join('')}</div>`, 'Envoyer', async () => {
     if (!tempRating) return false;
     await update(ref(db, `${dbPath}/orders/${oid}`), { rating: tempRating });
-    toast('Merci !'); render();
+    toast('Merci !'); window._trackSig = null; render();
   });
 };
 window.setRating = n => { tempRating = n; document.getElementById('stars').innerHTML = [1,2,3,4,5].map(i=>`<span onclick="window.setRating(${i})">${i<=n?'⭐':'☆'}</span>`).join(''); };
@@ -547,10 +582,10 @@ function renderChatPage() {
     <div class="chat-input-area"><input id="chat-input" placeholder="Message..."><button onclick="window.sendMessage()">➤</button></div>
   </div>`;
 }
-window.openChatWith = (cid, channel) => { ui.activeChatOrderId = cid; ui.activeChatChannel = channel; ui.view = 'chat'; render(); initChat(cid, channel); };
-window.closeChat = () => { if(chatUnsub) chatUnsub(); ui.view = 'home'; render(); };
+window.openChatWith = (cid, channel) => { ui.activeChatOrderId = cid; ui.activeChatChannel = channel; ui.view = 'chat'; window._chatSig = null; render(); initChat(cid, channel); };
+window.closeChat = () => { if(chatUnsub){ chatUnsub(); chatUnsub=null; } window._chatSig = null; ui.view='home'; render(); };
 function initChat(cid, channel) {
-  if(chatUnsub) chatUnsub();
+  if(chatUnsub) { chatUnsub(); chatUnsub = null; }
   const chatId = `${cid}_${channel}`;
   chatUnsub = onValue(ref(db, `${dbPath}/chats/${chatId}`), snap => {
     const msgs = snap.val() || {};
@@ -559,9 +594,11 @@ function initChat(cid, channel) {
   });
 }
 window.sendMessage = async () => {
-  const inp = document.getElementById('chat-input'); if(!inp.value.trim()) return;
-  await set(ref(db, `${dbPath}/chats/${ui.activeChatOrderId}_${ui.activeChatChannel}/m${now()}`), { uid: currentUser.uid, name: userProfile.name, text: inp.value.trim(), t: now() });
-  inp.value = '';
+  const inp = document.getElementById('chat-input'); if(!inp || !inp.value.trim()) return;
+  const txt = inp.value.trim(); inp.value = '';
+  try {
+    await set(ref(db, `${dbPath}/chats/${ui.activeChatOrderId}_${ui.activeChatChannel}/m${now()}`), { uid: currentUser.uid, name: userProfile.name, text: txt, t: now() });
+  } catch(e) { toast(e.message, 'error'); }
 };
 
 // --- RESTO DASHBOARD ---
@@ -585,7 +622,7 @@ window.toggleOpen = async () => { const r = restoById(userProfile.restaurant_id)
 window.toggleRush = async () => { const r = restoById(userProfile.restaurant_id); await update(ref(db, `${dbPath}/restaurants/${r.id}`), { rushHour: !r.rushHour }); render(); };
 window.restoAct = async (oid, status) => { await update(ref(db, `${dbPath}/orders/${oid}`), { status }); render(); };
 window.printTicket = (oid) => {
-  const o = orderById(oid);
+  const o = orderById(oid); if (!o) return;
   const div = document.createElement('div'); div.id = 'print-area'; div.innerHTML = `<h2>Mosrati Express</h2><h3>Commande #${o.id}</h3><p>${o.items.map(i=>`${i.qty}x ${i.name}`).join('<br>')}</p><p>${o.address}</p><p>${o.client_phone}</p>`;
   document.body.appendChild(div); window.print(); document.body.removeChild(div);
 };
@@ -619,16 +656,18 @@ function renderLivreurDash() {
       </div>`).join('') || '<p>Aucune commande</p>'}
     </div>`;
 }
-window.acceptDel = async (oid) => { await update(ref(db, `${dbPath}/orders/${oid}`), { status: 'delivering', driver_id: currentUser.uid, driver_name: userProfile.name }); startGPS(oid); render(); };
+window.acceptDel = async (oid) => { await update(ref(db, `${dbPath}/orders/${oid}`), { status: 'delivering', driver_id: currentUser.uid, driver_name: userProfile.name }); window._driverSig = null; startGPS(oid); render(); };
 window.completeDel = async (oid) => {
-  const o = orderById(oid);
+  const o = orderById(oid); if (!o) return;
   await update(ref(db, `${dbPath}/orders/${oid}`), { status: 'delivered', delivered_at: now() });
   await update(ref(db, `${dbPath}/users/${currentUser.uid}`), { cashCollected: (userProfile.cashCollected||0) + o.total });
-  if(driverWatchId) navigator.geolocation.clearWatch(driverWatchId);
+  if(driverWatchId) { navigator.geolocation.clearWatch(driverWatchId); driverWatchId = null; }
+  window._driverSig = null;
   render();
 };
 function startGPS(oid) {
-  if(driverWatchId) navigator.geolocation.clearWatch(driverWatchId);
+  if(driverWatchId) { navigator.geolocation.clearWatch(driverWatchId); driverWatchId = null; }
+  if (!navigator.geolocation) return;
   driverWatchId = navigator.geolocation.watchPosition(p => update(ref(db, `${dbPath}/orders/${oid}`), { driver_lat: p.coords.latitude, driver_lng: p.coords.longitude }), null, { enableHighAccuracy: true });
 }
 
@@ -673,35 +712,62 @@ window.delUser = (uid) => { showModal('Supprimer', 'Irréversible', 'Oui', async
 window.approveResto = (rid) => { update(ref(db, `${dbPath}/restaurants/${rid}`), { isApproved: true }).then(()=>render()); };
 window.delResto = (rid) => { showModal('Supprimer Resto', 'Irréversible', 'Oui', async () => { await remove(ref(db, `${dbPath}/restaurants/${rid}`)); toast('Supprimé'); render(); }); };
 
-// Maps
+// --- MAPS ---
 function initMap() {
   const el = document.getElementById('client-map'); if(!el) return;
-  if(map) map.remove();
+  try { if(map) map.remove(); } catch(e) {}
+  mapDriverMarker = null;
   map = L.map('client-map').setView([36.8065, 10.1815], 13);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+  const o = orderById(ui.activeOrderId);
+  if (o?.driver_lat && o?.driver_lng) {
+    mapDriverMarker = L.marker([o.driver_lat, o.driver_lng]).addTo(map).bindPopup('🛵 Livreur');
+    map.setView([o.driver_lat, o.driver_lng], 15);
+  }
 }
 function initDriverMap() {
   const el = document.getElementById('driver-map'); if(!el) return;
-  if(map) map.remove();
+  try { if(map) map.remove(); } catch(e) {}
   map = L.map('driver-map').setView([36.8065, 10.1815], 14);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+  const active = getOrders().find(o => o.driver_id === currentUser.uid && o.status === 'delivering');
+  if (active) {
+    if (active.driver_lat && active.driver_lng) {
+      L.marker([active.driver_lat, active.driver_lng]).addTo(map).bindPopup('📍 Vous');
+      map.setView([active.driver_lat, active.driver_lng], 15);
+    } else if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(p => {
+        if (map) {
+          L.marker([p.coords.latitude, p.coords.longitude]).addTo(map).bindPopup('📍 Vous');
+          map.setView([p.coords.latitude, p.coords.longitude], 15);
+        }
+      });
+    }
+  }
 }
 function initAdminMap() {
   const el = document.getElementById('admin-map'); if(!el) return;
-  if(map) map.remove();
+  try { if(map) map.remove(); } catch(e) {}
   map = L.map('admin-map').setView([36.8065, 10.1815], 12);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
   getOrders().filter(o=>o.status==='delivering' && o.driver_lat).forEach(o => L.marker([o.driver_lat,o.driver_lng]).addTo(map).bindPopup(o.driver_name));
 }
 function startLiveTracking(oid) {
-  if(liveTrackingUnsub) liveTrackingUnsub();
+  if(liveTrackingUnsub) { liveTrackingUnsub(); liveTrackingUnsub = null; }
   liveTrackingUnsub = onValue(ref(db, `${dbPath}/orders/${oid}`), snap => {
     const o = snap.val();
-    if(o?.driver_lat && map) map.setView([o.driver_lat, o.driver_lng], 15);
+    if(o?.driver_lat && o?.driver_lng && map) {
+      if (mapDriverMarker) mapDriverMarker.setLatLng([o.driver_lat, o.driver_lng]);
+      else mapDriverMarker = L.marker([o.driver_lat, o.driver_lng]).addTo(map).bindPopup('🛵 Livreur');
+      map.setView([o.driver_lat, o.driver_lng], 15);
+    }
   });
 }
+function stopLiveTracking() {
+  if (liveTrackingUnsub) { liveTrackingUnsub(); liveTrackingUnsub = null; }
+}
 
-// Auth Logic
+// --- AUTH LOGIC ---
 window.switchAuth = m => { authMode = m; document.getElementById('tab-login').classList.toggle('on', m==='login'); document.getElementById('tab-register').classList.toggle('on', m==='register'); ['reg-name','reg-phone','reg-role'].forEach(id => document.getElementById(id).style.display = m==='register' ? 'block' : 'none'); document.getElementById('btn-submit').textContent = m==='login' ? 'Se connecter' : "S'inscrire"; };
 window.submitAuth = async () => {
   const email = document.getElementById('in-email').value.trim();
@@ -722,7 +788,7 @@ window.submitAuth = async () => {
       }
       setTimeout(()=>{ isRegistering=false; }, 2000);
     }
-  } catch(e) { toast(e.message, 'error'); }
+  } catch(e) { toast(e.message, 'error'); isRegistering = false; }
   finally { btn.classList.remove('loading'); }
 };
 window.forgotPassword = async () => { const email = document.getElementById('in-email').value.trim(); if(!email) return toast('Email requis','error'); try { await sendPasswordResetEmail(auth, email); toast('Email envoyé'); } catch(e){ toast(e.message,'error'); } };
@@ -731,9 +797,28 @@ window.togglePasswordVisibility = (el) => { const i = el.parentElement.querySele
 window.validatePhone = () => {};
 window.confirmLogout = () => { showModal('Déconnexion', 'Voulez-vous sortir?', 'Oui', () => { signOut(auth); }); };
 
-// Auto register service worker for PWA
+// --- NOTIFS + PASSWORD STRENGTH ---
+window.toggleNotifPanel = () => {
+  document.getElementById('notif-panel').classList.toggle('on');
+};
+window.clearNotifs = () => {
+  const b = document.getElementById('notif-badge');
+  if (b) b.style.display = 'none';
+  const list = document.getElementById('notif-list');
+  if (list) list.innerHTML = '<div class="notif-empty">Aucune notification</div>';
+};
+window.checkPassStrength = (v) => {
+  const h = document.getElementById('pass-hint');
+  if (!h) return;
+  if (!v) { h.style.display = 'none'; return; }
+  h.style.display = 'block';
+  h.textContent = v.length < 6 ? '⚠️ Faible' : v.length < 10 ? '🟡 Moyen' : '✅ Fort';
+  h.style.color = v.length < 6 ? 'var(--red)' : v.length < 10 ? '#d97706' : 'var(--green)';
+};
+
+// --- PWA ---
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('data:text/javascript,self.addEventListener("fetch",function(e){});');
+  navigator.serviceWorker.register('data:text/javascript,self.addEventListener("fetch",function(e){});').catch(()=>{});
 }
 </script>
 </body>
