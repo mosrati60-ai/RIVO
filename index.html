@@ -794,7 +794,7 @@
       measurementId: "G-BTYHQ4CPMV"
     };
 
-    const STORAGE_KEY = 'mosrati_accounts_v60_clean';
+    const STORAGE_KEY = 'mosrati_accounts_v61_clean';
     const ADMIN_EMAIL = 'mosrati60@gmail.com';
     const ADMIN_PASS = 'manoura154';
 
@@ -1231,7 +1231,7 @@
     }
 
     function makeFoodPhotoSvg(label, emoji, bgStart, bgEnd) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="240" viewBox="0 0 480 240"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bgStart}"/><stop offset="100%" stop-color="${bgEnd}"/></linearGradient></defs><rect width="480" height="240" fill="url(#g)"/><circle cx="385" cy="52" r="72" fill="rgba(255,255,255,0.12)"/><circle cx="85" cy="205" r="56" fill="rgba(0,0,0,0.14)"/><text x="72" y="135" font-size="68">${emoji}</text><text x="165" y="112" fill="#ffffff" font-family="Cairo,sans-serif" font-size="24" font-weight="800">ريستو مسراتي</text><text x="165" y="148" fill="rgba(255,255,255,0.9)" font-family="Cairo,sans-serif" font-size="18" font-weight="700">${label}</text></svg>`;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="240" viewBox="0 0 480 240"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bgStart}"/><stop offset="100%" stop-color="${bgEnd}"/></linearGradient></defs><rect width="480" height="240" fill="url(#g)"/><circle cx="385" cy="52" r="72" fill="rgba(255,255,255,0.12)"/><circle cx="85" cy="205" r="56" fill="rgba(0,0,0,0.14)"/><text x="72" y="135" font-size="68">${emoji}</text><text x="165" y="112" fill="#ffffff" font-family="Cairo,sans-serif" font-size="24" font-weight="800">مطعم ومأكولات</text><text x="165" y="148" fill="rgba(255,255,255,0.9)" font-family="Cairo,sans-serif" font-size="18" font-weight="700">${label}</text></svg>`;
       return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
     }
 
@@ -1246,12 +1246,12 @@
     };
 
     const DEFAULT_CATALOG = [
-      { id: 'f1', name: 'كسكسي تونسي باللحم', category: 'food', emoji: '🍲', price: 16.5, merchant: 'دار المسراتي', photo: PHOTO_PRESETS.kousksi },
-      { id: 'f2', name: 'فلفل محشي مشوي', category: 'food', emoji: '🫑', price: 12.0, merchant: 'دار المسراتي', photo: PHOTO_PRESETS.mechwi },
-      { id: 'd1', name: 'عصير ليمون بالنعناع', category: 'drink', emoji: '🍋', price: 4.0, merchant: 'دار المسراتي', photo: PHOTO_PRESETS.juice },
-      { id: 's1', name: 'مقروض قيروان', category: 'dessert', emoji: '🍪', price: 6.5, merchant: 'حلويات تونس', photo: PHOTO_PRESETS.makroudh },
-      { id: 'b1', name: 'فاتورة الماء (SONEDE)', category: 'bills', emoji: '💧', price: 28.0, merchant: 'خلاص مسراتي', photo: PHOTO_PRESETS.bills },
-      { id: 'b2', name: 'فاتورة الكهرباء (STEG)', category: 'bills', emoji: '⚡', price: 45.0, merchant: 'خلاص مسراتي', photo: PHOTO_PRESETS.bills }
+      { id: 'f1', name: 'كسكسي تونسي باللحم', category: 'food', emoji: '🍲', price: 16.5, merchant: 'مطعم محلي', photo: PHOTO_PRESETS.kousksi },
+      { id: 'f2', name: 'فلفل محشي مشوي', category: 'food', emoji: '🫑', price: 12.0, merchant: 'مطعم محلي', photo: PHOTO_PRESETS.mechwi },
+      { id: 'd1', name: 'عصير ليمون بالنعناع', category: 'drink', emoji: '🍋', price: 4.0, merchant: 'مطعم محلي', photo: PHOTO_PRESETS.juice },
+      { id: 's1', name: 'مقروض قيروان', category: 'dessert', emoji: '🍪', price: 6.5, merchant: 'مخبزة وحلويات', photo: PHOTO_PRESETS.makroudh },
+      { id: 'b1', name: 'فاتورة الماء (SONEDE)', category: 'bills', emoji: '💧', price: 28.0, merchant: 'خلاص فواتير', photo: PHOTO_PRESETS.bills },
+      { id: 'b2', name: 'فاتورة الكهرباء (STEG)', category: 'bills', emoji: '⚡', price: 45.0, merchant: 'خلاص فواتير', photo: PHOTO_PRESETS.bills }
     ];
 
     const ROLES = {
@@ -1268,7 +1268,7 @@
       showLoginPassword: false,
       themeMode: 'light',
       loginDraftRole: 'customer',
-      loginName: 'حريف مسراتي',
+      loginName: 'حريف',
       loginContact: '',
       loginAddress: 'مجرين - بن عروس',
       loginPassword: '',
@@ -1944,7 +1944,7 @@
     }
 
     function fillBillsPhotoPreset() { state.draftProductPhoto = PHOTO_PRESETS.bills; saveLocalOnly(); showToast('تم تعيين صورة فواتير جاهزة'); renderWorkspace(); }
-    function fillKousksiPhotoPreset() { state.draftProductPhoto = PHOTO_PRESETS.kousksi; saveLocalOnly(); showToast('تم تعيين صورة كسكسي ريستو'); renderWorkspace(); }
+    function fillKousksiPhotoPreset() { state.draftProductPhoto = PHOTO_PRESETS.kousksi; saveLocalOnly(); showToast('تم تعيين صورة كسكسي'); renderWorkspace(); }
     function fillMechwiPhotoPreset() { state.draftProductPhoto = PHOTO_PRESETS.mechwi; saveLocalOnly(); showToast('تم تعيين صورة فلفل محشي'); renderWorkspace(); }
     function fillJuicePhotoPreset() { state.draftProductPhoto = PHOTO_PRESETS.juice; saveLocalOnly(); showToast('تم تعيين صورة عصير طازج'); renderWorkspace(); }
     function fillMakroudhPhotoPreset() { state.draftProductPhoto = PHOTO_PRESETS.makroudh; saveLocalOnly(); showToast('تم تعيين صورة مقروض وحلويات'); renderWorkspace(); }
@@ -1961,19 +1961,19 @@
       }
     }
 
-    function applyRestaurantKousksiJuiceBundle() {
+    function applyMealJuiceBundle() {
       addCartItemById('f1');
       addCartItemById('d1');
       saveLocalOnly();
-      showToast('تمت إضافة كسكسي وعصير من الريستو');
+      showToast('تمت إضافة كسكسي وعصير إلى السلة');
       render();
     }
 
-    function applyBillsAndKousksiBundle() {
+    function applyBillsAndMealBundle() {
       addCartItemById('b1');
       addCartItemById('f1');
       saveLocalOnly();
-      showToast('تمت إضافة فاتورة الماء وكسكسي الريستو للسلة');
+      showToast('تمت إضافة فاتورة الماء والكسكسي إلى السلة');
       render();
     }
 
@@ -1982,7 +1982,7 @@
       const id = 'MX-' + Math.floor(1003 + Math.random() * 8996);
       const newOrder = {
         id,
-        customer: state.loginName || 'حريف مسراتي',
+        customer: state.loginName || 'حريف',
         phone: String(state.customerPhone || '').trim(),
         address: toZone,
         note: 'كورس سريع فوري (5.00 د.ت)',
@@ -2139,9 +2139,9 @@
     function selectDraftRole(r) {
       state.loginDraftRole = r;
       const defaults = {
-        customer: { name: 'حريف مسراتي', address: 'مجرين - بن عروس' },
-        driver: { name: 'ليفرور مسراتي', address: 'مجرين - بن عروس' },
-        merchant: { name: 'دار المسراتي', address: 'الكبارية، تونس' }
+        customer: { name: 'حريف', address: 'مجرين - بن عروس' },
+        driver: { name: 'ليفرور', address: 'مجرين - بن عروس' },
+        merchant: { name: 'متجر / ريستو', address: 'الكبارية، تونس' }
       };
       if (defaults[r]) {
         state.loginName = defaults[r].name;
@@ -2200,7 +2200,7 @@
 
       const chosen = ['customer', 'driver', 'merchant'].includes(state.loginDraftRole) ? state.loginDraftRole : 'customer';
       const addr = String(state.loginAddress || 'مجرين - بن عروس').trim();
-      const name = String(state.loginName || 'حريف مسراتي').trim();
+      const name = String(state.loginName || 'حريف').trim();
 
       if (!contactKey) { showToast('أدخل البريد الإلكتروني أو رقم الهاتف'); return; }
       if (pass.length < 4) { showToast('أدخل كلمة مرور من 4 أحرف أو أرقام على الأقل'); return; }
@@ -2346,7 +2346,7 @@
             category: it.category || 'food',
             emoji: it.emoji || '🍽️',
             price: Number(it.price || 0),
-            merchant: it.merchant || 'دار المسراتي',
+            merchant: it.merchant || 'مطعم محلي',
             photo: resolveItemPhoto(it),
             qty: Math.max(1, Number(it.qty || 1))
           });
@@ -2477,7 +2477,7 @@
 
       const newOrder = {
         id,
-        customer: state.loginName || 'حريف مسراتي',
+        customer: state.loginName || 'حريف',
         phone: state.customerPhone.trim(),
         address: state.customerAddress,
         note: combinedNote,
@@ -2523,7 +2523,7 @@
       const photoVal = state.courierPhoto || PHOTO_PRESETS.courier;
       const newOrder = {
         id,
-        customer: state.loginName || 'حريف مسراتي',
+        customer: state.loginName || 'حريف',
         phone,
         address: toZone,
         note: `استلام من: ${fromPlace} — ${desc}`,
@@ -2603,7 +2603,7 @@
         price,
         category,
         emoji,
-        merchant: state.loginName || 'متجر مسراتي',
+        merchant: state.loginName || 'متجر / ريستو',
         photo,
         createdAt: Date.now()
       };
@@ -2860,8 +2860,8 @@
               <button type="button" class="btn btn-sm" onclick="applyBillReferenceNote('SONEDE')">💧 مرجع SONEDE</button>
               <button type="button" class="btn btn-sm" onclick="applyBillReferenceNote('STEG')">⚡ مرجع STEG</button>
               <button type="button" class="btn btn-sm" onclick="applyBillReferenceNote('إنترنت / هاتف')">📶 مرجع إنترنت</button>
-              <button type="button" class="btn btn-sm" onclick="applyRestaurantKousksiJuiceBundle()">🍋 كسكسي وعصير</button>
-              <button type="button" class="btn btn-sm" onclick="applyBillsAndKousksiBundle()">🧾 فاتورة + كسكسي</button>
+              <button type="button" class="btn btn-sm" onclick="applyMealJuiceBundle()">🍋 كسكسي وعصير</button>
+              <button type="button" class="btn btn-sm" onclick="applyBillsAndMealBundle()">🧾 فاتورة + كسكسي</button>
               <button type="button" class="btn btn-sm" onclick="clearCart()">🗑️ إفراغ السلة</button>
             </div>
           </details>
