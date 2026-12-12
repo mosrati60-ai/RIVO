@@ -13,7 +13,7 @@
       --surface: #ffffff;
       --surface-2: #f1f3f5;
       --surface-3: #e5e7eb;
-      --topbar-bg: rgba(255, 255, 255, 0.94);
+      --topbar-bg: rgba(255, 255, 255, 0.95);
       --border: #e5e7eb;
       --text: #111827;
       --muted: #6b7280;
@@ -39,7 +39,7 @@
       --surface: #141926;
       --surface-2: #1c2333;
       --surface-3: #252e42;
-      --topbar-bg: rgba(20, 25, 38, 0.92);
+      --topbar-bg: rgba(20, 25, 38, 0.94);
       --border: #2a354d;
       --text: #f3f6fb;
       --muted: #94a3b8;
@@ -78,14 +78,14 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      flex-wrap: wrap;
     }
 
-    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
 
     .brand-mark {
       width: 40px;
       height: 40px;
+      flex-shrink: 0;
       border-radius: 12px;
       background: var(--primary-soft);
       border: 1px solid rgba(249, 87, 22, 0.25);
@@ -97,8 +97,86 @@
     }
 
     .brand-title { font-size: 1.02rem; font-weight: 800; }
-    .brand-sub { font-size: 0.74rem; color: var(--muted); }
-    .top-controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .brand-sub { font-size: 0.74rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .top-controls { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+
+    .hamburger-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 1.25rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .hamburger-btn:hover { background: var(--surface-3); border-color: var(--primary); color: var(--primary); }
+
+    .side-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 45;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .side-drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(330px, 88vw);
+      height: 100vh;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      z-index: 46;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      overflow-y: auto;
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
+    }
+
+    .side-drawer.open {
+      transform: translateX(0);
+    }
+
+    .side-drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .side-drawer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .side-drawer-list .btn {
+      justify-content: flex-start;
+      width: 100%;
+      padding: 0.62rem 0.85rem;
+      font-size: 0.86rem;
+    }
 
     .btn {
       background: var(--surface-2);
@@ -683,7 +761,7 @@
   <header class="topbar">
     <div class="brand">
       <div class="brand-mark">⚡</div>
-      <div>
+      <div style="min-width:0;">
         <div class="brand-title">Mosrati Express</div>
         <div class="brand-sub">توصيل سريع • مطاعم ومغازات وفواتير</div>
       </div>
@@ -692,12 +770,24 @@
     <div class="top-controls" id="topbar-controls"></div>
   </header>
 
+  <div class="side-drawer-backdrop" id="side-drawer-backdrop" onclick="closeSideDrawer()"></div>
+  <aside class="side-drawer" id="side-drawer" aria-label="القائمة الجانبية">
+    <div class="side-drawer-head">
+      <div>
+        <strong>☰ القائمة السريعة</strong>
+        <div class="muted" id="side-drawer-role-sub">إعدادات وأدوات الحساب</div>
+      </div>
+      <button type="button" class="btn btn-sm" onclick="closeSideDrawer()">✕ إغلاق</button>
+    </div>
+    <div class="side-drawer-list" id="side-drawer-items"></div>
+  </aside>
+
   <div class="wrap" id="app-body"></div>
 
   <footer class="footer-bar">
     <span id="db-status-text">Mosrati Express • توصيل سريع، كورس وفواتير</span>
     <div class="action-row">
-      <button type="button" class="btn btn-sm" onclick="openPromoKitModal()">📣 نصوص النشر</button>
+      <button type="button" class="btn btn-sm" onclick="openSideDrawer()">☰ فتح القائمة</button>
     </div>
   </footer>
 
@@ -794,7 +884,7 @@
       measurementId: "G-BTYHQ4CPMV"
     };
 
-    const STORAGE_KEY = 'mosrati_accounts_v62_vendor_store';
+    const STORAGE_KEY = 'mosrati_accounts_v63_side_drawer';
     const ADMIN_EMAIL = 'mosrati60@gmail.com';
     const ADMIN_PASS = 'manoura154';
 
@@ -983,6 +1073,50 @@
     let leafletMap = null;
     let leafletLayerGroup = null;
     let liveDriverTick = 0;
+
+    function openSideDrawer() {
+      renderSideDrawer();
+      const bd = document.getElementById('side-drawer-backdrop');
+      const dr = document.getElementById('side-drawer');
+      if (bd) bd.classList.add('open');
+      if (dr) dr.classList.add('open');
+    }
+
+    function closeSideDrawer() {
+      const bd = document.getElementById('side-drawer-backdrop');
+      const dr = document.getElementById('side-drawer');
+      if (bd) bd.classList.remove('open');
+      if (dr) dr.classList.remove('open');
+    }
+
+    function renderSideDrawer() {
+      const sub = document.getElementById('side-drawer-role-sub');
+      const box = document.getElementById('side-drawer-items');
+      if (!box) return;
+
+      const isDark = state.themeMode === 'dark';
+      const roleObj = ROLES[state.role] || ROLES.customer;
+
+      if (!state.isAuthenticated) {
+        if (sub) sub.textContent = 'خيارات الدخول والعرض';
+        box.innerHTML = `
+          <button type="button" class="btn" onclick="closeSideDrawer(); toggleThemeMode();">${isDark ? '☀️ الوضع الفاتح' : '🌙 الوضع الداكن'}</button>
+          <button type="button" class="btn" onclick="closeSideDrawer(); openPromoKitModal();">📣 نصوص النشر (واتساب / فيسبوك)</button>
+        `;
+        return;
+      }
+
+      if (sub) sub.textContent = `${roleObj.name} • ${state.loginName || ''}`;
+      box.innerHTML = `
+        <button type="button" class="btn" onclick="closeSideDrawer(); shareLatestOrderReceiptWhatsApp();">🧾 واتساب آخر وصل</button>
+        <button type="button" class="btn" onclick="closeSideDrawer(); openPromoKitModal();">📣 نصوص النشر (واتساب / فيسبوك)</button>
+        <button type="button" class="btn" onclick="closeSideDrawer(); toggleThemeMode();">${isDark ? '☀️ الوضع الفاتح' : '🌙 الوضع الداكن'}</button>
+        <button type="button" class="btn ${state.rushHour ? 'warn-active' : ''}" onclick="closeSideDrawer(); toggleRush();">🚦 وضع الذروة: ${state.rushHour ? 'مفعّل' : 'مطفى'}</button>
+        ${state.role !== 'admin' ? `<button type="button" class="btn" onclick="closeSideDrawer(); openAddressModal();">📍 تعديل العنوان</button>` : ''}
+        ${state.role !== 'admin' ? `<button type="button" class="btn" onclick="closeSideDrawer(); openPasswordModal();">🔑 تغيير كلمة المرور</button>` : ''}
+        <button type="button" class="btn btn-danger" onclick="closeSideDrawer(); logoutRole();">🚪 تسجيل الخروج</button>
+      `;
+    }
 
     function buildSmartChangeBreakdown(ordersList) {
       const validOrders = (ordersList || []).filter((o) => o.status !== 'ملغى');
@@ -1206,11 +1340,6 @@
       state.themeMode = state.themeMode === 'dark' ? 'light' : 'dark';
       saveLocalOnly();
       render();
-    }
-
-    function renderThemeToggleButton() {
-      const isDark = state.themeMode === 'dark';
-      return `<button type="button" class="btn btn-sm" onclick="toggleThemeMode()">${isDark ? '☀️ فاتح' : '🌙 داكن'}</button>`;
     }
 
     function updateDbStatusLabel() {
@@ -3424,11 +3553,11 @@
       const appBody = document.getElementById('app-body');
       applyThemeMode();
       updateDbStatusLabel();
+      renderSideDrawer();
 
       if (!state.isAuthenticated) {
         topControls.innerHTML = `
-          <button type="button" class="btn btn-sm" onclick="openPromoKitModal()">📣 نصوص النشر</button>
-          ${renderThemeToggleButton()}
+          <button type="button" class="hamburger-btn" title="فتح القائمة" aria-label="فتح القائمة" onclick="openSideDrawer()">☰</button>
         `;
 
         const langKey = AUTH_I18N[state.authLang] ? state.authLang : 'ar';
@@ -3531,13 +3660,7 @@
 
       topControls.innerHTML = `
         <span class="pill ${roleObj.pillClass}">${roleObj.name}</span>
-        <button type="button" class="btn btn-sm" onclick="shareLatestOrderReceiptWhatsApp()">🧾 واتساب آخر وصل</button>
-        <button type="button" class="btn btn-sm" onclick="openPromoKitModal()">📣 نصوص النشر</button>
-        ${renderThemeToggleButton()}
-        <button type="button" class="btn btn-sm ${state.rushHour?'warn-active':''}" onclick="toggleRush()">🚦 الذروة: ${state.rushHour?'مفعّل':'مطفى'}</button>
-        ${state.role !== 'admin' ? `<button type="button" class="btn btn-sm" onclick="openAddressModal()">📍 العنوان</button>` : ''}
-        ${state.role !== 'admin' ? `<button type="button" class="btn btn-sm" onclick="openPasswordModal()">🔑 كلمة المرور</button>` : ''}
-        <button type="button" class="btn btn-sm" onclick="logoutRole()">خروج</button>
+        <button type="button" class="hamburger-btn" title="فتح القائمة الجانبية" aria-label="فتح القائمة الجانبية" onclick="openSideDrawer()">☰</button>
       `;
 
       appBody.innerHTML = `
