@@ -794,7 +794,7 @@
       measurementId: "G-BTYHQ4CPMV"
     };
 
-    const STORAGE_KEY = 'mosrati_accounts_v61_clean';
+    const STORAGE_KEY = 'mosrati_accounts_v62_vendor_store';
     const ADMIN_EMAIL = 'mosrati60@gmail.com';
     const ADMIN_PASS = 'manoura154';
 
@@ -1230,34 +1230,36 @@
       toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
     }
 
-    function makeFoodPhotoSvg(label, emoji, bgStart, bgEnd) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="240" viewBox="0 0 480 240"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bgStart}"/><stop offset="100%" stop-color="${bgEnd}"/></linearGradient></defs><rect width="480" height="240" fill="url(#g)"/><circle cx="385" cy="52" r="72" fill="rgba(255,255,255,0.12)"/><circle cx="85" cy="205" r="56" fill="rgba(0,0,0,0.14)"/><text x="72" y="135" font-size="68">${emoji}</text><text x="165" y="112" fill="#ffffff" font-family="Cairo,sans-serif" font-size="24" font-weight="800">مطعم ومأكولات</text><text x="165" y="148" fill="rgba(255,255,255,0.9)" font-family="Cairo,sans-serif" font-size="18" font-weight="700">${label}</text></svg>`;
+    function makeFoodPhotoSvg(label, emoji, bgStart, bgEnd, badgeText = 'مطعم ومتجر') {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="240" viewBox="0 0 480 240"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bgStart}"/><stop offset="100%" stop-color="${bgEnd}"/></linearGradient></defs><rect width="480" height="240" fill="url(#g)"/><circle cx="385" cy="52" r="72" fill="rgba(255,255,255,0.12)"/><circle cx="85" cy="205" r="56" fill="rgba(0,0,0,0.14)"/><text x="72" y="135" font-size="68">${emoji}</text><text x="165" y="112" fill="#ffffff" font-family="Cairo,sans-serif" font-size="22" font-weight="800">${badgeText}</text><text x="165" y="148" fill="rgba(255,255,255,0.9)" font-family="Cairo,sans-serif" font-size="18" font-weight="700">${label}</text></svg>`;
       return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
     }
 
     const PHOTO_PRESETS = {
-      kousksi: makeFoodPhotoSvg('كسكسي تونسي باللحم', '🍲', '#ea580c', '#9a3412'),
-      mechwi: makeFoodPhotoSvg('فلفل محشي مشوي', '🫑', '#15803d', '#14532d'),
-      juice: makeFoodPhotoSvg('عصير ليمون بالنعناع', '🍋', '#0d9488', '#115e59'),
-      makroudh: makeFoodPhotoSvg('مقروض قيروان', '🍪', '#d97706', '#92400e'),
-      bills: makeFoodPhotoSvg('خلاص فواتير سريعة', '🧾', '#2563eb', '#1e40af'),
-      brik: makeFoodPhotoSvg('بريك بالبيض والتن', '🥟', '#ea580c', '#9a3412'),
-      courier: makeFoodPhotoSvg('كورس مأكولات ريستو', '🛵', '#059669', '#065f46')
+      kousksi: makeFoodPhotoSvg('كسكسي تونسي باللحم', '🍲', '#ea580c', '#9a3412', 'مطعم / مأكولات'),
+      mechwi: makeFoodPhotoSvg('فلفل محشي مشوي', '🫑', '#15803d', '#14532d', 'مطعم / مأكولات'),
+      juice: makeFoodPhotoSvg('عصير ليمون بالنعناع', '🍋', '#0d9488', '#115e59', 'مطعم / مأكولات'),
+      makroudh: makeFoodPhotoSvg('مقروض قيروان', '🍪', '#d97706', '#92400e', 'مطعم / مأكولات'),
+      store: makeFoodPhotoSvg('منتوج متجر وبضائع', '🛍️', '#4f46e5', '#312e81', 'متجر / بضائع'),
+      bills: makeFoodPhotoSvg('خلاص فواتير سريعة', '🧾', '#2563eb', '#1e40af', 'خدمات وفواتير'),
+      brik: makeFoodPhotoSvg('بريك بالبيض والتن', '🥟', '#ea580c', '#9a3412', 'مطعم / مأكولات'),
+      courier: makeFoodPhotoSvg('كورس مأكولات ريستو', '🛵', '#059669', '#065f46', 'كورس سريع')
     };
 
     const DEFAULT_CATALOG = [
-      { id: 'f1', name: 'كسكسي تونسي باللحم', category: 'food', emoji: '🍲', price: 16.5, merchant: 'مطعم محلي', photo: PHOTO_PRESETS.kousksi },
-      { id: 'f2', name: 'فلفل محشي مشوي', category: 'food', emoji: '🫑', price: 12.0, merchant: 'مطعم محلي', photo: PHOTO_PRESETS.mechwi },
-      { id: 'd1', name: 'عصير ليمون بالنعناع', category: 'drink', emoji: '🍋', price: 4.0, merchant: 'مطعم محلي', photo: PHOTO_PRESETS.juice },
-      { id: 's1', name: 'مقروض قيروان', category: 'dessert', emoji: '🍪', price: 6.5, merchant: 'مخبزة وحلويات', photo: PHOTO_PRESETS.makroudh },
-      { id: 'b1', name: 'فاتورة الماء (SONEDE)', category: 'bills', emoji: '💧', price: 28.0, merchant: 'خلاص فواتير', photo: PHOTO_PRESETS.bills },
-      { id: 'b2', name: 'فاتورة الكهرباء (STEG)', category: 'bills', emoji: '⚡', price: 45.0, merchant: 'خلاص فواتير', photo: PHOTO_PRESETS.bills }
+      { id: 'f1', name: 'كسكسي تونسي باللحم', category: 'food', placeType: 'restaurant', emoji: '🍲', price: 16.5, merchant: 'مطعم', photo: PHOTO_PRESETS.kousksi },
+      { id: 'f2', name: 'فلفل محشي مشوي', category: 'food', placeType: 'restaurant', emoji: '🫑', price: 12.0, merchant: 'مطعم', photo: PHOTO_PRESETS.mechwi },
+      { id: 'd1', name: 'عصير ليمون بالنعناع', category: 'drink', placeType: 'restaurant', emoji: '🍋', price: 4.0, merchant: 'مطعم', photo: PHOTO_PRESETS.juice },
+      { id: 's1', name: 'مقروض قيروان', category: 'dessert', placeType: 'restaurant', emoji: '🍪', price: 6.5, merchant: 'مطعم', photo: PHOTO_PRESETS.makroudh },
+      { id: 'm1', name: 'قفة مواد غذائية ومستلزمات', category: 'store', placeType: 'store', emoji: '🛍️', price: 24.0, merchant: 'متجر', photo: PHOTO_PRESETS.store },
+      { id: 'b1', name: 'فاتورة الماء (SONEDE)', category: 'bills', placeType: 'restaurant', emoji: '💧', price: 28.0, merchant: 'خلاص فواتير', photo: PHOTO_PRESETS.bills },
+      { id: 'b2', name: 'فاتورة الكهرباء (STEG)', category: 'bills', placeType: 'restaurant', emoji: '⚡', price: 45.0, merchant: 'خلاص فواتير', photo: PHOTO_PRESETS.bills }
     ];
 
     const ROLES = {
       customer: { name: 'الحريف', pillClass: 'pill-green' },
       driver: { name: 'الليفرور', pillClass: 'pill-blue' },
-      merchant: { name: 'التاجر', pillClass: 'pill-amber' },
+      merchant: { name: 'تاجر / متجر', pillClass: 'pill-amber' },
       admin: { name: 'المسؤول', pillClass: 'pill-red' }
     };
 
@@ -1283,11 +1285,13 @@
       adminBillAmount: 28.0,
       adminBillZone: 'مجرين - بن عروس',
       adminBillCashGiven: 50,
-      favoriteIds: ['f1', 'b1'],
+      favoriteIds: ['f1', 'm1', 'b1'],
       role: 'customer',
       customerTab: 'shop',
       driverTab: 'tasks',
       merchantTab: 'orders',
+      draftVendorKind: 'restaurant',
+      draftVendorName: '',
       rushHour: false,
       dailyExpenses: 0,
       customerPhone: '',
@@ -1325,7 +1329,7 @@
           ...parsed,
           accounts: Array.isArray(parsed.accounts) ? parsed.accounts : [],
           driversRoster: Array.isArray(parsed.driversRoster) ? parsed.driversRoster : [],
-          favoriteIds: Array.isArray(parsed.favoriteIds) ? parsed.favoriteIds : ['f1', 'b1'],
+          favoriteIds: Array.isArray(parsed.favoriteIds) ? parsed.favoriteIds : ['f1', 'm1', 'b1'],
           cart: Array.isArray(parsed.cart) ? parsed.cart : [],
           catalog: Array.isArray(parsed.catalog) && parsed.catalog.length ? parsed.catalog : structuredClone(DEFAULT_CATALOG),
           orders: Array.isArray(parsed.orders) ? parsed.orders : []
@@ -1403,7 +1407,7 @@
         address: zone,
         note: `فاتورة ${billType} — مرجع/عداد: ${refNum}`,
         assignedDriver: '',
-        items: [{ id: 'bill_q', name: `فاتورة ${billType} (${refNum})`, emoji: '🧾', category: 'bills', qty: 1, price: amount, photo: PHOTO_PRESETS.bills }],
+        items: [{ id: 'bill_q', name: `فاتورة ${billType} (${refNum})`, emoji: '🧾', category: 'bills', placeType: 'restaurant', qty: 1, price: amount, photo: PHOTO_PRESETS.bills }],
         subtotal: amount,
         discount: 0,
         deliveryFee: fee,
@@ -1922,6 +1926,7 @@
     function resolveItemPhoto(item) {
       if (item && item.photo) return item.photo;
       if (item && item.category === 'bills') return PHOTO_PRESETS.bills;
+      if (item && item.category === 'store') return PHOTO_PRESETS.store;
       if (item && item.category === 'drink') return PHOTO_PRESETS.juice;
       if (item && item.category === 'dessert') return PHOTO_PRESETS.makroudh;
       if (item && item.category === 'express') return PHOTO_PRESETS.courier;
@@ -1936,18 +1941,26 @@
         if (typeof reader.result === 'string') {
           state[targetKey] = reader.result;
           saveLocalOnly();
-          showToast('تم تحميل صورة المأكولات بنجاح');
+          showToast('تم تحميل الصورة بنجاح');
           renderWorkspace();
         }
       };
       reader.readAsDataURL(file);
     }
 
+    function fillStorePhotoPreset() { state.draftProductPhoto = PHOTO_PRESETS.store; saveLocalOnly(); showToast('تم تعيين صورة متجر / بضائع'); renderWorkspace(); }
     function fillBillsPhotoPreset() { state.draftProductPhoto = PHOTO_PRESETS.bills; saveLocalOnly(); showToast('تم تعيين صورة فواتير جاهزة'); renderWorkspace(); }
-    function fillKousksiPhotoPreset() { state.draftProductPhoto = PHOTO_PRESETS.kousksi; saveLocalOnly(); showToast('تم تعيين صورة كسكسي'); renderWorkspace(); }
-    function fillMechwiPhotoPreset() { state.draftProductPhoto = PHOTO_PRESETS.mechwi; saveLocalOnly(); showToast('تم تعيين صورة فلفل محشي'); renderWorkspace(); }
+    function fillKousksiPhotoPreset() { state.draftProductPhoto = PHOTO_PRESETS.kousksi; saveLocalOnly(); showToast('تم تعيين صورة مطعم / مأكولات'); renderWorkspace(); }
+    function fillMechwiPhotoPreset() { state.draftProductPhoto = PHOTO_PRESETS.mechwi; saveLocalOnly(); showToast('تم تعيين صورة محشي ومشوي'); renderWorkspace(); }
     function fillJuicePhotoPreset() { state.draftProductPhoto = PHOTO_PRESETS.juice; saveLocalOnly(); showToast('تم تعيين صورة عصير طازج'); renderWorkspace(); }
     function fillMakroudhPhotoPreset() { state.draftProductPhoto = PHOTO_PRESETS.makroudh; saveLocalOnly(); showToast('تم تعيين صورة مقروض وحلويات'); renderWorkspace(); }
+
+    function selectVendorKind(kind) {
+      state.draftVendorKind = kind === 'store' ? 'store' : 'restaurant';
+      state.draftProductPhoto = kind === 'store' ? PHOTO_PRESETS.store : PHOTO_PRESETS.kousksi;
+      saveLocalOnly();
+      renderWorkspace();
+    }
 
     function addCartItemById(id) {
       const prod = state.catalog.find(p => p.id === id);
@@ -1961,22 +1974,6 @@
       }
     }
 
-    function applyMealJuiceBundle() {
-      addCartItemById('f1');
-      addCartItemById('d1');
-      saveLocalOnly();
-      showToast('تمت إضافة كسكسي وعصير إلى السلة');
-      render();
-    }
-
-    function applyBillsAndMealBundle() {
-      addCartItemById('b1');
-      addCartItemById('f1');
-      saveLocalOnly();
-      showToast('تمت إضافة فاتورة الماء والكسكسي إلى السلة');
-      render();
-    }
-
     function submitInstantFiveDTCourier() {
       const toZone = state.customerAddress || 'مجرين - بن عروس';
       const id = 'MX-' + Math.floor(1003 + Math.random() * 8996);
@@ -1987,7 +1984,7 @@
         address: toZone,
         note: 'كورس سريع فوري (5.00 د.ت)',
         assignedDriver: '',
-        items: [{ id: 'qc5', name: 'كورس سريع فوري (5 د.ت)', emoji: '🛵', category: 'express', qty: 1, price: 0, photo: state.courierPhoto || PHOTO_PRESETS.courier }],
+        items: [{ id: 'qc5', name: 'كورس سريع فوري (5 د.ت)', emoji: '🛵', category: 'express', placeType: 'restaurant', qty: 1, price: 0, photo: state.courierPhoto || PHOTO_PRESETS.courier }],
         subtotal: 0,
         discount: 0,
         deliveryFee: 5.0,
@@ -2141,7 +2138,7 @@
       const defaults = {
         customer: { name: 'حريف', address: 'مجرين - بن عروس' },
         driver: { name: 'ليفرور', address: 'مجرين - بن عروس' },
-        merchant: { name: 'متجر / ريستو', address: 'الكبارية، تونس' }
+        merchant: { name: 'تاجر / متجر', address: 'الكبارية، تونس' }
       };
       if (defaults[r]) {
         state.loginName = defaults[r].name;
@@ -2344,9 +2341,10 @@
             id: it.id || ('r_' + Date.now()),
             name: it.name,
             category: it.category || 'food',
+            placeType: it.placeType || 'restaurant',
             emoji: it.emoji || '🍽️',
             price: Number(it.price || 0),
-            merchant: it.merchant || 'مطعم محلي',
+            merchant: it.merchant || 'مطعم / متجر',
             photo: resolveItemPhoto(it),
             qty: Math.max(1, Number(it.qty || 1))
           });
@@ -2528,7 +2526,7 @@
         address: toZone,
         note: `استلام من: ${fromPlace} — ${desc}`,
         assignedDriver: '',
-        items: [{ id: 'qc', name: `كورس سريع: ${desc}`, emoji: '🛵', category: 'express', qty: 1, price: 0, photo: photoVal }],
+        items: [{ id: 'qc', name: `كورس سريع: ${desc}`, emoji: '🛵', category: 'express', placeType: 'restaurant', qty: 1, price: 0, photo: photoVal }],
         subtotal: 0,
         discount: 0,
         deliveryFee: fee,
@@ -2591,25 +2589,37 @@
 
     function addProduct(e) {
       e.preventDefault();
+      if (state.role !== 'merchant') {
+        showToast('إضافة الأصناف والمنتوجات متاحة للتاجر / المتجر فقط');
+        return;
+      }
       const name = document.getElementById('np-name').value.trim();
       const price = parseFloat(document.getElementById('np-price').value);
-      const category = document.getElementById('np-cat').value;
-      const emoji = document.getElementById('np-emoji').value.trim() || '🍽️';
+      const kind = state.draftVendorKind === 'store' ? 'store' : 'restaurant';
+      const customVendor = String(state.draftVendorName || '').trim();
+      const category = kind === 'store' ? 'store' : document.getElementById('np-cat').value;
+      const emoji = document.getElementById('np-emoji').value.trim() || (kind === 'store' ? '🛍️' : '🍽️');
       if (!name || isNaN(price) || price <= 0) return;
-      const photo = state.draftProductPhoto || resolveItemPhoto({ category });
+
+      const vendorLabel = customVendor || (kind === 'store'
+        ? `متجر • ${state.loginName}`
+        : `مطعم • ${state.loginName}`);
+      const photo = state.draftProductPhoto || resolveItemPhoto({ category, placeType: kind });
+
       const newItem = {
         id: 'p_' + Date.now(),
         name,
         price,
         category,
+        placeType: kind,
         emoji,
-        merchant: state.loginName || 'متجر / ريستو',
+        merchant: vendorLabel,
         photo,
         createdAt: Date.now()
       };
       state.catalog.unshift(newItem);
       persistCatalogItem(newItem);
-      showToast(`تمت إضافة "${name}"`);
+      showToast(`تمت إضافة "${name}" إلى ${kind === 'store' ? 'المتجر' : 'المطعم'}`);
       render();
     }
 
@@ -2799,7 +2809,7 @@
                 <button type="button" class="btn btn-sm" onclick="changeQty('${c.id}',1)">+</button>
               </div>
             </div>
-          `).join('') : '<div class="muted">السلة فارغة — أضف صنفاً أو فاتورة للبدء.</div>'}
+          `).join('') : '<div class="muted">السلة فارغة — أضف صنفاً أو منتوجاً أو فاتورة للبدء.</div>'}
 
           <div>
             <div class="muted">رقم الهاتف</div>
@@ -2851,7 +2861,7 @@
           </div>
 
           <details class="pro-drawer">
-            <summary>⚡ أحياء، قوالب فواتير وباقات سريعة <span>+</span></summary>
+            <summary>⚡ أحياء وقوالب فواتير سريعة <span>+</span></summary>
             <div class="action-row">
               <button type="button" class="btn btn-sm" onclick="applyNeighborhoodPreset('الكبارية - نهج المدرسة', 'الكبارية، تونس')">الكبارية • نهج المدرسة</button>
               <button type="button" class="btn btn-sm" onclick="applyNeighborhoodPreset('مجرين - بن عروس', 'مجرين - بن عروس')">مجرين • بن عروس</button>
@@ -2860,8 +2870,6 @@
               <button type="button" class="btn btn-sm" onclick="applyBillReferenceNote('SONEDE')">💧 مرجع SONEDE</button>
               <button type="button" class="btn btn-sm" onclick="applyBillReferenceNote('STEG')">⚡ مرجع STEG</button>
               <button type="button" class="btn btn-sm" onclick="applyBillReferenceNote('إنترنت / هاتف')">📶 مرجع إنترنت</button>
-              <button type="button" class="btn btn-sm" onclick="applyMealJuiceBundle()">🍋 كسكسي وعصير</button>
-              <button type="button" class="btn btn-sm" onclick="applyBillsAndMealBundle()">🧾 فاتورة + كسكسي</button>
               <button type="button" class="btn btn-sm" onclick="clearCart()">🗑️ إفراغ السلة</button>
             </div>
           </details>
@@ -3058,7 +3066,11 @@
         const favIds = Array.isArray(state.favoriteIds) ? state.favoriteIds : [];
         const favItems = state.catalog.filter(i => favIds.includes(i.id));
         const catalogItems = state.catalog.filter(i => {
-          const catOk = state.activeCategory === 'all' || i.category === state.activeCategory;
+          const catOk =
+            state.activeCategory === 'all' ||
+            (state.activeCategory === 'restaurant' && i.placeType !== 'store' && i.category !== 'store') ||
+            (state.activeCategory === 'store' && (i.placeType === 'store' || i.category === 'store')) ||
+            i.category === state.activeCategory;
           const q = state.catalogSearch.trim().toLowerCase();
           const qOk = !q || i.name.toLowerCase().includes(q) || i.merchant.toLowerCase().includes(q);
           return catOk && qOk;
@@ -3078,7 +3090,7 @@
           </div>
 
           <div class="section-tabs">
-            <button type="button" class="section-tab ${state.customerTab==='shop'?'active':''}" onclick="state.customerTab='shop'; saveLocalOnly(); renderWorkspace();">🍽️ الكتالوج والفواتير</button>
+            <button type="button" class="section-tab ${state.customerTab==='shop'?'active':''}" onclick="state.customerTab='shop'; saveLocalOnly(); renderWorkspace();">🍽️ المطاعم والمتاجر</button>
             <button type="button" class="section-tab ${state.customerTab==='courier'?'active':''}" onclick="state.customerTab='courier'; saveLocalOnly(); renderWorkspace();">🛵 كورس سريع والخريطة</button>
             <button type="button" class="section-tab ${state.customerTab==='orders'?'active':''}" onclick="state.customerTab='orders'; saveLocalOnly(); renderWorkspace();">📦 طلباتي (${state.orders.length})</button>
           </div>
@@ -3098,9 +3110,9 @@
                   </div>
                 ` : ''}
                 <div class="filter-toolbar">
-                  <input class="input" style="max-width:230px;" type="text" value="${state.catalogSearch}" placeholder="🔍 ابحث عن صنف أو فاتورة..." oninput="state.catalogSearch=this.value; saveLocalOnly(); renderWorkspace();">
-                  ${['all','food','drink','dessert','bills'].map(cat => {
-                    const labels = { all:'الكل', food:'مأكولات', drink:'مشروبات', dessert:'تحلية', bills:'فواتير' };
+                  <input class="input" style="max-width:230px;" type="text" value="${state.catalogSearch}" placeholder="🔍 ابحث عن مطعم، متجر أو صنف..." oninput="state.catalogSearch=this.value; saveLocalOnly(); renderWorkspace();">
+                  ${['all','restaurant','store','bills'].map(cat => {
+                    const labels = { all:'الكل', restaurant:'🍽️ مطعم / مأكولات', store:'🛍️ متجر / بضائع', bills:'🧾 فواتير' };
                     return `<button type="button" class="btn btn-sm ${state.activeCategory===cat?'active':''}" onclick="state.activeCategory='${cat}'; saveLocalOnly(); renderWorkspace();">${labels[cat]}</button>`;
                   }).join('')}
                   <button type="button" class="btn btn-sm" onclick="state.activeCategory='all'; state.catalogSearch=''; saveLocalOnly(); renderWorkspace();">🔄</button>
@@ -3296,17 +3308,19 @@
         `;
       } else if (state.role === 'merchant') {
         const sales = state.orders.filter(o => o.status !== 'ملغى').reduce((s, o) => s + Number(o.subtotal || 0), 0);
+        const isStoreKind = state.draftVendorKind === 'store';
+
         ws.innerHTML = `
           <div class="panel-head">
             <div>
-              <div style="font-size:1.06rem; font-weight:800;">تاجر / ريستو: ${state.loginName}</div>
-              <div class="muted">الأصناف: ${state.catalog.length} • إجمالي المبيعات: <strong style="color:var(--primary);">${formatDT(sales)}</strong></div>
+              <div style="font-size:1.06rem; font-weight:800;">تاجر / متجر: ${state.loginName}</div>
+              <div class="muted">الأصناف والمنتوجات: ${state.catalog.length} • إجمالي المبيعات: <strong style="color:var(--primary);">${formatDT(sales)}</strong></div>
             </div>
           </div>
 
           <div class="section-tabs">
             <button type="button" class="section-tab ${state.merchantTab==='orders'?'active':''}" onclick="state.merchantTab='orders'; saveLocalOnly(); renderWorkspace();">📦 الطلبات (${state.orders.length})</button>
-            <button type="button" class="section-tab ${state.merchantTab==='add'?'active':''}" onclick="state.merchantTab='add'; saveLocalOnly(); renderWorkspace();">➕ إضافة صنف</button>
+            <button type="button" class="section-tab ${state.merchantTab==='add'?'active':''}" onclick="state.merchantTab='add'; saveLocalOnly(); renderWorkspace();">➕ إضافة (مطعم / متجر)</button>
             <button type="button" class="section-tab" onclick="state.catalog=structuredClone(DEFAULT_CATALOG); saveLocalOnly(); showToast('تمت إعادة الكتالوج الافتراضي'); renderWorkspace();">🔄 كتالوج افتراضي</button>
           </div>
 
@@ -3318,27 +3332,50 @@
               </div>
             </div>
           ` : `
-            <form onsubmit="addProduct(event)" class="box-card" style="max-width:560px; display:flex; flex-direction:column; gap:0.7rem;">
-              <div style="font-size:0.96rem; font-weight:800;">➕ إضافة صنف جديد للكتالوج</div>
-              <div class="food-photo-box"><img src="${state.draftProductPhoto || PHOTO_PRESETS.brik}" alt="معاينة صورة المأكولات"></div>
+            <form onsubmit="addProduct(event)" class="box-card" style="max-width:580px; display:flex; flex-direction:column; gap:0.7rem;">
+              <div class="row-between">
+                <strong style="font-size:0.96rem;">➕ إضافة صنف أو منتوج جديد</strong>
+                <span class="pill ${isStoreKind?'pill-blue':'pill-amber'}">${isStoreKind ? '🛍️ متجر / بضائع' : '🍽️ مطعم / مأكولات'}</span>
+              </div>
+
+              <div class="mode-switch-bar">
+                <button type="button" class="mode-switch-btn ${!isStoreKind?'active':''}" onclick="selectVendorKind('restaurant')">🍽️ مطعم / مأكولات</button>
+                <button type="button" class="mode-switch-btn ${isStoreKind?'active':''}" onclick="selectVendorKind('store')">🛍️ متجر / بضائع</button>
+              </div>
+
+              <div class="food-photo-box"><img src="${state.draftProductPhoto || (isStoreKind ? PHOTO_PRESETS.store : PHOTO_PRESETS.brik)}" alt="معاينة الصورة"></div>
               <input class="input" type="file" accept="image/*" onchange="handleFoodPhotoUpload(this, 'draftProductPhoto')">
+
               <div class="action-row">
-                <button type="button" class="btn btn-sm" onclick="fillKousksiPhotoPreset()">🍲 كسكسي</button>
-                <button type="button" class="btn btn-sm" onclick="fillMechwiPhotoPreset()">🫑 محشي</button>
+                <button type="button" class="btn btn-sm" onclick="fillStorePhotoPreset()">🛍️ صورة متجر</button>
+                <button type="button" class="btn btn-sm" onclick="fillKousksiPhotoPreset()">🍲 مطعم / مأكولات</button>
+                <button type="button" class="btn btn-sm" onclick="fillMechwiPhotoPreset()">🫑 محشي ومشوي</button>
                 <button type="button" class="btn btn-sm" onclick="fillJuicePhotoPreset()">🍋 عصير</button>
                 <button type="button" class="btn btn-sm" onclick="fillMakroudhPhotoPreset()">🍪 مقروض</button>
                 <button type="button" class="btn btn-sm" onclick="fillBillsPhotoPreset()">🧾 فواتير</button>
               </div>
-              <input id="np-name" class="input" type="text" placeholder="اسم الصنف (مثال: كسكسي أو بريك)" required>
+
+              <div>
+                <div class="muted">اسم المطعم أو المتجر (اختياري — يُكتب على الصنف)</div>
+                <input class="input" type="text" value="${state.draftVendorName}" placeholder="${isStoreKind ? 'مثال: متجر الحي أو مغازة...' : 'مثال: مطعم الهناء أو ريستو...'}" oninput="state.draftVendorName=this.value; saveLocalOnly();">
+              </div>
+
+              <input id="np-name" class="input" type="text" placeholder="${isStoreKind ? 'اسم المنتوج (مثال: زيت، مواد غذائية، مستلزمات...)' : 'اسم الصنف أو المأكولة (مثال: كسكسي، ملوي، بيتزا...)'}" required>
               <input id="np-price" class="input" type="number" step="0.1" min="0.1" placeholder="السعر بالدينار" required>
-              <select id="np-cat" class="select">
-                <option value="food">مأكولات</option>
-                <option value="drink">مشروبات</option>
-                <option value="dessert">تحلية</option>
-                <option value="bills">فواتير</option>
-              </select>
-              <input id="np-emoji" class="input" type="text" value="🍽️">
-              <button type="submit" class="btn btn-primary">حفظ الصنف</button>
+
+              ${!isStoreKind ? `
+                <select id="np-cat" class="select">
+                  <option value="food">مأكولات</option>
+                  <option value="drink">مشروبات</option>
+                  <option value="dessert">تحلية</option>
+                  <option value="bills">فواتير</option>
+                </select>
+              ` : `
+                <input id="np-cat" type="hidden" value="store">
+              `}
+
+              <input id="np-emoji" class="input" type="text" value="${isStoreKind ? '🛍️' : '🍽️'}">
+              <button type="submit" class="btn btn-primary">حفظ في الكتالوج</button>
             </form>
           `}
         `;
@@ -3450,7 +3487,7 @@
             <div class="role-mini-pills">
               <button type="button" class="role-mini-btn ${draft==='customer'?'active':''}" onclick="selectDraftRole('customer')">🛒 حريف</button>
               <button type="button" class="role-mini-btn ${draft==='driver'?'active':''}" onclick="selectDraftRole('driver')">🛵 ليفرور</button>
-              <button type="button" class="role-mini-btn ${draft==='merchant'?'active':''}" onclick="selectDraftRole('merchant')">🍽️ تاجر</button>
+              <button type="button" class="role-mini-btn ${draft==='merchant'?'active':''}" onclick="selectDraftRole('merchant')">🏪 تاجر / متجر</button>
             </div>
 
             ${savedHtml}
